@@ -171,10 +171,19 @@ describe('JourneyPage — filter, counts and entries', () => {
 
   it('shows the real counts and nothing like a streak or score', async () => {
     const t = text(await render());
-    expect(t).toContain('Check-ins this month 1');
+    expect(t).toContain('Days checked in this month 1');
     expect(t).toContain('Practices completed 3');
     expect(t).toContain('In progress 1');
     expect(t.toLowerCase()).not.toContain('streak');
+  });
+
+  it('counts days, not check-ins: several on one day are one day', async () => {
+    const today = new Date();
+    mockGetCheckInHistory.mockResolvedValue({
+      checkIns: [{ completedDate: today }, { completedDate: today }, { completedDate: today }],
+    });
+    const t = text(await render());
+    expect(t).toContain('Days checked in this month 1');
   });
 
   it('groups entries under a month and year, with a plain label for each check-in', async () => {
@@ -182,7 +191,7 @@ describe('JourneyPage — filter, counts and entries', () => {
     expect(t).toMatch(
       /(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}/,
     );
-    expect(t).toContain("I'm feeling good");
+    expect(t).toContain('I’m feeling good');
     expect(t).toContain('I feel different');
     expect(t).toContain('View practice');
   });
