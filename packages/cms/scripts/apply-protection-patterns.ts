@@ -4,8 +4,9 @@
  * existing documents; it creates nothing and never writes to Postgres. No app code reads the field
  * yet, so applying it changes nothing a member sees.
  *
- * The tags are DRAFTS seeded from the content workbook (see the file's own comment). Run the dry run
- * first and read it. A card whose list is empty in the file is left alone (never cleared).
+ * Only entries rated "High" in the file are applied (Caroline, 30 Nov 2026: tag High rows only; Medium and
+ * Low stay untagged until she reviews them). A card whose list is empty in the file is left alone (never
+ * cleared). Run the dry run first and read it.
  *
  * Re-run it after any re-import of Somatic Cards: the core-series importer uses createOrReplace and so
  * clears fields it does not own, `protectionPatterns` included.
@@ -54,6 +55,11 @@ if (PROJECT_ID !== 'hookrbdv' || DATASET !== 'production') {
 const BASE = `https://${PROJECT_ID}.api.sanity.io/v2024-10-01/data`;
 
 type Entry = { patterns: string[]; confidence: string };
+
+/** Only High-confidence rows are written to Sanity. */
+function shouldApply(entry: Entry): boolean {
+  return entry.confidence === 'High';
+}
 type Seed = { somaticCards: Record<string, Entry>; powerDrops: Record<string, Entry> };
 const seed = JSON.parse(
   readFileSync(path.join(REPO_ROOT, 'content/protection-patterns-v1.json'), 'utf-8'),
@@ -102,6 +108,10 @@ async function main() {
     for (const [slug, entry] of Object.entries(group)) {
       if (entry.patterns.length === 0) {
         console.log(`skip   ${label} ${slug}: no pattern in the workbook`);
+        continue;
+      }
+      if (!shouldApply(entry)) {
+        console.log(`skip   ${label} ${slug}: rated ${entry.confidence}, only High is applied`);
         continue;
       }
       const doc = type.get(slug);
