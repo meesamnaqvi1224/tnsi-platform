@@ -18,6 +18,7 @@ import {
 import { everyCheckInDrives, getLatestCheckIn, getShownEarlierToday } from './check-ins';
 import { drivingDayKey, preferFresh } from './check-in-driving';
 import { followUpOfCheckIn } from './check-in-follow-up';
+import { patternConfidenceOf } from './pattern-confidence';
 import type { PracticeSummary } from './practices';
 
 type RawItem = {
@@ -155,6 +156,7 @@ export async function getHetSuggestions(
         kind: r.kind,
         slug: r.slug,
         patterns: r.patterns ?? [],
+        patternConfidence: patternConfidenceOf(r.kind, r.slug),
         isFree: r.isFree ?? true,
         out: {
           kind: r.kind,
