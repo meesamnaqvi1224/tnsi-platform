@@ -65,7 +65,7 @@
   "powerDrops": {
     "the-90-second-exhale-drop": ["Safety", "Capacity"],
     "micro-visualization-the-return": ["Safety", "Availability"],
-    "softness-reclaim-reset": ["Safety", "Availability"],
+    "softness-reclaim-reset": ["Availability", "Safety"],
     "the-powerdown-ritual": ["Capacity", "Safety"],
     "invisible-labor-dump": ["Capacity", "Availability"],
     "body-permission-practice": ["Availability", "Safety"],
