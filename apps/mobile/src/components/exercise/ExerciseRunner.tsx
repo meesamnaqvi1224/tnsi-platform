@@ -7,6 +7,8 @@ import {
   canContinue,
   changeSentence,
   exerciseProgress,
+  offersSkip,
+  REFLECTION_TEXT,
   toggleChoice,
   type ExerciseAnswer,
   type ExerciseAnswers,
@@ -150,7 +152,8 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
         {phase.kind === 'intro' ? (
           <>
             <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
-              Guided exercise{exercise.durationLabel ? ` · ${exercise.durationLabel}` : ''}
+              {exercise.kind === 'reflection' ? 'Reflection tool' : 'Guided exercise'}
+              {exercise.durationLabel ? ` · ${exercise.durationLabel}` : ''}
             </ThemedText>
             <ThemedText variant="display" accessibilityRole="header">
               {exercise.title}
@@ -163,6 +166,12 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
             <ThemedText variant="body" style={styles.gap}>
               {exercise.intro}
             </ThemedText>
+            {exercise.contentNote ? (
+              <Note label="A note before you begin" text={REFLECTION_TEXT.contentNote} />
+            ) : null}
+            {exercise.safePlace ? (
+              <Note label="Before you start" text={REFLECTION_TEXT.safePlace} />
+            ) : null}
             <ThemedText variant="caption" style={styles.gap}>
               {UI.onlyHere}
             </ThemedText>
@@ -180,7 +189,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
         {phase.kind === 'closing' ? (
           <View style={styles.closing}>
             <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
-              Exercise completed
+              {exercise.kind === 'reflection' ? 'Reflection completed' : 'Exercise completed'}
             </ThemedText>
             <ThemedText variant="display" style={styles.centerText} accessibilityRole="header">
               {exercise.closing.heading}
@@ -188,6 +197,12 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
             <ThemedText variant="body" style={styles.centerGap}>
               {exercise.closing.message}
             </ThemedText>
+            {exercise.whyThisWorks ? <WhyThisWorks text={exercise.whyThisWorks} /> : null}
+            {exercise.kind === 'reflection' ? (
+              <ThemedText variant="caption" style={styles.centerGap}>
+                {REFLECTION_TEXT.footer}
+              </ThemedText>
+            ) : null}
           </View>
         ) : null}
       </ScrollView>
@@ -209,6 +224,14 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
               onPress={next}
               disabled={!canContinue(step, answers[step.id])}
             />
+            {offersSkip(step, answers[step.id]) ? (
+              <PrimaryButton
+                label={REFLECTION_TEXT.skip}
+                variant="secondary"
+                onPress={next}
+                style={styles.gapSm}
+              />
+            ) : null}
             <PrimaryButton
               label={UI.back}
               variant="secondary"
@@ -233,6 +256,45 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
         ) : null}
       </View>
     </SafeAreaView>
+  );
+}
+
+/** A quiet boxed note (the content note and the safe-place line). */
+function Note({ label, text }: { label: string; text: string }) {
+  return (
+    <View style={styles.note}>
+      <ThemedText variant="label" color={colors.bronze}>
+        {label}
+      </ThemedText>
+      <ThemedText variant="caption" style={styles.gapSm}>
+        {text}
+      </ThemedText>
+    </View>
+  );
+}
+
+/** "Why this works": closed until the member opens it. */
+function WhyThisWorks({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <View style={styles.note}>
+      <Pressable
+        onPress={() => setOpen((v) => !v)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={REFLECTION_TEXT.whyThisWorks}
+      >
+        <ThemedText variant="label" color={colors.bronze}>
+          {REFLECTION_TEXT.whyThisWorks}
+          {open ? ' ▴' : ' ▾'}
+        </ThemedText>
+      </Pressable>
+      {open ? (
+        <ThemedText variant="caption" style={styles.gapSm}>
+          {text}
+        </ThemedText>
+      ) : null}
+    </View>
   );
 }
 
@@ -295,7 +357,7 @@ function StepBody({
 
       {step.type === 'scale' ? (
         <View style={styles.options}>
-          <View style={styles.scaleRow}>
+          <View style={[styles.scaleRow, step.max > 7 && styles.scaleRowWrap]}>
             {Array.from({ length: step.max }, (_, i) => i + 1).map((value) => {
               const selected = answer?.kind === 'scale' && answer.value === value;
               return (
@@ -305,7 +367,11 @@ function StepBody({
                   accessibilityRole="radio"
                   accessibilityState={{ checked: selected }}
                   accessibilityLabel={`${value} of ${step.max}`}
-                  style={[styles.scaleItem, selected && styles.optionSelected]}
+                  style={[
+                    styles.scaleItem,
+                    step.max > 7 && styles.scaleItemWrap,
+                    selected && styles.optionSelected,
+                  ]}
                 >
                   <ThemedText variant="heading" color={colors.navy}>
                     {String(value)}
@@ -424,6 +490,15 @@ const styles = StyleSheet.create({
   eyebrow: { textTransform: 'uppercase', marginBottom: spacing.md },
   gap: { marginTop: spacing.md },
   gapSm: { marginTop: spacing.sm },
+  note: {
+    marginTop: spacing.lg,
+    padding: spacing.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+  },
+  scaleRowWrap: { flexWrap: 'wrap' },
+  scaleItemWrap: { flexBasis: '17%', flexGrow: 1 },
   gapXs: { marginTop: spacing.xs },
   upper: { textTransform: 'uppercase' },
   centerText: { textAlign: 'center' },

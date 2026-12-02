@@ -13,6 +13,24 @@
 /** The `practices.interactive_key` prefix of an exercise, e.g. `exercise:early-warning-signs`. */
 export const EXERCISE_KEY_PREFIX = 'exercise:';
 
+/**
+ * The reusable safety wording for reflection tools, exactly as Caroline approved it on 2 Dec 2026. One
+ * place, so a wording change is one edit and both apps show the same words.
+ */
+export const REFLECTION_TEXT = {
+  /** Shown on the last screen of every reflection tool. */
+  footer:
+    'You can skip any step or stop at any time. If this brings up a lot, pause. Look around the room, feel your feet on the floor and take a comfortable breath. If it stays with you, talk to someone you trust or a professional. This is a reflection tool. It is not therapy or medical advice. If you are in immediate danger, contact your local emergency services.',
+  /** Shown before Begin on the heavier tools. */
+  contentNote:
+    'This tool asks you to think about something difficult. Choose something that feels manageable today, not the hardest thing. You decide how much to write, and you can leave any answer blank.',
+  /** Shown on tools that ask someone to speak up, reach out, be more visible or say no. */
+  safePlace:
+    'Choose a place that feels safe. If speaking up, reaching out or being more visible could put you at risk, you can leave this one for now. That is a valid choice.',
+  skip: 'Skip this step',
+  whyThisWorks: 'Why this works',
+} as const;
+
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function isExerciseSlug(value: unknown): value is string {
@@ -47,6 +65,8 @@ export type ExerciseStep =
       options: ExerciseOption[];
       /** More than one option may be chosen. */
       multiple: boolean;
+      /** The member may move on without choosing ("Skip this step"). */
+      skippable: boolean;
     }
   | {
       id: string;
@@ -57,6 +77,8 @@ export type ExerciseStep =
       max: number;
       lowLabel: string;
       highLabel: string;
+      /** The member may move on without choosing ("Skip this step"). */
+      skippable: boolean;
     }
   | {
       id: string;
@@ -76,12 +98,26 @@ export type ExerciseSummaryConfig = {
   compare: { label: string; beforeStepId: string; afterStepId: string }[];
 };
 
+/**
+ * A "reflection tool" is a guided exercise that is shown with the approved safety wording (below), an
+ * optional content note before the member begins, an optional "choose a place that feels safe" line, and
+ * a modest "Why this works" panel. Approved by Caroline on 2 Dec 2026.
+ */
+export type ExerciseKind = 'exercise' | 'reflection';
+
 export type GuidedExercise = {
   slug: string;
   title: string;
   subtitle: string | null;
   intro: string;
   durationLabel: string | null;
+  kind: ExerciseKind;
+  /** Show the content note before the heavier tools (see `REFLECTION_TEXT.contentNote`). */
+  contentNote: boolean;
+  /** Show the safe-place line on tools that ask someone to speak up, reach out or be more visible. */
+  safePlace: boolean;
+  /** A short, modest explanation shown at the end. No claim about what the tool does to the nervous system or brain. */
+  whyThisWorks: string | null;
   steps: ExerciseStep[];
   summary: ExerciseSummaryConfig | null;
   closing: { heading: string; message: string };
@@ -145,6 +181,7 @@ function parseStep(raw: unknown): ExerciseStep | null {
         help: optionalText(s.help, 400),
         options,
         multiple: s.multiple === true,
+        skippable: s.skippable === true,
       };
     }
     case 'scale': {
@@ -152,7 +189,7 @@ function parseStep(raw: unknown): ExerciseStep | null {
       const lowLabel = text(s.lowLabel, 60);
       const highLabel = text(s.highLabel, 60);
       const max = typeof s.max === 'number' && Number.isInteger(s.max) ? s.max : 5;
-      if (!question || !lowLabel || !highLabel || max < 3 || max > 7) return null;
+      if (!question || !lowLabel || !highLabel || max < 3 || max > 10) return null;
       return {
         id,
         type: 'scale',
@@ -161,6 +198,7 @@ function parseStep(raw: unknown): ExerciseStep | null {
         max,
         lowLabel,
         highLabel,
+        skippable: s.skippable === true,
       };
     }
     case 'text': {
@@ -242,6 +280,10 @@ export function parseGuidedExercise(raw: unknown): GuidedExercise | null {
     subtitle: optionalText(e.subtitle, 160),
     intro,
     durationLabel: optionalText(e.durationLabel, 40),
+    kind: e.kind === 'reflection' ? 'reflection' : 'exercise',
+    contentNote: e.contentNote === true,
+    safePlace: e.safePlace === true,
+    whyThisWorks: optionalText(e.whyThisWorks, 1200),
     steps,
     summary,
     closing: { heading: closingHeading, message: closingMessage },
@@ -263,6 +305,8 @@ export type ExerciseAnswers = Record<string, ExerciseAnswer>;
  * required to put something sensitive into words to finish.
  */
 export function canContinue(step: ExerciseStep, answer: ExerciseAnswer | undefined): boolean {
+  // "Skip this step": a skippable step never blocks, answered or not. An answer that is given must still be valid.
+  if ((step.type === 'choice' || step.type === 'scale') && step.skippable && !answer) return true;
   switch (step.type) {
     case 'choice':
       return (
@@ -280,6 +324,14 @@ export function canContinue(step: ExerciseStep, answer: ExerciseAnswer | undefin
     default:
       return true;
   }
+}
+
+/** Whether to offer "Skip this step" now: the step allows it and nothing has been chosen yet. */
+export function offersSkip(step: ExerciseStep, answer: ExerciseAnswer | undefined): boolean {
+  if (step.type !== 'choice' && step.type !== 'scale') return false;
+  if (!step.skippable) return false;
+  if (!answer) return true;
+  return answer.kind === 'choice' ? answer.optionIds.length === 0 : false;
 }
 
 /** Chooses an option, replacing the previous choice unless the step allows several. */

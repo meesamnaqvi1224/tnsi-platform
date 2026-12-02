@@ -8,7 +8,9 @@ import {
   exerciseProgress,
   guidedExerciseSlug,
   isExerciseSlug,
+  offersSkip,
   parseGuidedExercise,
+  REFLECTION_TEXT,
   toggleChoice,
   type ExerciseAnswers,
 } from './exercise';
@@ -251,5 +253,90 @@ describe('exerciseProgress', () => {
     expect(exerciseProgress(9, 5)).toBe(1);
     expect(exerciseProgress(-1, 5)).toBe(0);
     expect(exerciseProgress(1, 0)).toBe(0);
+  });
+});
+
+describe('reflection tools (approved 2 Dec 2026)', () => {
+  const tool = {
+    ...base,
+    kind: 'reflection',
+    contentNote: true,
+    safePlace: true,
+    whyThisWorks: 'Looking at it from the outside can help.',
+    steps: [
+      {
+        id: 'strength',
+        type: 'scale',
+        question: 'How strong does it feel?',
+        lowLabel: 'Barely there',
+        highLabel: 'Very strong',
+        max: 10,
+        skippable: true,
+      },
+      {
+        id: 'feel',
+        type: 'choice',
+        question: 'What changed?',
+        options: [
+          { id: 'a', label: 'A little calmer' },
+          { id: 'b', label: 'About the same' },
+        ],
+        skippable: true,
+      },
+      {
+        id: 'required',
+        type: 'choice',
+        question: 'Pick one',
+        options: [
+          { id: 'x', label: 'X' },
+          { id: 'y', label: 'Y' },
+        ],
+      },
+    ],
+    summary: undefined,
+  };
+
+  it('reads the reflection fields, and plain exercises stay plain', () => {
+    const parsed = parseGuidedExercise(tool)!;
+    expect(parsed.kind).toBe('reflection');
+    expect(parsed.contentNote).toBe(true);
+    expect(parsed.safePlace).toBe(true);
+    expect(parsed.whyThisWorks).toBe('Looking at it from the outside can help.');
+    const plain = parseGuidedExercise(base)!;
+    expect(plain.kind).toBe('exercise');
+    expect(plain.contentNote).toBe(false);
+    expect(plain.safePlace).toBe(false);
+    expect(plain.whyThisWorks).toBeNull();
+  });
+
+  it('accepts a ten-point scale, and still rejects an eleven-point one', () => {
+    expect(parseGuidedExercise(tool)).not.toBeNull();
+    const eleven = { ...tool, steps: [{ ...tool.steps[0], max: 11 }] };
+    expect(parseGuidedExercise(eleven)).toBeNull();
+  });
+
+  it('lets a skippable step be skipped, and never lets a required one be', () => {
+    const [scale, choice, required] = parseGuidedExercise(tool)!.steps;
+    expect(canContinue(scale!, undefined)).toBe(true);
+    expect(canContinue(choice!, undefined)).toBe(true);
+    expect(canContinue(required!, undefined)).toBe(false);
+    expect(offersSkip(scale!, undefined)).toBe(true);
+    expect(offersSkip(required!, undefined)).toBe(false);
+  });
+
+  it('does not offer to skip a step once something is chosen, and still checks what was chosen', () => {
+    const [, choice] = parseGuidedExercise(tool)!.steps;
+    expect(offersSkip(choice!, { kind: 'choice', optionIds: ['a'] })).toBe(false);
+    expect(canContinue(choice!, { kind: 'choice', optionIds: ['a'] })).toBe(true);
+    expect(canContinue(choice!, { kind: 'choice', optionIds: ['nope'] })).toBe(false);
+  });
+
+  it('keeps the approved safety wording in one place', () => {
+    expect(REFLECTION_TEXT.footer).toContain('You can skip any step or stop at any time.');
+    expect(REFLECTION_TEXT.footer).toContain('It is not therapy or medical advice.');
+    expect(REFLECTION_TEXT.footer).toContain('local emergency services');
+    expect(REFLECTION_TEXT.contentNote).toContain('not the hardest thing');
+    expect(REFLECTION_TEXT.safePlace).toContain('Choose a place that feels safe.');
+    expect(REFLECTION_TEXT.footer).not.toMatch(/deep breath/i);
   });
 });

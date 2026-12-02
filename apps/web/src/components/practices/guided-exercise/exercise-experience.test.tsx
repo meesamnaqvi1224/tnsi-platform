@@ -65,3 +65,51 @@ describe('ExerciseExperience: behaviour', () => {
     expect(source).toContain('radiogroup');
   });
 });
+
+describe('ExerciseExperience: reflection tools', () => {
+  const tool = parseGuidedExercise({
+    slug: 'protective-pattern-mapping',
+    title: 'Protective Pattern Mapping',
+    intro: 'Look at one protective habit.',
+    kind: 'reflection',
+    contentNote: true,
+    safePlace: true,
+    whyThisWorks: 'Looking at it from the outside can help.',
+    steps: [
+      {
+        id: 'feel',
+        type: 'choice',
+        question: 'What changed?',
+        options: [
+          { id: 'a', label: 'A little calmer' },
+          { id: 'b', label: 'About the same' },
+        ],
+        skippable: true,
+      },
+    ],
+    closing: { heading: 'All done', message: 'That is enough for now.' },
+  })!;
+  const toolText = renderToStaticMarkup(<ExerciseExperience exercise={tool} />)
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+
+  it('labels it a reflection tool and shows the content note and the safe-place line before Begin', () => {
+    expect(toolText).toContain('Reflection tool');
+    expect(toolText).toContain('This tool asks you to think about something difficult.');
+    expect(toolText).toContain('Choose a place that feels safe.');
+  });
+
+  it('shows neither note, and the plain label, for an ordinary exercise', () => {
+    expect(text).toContain('Guided exercise');
+    expect(text).not.toContain('This tool asks you to think about something difficult.');
+    expect(text).not.toContain('Choose a place that feels safe.');
+  });
+
+  it('offers "Skip this step", the Why this works panel and the approved footer from the shared wording', () => {
+    expect(source).toContain('REFLECTION_TEXT.skip');
+    expect(source).toContain('offersSkip(step, answer)');
+    expect(source).toContain('REFLECTION_TEXT.whyThisWorks');
+    expect(source).toContain('exercise.whyThisWorks');
+    expect(source).toContain('REFLECTION_TEXT.footer');
+  });
+});

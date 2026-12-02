@@ -41,3 +41,71 @@ describe('content/exercises/exercises-v1.json', () => {
     expect(e?.summary?.compare).toHaveLength(1);
   });
 });
+
+/**
+ * The reflection tools (first set) in `content/exercises/reflection-tools-v1.json`: the first five Safety
+ * tools and the fifteen Participation tools, in the wording Caroline approved on 2 Dec 2026.
+ */
+const reflection = JSON.parse(
+  readFileSync(
+    new URL('../../../../content/exercises/reflection-tools-v1.json', import.meta.url),
+    'utf8',
+  ),
+) as { exercises: Record<string, unknown>[]; practices: { slug: string; tags: string[] }[] };
+
+describe('content/exercises/reflection-tools-v1.json', () => {
+  it('holds the first five Safety tools and the fifteen Participation tools, all valid', () => {
+    expect(reflection.exercises).toHaveLength(20);
+    for (const raw of reflection.exercises) {
+      const parsed = parseGuidedExercise(raw);
+      expect(parsed, `tool ${raw.slug as string}`).not.toBeNull();
+      expect(parsed!.kind).toBe('reflection');
+      expect(parsed!.whyThisWorks, `${raw.slug as string} has a Why this works`).toBeTruthy();
+    }
+    const tags = reflection.practices.map((p) => p.tags[0]);
+    expect(tags.filter((t) => t === 'Safety')).toHaveLength(5);
+    expect(tags.filter((t) => t === 'Participation')).toHaveLength(15);
+  });
+
+  it('gives every tool exactly one practice record, and no slug clashes with an existing exercise', () => {
+    const slugs = reflection.exercises.map((e) => e.slug as string).sort();
+    expect(reflection.practices.map((p) => p.slug).sort()).toEqual(slugs);
+    const existing = new Set(manifest.exercises.map((e) => (e as { slug: string }).slug));
+    for (const slug of slugs) expect(existing.has(slug), slug).toBe(false);
+    for (const p of reflection.practices) {
+      expect(
+        guidedExerciseSlug({
+          contentType: 'interactive',
+          interactiveKey: exerciseInteractiveKey(p.slug),
+        }),
+      ).toBe(p.slug);
+    }
+  });
+
+  it('puts the content note on the heavier tools and the safe-place line on the speak-up tools', () => {
+    const by = (slug: string) =>
+      parseGuidedExercise(reflection.exercises.find((e) => e.slug === slug))!;
+    for (const slug of ['protective-pattern-mapping', 'thank-the-protector'])
+      expect(by(slug).contentNote).toBe(true);
+    for (const slug of ['taking-the-seat', 'known-inventory', 'one-true-sentence'])
+      expect(by(slug).safePlace).toBe(true);
+  });
+
+  it('keeps the Softening Question on a ten-point scale, compared before and after', () => {
+    const e = parseGuidedExercise(
+      reflection.exercises.find((x) => x.slug === 'softening-question'),
+    )!;
+    const scales = e.steps.filter((s) => s.type === 'scale');
+    expect(scales).toHaveLength(2);
+    expect(scales.every((s) => s.type === 'scale' && s.max === 10)).toBe(true);
+    expect(e.summary?.compare).toHaveLength(1);
+  });
+
+  it('follows the approved wording rules: no deep breaths, no practitioner sharing, no outcome promises', () => {
+    const all = JSON.stringify(reflection.exercises);
+    expect(all).not.toMatch(/deep breath/i);
+    expect(all).not.toMatch(/practitioner/i);
+    expect(all).not.toMatch(/\b(color|center|stabilize|organize)\b/i);
+    expect(all).not.toMatch(/tells the brain|breaks the loop|prevents burnout/i);
+  });
+});

@@ -12,6 +12,7 @@
  * Usage:
  *   pnpm --filter @tnsi/cms exec tsx scripts/import-guided-exercises.ts --dry-run
  *   pnpm --filter @tnsi/cms exec tsx scripts/import-guided-exercises.ts --execute
+ *   pnpm --filter @tnsi/cms exec tsx scripts/import-guided-exercises.ts --file reflection-tools-v1.json --dry-run
  *
  * Requires (read from apps/web/.env.local, never printed):
  *   NEXT_PUBLIC_SANITY_PROJECT_ID, NEXT_PUBLIC_SANITY_DATASET, SANITY_API_WRITE_TOKEN
@@ -23,6 +24,10 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '../../..');
 const EXECUTE = process.argv.includes('--execute');
+// Which manifest to import. Defaults to the original exercises; pass --file reflection-tools-v1.json for the
+// reflection tools. Re-importing a file replaces those exercises' content, so import only the file you mean.
+const FILE_ARG = process.argv.indexOf('--file');
+const MANIFEST_FILE = FILE_ARG > -1 ? process.argv[FILE_ARG + 1]! : 'exercises-v1.json';
 
 type Json = Record<string, unknown>;
 type Manifest = { exercises: Json[]; practices: Json[] };
@@ -57,6 +62,10 @@ function exerciseDoc(e: Json): Json {
     subtitle: e.subtitle,
     intro: e.intro,
     durationLabel: e.durationLabel,
+    ...(e.kind ? { kind: e.kind } : {}),
+    ...(e.contentNote !== undefined ? { contentNote: e.contentNote } : {}),
+    ...(e.safePlace !== undefined ? { safePlace: e.safePlace } : {}),
+    ...(e.whyThisWorks ? { whyThisWorks: e.whyThisWorks } : {}),
     steps,
     ...(summary
       ? {
@@ -94,7 +103,7 @@ function practiceDoc(p: Json): Json {
 
 async function main() {
   const manifest = JSON.parse(
-    readFileSync(path.join(REPO_ROOT, 'content/exercises/exercises-v1.json'), 'utf8'),
+    readFileSync(path.join(REPO_ROOT, 'content/exercises', MANIFEST_FILE), 'utf8'),
   ) as Manifest;
   const exercises = manifest.exercises.map(exerciseDoc);
   const practices = manifest.practices.map(practiceDoc);

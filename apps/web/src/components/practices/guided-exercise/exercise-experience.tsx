@@ -9,6 +9,8 @@ import {
   canContinue,
   changeSentence,
   exerciseProgress,
+  offersSkip,
+  REFLECTION_TEXT,
   toggleChoice,
   type ExerciseAnswer,
   type ExerciseAnswers,
@@ -145,7 +147,7 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
           <>
             <p className={chip}>
               <span aria-hidden className="size-1.5 rounded-full bg-(--rs-bronze)" />
-              Guided exercise
+              {exercise.kind === 'reflection' ? 'Reflection tool' : 'Guided exercise'}
             </p>
             <Heading as="h1" ref={headingRef} tabIndex={-1} className={heading}>
               {exercise.title}
@@ -163,6 +165,12 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
                 <Clock aria-hidden className="size-4 text-(--rs-bronze)" />
                 {exercise.durationLabel}
               </p>
+            ) : null}
+            {exercise.contentNote ? (
+              <Note label="A note before you begin">{REFLECTION_TEXT.contentNote}</Note>
+            ) : null}
+            {exercise.safePlace ? (
+              <Note label="Before you start">{REFLECTION_TEXT.safePlace}</Note>
             ) : null}
             <Text className="text-sm text-(--rs-ink-soft)">{EXERCISE_UI.onlyHere}</Text>
             <div>
@@ -203,7 +211,7 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
           <div className="flex flex-col items-center gap-6 text-center">
             <p className={chip}>
               <Check aria-hidden className="size-3.5 text-(--rs-bronze)" />
-              Exercise completed
+              {exercise.kind === 'reflection' ? 'Reflection completed' : 'Exercise completed'}
             </p>
             <Heading as="h1" ref={headingRef} tabIndex={-1} className={heading}>
               {exercise.closing.heading}
@@ -211,9 +219,24 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
             <Text className="max-w-md text-base leading-relaxed text-(--rs-ink-soft) sm:text-lg">
               {exercise.closing.message}
             </Text>
+            {exercise.whyThisWorks ? (
+              <details className="w-full max-w-md rounded-2xl border border-(--rs-line) bg-(--rs-card) p-4 text-left">
+                <summary className="cursor-pointer text-sm font-medium text-(--rs-ink)">
+                  {REFLECTION_TEXT.whyThisWorks}
+                </summary>
+                <p className="mt-2 text-sm leading-relaxed text-(--rs-ink-soft)">
+                  {exercise.whyThisWorks}
+                </p>
+              </details>
+            ) : null}
             <NextLink href={PRACTICES_HREF} className={primaryButton}>
               {EXERCISE_UI.backToPractices}
             </NextLink>
+            {exercise.kind === 'reflection' ? (
+              <p className="max-w-md text-xs leading-relaxed text-(--rs-ink-soft)">
+                {REFLECTION_TEXT.footer}
+              </p>
+            ) : null}
           </div>
         ) : null}
       </main>
@@ -301,7 +324,11 @@ function StepView({
 
       {step.type === 'scale' ? (
         <div>
-          <div role="radiogroup" aria-label={step.question} className="flex gap-2">
+          <div
+            role="radiogroup"
+            aria-label={step.question}
+            className={step.max > 7 ? 'grid grid-cols-5 gap-2 sm:grid-cols-10' : 'flex gap-2'}
+          >
             {Array.from({ length: step.max }, (_, i) => i + 1).map((value) => {
               const selected = answer?.kind === 'scale' && answer.value === value;
               return (
@@ -351,8 +378,25 @@ function StepView({
         <button type="button" className={quietButton} onClick={onBack}>
           {EXERCISE_UI.back}
         </button>
+        {offersSkip(step, answer) ? (
+          <button type="button" className={quietButton} onClick={onNext}>
+            {REFLECTION_TEXT.skip}
+          </button>
+        ) : null}
       </div>
     </>
+  );
+}
+
+/** A quiet boxed note (the content note and the safe-place line). */
+function Note({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <div className="rounded-2xl border border-(--rs-line) bg-(--rs-card) p-4">
+      <p className="text-xs font-medium tracking-[0.18em] text-(--rs-bronze-text) uppercase">
+        {label}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-(--rs-ink-soft)">{children}</p>
+    </div>
   );
 }
 
