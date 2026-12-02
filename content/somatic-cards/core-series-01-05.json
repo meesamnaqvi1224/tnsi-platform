@@ -361,7 +361,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format; the master sheet flagged the old image: back contact with the chair). Clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-chair-support-drop.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-chair-support-drop.jpg"
     },
     {
       "cardNumber": 6,
@@ -496,7 +497,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format; the master sheet flagged the old image: feet hip-width apart, legs uncrossed). Clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-weight-shift.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-weight-shift.jpg"
     },
     {
       "cardNumber": 8,
