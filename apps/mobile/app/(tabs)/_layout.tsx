@@ -1,5 +1,8 @@
+import { useState } from 'react';
+import { useUser } from '@clerk/clerk-expo';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, usePathname } from 'expo-router';
+import { Image, StyleSheet } from 'react-native';
 import type { ColorValue } from 'react-native';
 import { HomeHeaderButton } from '@/components';
 import { colors, typography } from '@/theme';
@@ -27,6 +30,49 @@ function tabIcon(outline: keyof typeof Ionicons.glyphMap, filled: keyof typeof I
   }
   return TabIcon;
 }
+
+/**
+ * The Profile tab shows the member's own photo when they have set one (Clerk's `hasImage` is false for
+ * the generated default avatar), ringed in the active colour while selected; otherwise the usual icon.
+ */
+function ProfileTabIcon({
+  color,
+  size,
+  focused,
+}: {
+  color: ColorValue;
+  size: number;
+  focused: boolean;
+}) {
+  const { user } = useUser();
+  const [failed, setFailed] = useState(false);
+  if (user?.hasImage && user.imageUrl && !failed) {
+    return (
+      <Image
+        source={{ uri: user.imageUrl }}
+        onError={() => setFailed(true)}
+        accessible={false}
+        style={[
+          styles.profilePhoto,
+          { width: size + 2, height: size + 2, borderRadius: (size + 2) / 2 },
+          focused ? styles.profilePhotoActive : null,
+        ]}
+      />
+    );
+  }
+  return (
+    <Ionicons
+      name={focused ? 'person-circle' : 'person-circle-outline'}
+      size={size}
+      color={color as string}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  profilePhoto: { borderWidth: 1.5, borderColor: 'transparent' },
+  profilePhotoActive: { borderColor: '#A87942' },
+});
 
 export default function TabsLayout() {
   const pathname = usePathname();
@@ -87,7 +133,7 @@ export default function TabsLayout() {
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: tabIcon('person-circle-outline', 'person-circle'),
+          tabBarIcon: ProfileTabIcon,
         }}
       />
     </Tabs>
