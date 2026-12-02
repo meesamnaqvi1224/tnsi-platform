@@ -1,6 +1,4 @@
-import { Image, ImageBackground, Pressable, StyleSheet, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Image, ImageBackground, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { spacing } from '@/theme';
 import { home } from './homeTheme';
@@ -13,13 +11,12 @@ interface WelcomeHeaderProps {
 }
 
 /**
- * Home's masthead: the TNSI name centred above a short bronze rule, the profile button at the right,
+ * Home's masthead: the TNSI name centred above a short bronze rule, (the profile lives in the Profile tab, not here),
  * then a welcome line and the Institute's own statement beside a photograph. The photograph is an
  * existing approved asset (it is swapped for real brand photography later); the greeting still uses
  * the member's first name.
  */
 export function WelcomeHeader({ firstName }: WelcomeHeaderProps) {
-  const router = useRouter();
   const name = firstName?.trim();
 
   return (
@@ -42,17 +39,7 @@ export function WelcomeHeader({ firstName }: WelcomeHeaderProps) {
           </ThemedText>
           <View style={styles.rule} />
         </View>
-        <View style={styles.side}>
-          <Pressable
-            onPress={() => router.push('/profile')}
-            accessibilityRole="button"
-            accessibilityLabel="Profile"
-            hitSlop={6}
-            style={styles.profile}
-          >
-            <Ionicons name="person-outline" size={22} color={home.navy} />
-          </Pressable>
-        </View>
+        <View style={styles.side} />
       </View>
 
       <View style={styles.hero}>
@@ -106,15 +93,6 @@ const styles = StyleSheet.create({
     height: 2,
     backgroundColor: home.bronze,
     marginTop: spacing.sm,
-  },
-  profile: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 1.5,
-    borderColor: home.navy,
-    alignItems: 'center',
-    justifyContent: 'center',
   },
   // The photograph fills the whole hero band edge to edge; its left side is a pale wall, so the
   // navy text sits directly on it.
