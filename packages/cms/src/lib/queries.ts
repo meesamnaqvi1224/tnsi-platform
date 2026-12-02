@@ -246,9 +246,9 @@ export const RETURN_PATH_CONTENT_QUERY = groq`*[_id == "returnPathContent"][0]{
  */
 export const GUIDED_EXERCISE_BY_SLUG_QUERY = groq`*[_type == "guidedExercise" && slug.current == $slug][0]{
   "slug": slug.current,
-  title, subtitle, intro, durationLabel,
+  title, subtitle, intro, durationLabel, kind, contentNote, safePlace, whyThisWorks,
   "steps": steps[]{
-    id, type, title, body, actionLabel, question, help, multiple, max, lowLabel, highLabel, placeholder,
+    id, type, title, body, actionLabel, question, help, multiple, skippable, max, lowLabel, highLabel, placeholder,
     "options": options[]{ id, label }
   },
   "summary": summary{

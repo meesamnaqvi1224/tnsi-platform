@@ -1,0 +1,1503 @@
+{
+  "_comment": "Reflection tools, first set (the first five Safety tools and the fifteen Participation tools) from Caroline's \"Reflection Tools - Full Detail\" PDF, rewritten in the approved style (Caroline approved the wording, safety text and names on 2 Dec 2026). Same engine as the guided exercises. Nothing a member enters is stored, except what they choose to save.",
+  "exercises": [
+    {
+      "slug": "orient-notice-name",
+      "title": "Orient, Notice, Name",
+      "subtitle": "For when you feel on high alert",
+      "intro": "Notice what your body is doing and put a word to it, so the alarm has a little less hold on you. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Putting a feeling into words can give you a little distance from it: you have the feeling, but you are not the feeling. On high alert, the body often needs to settle a little before words come, so the settling step comes first.",
+      "steps": [
+        {
+          "id": "orient",
+          "type": "prompt",
+          "title": "Orient",
+          "body": "Look around the space you're in. Let your eyes move slowly and find three things you can see. Name each one quietly to yourself."
+        },
+        {
+          "id": "three",
+          "type": "text",
+          "question": "Three things you can see",
+          "help": "Optional. Write them if you like.",
+          "placeholder": "Something I can see"
+        },
+        {
+          "id": "notice",
+          "type": "choice",
+          "question": "What is your body doing right now?",
+          "help": "There's no right answer. Choose the one that feels closest.",
+          "options": [
+            {
+              "id": "scanning",
+              "label": "Scanning: my eyes or attention keep checking"
+            },
+            {
+              "id": "bracing",
+              "label": "Bracing: tight shoulders, jaw or stomach"
+            },
+            {
+              "id": "activation",
+              "label": "Activation: racing heart, buzzing, restless"
+            },
+            {
+              "id": "anticipation",
+              "label": "Anticipation: waiting for something to go wrong"
+            },
+            {
+              "id": "something-else",
+              "label": "Something else: I'll name it in my own words"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "settle",
+          "type": "choice",
+          "question": "Give your body one simple thing to do.",
+          "help": "Words can be hard to find on high alert, so the body goes first.",
+          "options": [
+            {
+              "id": "a-longer-breath-out",
+              "label": "A longer breath out: breathe in through your nose, then let the breath out slowly"
+            },
+            {
+              "id": "press-your-feet-down",
+              "label": "Press your feet down: push your feet gently into the floor and feel it push back"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "rounds",
+          "type": "pause",
+          "title": "Three slow rounds",
+          "body": "Go at your own pace. Three slow rounds is enough.",
+          "actionLabel": "Done"
+        },
+        {
+          "id": "name",
+          "type": "pause",
+          "title": "Say it to yourself",
+          "body": "Quietly, or out loud if you can: “This is bracing.” It is something your system is doing. It isn’t who you are. If words feel too hard right now, skip this step.",
+          "actionLabel": "I've said it"
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "What changed when you named it?",
+          "help": "Any answer is fine. The aim is to understand the alarm, not to make it go away.",
+          "options": [
+            {
+              "id": "a-little-calmer",
+              "label": "A little calmer"
+            },
+            {
+              "id": "about-the-same",
+              "label": "About the same"
+            },
+            {
+              "id": "more-aware",
+              "label": "More aware"
+            },
+            {
+              "id": "still-on-alert",
+              "label": "Still on alert"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "deeper",
+          "type": "text",
+          "question": "If you’d like to go a little deeper: What might this alarm be trying to protect?",
+          "help": "Only if it feels right today. Write as much or as little as you like.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "That's enough for now",
+        "message": "You noticed, named and settled. Come back to this whenever the alarm rises."
+      }
+    },
+    {
+      "slug": "protective-pattern-mapping",
+      "title": "Protective Pattern Mapping",
+      "subtitle": "Looking at one protective habit",
+      "intro": "Look at one protective habit: what sets it off, what it protects you from, when it began and what it costs now. Choose one that feels manageable today, not the hardest one. You can pause at any point.",
+      "durationLabel": "About 8 minutes",
+      "kind": "reflection",
+      "contentNote": true,
+      "safePlace": false,
+      "whyThisWorks": "Mapping a protective habit lets you look at it from the outside. It kept you safe once. You can respect that and still, over time, choose differently. You might come back to your map in four weeks and ask: is it still costing me the same?",
+      "steps": [
+        {
+          "id": "arrive",
+          "type": "prompt",
+          "title": "Take a moment",
+          "body": "Take a comfortable breath and feel your feet on the ground."
+        },
+        {
+          "id": "pattern",
+          "type": "choice",
+          "question": "Which protective habit keeps coming back?",
+          "help": "Choose one that feels manageable today.",
+          "options": [
+            {
+              "id": "over-preparing",
+              "label": "Over-preparing"
+            },
+            {
+              "id": "saying-yes-when-i-mean-no",
+              "label": "Saying yes when I mean no"
+            },
+            {
+              "id": "pulling-away-from-people",
+              "label": "Pulling away from people"
+            },
+            {
+              "id": "staying-busy-so-i-don-t-have-to-feel",
+              "label": "Staying busy so I don't have to feel"
+            },
+            {
+              "id": "checking-and-re-checking",
+              "label": "Checking and re-checking"
+            },
+            {
+              "id": "something-else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "pattern-own",
+          "type": "text",
+          "question": "In your own words, what is the habit?",
+          "help": "Optional.",
+          "placeholder": null
+        },
+        {
+          "id": "trigger",
+          "type": "text",
+          "question": "What switches it on?",
+          "help": "For example: a deadline, someone’s tone, being watched, feeling tired, not knowing.",
+          "placeholder": null
+        },
+        {
+          "id": "body",
+          "type": "choice",
+          "question": "Where do you feel it first in your body?",
+          "help": "Your body often notices before your mind does. Choose as many as fit.",
+          "options": [
+            {
+              "id": "jaw",
+              "label": "Jaw"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders"
+            },
+            {
+              "id": "chest",
+              "label": "Chest"
+            },
+            {
+              "id": "stomach",
+              "label": "Stomach"
+            },
+            {
+              "id": "hands",
+              "label": "Hands"
+            },
+            {
+              "id": "somewhere-else",
+              "label": "Somewhere else"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "protects",
+          "type": "text",
+          "question": "What does this protect me from?",
+          "help": "Answer in your own words first. If words are hard to find, think: being judged, being let down, things falling apart, being rejected, or feeling something painful. If something tightens, breathe out slowly before you go on.",
+          "placeholder": null
+        },
+        {
+          "id": "began",
+          "type": "text",
+          "question": "When did it become necessary?",
+          "help": "You don't need the whole story. A rough age, a place or a situation is enough. It made sense then. If this feels like too much today, skip this step.",
+          "placeholder": null
+        },
+        {
+          "id": "deeper",
+          "type": "text",
+          "question": "If you’d like to go a little deeper: What did you need back then that you didn’t get?",
+          "help": "Only if it feels right today, in your own words. Go gently. If this brings up a lot, pause, or talk it through with someone you trust or a professional. What you needed then is something you can begin to offer yourself now.",
+          "placeholder": null
+        },
+        {
+          "id": "cost",
+          "type": "text",
+          "question": "What does it cost me now?",
+          "help": "For example: rest, closeness, joy, spontaneity, health, time, trust in yourself.",
+          "placeholder": null
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "question": "Give the pattern a name, as if it were a character.",
+          "help": "For example: The Planner, The Peacekeeper, The Night Watchman. Naming it can create a little more distance.",
+          "placeholder": null
+        },
+        {
+          "id": "response",
+          "type": "text",
+          "question": "Choose one small body response for next time.",
+          "help": "For example: when you feel The Planner in your shoulders, let them drop and breathe out slowly.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You've mapped one pattern",
+        "message": "This pattern kept you safe. You can respect it and still, over time, choose differently. A good next step is Thank the Protector."
+      }
+    },
+    {
+      "slug": "thank-the-protector",
+      "title": "Thank the Protector",
+      "subtitle": "Meeting a protective habit with respect",
+      "intro": "Thank a protective habit for what it has done for you, listen to what it fears, and offer it some reassurance. This works well after Protective Pattern Mapping. You can pause or stop at any time.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": true,
+      "safePlace": false,
+      "whyThisWorks": "Meeting a protective habit with respect, instead of pushing it away, can make it easier to look at and, over time, to loosen.",
+      "steps": [
+        {
+          "id": "arrive",
+          "type": "pause",
+          "title": "Arrive",
+          "body": "Take a comfortable breath and feel your feet on the ground. Let your eyes rest on one thing in the room that feels pleasant or neutral. If you’d like, rest a warm hand over your heart, your stomach or your arm.",
+          "actionLabel": "I'm here"
+        },
+        {
+          "id": "find",
+          "type": "text",
+          "question": "Which protector are you bringing to mind, and where do you feel it in your body right now?",
+          "help": "For example, The Planner. You don’t need to change it.",
+          "placeholder": null
+        },
+        {
+          "id": "thank",
+          "type": "text",
+          "question": "What would you like to thank it for?",
+          "help": "For example: “Thank you, Planner, for keeping me from being judged, and for getting me through school. You worked so hard because you cared about me.” If thanks doesn’t feel true today, you can say: “I see you, and I know you were trying to help.”",
+          "placeholder": null
+        },
+        {
+          "id": "listen",
+          "type": "text",
+          "question": "If it stopped, what would it be afraid would happen?",
+          "help": "“I don’t know yet” is a fine answer. You’re not arguing with it, only listening.",
+          "placeholder": null
+        },
+        {
+          "id": "reassure",
+          "type": "text",
+          "question": "What does it need to hear from you now?",
+          "help": "For example: “Mistakes are allowed now.” “I’m older now. I can handle this.” “You don’t have to work so hard.” “I’ll still listen to you.” Say it slowly, in a kind voice.",
+          "placeholder": null
+        },
+        {
+          "id": "notice",
+          "type": "choice",
+          "question": "Check the place where you felt it. How does it feel now?",
+          "help": "If it’s softer, you can stay with that for three slow breaths.",
+          "options": [
+            {
+              "id": "a-little-softer",
+              "label": "A little softer"
+            },
+            {
+              "id": "about-the-same",
+              "label": "About the same"
+            },
+            {
+              "id": "tighter",
+              "label": "Tighter"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Any answer is welcome",
+        "message": "Protectors take time to trust. If it feels tighter, that’s useful to know, not a failure. Pause, or stop and try again another day. Your words are a short letter to your protector; read them again whenever you feel the pattern in your body. A good next step is The Cost and Gift Inventory."
+      }
+    },
+    {
+      "slug": "cost-and-gift-inventory",
+      "title": "The Cost and Gift Inventory",
+      "subtitle": "Seeing both sides of a protection",
+      "intro": "Look at what one protective habit has given you and what it costs. You are not asked to give it up. You can skip any step.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Naming both what a protection gives you and what it costs helps you see it clearly, without blaming yourself. A small shift is easier to try than a big one.",
+      "steps": [
+        {
+          "id": "arrive",
+          "type": "pause",
+          "title": "Before you begin",
+          "body": "Take a comfortable breath and feel your feet on the ground.",
+          "actionLabel": "Ready"
+        },
+        {
+          "id": "choose",
+          "type": "text",
+          "question": "Pick one protection to look at.",
+          "help": "For example: The Planner, or needing to be in control.",
+          "placeholder": null
+        },
+        {
+          "id": "gifts",
+          "type": "text",
+          "question": "What has it given you?",
+          "help": "For example: predictability, being ready, approval, feeling safe. These gifts were real, and at one time you needed them.",
+          "placeholder": null
+        },
+        {
+          "id": "costs",
+          "type": "text",
+          "question": "What has it cost you?",
+          "help": "For example: rest, joy, closeness, play, being yourself. Go gently. Some costs carry grief. If sadness comes, that’s okay. It means you care about what was lost.",
+          "placeholder": null
+        },
+        {
+          "id": "hold",
+          "type": "prompt",
+          "title": "Hold both",
+          "body": "Put them side by side and read them slowly: “It kept me ready. It also cost me rest and joy. Both are true.” Notice what you feel: heaviness, sadness, relief, tenderness, calm, or nothing much yet. Whatever comes is welcome. If sadness comes, rest a hand where you feel it. You’re honouring what you had to give up to stay safe."
+        },
+        {
+          "id": "shift",
+          "type": "text",
+          "question": "One small shift: how could you keep the gift and pay a little less?",
+          "help": "For example: plan for 20 minutes, then stop; leave one small thing unplanned; ask someone to help you prepare; or rest before everything is finished. Small is enough.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You don’t have to give up what kept you safe",
+        "message": "You can choose how much it costs. Try your small shift this week, then come back and notice how it went. A good next step is The Softening Question."
+      }
+    },
+    {
+      "slug": "softening-question",
+      "title": "The Softening Question",
+      "subtitle": "For when a protection feels strong",
+      "intro": "Ask one gentle question: what would help this protection soften by just five per cent? It can come back whenever it needs to. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "A protection doesn’t switch off on command. Asking it to soften by a small amount is a request it can accept, and it is allowed to come back.",
+      "steps": [
+        {
+          "id": "arrive",
+          "type": "pause",
+          "title": "Before you begin",
+          "body": "Take a comfortable breath and feel your feet on the ground.",
+          "actionLabel": "Ready"
+        },
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "Which protection is with you right now, and where do you feel it in your body?",
+          "help": "Just notice. You don’t need to change it yet.",
+          "placeholder": null
+        },
+        {
+          "id": "before",
+          "type": "scale",
+          "question": "How strong does it feel?",
+          "help": "There’s no wrong number. You’re not trying to get to zero. Your protection is allowed to be here. You’re only looking for a little more room.",
+          "max": 10,
+          "lowLabel": "Barely there",
+          "highLabel": "Very strong",
+          "skippable": true
+        },
+        {
+          "id": "ask",
+          "type": "text",
+          "question": "What is this protection trying to protect you from right now?",
+          "help": "For example: being judged, getting it wrong, being caught out, or something else.",
+          "placeholder": null
+        },
+        {
+          "id": "soften",
+          "type": "text",
+          "question": "If this protection didn’t have to disappear completely, what would help it soften by just 5%?",
+          "help": "Ask it gently, then wait, and notice what your body says first. It might be knowing it can come back if it’s needed, knowing you can stop at any time, someone on your side, a little more time, or permission to rest.",
+          "placeholder": null
+        },
+        {
+          "id": "try",
+          "type": "choice",
+          "question": "Choose one small thing to do with your body.",
+          "help": null,
+          "options": [
+            {
+              "id": "let-my-shoulders-drop-a-little",
+              "label": "Let my shoulders drop a little"
+            },
+            {
+              "id": "unclench-my-jaw",
+              "label": "Unclench my jaw"
+            },
+            {
+              "id": "make-my-out-breath-a-little-longer",
+              "label": "Make my out-breath a little longer"
+            },
+            {
+              "id": "rest-a-hand-on-my-chest",
+              "label": "Rest a hand on my chest"
+            },
+            {
+              "id": "let-my-eyes-rest-on-something-soft",
+              "label": "Let my eyes rest on something soft"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "do",
+          "type": "pause",
+          "title": "Try it",
+          "body": "Do it slowly, for a few comfortable breaths. Only five per cent. It can come back if it needs to. You’re not taking your protection away. You’re showing it there is another option.",
+          "actionLabel": "Done"
+        },
+        {
+          "id": "after",
+          "type": "scale",
+          "question": "How strong does it feel now?",
+          "help": "If the number has dropped, even by one, you can stay with that for one more breath.",
+          "max": 10,
+          "lowLabel": "Barely there",
+          "highLabel": "Very strong",
+          "skippable": true
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": [
+          {
+            "label": "How strong the protection felt",
+            "beforeStepId": "before",
+            "afterStepId": "after"
+          }
+        ]
+      },
+      "closing": {
+        "heading": "It can rest a little",
+        "message": "If it’s the same, or stronger, that’s okay. Some protections need more time to trust. It doesn’t have to disappear. Thank it for trying to keep you safe today, and come back whenever you feel the protection rise."
+      }
+    },
+    {
+      "slug": "small-moments-of-connection",
+      "title": "Small Moments of Connection",
+      "subtitle": "Noticing closeness",
+      "intro": "Notice one small moment of connection from today so it has a chance to register. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Writing down a good moment helps it register. Over time you may notice more of them.",
+      "steps": [
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "What was the moment, and who was it with?",
+          "help": "For example: a meal, a car journey, a bedtime chat, a shared laugh.",
+          "placeholder": null
+        },
+        {
+          "id": "body",
+          "type": "text",
+          "question": "What did you notice in your body?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "present",
+          "type": "text",
+          "question": "What made it possible to be present?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "tomorrow",
+          "type": "text",
+          "question": "What small moment could you make room for tomorrow?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Small moments count",
+        "message": "Come back to this any evening you like."
+      }
+    },
+    {
+      "slug": "step-forward-map",
+      "title": "The Step Forward Map",
+      "subtitle": "Taking action",
+      "intro": "Pick one area where you are waiting to feel ready, and find one small step with a day attached. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "A small, specific step with a day attached can be easier to start than waiting to feel ready.",
+      "steps": [
+        {
+          "id": "waiting",
+          "type": "text",
+          "question": "What am I waiting for?",
+          "help": "Think of one area of your life where you are waiting until you feel ready.",
+          "placeholder": null
+        },
+        {
+          "id": "smallest",
+          "type": "text",
+          "question": "What would the smallest visible step look like?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "when",
+          "type": "choice",
+          "question": "When, this week, will I take it?",
+          "help": null,
+          "options": [
+            {
+              "id": "today",
+              "label": "Today"
+            },
+            {
+              "id": "tomorrow",
+              "label": "Tomorrow"
+            },
+            {
+              "id": "later-this-week",
+              "label": "Later this week"
+            },
+            {
+              "id": "i-ll-choose-a-day",
+              "label": "I'll choose a day"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "write",
+          "type": "text",
+          "question": "Write the step down and give it a day.",
+          "help": "For example: “On Thursday I will send the message.”",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "One small step is enough",
+        "message": "You can change the day if you need to."
+      }
+    },
+    {
+      "slug": "action-before-certainty",
+      "title": "Action Before Certainty",
+      "subtitle": "Taking action",
+      "intro": "Choose one decision you have been putting off until you feel certain, and take one small step you could undo. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Waiting for certainty can keep you where you are. A small step you can undo lets you learn without risking much.",
+      "steps": [
+        {
+          "id": "know",
+          "type": "text",
+          "question": "What do I already know?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "dont",
+          "type": "text",
+          "question": "What don’t I know yet?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "learn",
+          "type": "text",
+          "question": "What would I learn by acting?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "What is one small action I could undo if I needed to, within the next 48 hours?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "One reversible step",
+        "message": "You are allowed to change your mind."
+      }
+    },
+    {
+      "slug": "space-i-shrink-from",
+      "title": "The Space I Shrink From",
+      "subtitle": "Taking your place",
+      "intro": "Notice where you take up less space than is available to you. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Making yourself smaller is often an old way of staying safe and accepted. Seeing it clearly is the first step towards choosing differently.",
+      "steps": [
+        {
+          "id": "where",
+          "type": "choice",
+          "question": "Where do you tend to make yourself smaller?",
+          "help": "Choose as many as fit.",
+          "options": [
+            {
+              "id": "sitting-at-the-edge-of-the-room",
+              "label": "Sitting at the edge of the room"
+            },
+            {
+              "id": "speaking-last-or-not-at-all",
+              "label": "Speaking last, or not at all"
+            },
+            {
+              "id": "apologising-for-being-there",
+              "label": "Apologising for being there"
+            },
+            {
+              "id": "turning-down-roles-i-could-take",
+              "label": "Turning down roles I could take"
+            },
+            {
+              "id": "somewhere-else",
+              "label": "Somewhere else"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "less",
+          "type": "text",
+          "question": "Where do I take less space than is available to me?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "fear",
+          "type": "text",
+          "question": "What do I fear would happen if I took my full place?",
+          "help": "Only if it feels right today.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Seeing it is a start",
+        "message": "You do not have to change anything today."
+      }
+    },
+    {
+      "slug": "taking-the-seat",
+      "title": "Taking the Seat",
+      "subtitle": "Taking your place",
+      "intro": "Take a place that is already open to you, in one setting this week. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Space is often available long before it feels permitted. Taking it a little at a time shows you that you are allowed to be there.",
+      "steps": [
+        {
+          "id": "setting",
+          "type": "text",
+          "question": "Which setting, and what place is available to you?",
+          "help": "For example: a meeting, a family table, a group you belong to.",
+          "placeholder": null
+        },
+        {
+          "id": "action",
+          "type": "choice",
+          "question": "What will you do?",
+          "help": null,
+          "options": [
+            {
+              "id": "sit-at-the-table-rather-than-behind-it",
+              "label": "Sit at the table rather than behind it"
+            },
+            {
+              "id": "put-my-name-forward",
+              "label": "Put my name forward"
+            },
+            {
+              "id": "accept-the-role-i-was-offered",
+              "label": "Accept the role I was offered"
+            },
+            {
+              "id": "something-else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "question": "After you have tried it: what did you notice, in your body, before, during and after?",
+          "help": "You can come back and add this later.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "One place, taken",
+        "message": "Come back and note what you noticed when you are ready."
+      }
+    },
+    {
+      "slug": "known-inventory",
+      "title": "The Known Inventory",
+      "subtitle": "Voice",
+      "intro": "Notice how much of yourself you let others know, and who could know you a little more. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Being known, not only being present, is part of belonging. Noticing what stays hidden shows where your voice is ready to grow.",
+      "steps": [
+        {
+          "id": "who",
+          "type": "text",
+          "question": "Who knows what I really think?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "hidden",
+          "type": "text",
+          "question": "Which parts of me do people rarely see?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "more",
+          "type": "text",
+          "question": "Who could I let know me 5% more?",
+          "help": "Choose someone you trust.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Five per cent is plenty",
+        "message": "You decide how much, and when."
+      }
+    },
+    {
+      "slug": "one-true-sentence",
+      "title": "One True Sentence",
+      "subtitle": "Voice",
+      "intro": "Say one true thing about yourself that you would usually keep to yourself. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Honest moments, repeated in small ways, can show you that you can be truthful and still be connected.",
+      "steps": [
+        {
+          "id": "sentence",
+          "type": "text",
+          "question": "What is one true sentence about yourself that you would usually keep to yourself?",
+          "help": "A preference, an opinion, a feeling or a need. Keep it short and simple.",
+          "placeholder": null
+        },
+        {
+          "id": "where",
+          "type": "choice",
+          "question": "Who or where could you say it?",
+          "help": null,
+          "options": [
+            {
+              "id": "someone-i-trust",
+              "label": "Someone I trust"
+            },
+            {
+              "id": "in-writing-only",
+              "label": "In writing only"
+            },
+            {
+              "id": "just-to-myself-for-now",
+              "label": "Just to myself for now"
+            },
+            {
+              "id": "not-today",
+              "label": "Not today"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "after",
+          "type": "text",
+          "question": "Afterwards: what did you notice, in you and in the conversation?",
+          "help": "You can come back and add this later.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "One true sentence",
+        "message": "It can be as small as you like."
+      }
+    },
+    {
+      "slug": "daily-choice-check-in",
+      "title": "The Daily Choice Check-In",
+      "subtitle": "Choice",
+      "intro": "End your day by noticing what you chose and what you did out of obligation. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Naming the difference between choice and obligation can help you spend more of your life on what you want to be part of.",
+      "steps": [
+        {
+          "id": "chose",
+          "type": "text",
+          "question": "What did I truly choose today?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "had-to",
+          "type": "text",
+          "question": "What did I do only because I felt I had to?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "again",
+          "type": "text",
+          "question": "What would I choose again tomorrow?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Choice, noticed",
+        "message": "Come back any evening you like."
+      }
+    },
+    {
+      "slug": "choosing-again",
+      "title": "Choosing Again",
+      "subtitle": "Choice",
+      "intro": "Use this when you notice you are going through the motions or quietly withdrawing. You can skip any step.",
+      "durationLabel": "About 2 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Taking part is not one decision. It is chosen again and again.",
+      "steps": [
+        {
+          "id": "choosing",
+          "type": "choice",
+          "question": "Am I choosing to be here?",
+          "help": null,
+          "options": [
+            {
+              "id": "yes-and-i-d-like-to-be-more-present",
+              "label": "Yes, and I’d like to be more present"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            },
+            {
+              "id": "no-i-d-like-to-step-back-for-now",
+              "label": "No, I’d like to step back for now"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "next",
+          "type": "text",
+          "question": "Either choose one way to be more present, or choose consciously to step back for now. What will you do?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A conscious choice",
+        "message": "Either way, it is yours to make."
+      }
+    },
+    {
+      "slug": "showing-up-rhythm",
+      "title": "The Showing-Up Rhythm",
+      "subtitle": "Sustained participation",
+      "intro": "Find a pace of showing up that you can keep. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "A small, steady minimum tends to last longer than an ambitious plan.",
+      "steps": [
+        {
+          "id": "bursts",
+          "type": "text",
+          "question": "Where do I show up in bursts, then disappear?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "year",
+          "type": "text",
+          "question": "What could I keep doing for a year, not just a week?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "minimum",
+          "type": "text",
+          "question": "Choose one thing you want to keep showing up for. What is its minimum: the smallest version you can keep doing even on hard weeks?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A rhythm you can keep",
+        "message": "A smaller minimum is allowed."
+      }
+    },
+    {
+      "slug": "return-after-absence",
+      "title": "The Return After Absence",
+      "subtitle": "Sustained participation",
+      "intro": "Plan one gentle way back to something you stepped away from. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Time away can become a reason to stay away. A gentle, kind step back can make returning easier.",
+      "steps": [
+        {
+          "id": "away",
+          "type": "text",
+          "question": "What did you step away from?",
+          "help": "For example: a group, a practice, a friendship, a project.",
+          "placeholder": null
+        },
+        {
+          "id": "way",
+          "type": "text",
+          "question": "What is one gentle way back?",
+          "help": "For example: one message, one session, or one visit.",
+          "placeholder": null
+        },
+        {
+          "id": "story",
+          "type": "text",
+          "question": "Notice the story you tell yourself about having been away. How could you answer it kindly?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "One gentle step back",
+        "message": "You do not need to explain or make up for the time."
+      }
+    },
+    {
+      "slug": "contribution-inventory",
+      "title": "The Contribution Inventory",
+      "subtitle": "Contribution",
+      "intro": "Notice what you genuinely have to give, and what you give only out of obligation or fear. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Contribution is different from over-giving. It comes from what is truly yours to offer.",
+      "steps": [
+        {
+          "id": "come",
+          "type": "text",
+          "question": "What do people come to me for?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "alive",
+          "type": "text",
+          "question": "What do I give that leaves me feeling more alive?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "obligation",
+          "type": "text",
+          "question": "What do I give only out of obligation or fear?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "What is yours to give",
+        "message": "You can come back to this list any time."
+      }
+    },
+    {
+      "slug": "giving-from-fullness",
+      "title": "Giving From Fullness",
+      "subtitle": "Contribution",
+      "intro": "Before you offer help this week, check whether it is yours to give. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Giving from depletion can wear you down. Checking first helps you give in a way you can keep up.",
+      "steps": [
+        {
+          "id": "mine",
+          "type": "choice",
+          "question": "Is this mine to give?",
+          "help": null,
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "now",
+          "type": "choice",
+          "question": "Do I have this to give right now?",
+          "help": null,
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "a-little",
+              "label": "A little"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "freely",
+          "type": "choice",
+          "question": "Am I giving freely, or to secure my place?",
+          "help": null,
+          "options": [
+            {
+              "id": "freely",
+              "label": "Freely"
+            },
+            {
+              "id": "a-bit-of-both",
+              "label": "A bit of both"
+            },
+            {
+              "id": "to-secure-my-place",
+              "label": "To secure my place"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "choose",
+          "type": "text",
+          "question": "Choose one contribution that comes from fullness. How does it feel?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Giving, checked first",
+        "message": "You can ask these questions again whenever you like."
+      }
+    },
+    {
+      "slug": "ripple-reflection",
+      "title": "The Ripple Reflection",
+      "subtitle": "Legacy",
+      "intro": "Notice the impact your life has already had. You can skip any step, and you can choose a different question if one is painful.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "The impact of taking part is often invisible. Naming it can help you feel that your life reaches beyond the moment.",
+      "steps": [
+        {
+          "id": "who",
+          "type": "text",
+          "question": "Who is different because I was in their life?",
+          "help": "If this question is painful, skip it or choose a different one.",
+          "placeholder": null
+        },
+        {
+          "id": "continued",
+          "type": "text",
+          "question": "What has continued because I showed up?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "travelling",
+          "type": "text",
+          "question": "What small act of mine might still be travelling?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Your ripples",
+        "message": "You do not need to know the full effect."
+      }
+    },
+    {
+      "slug": "letter-forward",
+      "title": "The Letter Forward",
+      "subtitle": "Legacy",
+      "intro": "Write a short letter to someone in the future, then let it go. You can skip any step.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Giving something forward, without needing to control what happens to it, is one way of taking part.",
+      "steps": [
+        {
+          "id": "write",
+          "type": "text",
+          "question": "Write a short letter to someone in the future: a child, a community, or a future version of yourself. Describe what you hope continues because you were here.",
+          "help": null,
+          "placeholder": "Dear…"
+        },
+        {
+          "id": "release",
+          "type": "pause",
+          "title": "Read it once and let it go",
+          "body": "You do not need to know how it will be received.",
+          "actionLabel": "Let it go"
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Letter written",
+        "message": "You can write another any time."
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "orient-notice-name",
+      "title": "Orient, Notice, Name",
+      "description": "Notice what your body is doing on high alert, settle it, and name it. About four minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "protective-pattern-mapping",
+      "title": "Protective Pattern Mapping",
+      "description": "Map one protective habit: what sets it off, what it protects, what it costs. About eight minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 480
+    },
+    {
+      "slug": "thank-the-protector",
+      "title": "Thank the Protector",
+      "description": "Thank a protective habit, listen to what it fears, and offer it reassurance. About six minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 360
+    },
+    {
+      "slug": "cost-and-gift-inventory",
+      "title": "The Cost and Gift Inventory",
+      "description": "Look at what one protective habit has given you and what it costs. About six minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 360
+    },
+    {
+      "slug": "softening-question",
+      "title": "The Softening Question",
+      "description": "Ask what would help a strong protection soften by five per cent. About five minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "small-moments-of-connection",
+      "title": "Small Moments of Connection",
+      "description": "Notice one small moment of connection from your day. About three minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "step-forward-map",
+      "title": "The Step Forward Map",
+      "description": "Turn waiting into one small step with a day attached. About four minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "action-before-certainty",
+      "title": "Action Before Certainty",
+      "description": "Find one small, reversible action instead of waiting to be sure. About five minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "space-i-shrink-from",
+      "title": "The Space I Shrink From",
+      "description": "Notice where you take up less space than is available to you. About four minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "taking-the-seat",
+      "title": "Taking the Seat",
+      "description": "Take a place that is already open to you in one setting this week. About three minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "known-inventory",
+      "title": "The Known Inventory",
+      "description": "Notice who knows you, and who could know you a little more. About four minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "one-true-sentence",
+      "title": "One True Sentence",
+      "description": "Say one true thing you would usually keep to yourself. About three minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "daily-choice-check-in",
+      "title": "The Daily Choice Check-In",
+      "description": "Notice what you chose today and what you did out of obligation. About three minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "choosing-again",
+      "title": "Choosing Again",
+      "description": "Pause and ask whether you are choosing to be here. About two minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 120
+    },
+    {
+      "slug": "showing-up-rhythm",
+      "title": "The Showing-Up Rhythm",
+      "description": "Find a pace of showing up that you can keep. About four minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "return-after-absence",
+      "title": "The Return After Absence",
+      "description": "Plan one gentle way back to something you stepped away from. About four minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "contribution-inventory",
+      "title": "The Contribution Inventory",
+      "description": "Notice what you genuinely have to give, and what you give out of obligation. About four minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "giving-from-fullness",
+      "title": "Giving From Fullness",
+      "description": "Check whether it is yours to give, and whether you have it to give. About three minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "ripple-reflection",
+      "title": "The Ripple Reflection",
+      "description": "Notice the impact your life has already had. About four minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "letter-forward",
+      "title": "The Letter Forward",
+      "description": "Write a short letter to the future, then let it go. About six minutes.",
+      "tags": ["Participation"],
+      "durationSeconds": 360
+    }
+  ]
+}

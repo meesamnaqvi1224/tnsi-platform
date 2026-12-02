@@ -40,6 +40,42 @@ export const guidedExercise = defineType({
       validation: (r) => r.max(40),
     }),
     defineField({
+      name: 'kind',
+      type: 'string',
+      description:
+        'A "reflection tool" is shown with the approved safety wording, an optional content note, an optional safe-place line and a "Why this works" panel (approved by Caroline, 2 Dec 2026).',
+      options: {
+        list: [
+          { title: 'Exercise', value: 'exercise' },
+          { title: 'Reflection tool', value: 'reflection' },
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'exercise',
+    }),
+    defineField({
+      name: 'contentNote',
+      type: 'boolean',
+      description:
+        'Reflection tools: show the note "This tool asks you to think about something difficult..." before the member begins. For the heavier tools.',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'safePlace',
+      type: 'boolean',
+      description:
+        'Reflection tools: show "Choose a place that feels safe..." For tools that ask someone to speak up, reach out or be more visible.',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'whyThisWorks',
+      type: 'text',
+      rows: 4,
+      description:
+        'Reflection tools: a short, modest "Why this works". No claim about what the tool does to the nervous system or brain.',
+      validation: (r) => r.max(1200),
+    }),
+    defineField({
       name: 'steps',
       type: 'array',
       description: 'Shown in this order, one at a time.',
@@ -115,6 +151,14 @@ export const guidedExercise = defineType({
               hidden: ({ parent }) => parent?.type !== 'choice',
             }),
             defineField({
+              name: 'skippable',
+              type: 'boolean',
+              description:
+                'Choice or scale: the member may move on without choosing ("Skip this step"). On for reflection tools.',
+              initialValue: false,
+              hidden: ({ parent }) => parent?.type !== 'choice' && parent?.type !== 'scale',
+            }),
+            defineField({
               name: 'options',
               type: 'array',
               description: 'Choice only: two to twelve options.',
@@ -143,9 +187,9 @@ export const guidedExercise = defineType({
             defineField({
               name: 'max',
               type: 'number',
-              description: 'Scale only: the highest number, 3 to 7. Defaults to 5.',
+              description: 'Scale only: the highest number, 3 to 10. Defaults to 5.',
               initialValue: 5,
-              validation: (r) => r.integer().min(3).max(7),
+              validation: (r) => r.integer().min(3).max(10),
               hidden: ({ parent }) => parent?.type !== 'scale',
             }),
             defineField({
