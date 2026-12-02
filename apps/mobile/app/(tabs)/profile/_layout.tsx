@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { HomeHeaderButton } from '@/components';
+import { BackButton } from '@/components';
 import { colors, typography } from '@/theme';
 
 /** Profile tab's own stack: account at the root, Capacity Assessment and Membership & Access pushed on top. */
@@ -20,7 +20,7 @@ export default function ProfileLayout() {
           // The page title is drawn in the screen itself; the title text stays for back labels.
           headerTitle: '',
           headerStyle: { backgroundColor: '#FFFFFF' },
-          headerLeft: () => <HomeHeaderButton />,
+          headerLeft: () => <BackButton />,
         }}
       />
       <Stack.Screen

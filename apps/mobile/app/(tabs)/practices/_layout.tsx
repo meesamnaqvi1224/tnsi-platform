@@ -1,31 +1,6 @@
-import { Pressable } from 'react-native';
-import { Stack, useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
-import { HomeHeaderButton } from '@/components';
+import { Stack } from 'expo-router';
+import { BackButton } from '@/components';
 import { colors, typography } from '@/theme';
-
-/**
- * A fixed "back to Practices" header button, for screens that can be
- * reached via a cross-tab jump (Home's PowerDrops tile pushes
- * `/practices/powerdrops` directly, which re-roots the Practices tab's
- * own stack onto just that screen - there's nothing in that stack's own
- * history to go back to, so Expo Router's default back button never
- * appears there). Unlike a generic `router.back()`, this always lands
- * somewhere real regardless of how the screen was reached.
- */
-function BackToPracticesButton() {
-  const router = useRouter();
-  return (
-    <Pressable
-      onPress={() => router.push('/practices')}
-      hitSlop={12}
-      accessibilityRole="button"
-      accessibilityLabel="Back to Practices"
-    >
-      <Ionicons name="chevron-back" size={26} color={colors.navy} />
-    </Pressable>
-  );
-}
 
 /** Practices tab's own stack: library at the root, detail pushed on top. */
 export default function PracticesLayout() {
@@ -45,7 +20,7 @@ export default function PracticesLayout() {
           // The page title is drawn in the screen itself; the title text stays for back labels.
           headerTitle: '',
           headerStyle: { backgroundColor: '#FFFFFF' },
-          headerLeft: () => <HomeHeaderButton />,
+          headerLeft: () => <BackButton />,
         }}
       />
       <Stack.Screen name="[id]" options={{ title: '' }} />
@@ -57,7 +32,7 @@ export default function PracticesLayout() {
         options={{
           title: 'PowerDrops',
           headerTitle: '',
-          headerLeft: () => <BackToPracticesButton />,
+          headerLeft: () => <BackButton />,
         }}
       />
       <Stack.Screen name="powerdrops/[slug]" options={{ title: '' }} />
