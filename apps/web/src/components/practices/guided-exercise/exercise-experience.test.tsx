@@ -113,3 +113,29 @@ describe('ExerciseExperience: reflection tools', () => {
     expect(source).toContain('REFLECTION_TEXT.footer');
   });
 });
+
+describe('ExerciseExperience: save to my journal', () => {
+  it('is offered only for a reflection tool, only when the server says journal is available', () => {
+    expect(source).toContain("journal = 'off'");
+    expect(source).toContain("exercise.kind === 'reflection' ? buildJournalEntry");
+    expect(source).toContain("journal !== 'off' && journalEntry");
+  });
+
+  it('saves one guided entry, with a stable id so a retry cannot duplicate it', () => {
+    expect(source).toContain("entryType: 'guided'");
+    expect(source).toContain("status: 'saved'");
+    expect(source).toContain('entryId.current ??= crypto.randomUUID()');
+  });
+
+  it('asks for the journal notice first when it has not been acknowledged, then carries on', () => {
+    expect(source).toContain("journal === 'consent' ? setSave('consent')");
+    expect(source).toContain("save === 'consent' && journal === 'ready'");
+  });
+
+  it('saves nothing at completion: the member chooses', () => {
+    expect(source).not.toMatch(/useEffect[^;]*saveToJournal\(\)[^;]*phase\.kind === 'closing'/);
+    expect(
+      renderToStaticMarkup(<ExerciseExperience exercise={exercise} journal="ready" />),
+    ).not.toContain('Save to my journal');
+  });
+});

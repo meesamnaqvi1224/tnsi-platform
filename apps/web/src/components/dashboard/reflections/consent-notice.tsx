@@ -14,7 +14,14 @@ import { reflectionsApi } from '@/lib/reflections-web-client';
  * the page, which re-reads the server's answer. Wording is PROPOSED (legal review pending) and lives in
  * `@tnsi/core`. Nothing here stores anything in the browser or logs anything.
  */
-export function ConsentNotice({ version }: { version: string }) {
+export function ConsentNotice({
+  version,
+  onNotNow,
+}: {
+  version: string;
+  /** Inside another screen (a finished reflection tool): "Not now" closes the notice instead of leaving. */
+  onNotNow?: () => void;
+}) {
   const router = useRouter();
   const [agreed, setAgreed] = React.useState(false);
   const [working, setWorking] = React.useState(false);
@@ -60,9 +67,15 @@ export function ConsentNotice({ version }: { version: string }) {
         <Button type="button" size="lg" onClick={agree} disabled={!agreed || working}>
           {working ? copy.saving : copy.agreeButton}
         </Button>
-        <NextLink href="/dashboard/reflections" className="interaction-focus text-sm underline">
-          {copy.notNowButton}
-        </NextLink>
+        {onNotNow ? (
+          <button type="button" onClick={onNotNow} className="interaction-focus text-sm underline">
+            {copy.notNowButton}
+          </button>
+        ) : (
+          <NextLink href="/dashboard/reflections" className="interaction-focus text-sm underline">
+            {copy.notNowButton}
+          </NextLink>
+        )}
       </div>
       <div aria-live="polite">
         {failed ? <Alert variant="destructive">{copy.failed}</Alert> : null}

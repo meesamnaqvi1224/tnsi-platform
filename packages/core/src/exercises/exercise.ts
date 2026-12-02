@@ -31,6 +31,20 @@ export const REFLECTION_TEXT = {
   whyThisWorks: 'Why this works',
 } as const;
 
+/**
+ * "Save to my journal" for a finished reflection tool. The member chooses; nothing is saved otherwise.
+ * Working wording, pending Caroline's read. Shared so the website and the app say the same thing.
+ */
+export const REFLECTION_JOURNAL_TEXT = {
+  save: 'Save to my journal',
+  saving: 'Saving…',
+  saved: 'Saved to your journal.',
+  open: 'Open My Reflections',
+  note: 'Your answers are only kept if you choose to save them to your journal. Otherwise they are gone when you leave.',
+  failed: 'We could not save this just now. Your answers are still here, so you can try again.',
+  notNow: 'Not now',
+} as const;
+
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function isExerciseSlug(value: unknown): value is string {
@@ -420,4 +434,39 @@ export function changeSentence(change: SummaryComparison['change']): string {
 export function exerciseProgress(index: number, total: number): number {
   if (total <= 0) return 0;
   return Math.min(1, Math.max(0, index / total));
+}
+
+/** Journal limits (mirrors packages/db journal-entries.ts; kept here so core stays free of the database package). */
+const JOURNAL_ENTRY_LIMITS = { title: 200, content: 20_000, promptText: 2_000 } as const;
+
+export type ExerciseJournalEntry = {
+  title: string;
+  content: string;
+  promptId: string;
+  promptText: string;
+};
+
+/**
+ * What "Save to my journal" would write for a finished reflection tool: the member's own answers, each
+ * under the question it answered, plus any before/after numbers in neutral wording. Only things the
+ * member actually answered are included. Returns null when there is nothing to save (every step
+ * skipped), so the button is not offered for an empty entry. Nothing is saved unless the member chooses.
+ */
+export function buildJournalEntry(
+  exercise: GuidedExercise,
+  answers: ExerciseAnswers,
+): ExerciseJournalEntry | null {
+  const { rows, comparisons } = buildSummary(exercise, answers);
+  if (rows.length === 0) return null;
+  const blocks = rows.map((row) => `${row.question}\n${row.value}`);
+  for (const c of comparisons) {
+    blocks.push(`${c.label}\nBefore: ${c.before} of ${c.max}. After: ${c.after} of ${c.max}.`);
+  }
+  const content = blocks.join('\n\n').slice(0, JOURNAL_ENTRY_LIMITS.content);
+  return {
+    title: exercise.title.slice(0, JOURNAL_ENTRY_LIMITS.title),
+    content,
+    promptId: exercise.slug,
+    promptText: exercise.title.slice(0, JOURNAL_ENTRY_LIMITS.promptText),
+  };
 }

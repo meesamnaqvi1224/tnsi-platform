@@ -6,6 +6,7 @@ import { ResetBrand, ResetShell } from '@/components/practices/ninety-second-res
 import { LockedPracticeNotice } from '@/components/dashboard/locked-practice-notice';
 import { getGuidedExercise } from '@/content/cms/loaders';
 import { requireMemberAccessOrRedirect } from '@/lib/auth-api';
+import { getExerciseJournalState } from '@/lib/exercise-journal';
 import { contentAccessFor } from '@/lib/membership';
 import { getPublishedExercisePractice } from '@/lib/practices';
 import { createPageMetadata } from '@/lib/seo';
@@ -53,5 +54,7 @@ export default async function GuidedExercisePage({ params }: ExercisePageProps) 
   const exercise = await getGuidedExercise(slug);
   if (!exercise) notFound();
 
-  return <ExerciseExperience exercise={exercise} />;
+  // Only reflection tools offer "Save to my journal", and only while My Reflections is on.
+  const journal = exercise.kind === 'reflection' ? await getExerciseJournalState() : 'off';
+  return <ExerciseExperience exercise={exercise} journal={journal} />;
 }

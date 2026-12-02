@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   answerLabel,
+  buildJournalEntry,
   buildSummary,
   changeSentence,
   canContinue,
@@ -338,5 +339,61 @@ describe('reflection tools (approved 2 Dec 2026)', () => {
     expect(REFLECTION_TEXT.contentNote).toContain('not the hardest thing');
     expect(REFLECTION_TEXT.safePlace).toContain('Choose a place that feels safe.');
     expect(REFLECTION_TEXT.footer).not.toMatch(/deep breath/i);
+  });
+});
+
+describe('buildJournalEntry', () => {
+  const ex = parseGuidedExercise({
+    slug: 'journal-demo',
+    title: 'Journal demo',
+    intro: 'An intro.',
+    steps: [
+      { id: 'a', type: 'text', question: 'What did you notice?' },
+      {
+        id: 'b',
+        type: 'scale',
+        question: 'How much, before?',
+        max: 10,
+        lowLabel: 'Low',
+        highLabel: 'High',
+        skippable: true,
+      },
+      {
+        id: 'c',
+        type: 'scale',
+        question: 'How much, after?',
+        max: 10,
+        lowLabel: 'Low',
+        highLabel: 'High',
+        skippable: true,
+      },
+    ],
+    summary: { heading: 's', compare: [{ label: 'Change', beforeStepId: 'b', afterStepId: 'c' }] },
+    closing: { heading: 'x', message: 'y' },
+  });
+
+  it('writes the answers under their questions, with the numbers in neutral words', () => {
+    expect(ex).not.toBeNull();
+    const entry = buildJournalEntry(ex!, {
+      a: { kind: 'text', text: ' a quiet jaw ' },
+      b: { kind: 'scale', value: 6 },
+      c: { kind: 'scale', value: 4 },
+    });
+    expect(entry).toEqual({
+      title: 'Journal demo',
+      promptId: 'journal-demo',
+      promptText: 'Journal demo',
+      content:
+        'What did you notice?\na quiet jaw\n\nHow much, before?\n6 of 10\n\nHow much, after?\n4 of 10\n\nChange\nBefore: 6 of 10. After: 4 of 10.',
+    });
+  });
+
+  it('offers nothing when every step was skipped', () => {
+    expect(buildJournalEntry(ex!, {})).toBeNull();
+  });
+
+  it('never exceeds the journal limit', () => {
+    const entry = buildJournalEntry(ex!, { a: { kind: 'text', text: 'x'.repeat(30_000) } });
+    expect(entry!.content.length).toBe(20_000);
   });
 });
