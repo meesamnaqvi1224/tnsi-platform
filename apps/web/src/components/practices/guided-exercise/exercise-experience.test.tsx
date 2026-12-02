@@ -139,3 +139,12 @@ describe('ExerciseExperience: save to my journal', () => {
     ).not.toContain('Save to my journal');
   });
 });
+
+describe('ExerciseExperience: the "answers" line stays true next to the save button', () => {
+  it('keeps the original line unless the journal is offered on a reflection tool', () => {
+    expect(source).toContain(
+      'journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : EXERCISE_UI.onlyHere',
+    );
+    expect(source).toContain("exercise.kind === 'reflection' && journal !== 'off'");
+  });
+});

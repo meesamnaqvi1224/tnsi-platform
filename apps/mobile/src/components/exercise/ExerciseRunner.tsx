@@ -53,6 +53,8 @@ type Phase =
 export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
   const router = useRouter();
   const api = useApiClient();
+  const features = useFeatures();
+  const journalOffered = exercise.kind === 'reflection' && features.reflections;
   const [phase, setPhase] = useState<Phase>({ kind: 'intro' });
   const [answers, setAnswers] = useState<ExerciseAnswers>({});
   const recorded = useRef(false);
@@ -178,7 +180,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
               <Note label="Before you start" text={REFLECTION_TEXT.safePlace} />
             ) : null}
             <ThemedText variant="caption" style={styles.gap}>
-              {UI.onlyHere}
+              {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : UI.onlyHere}
             </ThemedText>
           </>
         ) : null}
@@ -188,7 +190,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
         ) : null}
 
         {phase.kind === 'summary' && exercise.summary ? (
-          <SummaryBody exercise={exercise} answers={answers} />
+          <SummaryBody exercise={exercise} answers={answers} journalOffered={journalOffered} />
         ) : null}
 
         {phase.kind === 'closing' ? (
@@ -526,9 +528,11 @@ function StepBody({
 function SummaryBody({
   exercise,
   answers,
+  journalOffered,
 }: {
   exercise: GuidedExercise;
   answers: ExerciseAnswers;
+  journalOffered: boolean;
 }) {
   const summary = exercise.summary!;
   const { rows, comparisons } = buildSummary(exercise, answers);
@@ -575,7 +579,7 @@ function SummaryBody({
       ) : null}
 
       <ThemedText variant="caption" style={styles.gap}>
-        {UI.onlyHere}
+        {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : UI.onlyHere}
       </ThemedText>
     </>
   );

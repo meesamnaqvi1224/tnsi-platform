@@ -78,6 +78,7 @@ export function ExerciseExperience({
   /** Whether "Save to my journal" may be offered (reflection tools only; the server decides). */
   journal?: ExerciseJournalState;
 }) {
+  const journalOffered = exercise.kind === 'reflection' && journal !== 'off';
   const [phase, setPhase] = React.useState<Phase>({ kind: 'intro' });
   const [answers, setAnswers] = React.useState<ExerciseAnswers>({});
   const [save, setSave] = React.useState<'idle' | 'consent' | 'saving' | 'saved' | 'failed'>(
@@ -221,7 +222,9 @@ export function ExerciseExperience({
             {exercise.safePlace ? (
               <Note label="Before you start">{REFLECTION_TEXT.safePlace}</Note>
             ) : null}
-            <Text className="text-sm text-(--rs-ink-soft)">{EXERCISE_UI.onlyHere}</Text>
+            <Text className="text-sm text-(--rs-ink-soft)">
+              {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : EXERCISE_UI.onlyHere}
+            </Text>
             <div>
               <button type="button" className={primaryButton} onClick={next}>
                 {EXERCISE_UI.begin}
@@ -247,6 +250,7 @@ export function ExerciseExperience({
 
         {phase.kind === 'summary' && exercise.summary ? (
           <SummaryView
+            journalOffered={journalOffered}
             exercise={exercise}
             answers={answers}
             headingRef={headingRef}
@@ -494,6 +498,7 @@ function Note({ label, children }: { label: string; children: React.ReactNode })
 }
 
 function SummaryView({
+  journalOffered,
   exercise,
   answers,
   headingRef,
@@ -501,6 +506,7 @@ function SummaryView({
   onBack,
   onNext,
 }: {
+  journalOffered: boolean;
   exercise: GuidedExercise;
   answers: ExerciseAnswers;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
@@ -550,7 +556,9 @@ function SummaryView({
         </section>
       ) : null}
 
-      <Text className="text-sm text-(--rs-ink-soft)">{EXERCISE_UI.onlyHere}</Text>
+      <Text className="text-sm text-(--rs-ink-soft)">
+        {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : EXERCISE_UI.onlyHere}
+      </Text>
       <div className="flex flex-wrap items-center gap-3 pt-2">
         <button type="button" className={primaryButton} onClick={onNext}>
           {EXERCISE_UI.finish}

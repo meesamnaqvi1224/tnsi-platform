@@ -45,3 +45,10 @@ describe('ExerciseRunner: save to my journal', () => {
     expect(source).toContain('consent.agree(consent.view.version)');
   });
 });
+
+describe('ExerciseRunner: the "answers" line', () => {
+  it('uses the journal wording only on a reflection tool while My Reflections is on', () => {
+    expect(source).toContain("exercise.kind === 'reflection' && features.reflections");
+    expect(source).toContain('journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : UI.onlyHere');
+  });
+});

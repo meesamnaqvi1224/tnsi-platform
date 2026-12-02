@@ -43,6 +43,9 @@ export const REFLECTION_JOURNAL_TEXT = {
   note: 'Your answers are only kept if you choose to save them to your journal. Otherwise they are gone when you leave.',
   failed: 'We could not save this just now. Your answers are still here, so you can try again.',
   notNow: 'Not now',
+  /** Replaces the "not saved" line while the journal is on, so it stays true next to the save button. */
+  onlyHere:
+    'Your answers stay on this device. They are only kept if you choose to save them to your journal at the end. Otherwise only the fact that you finished is recorded.',
 } as const;
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
