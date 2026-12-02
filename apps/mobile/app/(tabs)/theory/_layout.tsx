@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { HomeHeaderButton } from '@/components';
+import { BackButton } from '@/components';
 import { colors, typography } from '@/theme';
 
 /** Human Expansion Theory tab: the overview at the root, one condition page pushed on top. */
@@ -18,7 +18,7 @@ export default function TheoryLayout() {
         options={{
           title: 'Human Expansion Theory',
           headerTitle: '',
-          headerLeft: () => <HomeHeaderButton />,
+          headerLeft: () => <BackButton />,
         }}
       />
       <Stack.Screen name="[condition]" options={{ title: '', headerTitle: '' }} />

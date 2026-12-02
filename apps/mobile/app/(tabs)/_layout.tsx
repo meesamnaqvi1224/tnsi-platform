@@ -4,7 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs, usePathname } from 'expo-router';
 import { Image, StyleSheet } from 'react-native';
 import type { ColorValue } from 'react-native';
-import { HomeHeaderButton } from '@/components';
+import { BackButton } from '@/components';
 import { colors, typography } from '@/theme';
 
 /** The one route that should feel like a dedicated full-screen experience
@@ -80,6 +80,8 @@ export default function TabsLayout() {
 
   return (
     <Tabs
+      // Back follows the order the member visited sections in, instead of jumping to the first tab.
+      backBehavior="history"
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: '#A87942',
@@ -123,7 +125,7 @@ export default function TabsLayout() {
           headerTintColor: colors.navy,
           headerTitleStyle: { fontFamily: typography.heading.fontFamily },
           headerShadowVisible: false,
-          headerLeft: () => <HomeHeaderButton inset />,
+          headerLeft: () => <BackButton inset />,
         }}
       />
       {/* Practices are reached through Home's recommendation and the Human Expansion Theory pages, not
