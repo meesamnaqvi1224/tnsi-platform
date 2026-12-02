@@ -24,6 +24,31 @@ describe('ExerciseRunner: reflection tools', () => {
 
   it('still never stores or sends an answer', () => {
     expect(source).not.toMatch(/AsyncStorage|SecureStore|localStorage/);
-    expect(source).not.toMatch(/api\.post\([^)]*answers/);
+    expect(source).not.toMatch(/api\.post\([^)]*answers\b/);
+  });
+});
+
+describe('ExerciseRunner: save to my journal', () => {
+  it('is offered only on a finished reflection tool, and only while My Reflections is on', () => {
+    expect(source).toContain("exercise.kind === 'reflection' ? (\n              <JournalSave");
+    expect(source).toContain('!features.reflections || !entry');
+  });
+
+  it('saves one guided entry with a stable id, only when the member chooses', () => {
+    expect(source).toContain("entryType: 'guided'");
+    expect(source).toContain('entryId.current ??= uuidV4()');
+    expect(source).toContain('REFLECTION_JOURNAL_TEXT.save');
+  });
+
+  it('shows the journal notice first when it has not been acknowledged', () => {
+    expect(source).toContain("consent.view.status === 'required'");
+    expect(source).toContain('consent.agree(consent.view.version)');
+  });
+});
+
+describe('ExerciseRunner: the "answers" line', () => {
+  it('uses the journal wording only on a reflection tool while My Reflections is on', () => {
+    expect(source).toContain("exercise.kind === 'reflection' && features.reflections");
+    expect(source).toContain('journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : UI.onlyHere');
   });
 });

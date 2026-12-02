@@ -3,6 +3,8 @@ import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
+  buildJournalEntry,
+  REFLECTION_JOURNAL_TEXT,
   buildSummary,
   canContinue,
   changeSentence,
@@ -17,6 +19,9 @@ import {
 } from '@tnsi/core';
 import { PrimaryButton, ThemedText } from '@/components';
 import { useApiClient } from '@/hooks/useApiClient';
+import { useFeatures } from '@/hooks/useFeatures';
+import { useJournalConsent } from '@/hooks/useJournalConsent';
+import { ConsentNotice } from '@/components/reflections/ConsentNotice';
 import { colors, radius, spacing } from '@/theme';
 
 /** The words the screen itself uses. Everything else comes from the exercise. */
@@ -48,6 +53,8 @@ type Phase =
 export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
   const router = useRouter();
   const api = useApiClient();
+  const features = useFeatures();
+  const journalOffered = exercise.kind === 'reflection' && features.reflections;
   const [phase, setPhase] = useState<Phase>({ kind: 'intro' });
   const [answers, setAnswers] = useState<ExerciseAnswers>({});
   const recorded = useRef(false);
@@ -173,7 +180,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
               <Note label="Before you start" text={REFLECTION_TEXT.safePlace} />
             ) : null}
             <ThemedText variant="caption" style={styles.gap}>
-              {UI.onlyHere}
+              {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : UI.onlyHere}
             </ThemedText>
           </>
         ) : null}
@@ -183,7 +190,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
         ) : null}
 
         {phase.kind === 'summary' && exercise.summary ? (
-          <SummaryBody exercise={exercise} answers={answers} />
+          <SummaryBody exercise={exercise} answers={answers} journalOffered={journalOffered} />
         ) : null}
 
         {phase.kind === 'closing' ? (
@@ -198,6 +205,9 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
               {exercise.closing.message}
             </ThemedText>
             {exercise.whyThisWorks ? <WhyThisWorks text={exercise.whyThisWorks} /> : null}
+            {exercise.kind === 'reflection' ? (
+              <JournalSave exercise={exercise} answers={answers} />
+            ) : null}
             {exercise.kind === 'reflection' ? (
               <ThemedText variant="caption" style={styles.centerGap}>
                 {REFLECTION_TEXT.footer}
@@ -256,6 +266,112 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
         ) : null}
       </View>
     </SafeAreaView>
+  );
+}
+
+/** A random version-4 id. Only used so a retried save is recognised as the same entry; it protects nothing. */
+function uuidV4(): string {
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, (c) => {
+    const r = Math.floor(Math.random() * 16);
+    return (c === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+  });
+}
+
+/**
+ * "Save to my journal" on a finished reflection tool. Mounted only on the closing screen, so the journal
+ * is not contacted unless a reflection tool is finished. Offered only while My Reflections is on and
+ * there is something answered to save. The member chooses; nothing is saved otherwise. The journal
+ * itself still checks the notice and the switch on every write, so this only decides what to show.
+ */
+function JournalSave({
+  exercise,
+  answers,
+}: {
+  exercise: GuidedExercise;
+  answers: ExerciseAnswers;
+}) {
+  const router = useRouter();
+  const api = useApiClient();
+  const features = useFeatures();
+  const consent = useJournalConsent();
+  const [state, setState] = useState<'idle' | 'consent' | 'saving' | 'saved' | 'failed'>('idle');
+  // One id per run, so a retry or double tap can never create two entries.
+  const entryId = useRef<string | null>(null);
+  const entry = buildJournalEntry(exercise, answers);
+
+  if (!features.reflections || !entry) return null;
+
+  async function save() {
+    if (!entry) return;
+    setState('saving');
+    entryId.current ??= uuidV4();
+    try {
+      await api.post('/api/v1/journal/entries', {
+        id: entryId.current,
+        title: entry.title,
+        content: entry.content,
+        status: 'saved',
+        entryType: 'guided',
+        promptId: entry.promptId,
+        promptText: entry.promptText,
+      });
+      setState('saved');
+    } catch {
+      setState('failed');
+    }
+  }
+
+  const needsNotice = consent.view.status === 'required' || consent.view.status === 'withdrawn';
+
+  if (state === 'saved') {
+    return (
+      <View style={styles.centerGap}>
+        <ThemedText variant="body" style={styles.centerText}>
+          {REFLECTION_JOURNAL_TEXT.saved}
+        </ThemedText>
+        <PrimaryButton
+          label={REFLECTION_JOURNAL_TEXT.open}
+          variant="secondary"
+          onPress={() => router.push('/profile/reflections')}
+          style={styles.gapSm}
+        />
+      </View>
+    );
+  }
+
+  if (state === 'consent' && needsNotice) {
+    return (
+      <View style={styles.centerGap}>
+        <ConsentNotice
+          busy={consent.busy}
+          onNotNow={() => setState('idle')}
+          onAgree={async () => {
+            if (!('version' in consent.view)) return false;
+            const ok = await consent.agree(consent.view.version);
+            if (ok) void save();
+            return ok;
+          }}
+        />
+      </View>
+    );
+  }
+
+  return (
+    <View style={styles.centerGap}>
+      <PrimaryButton
+        label={state === 'saving' ? REFLECTION_JOURNAL_TEXT.saving : REFLECTION_JOURNAL_TEXT.save}
+        onPress={() => (needsNotice ? setState('consent') : save())}
+        disabled={state === 'saving'}
+      />
+      <ThemedText variant="caption" style={styles.centerSm}>
+        {REFLECTION_JOURNAL_TEXT.note}
+      </ThemedText>
+      {state === 'failed' ? (
+        <ThemedText variant="caption" style={styles.centerSm}>
+          {REFLECTION_JOURNAL_TEXT.failed}
+        </ThemedText>
+      ) : null}
+    </View>
   );
 }
 
@@ -412,9 +528,11 @@ function StepBody({
 function SummaryBody({
   exercise,
   answers,
+  journalOffered,
 }: {
   exercise: GuidedExercise;
   answers: ExerciseAnswers;
+  journalOffered: boolean;
 }) {
   const summary = exercise.summary!;
   const { rows, comparisons } = buildSummary(exercise, answers);
@@ -461,7 +579,7 @@ function SummaryBody({
       ) : null}
 
       <ThemedText variant="caption" style={styles.gap}>
-        {UI.onlyHere}
+        {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : UI.onlyHere}
       </ThemedText>
     </>
   );
@@ -501,6 +619,7 @@ const styles = StyleSheet.create({
   scaleItemWrap: { flexBasis: '17%', flexGrow: 1 },
   gapXs: { marginTop: spacing.xs },
   upper: { textTransform: 'uppercase' },
+  centerSm: { textAlign: 'center', marginTop: spacing.sm },
   centerText: { textAlign: 'center' },
   centerGap: { textAlign: 'center', marginTop: spacing.md },
   closing: { alignItems: 'center' },

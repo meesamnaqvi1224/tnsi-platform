@@ -5,11 +5,14 @@ import NextLink from 'next/link';
 import { Check, Clock } from 'lucide-react';
 import { buttonVariants, cn, Heading, Text } from '@tnsi/ui';
 import {
+  buildJournalEntry,
   buildSummary,
   canContinue,
   changeSentence,
   exerciseProgress,
+  JOURNAL_CONSENT_VERSION,
   offersSkip,
+  REFLECTION_JOURNAL_TEXT,
   REFLECTION_TEXT,
   toggleChoice,
   type ExerciseAnswer,
@@ -18,7 +21,10 @@ import {
   type GuidedExercise,
 } from '@tnsi/core';
 import { ResetBrand, ResetShell } from '../ninety-second-reset/reset-shell';
+import { ConsentNotice } from '@/components/dashboard/reflections/consent-notice';
+import { reflectionsApi } from '@/lib/reflections-web-client';
 import { recordExerciseCompletion } from '@/lib/record-exercise-completion';
+import type { ExerciseJournalState } from '@/lib/exercise-journal';
 
 const PRACTICES_HREF = '/dashboard/practices';
 
@@ -64,9 +70,22 @@ const choiceButton = (selected: boolean) =>
  * step may be answered and summarised comes from `@tnsi/core`, shared with the app. Answers are held
  * in memory for the session only: nothing is sent anywhere but the fact of completion.
  */
-export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
+export function ExerciseExperience({
+  exercise,
+  journal = 'off',
+}: {
+  exercise: GuidedExercise;
+  /** Whether "Save to my journal" may be offered (reflection tools only; the server decides). */
+  journal?: ExerciseJournalState;
+}) {
+  const journalOffered = exercise.kind === 'reflection' && journal !== 'off';
   const [phase, setPhase] = React.useState<Phase>({ kind: 'intro' });
   const [answers, setAnswers] = React.useState<ExerciseAnswers>({});
+  const [save, setSave] = React.useState<'idle' | 'consent' | 'saving' | 'saved' | 'failed'>(
+    'idle',
+  );
+  // One id per tool run, so a retried or double-tapped save can never create two entries.
+  const entryId = React.useRef<string | null>(null);
   const recorded = React.useRef(false);
   const headingRef = React.useRef<HTMLHeadingElement>(null);
 
@@ -86,6 +105,31 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
       recordExerciseCompletion(exercise.slug);
     }
   }, [phase.kind, exercise.slug]);
+
+  const journalEntry = React.useMemo(
+    () => (exercise.kind === 'reflection' ? buildJournalEntry(exercise, answers) : null),
+    [exercise, answers],
+  );
+
+  const saveToJournal = React.useCallback(async () => {
+    if (!journalEntry) return;
+    setSave('saving');
+    entryId.current ??= crypto.randomUUID();
+    try {
+      await reflectionsApi.post('/api/v1/journal/entries', {
+        id: entryId.current,
+        title: journalEntry.title,
+        content: journalEntry.content,
+        status: 'saved',
+        entryType: 'guided',
+        promptId: journalEntry.promptId,
+        promptText: journalEntry.promptText,
+      });
+      setSave('saved');
+    } catch {
+      setSave('failed');
+    }
+  }, [journalEntry]);
 
   const setAnswer = (stepId: string, answer: ExerciseAnswer) =>
     setAnswers((prev) => ({ ...prev, [stepId]: answer }));
@@ -172,7 +216,9 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
             {exercise.safePlace ? (
               <Note label="Before you start">{REFLECTION_TEXT.safePlace}</Note>
             ) : null}
-            <Text className="text-sm text-(--rs-ink-soft)">{EXERCISE_UI.onlyHere}</Text>
+            <Text className="text-sm text-(--rs-ink-soft)">
+              {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : EXERCISE_UI.onlyHere}
+            </Text>
             <div>
               <button type="button" className={primaryButton} onClick={next}>
                 {EXERCISE_UI.begin}
@@ -198,6 +244,7 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
 
         {phase.kind === 'summary' && exercise.summary ? (
           <SummaryView
+            journalOffered={journalOffered}
             exercise={exercise}
             answers={answers}
             headingRef={headingRef}
@@ -229,7 +276,52 @@ export function ExerciseExperience({ exercise }: { exercise: GuidedExercise }) {
                 </p>
               </details>
             ) : null}
-            <NextLink href={PRACTICES_HREF} className={primaryButton}>
+            {journal !== 'off' && journalEntry ? (
+              <div className="flex w-full max-w-md flex-col items-center gap-3">
+                {save === 'saved' ? (
+                  <p role="status" className="text-sm text-(--rs-ink)">
+                    {REFLECTION_JOURNAL_TEXT.saved}{' '}
+                    <NextLink
+                      href="/dashboard/reflections"
+                      className="underline underline-offset-4"
+                    >
+                      {REFLECTION_JOURNAL_TEXT.open}
+                    </NextLink>
+                  </p>
+                ) : save === 'consent' && journal === 'consent' ? (
+                  <div className="w-full rounded-2xl border border-(--rs-line) bg-(--rs-card) p-5 text-left">
+                    <ConsentNotice
+                      version={JOURNAL_CONSENT_VERSION}
+                      onNotNow={() => setSave('idle')}
+                      onAgreed={() => void saveToJournal()}
+                    />
+                  </div>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className={primaryButton}
+                      disabled={save === 'saving'}
+                      onClick={() => (journal === 'consent' ? setSave('consent') : saveToJournal())}
+                    >
+                      {save === 'saving'
+                        ? REFLECTION_JOURNAL_TEXT.saving
+                        : REFLECTION_JOURNAL_TEXT.save}
+                    </button>
+                    <p className="text-xs leading-relaxed text-(--rs-ink-soft)">
+                      {REFLECTION_JOURNAL_TEXT.note}
+                    </p>
+                  </>
+                )}
+                <div aria-live="polite" className="text-sm text-(--rs-ink-soft)">
+                  {save === 'failed' ? REFLECTION_JOURNAL_TEXT.failed : null}
+                </div>
+              </div>
+            ) : null}
+            <NextLink
+              href={PRACTICES_HREF}
+              className={journal !== 'off' && journalEntry ? quietButton : primaryButton}
+            >
               {EXERCISE_UI.backToPractices}
             </NextLink>
             {exercise.kind === 'reflection' ? (
@@ -401,6 +493,7 @@ function Note({ label, children }: { label: string; children: React.ReactNode })
 }
 
 function SummaryView({
+  journalOffered,
   exercise,
   answers,
   headingRef,
@@ -408,6 +501,7 @@ function SummaryView({
   onBack,
   onNext,
 }: {
+  journalOffered: boolean;
   exercise: GuidedExercise;
   answers: ExerciseAnswers;
   headingRef: React.RefObject<HTMLHeadingElement | null>;
@@ -457,7 +551,9 @@ function SummaryView({
         </section>
       ) : null}
 
-      <Text className="text-sm text-(--rs-ink-soft)">{EXERCISE_UI.onlyHere}</Text>
+      <Text className="text-sm text-(--rs-ink-soft)">
+        {journalOffered ? REFLECTION_JOURNAL_TEXT.onlyHere : EXERCISE_UI.onlyHere}
+      </Text>
       <div className="flex flex-wrap items-center gap-3 pt-2">
         <button type="button" className={primaryButton} onClick={onNext}>
           {EXERCISE_UI.finish}
