@@ -137,10 +137,6 @@
       "patterns": ["functional-freeze"],
       "confidence": "Medium"
     },
-    "the-slow-turn": {
-      "patterns": ["hypervigilance"],
-      "confidence": "Medium"
-    },
     "the-weight-transfer-reset": {
       "patterns": ["functional-freeze"],
       "confidence": "Medium"
