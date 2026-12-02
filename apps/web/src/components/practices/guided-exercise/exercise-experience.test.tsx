@@ -129,7 +129,7 @@ describe('ExerciseExperience: save to my journal', () => {
 
   it('asks for the journal notice first when it has not been acknowledged, then carries on', () => {
     expect(source).toContain("journal === 'consent' ? setSave('consent')");
-    expect(source).toContain("save === 'consent' && journal === 'ready'");
+    expect(source).toContain('onAgreed={() => void saveToJournal()}');
   });
 
   it('saves nothing at completion: the member chooses', () => {

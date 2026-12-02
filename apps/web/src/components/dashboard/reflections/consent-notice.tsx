@@ -17,10 +17,13 @@ import { reflectionsApi } from '@/lib/reflections-web-client';
 export function ConsentNotice({
   version,
   onNotNow,
+  onAgreed,
 }: {
   version: string;
   /** Inside another screen (a finished reflection tool): "Not now" closes the notice instead of leaving. */
   onNotNow?: () => void;
+  /** Inside another screen: carry on from here once agreed, instead of refreshing the page. */
+  onAgreed?: () => void;
 }) {
   const router = useRouter();
   const [agreed, setAgreed] = React.useState(false);
@@ -33,12 +36,13 @@ export function ConsentNotice({
     setFailed(false);
     try {
       await reflectionsApi.post('/api/v1/journal/consent', { version });
-      router.refresh();
+      if (onAgreed) onAgreed();
+      else router.refresh();
     } catch {
       setFailed(true);
       setWorking(false);
     }
-  }, [router, version]);
+  }, [router, version, onAgreed]);
 
   return (
     <Stack gap="md">

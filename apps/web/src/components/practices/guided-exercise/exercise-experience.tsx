@@ -131,12 +131,6 @@ export function ExerciseExperience({
     }
   }, [journalEntry]);
 
-  // After the member acknowledges the journal notice the page refreshes and `journal` becomes ready:
-  // carry on and save what they chose to save.
-  React.useEffect(() => {
-    if (save === 'consent' && journal === 'ready') void saveToJournal();
-  }, [save, journal, saveToJournal]);
-
   const setAnswer = (stepId: string, answer: ExerciseAnswer) =>
     setAnswers((prev) => ({ ...prev, [stepId]: answer }));
 
@@ -299,6 +293,7 @@ export function ExerciseExperience({
                     <ConsentNotice
                       version={JOURNAL_CONSENT_VERSION}
                       onNotNow={() => setSave('idle')}
+                      onAgreed={() => void saveToJournal()}
                     />
                   </div>
                 ) : (
