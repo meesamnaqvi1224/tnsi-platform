@@ -152,7 +152,7 @@
           "text": "Support — What changes when you let the floor hold your heel weight?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface to steady yourself if needed. This practice should not cause pain. If you experience pain, dizziness, or sharp discomfort, stop immediately.",
+      "gentleNote": "Move at your own pace. Use a stable, secure surface to steady yourself if needed. This practice should not cause pain. If you experience pain, dizziness or sharp discomfort, reduce the pressure or take a break.",
       "anchor": "I can feel the ground beneath me.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -170,7 +170,7 @@
       "sortOrder": 3,
       "artworkSource": "Bare_feet_standing_on_floor_20260921185047.jpeg",
       "invitation": "Notice how your feet meet the ground.",
-      "purpose": "Foot awareness & bodily orientation. (Feel where you stand. Understand your foundation.)",
+      "purpose": "Foot awareness & bodily orientation. Feel where you stand. Understand your foundation.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -303,7 +303,7 @@
       "slug": "the-chair-support-drop",
       "sortOrder": 5,
       "artworkSource": "Person_seated_in_upholstered_chair_20260921185047.jpeg",
-      "invitation": "Reconnect with support, let your body receive support.",
+      "invitation": "Reconnect with support. Let your body receive support.",
       "purpose": "Seated grounding & bodily support. Feel the chair beneath you. Allow yourself to be held.",
       "description": null,
       "orientation": null,
@@ -353,7 +353,7 @@
           "text": "Support — What do you notice when you allow the chair to take some of your weight?"
         }
       ],
-      "gentleNote": "This practice can be done in any stable chair. If you experience discomfort, adjust your position or take a break.",
+      "gentleNote": "Move at your own pace. This practice can be done in any stable chair. If you experience discomfort, adjust your position or take a break.",
       "anchor": "I can receive support and remain present.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -439,7 +439,7 @@
       "sortOrder": 7,
       "artworkSource": "Person_practicing_somatic_weight…_20260921185047.jpeg",
       "invitation": "Notice how your weight moves through your feet.",
-      "purpose": "Weight awareness & postural organisation. Feel the change. Align your center.",
+      "purpose": "Weight awareness & postural organisation. Feel the change. Align your centre.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -508,7 +508,7 @@
       "invitation": "Meet your centre with steady pressure.",
       "purpose": "Midline awareness & bodily organisation.",
       "description": null,
-      "orientation": "Meet your centre with steady pressure.",
+      "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
@@ -555,7 +555,7 @@
           "text": "Support — How does this practice provide internal structure and support?"
         }
       ],
-      "gentleNote": "Adapt pressure for comfort. Practise at your own pace. If pain occurs, reduce intensity or stop.",
+      "gentleNote": "Adapt pressure for comfort. Practise at your own pace. If pain occurs, reduce the intensity or take a break.",
       "anchor": "I can meet myself at the centre.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -640,7 +640,7 @@
       "sortOrder": 10,
       "artworkSource": "Person_standing_for_postural_reset_20260921185046.jpeg",
       "invitation": "Find your length without forcing your posture.",
-      "purpose": "Postural awareness & whole-body organisation. Find your centered length and integrated structure.",
+      "purpose": "Postural awareness & whole-body organisation. Find your centred length and integrated structure.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -686,10 +686,10 @@
         },
         {
           "order": 2,
-          "text": "Support — What changes when you allow the surface to hold some of your weight?"
+          "text": "Support — What changes when you allow the floor to hold some of your weight?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience discomfort or dizziness, pause the practice.",
+      "gentleNote": "Move at your own pace. Stand somewhere stable and secure. This practice can be adapted to sitting if needed. If you experience discomfort or dizziness, pause the practice.",
       "anchor": "I can be upright without holding myself rigid.",
       "visualTreatment": null,
       "heroImageSource": null,
