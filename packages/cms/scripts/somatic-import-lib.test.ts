@@ -118,12 +118,12 @@ describe('core series manifest: cards with no image by design', () => {
     ),
   ) as { cards: CardWithNote[] };
   const manifest = raw as unknown as Manifest;
-  const NO_IMAGE = ['the-warmth-return'];
-  // The Eye Sweep's old image stays out of the importer (artworkSource null), but it now has a
-  // clean text-free image (3 Dec 2026) that lives in Sanity and in artwork-corrections.
-  const CORRECTION_ONLY = ['the-horizontal-eye-sweep'];
+  // The old images of the Eye Sweep and the Warmth Return stay out of the importer
+  // (artworkSource null), but both now have a clean text-free image (3 Dec 2026) that lives in
+  // Sanity and in artwork-corrections.
+  const CORRECTION_ONLY = ['the-horizontal-eye-sweep', 'the-warmth-return'];
 
-  it('the Eye Sweep keeps only its clean image, so a re-import cannot restore the old one', () => {
+  it('the Eye Sweep and the Warmth Return keep only their clean images, so a re-import cannot restore the old ones', () => {
     for (const slug of CORRECTION_ONLY) {
       const card = raw.cards.find((c) => c.slug === slug)!;
       expect(card).toBeDefined();
@@ -132,19 +132,8 @@ describe('core series manifest: cards with no image by design', () => {
     }
   });
 
-  it('the Warmth Return has no image, so a re-import cannot restore the old one', () => {
-    for (const slug of NO_IMAGE) {
-      const card = raw.cards.find((c) => c.slug === slug)!;
-      expect(card).toBeDefined();
-      expect(card.artworkSource).toBeNull();
-      expect(card.artworkCorrection).toBeUndefined();
-    }
-  });
-
   it('every other card still names its image file', () => {
-    for (const card of raw.cards.filter(
-      (c) => !NO_IMAGE.includes(c.slug) && !CORRECTION_ONLY.includes(c.slug),
-    )) {
+    for (const card of raw.cards.filter((c) => !CORRECTION_ONLY.includes(c.slug))) {
       expect(typeof card.artworkSource).toBe('string');
       expect((card.artworkSource as string).trim().length).toBeGreaterThan(0);
     }
