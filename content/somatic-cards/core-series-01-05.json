@@ -2885,7 +2885,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-texture-return.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-texture-return.jpg"
     },
     {
       "cardNumber": 42,
@@ -2957,7 +2958,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-temperature-shift.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-temperature-shift.jpg"
     },
     {
       "cardNumber": 43,
@@ -3029,7 +3031,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-cool-contact-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-cool-contact-reset.jpg"
     },
     {
       "cardNumber": 44,
@@ -3106,7 +3109,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": "Resolved 20 Nov 2026: the printed card was checked directly. The card has 8 steps; the artwork had a stray duplicate \"Arrive\" block, \"light light contact\" in step 3, and repeated step numbers 04 and 07. The image was corrected (stray block removed, numbered 01-08) and the typo removed from the card text. Corrected artwork is in content/somatic-cards/artwork-corrections/the-warmth-return.jpg and is live in Sanity. Do not re-import this card from the original artwork file. 25 Nov 2026: the card image was removed on purpose (it printed text that no longer matches the approved wording) and is awaiting new artwork from the card redesign; artworkSource is null so a re-import creates no image. The old corrected image file is kept in the artwork-corrections folder."
+      "reviewNote": "Clean image added 3 Dec 2026 (owner decision), reversing the 25 Nov no-image decision (#84): the old image printed text that no longer matched the approved wording, but the new image has no printed text. It is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-warmth-return.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-warmth-return.jpg"
     },
     {
       "cardNumber": 45,
@@ -3324,7 +3328,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-pressure-choice-practice.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-pressure-choice-practice.jpg"
     },
     {
       "cardNumber": 48,
@@ -3396,7 +3401,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-hand-to-arm-contact.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-hand-to-arm-contact.jpg"
     },
     {
       "cardNumber": 49,
@@ -3463,7 +3469,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-thermal-map.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-thermal-map.jpg"
     },
     {
       "cardNumber": 50,
@@ -3540,7 +3547,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-texture-discrimination-map.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-texture-discrimination-map.jpg"
     }
   ],
   "excludedSource": [
