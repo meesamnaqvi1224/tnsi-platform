@@ -1974,7 +1974,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-light-anchor.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-light-anchor.jpg"
     },
     {
       "cardNumber": 29,
