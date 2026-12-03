@@ -1453,7 +1453,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-horizon-lock.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-horizon-lock.jpg"
     },
     {
       "cardNumber": 22,
@@ -1525,7 +1526,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-orienting-sweep.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-orienting-sweep.jpg"
     },
     {
       "cardNumber": 23,
@@ -1670,7 +1672,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-near-far-focus-shift.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-near-far-focus-shift.jpg"
     },
     {
       "cardNumber": 25,
@@ -1747,7 +1750,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": "Resolved 20 Nov 2026: Artwork step numbers corrected to 06 and 07 and the inferred \"Left Sweep\" step removed so the data matches the card as printed (7 steps). Corrected artwork is in content/somatic-cards/artwork-corrections/the-horizontal-eye-sweep.jpg and is live in Sanity. Do not re-import this card from the original artwork file. 25 Nov 2026: the card image was removed on purpose (it printed text that no longer matches the approved wording) and is awaiting new artwork from the card redesign; artworkSource is null so a re-import creates no image. The old corrected image file is kept in the artwork-corrections folder."
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-horizontal-eye-sweep.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-horizontal-eye-sweep.jpg"
     },
     {
       "cardNumber": 26,
@@ -1819,7 +1823,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-colour-orientation-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-colour-orientation-reset.jpg"
     },
     {
       "cardNumber": 27,
@@ -1896,7 +1901,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-shape-mapping-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-shape-mapping-reset.jpg"
     },
     {
       "cardNumber": 28,
@@ -1968,7 +1974,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-light-anchor.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-light-anchor.jpg"
     },
     {
       "cardNumber": 29,
@@ -2040,7 +2047,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-distance-map.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-distance-map.jpg"
     },
     {
       "cardNumber": 30,
