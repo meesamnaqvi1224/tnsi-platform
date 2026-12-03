@@ -1396,7 +1396,7 @@
       "sortOrder": 21,
       "artworkSource": "ChatGPT_Image_Sep_21,_2026,_20260921185047_2.jpeg",
       "invitation": "Find a steady point in the space around you.",
-      "purpose": "Visual orientation & present-time location. Choose a stable point in your environment and allow your eyes to rest there. Use the visual reference to notice where you are and how your body exists within the space around you.",
+      "purpose": "Visual orientation & present-time location. Choose a stable point in your environment and let your eyes rest there.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -1462,8 +1462,8 @@
       "slug": "the-orienting-sweep",
       "sortOrder": 22,
       "artworkSource": "Person_scanning_room_environment_20260921185047.jpeg",
-      "invitation": "Orientation: let your eyes discover the space around you.",
-      "purpose": "Environmental orientation & attentional flexibility. Feel visually connected and aware. Use sight to regulate your state.",
+      "invitation": "Let your eyes discover the space around you.",
+      "purpose": "Environmental orientation & attentional flexibility. Feel visually connected and aware. Notice what the eyes find in the space around you.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -1779,7 +1779,7 @@
         {
           "order": 3,
           "label": "Choose A Colour",
-          "instruction": "Allow your eyes to find and settle on one primary colour in your environment (e.g., a blue vase or red book)."
+          "instruction": "Allow your eyes to find and settle on one colour in your environment (e.g., a blue vase or red book)."
         },
         {
           "order": 4,
@@ -1788,7 +1788,7 @@
         },
         {
           "order": 5,
-          "label": "Repeat",
+          "label": "Choose Another Colour",
           "instruction": "Gently shift your gaze to a different colour and notice its unique features in the same way."
         },
         {
@@ -1906,7 +1906,7 @@
       "sortOrder": 28,
       "artworkSource": "Person_standing_near_window_20260921185047_2.jpeg",
       "invitation": "Notice a steady source of light in the space around you.",
-      "purpose": "Visual anchoring & environmental orientation. Use a steady light source to stabilize your gaze and spatial awareness.",
+      "purpose": "Visual anchoring & environmental orientation. Use a steady, softly lit area to settle your gaze and notice the space around you.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -1984,17 +1984,17 @@
       "practiceSteps": [
         {
           "order": 0,
-          "label": "Close Focus",
+          "label": "Near",
           "instruction": "Stand comfortably and orient to your immediate space. Feel the floor beneath your feet."
         },
         {
           "order": 1,
-          "label": "Mid Focus",
+          "label": "Within Reach",
           "instruction": "Notice something within your reach. Its texture, its colour. Notice where it is in relation to you."
         },
         {
           "order": 2,
-          "label": "Distant Focus",
+          "label": "Far",
           "instruction": "Look through a window to the furthest point in your field. Observe the light, details far away."
         },
         {
@@ -2021,7 +2021,7 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Pressure — How does your grounding feel as your gaze moves between distances?"
+          "text": "Grounding — How does your grounding feel as your gaze moves between distances?"
         },
         {
           "order": 1,
@@ -2050,7 +2050,7 @@
       "sortOrder": 30,
       "artworkSource": "Person_practicing_visual_attenti…_20260921185047.jpeg",
       "invitation": "Let your attention move away — then come back to the space around you.",
-      "purpose": "Attentional flexibility & environmental return. Feel where you are. Build awareness of visual spatial.",
+      "purpose": "Attentional flexibility & environmental return. Feel where you are. Build awareness of the space around you.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
