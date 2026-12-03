@@ -2902,7 +2902,7 @@
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Sit comfortably and let your hands test for a moment. Notice the contact between your hands and whatever is supporting them."
+          "instruction": "Sit comfortably and let your hands rest for a moment. Notice the contact between your hands and whatever is supporting them."
         },
         {
           "order": 1,
@@ -2938,11 +2938,11 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Thermal Gradient — What is the specific 'flavor' of warmth or coolness? How does it differ across the skin?"
+          "text": "Thermal Gradient — What is the quality of the warmth or coolness? How does it differ across the skin?"
         },
         {
           "order": 1,
-          "text": "Rate of Transfer — How quickly does the sensation change? Notice how your body's temperature reacts."
+          "text": "Rate of Transfer — How quickly does the sensation change? What do you notice in your hands as the sensation changes?"
         },
         {
           "order": 2,
@@ -2967,7 +2967,7 @@
       "sortOrder": 43,
       "artworkSource": "Person_touching_cool_object_20260921185047.jpeg",
       "invitation": "Explore a cool sensation without making it intense.",
-      "purpose": "Tactile awareness & sensory discrimination. Use a familiar object with a distinct texture to explore how your skin receives information through contact. Rather than trying to create a particular sensation, notice qualities such as smoothness, roughness, softness, firmness, and temperature.",
+      "purpose": "Thermal awareness & sensory discrimination. Use a safe, cool object to explore how your skin registers temperature through contact. Rather than trying to create a particular sensation, notice whether it feels cool, cold or close to room temperature, and how that changes with contact.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -3039,7 +3039,7 @@
       "sortOrder": 44,
       "artworkSource": null,
       "invitation": "Notice warmth, then notice what changes when contact ends.",
-      "purpose": "Warmth awareness & sensory return. Use a safe, pre-warmed object (like a folded, warm cloth) to explore how your skin registers temperature and how that comforting sensation is perceived and how it lingers after the object is removed.",
+      "purpose": "Warmth awareness & sensory return. Use a safe, pre-warmed object (like a folded, warm cloth) to explore how your skin registers warmth, and what you notice after the object is removed.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -3087,7 +3087,7 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Sensation — What is the quality of the warmth? (Sustained, comforting, radiant)"
+          "text": "Sensation — What is the quality of the warmth? (for example steady, gentle or spreading)"
         },
         {
           "order": 1,
@@ -3116,7 +3116,7 @@
       "sortOrder": 45,
       "artworkSource": "Hand_sweeping_across_forearm_20260921185047.jpeg",
       "invitation": "Let your skin notice the difference between contact and movement.",
-      "purpose": "Tactile movement & sensory mapping. Using deliberate movement to map skin sensitivity and note how tactile input changes with motion.",
+      "purpose": "Tactile movement & sensory mapping. Use a slow, deliberate sweep to notice how touch changes with movement.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -3148,7 +3148,7 @@
         {
           "order": 5,
           "label": "Compare Speed",
-          "instruction": "Try a faster sweep, then slow down. Notice the difference in sensation at different speeds."
+          "instruction": "If comfortable, try a faster sweep, then slow down. Notice the difference in sensation at different speeds."
         },
         {
           "order": 6,
@@ -3159,7 +3159,7 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Texture — How does movement help you define the texture and contours of your forearm?"
+          "text": "Texture — What do you notice about the texture and contours of your forearm as your hand moves?"
         },
         {
           "order": 1,
@@ -3189,7 +3189,7 @@
       "sortOrder": 46,
       "artworkSource": "Person_resting_hand_on_arm_20260921185047.jpeg",
       "invitation": "Feel the boundary of your body through chosen contact.",
-      "purpose": "Tactile awareness & self-boundary definition. Use specific self-contact points to explore the edges of your physical form. Create a sense of containment and safe boundary without gripping. Focus on the sensation of being held by yourself.",
+      "purpose": "Tactile awareness & self-boundary definition. Use a chosen self-contact point to notice the edges of your physical form, without gripping.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -3226,7 +3226,7 @@
         {
           "order": 6,
           "label": "Compare",
-          "instruction": "After letting go, notice how your body and awareness feel now. Does the area feel more defined or settled? Compare it with the other side."
+          "instruction": "After letting go, notice how your body and awareness feel now. Notice how the area feels now. Compare it with the other side."
         }
       ],
       "whatToNotice": [
@@ -3243,7 +3243,7 @@
           "text": "Change — How does the sense of containment change when contact stays still?"
         }
       ],
-      "gentleNote": "Choose areas that feel safe and comfortable to hold. Avoid any areas of tension or pain. If self-contact is not comfortable, you can practise with a blanket or pillow for the sensation of containment. Keep the exploration within a pleasant and defining range.",
+      "gentleNote": "Choose areas that feel safe and comfortable to hold. Avoid any areas of tension or pain. If self-contact is not comfortable, you can practise with a blanket or pillow for the sensation of containment. Keep the exploration within a comfortable range.",
       "anchor": "I can create my own sense of safety and defined boundary through my touch.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -3261,8 +3261,8 @@
       "slug": "the-pressure-choice-practice",
       "sortOrder": 47,
       "artworkSource": "Pressure_choice_practice_sensory…_20260921185047.jpeg",
-      "invitation": "Explore how much pressure feels right for you. Regulate your sensory experience.",
-      "purpose": "Pressure discrimination & sensory choice. Explore how different pressures feel to discover your ideal sensation and foster choice.",
+      "invitation": "Explore how much pressure feels right for you.",
+      "purpose": "Pressure discrimination & sensory choice. Explore how different pressures feel to notice what feels right for you and to practise choosing.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -3334,7 +3334,7 @@
       "sortOrder": 48,
       "artworkSource": "Hand_touching_forearm_contact_20260921185047.jpeg",
       "invitation": "Notice one part of your body through the contact of another.",
-      "purpose": "Self-touch & localisation. Feel your own presence. Define boundaries and edges.",
+      "purpose": "Self-touch & localisation. Notice where one part of your body ends and another begins.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -3406,7 +3406,7 @@
       "sortOrder": 49,
       "artworkSource": "Thermal_map_body_practice_20260921185047.jpeg",
       "invitation": "Notice where warmth and coolness appear across your body.",
-      "purpose": "Thermal localisation & sensory mapping. Feel temperature shifts and create a full-body map.",
+      "purpose": "Thermal localisation & sensory mapping. Notice where warmth and coolness appear in your body.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -3438,7 +3438,7 @@
         {
           "order": 5,
           "label": "Ground",
-          "instruction": "Use the clearest feeling of warmth or coolness as a sensory anchor to ground yourself."
+          "instruction": "Let your attention rest on the clearest feeling of warmth or coolness."
         }
       ],
       "whatToNotice": [
@@ -3452,7 +3452,7 @@
         },
         {
           "order": 2,
-          "text": "Full Body Map — Perceive multiple zones at once and see the full bodily thermal landscape."
+          "text": "Full Body Map — If comfortable, notice more than one area at once."
         }
       ],
       "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If the practice feels uncomfortable, pause or return your attention to one comfortable area.",
@@ -3532,7 +3532,7 @@
           "text": "Friction — How easily does your skin glide across the surface?"
         }
       ],
-      "gentleNote": "Move with curiosity. Use various skin parts (fingertips, palm). If any sensation feels uncomfortable, discontinue.",
+      "gentleNote": "Move with curiosity. Use various skin parts (fingertips, palm). If any sensation feels uncomfortable, stop.",
       "anchor": "I can sense distinction. I can explore surface. I am perceptive.",
       "visualTreatment": null,
       "heroImageSource": null,
