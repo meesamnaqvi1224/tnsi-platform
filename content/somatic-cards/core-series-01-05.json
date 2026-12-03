@@ -2814,7 +2814,7 @@
       "artworkSource": "Core_series_5,_card_41.png_20260921185047.jpeg",
       "invitation": "Let your skin notice what it is touching.",
       "purpose": "Tactile awareness & sensory discrimination. Use a familiar object with a distinct texture to explore how your skin receives information through contact. Rather than trying to create a particular sensation, notice qualities such as smoothness, roughness, softness, firmness, and temperature.",
-      "description": null,
+      "description": "Resting your fingertips on a familiar surface and moving them slowly across it lets you notice qualities such as smoothness, roughness and firmness, and how what you feel changes with contact and pressure.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2897,7 +2897,7 @@
       "artworkSource": "Person_comparing_everyday_object…_20260921185047.jpeg",
       "invitation": "Notice how temperature changes through contact.",
       "purpose": "Thermal awareness & sensory comparison. Learn to differentiate and notice subtle differences in temperature between skin and objects, and how these sensations evolve with contact. Rather than judging as \"hot\" or \"cold,\" explore the gradient and rate of thermal transfer.",
-      "description": null,
+      "description": "Holding a warm object and a cool one lets you compare how temperature feels on the skin, and notice how those sensations change as your hands and the objects exchange warmth.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2970,7 +2970,7 @@
       "artworkSource": "Person_touching_cool_object_20260921185047.jpeg",
       "invitation": "Explore a cool sensation without making it intense.",
       "purpose": "Thermal awareness & sensory discrimination. Use a safe, cool object to explore how your skin registers temperature through contact. Rather than trying to create a particular sensation, notice whether it feels cool, cold or close to room temperature, and how that changes with contact.",
-      "description": null,
+      "description": "Resting your hand on a cool object, lightly and at your own pace, lets you notice how coolness feels on the skin and how it changes with movement or a little more pressure.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3043,7 +3043,7 @@
       "artworkSource": null,
       "invitation": "Notice warmth, then notice what changes when contact ends.",
       "purpose": "Warmth awareness & sensory return. Use a safe, pre-warmed object (like a folded, warm cloth) to explore how your skin registers warmth, and what you notice after the object is removed.",
-      "description": null,
+      "description": "Resting your hand on something gently warm, and then lifting it away, lets you notice how warmth feels on the skin and what you notice once contact has ended.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3121,7 +3121,7 @@
       "artworkSource": "Hand_sweeping_across_forearm_20260921185047.jpeg",
       "invitation": "Let your skin notice the difference between contact and movement.",
       "purpose": "Tactile movement & sensory mapping. Use a slow, deliberate sweep to notice how touch changes with movement.",
-      "description": null,
+      "description": "Sweeping one hand slowly along the forearm, and then resting it still, lets you compare how touch feels in motion and in stillness, and how speed changes what you notice.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3194,7 +3194,7 @@
       "artworkSource": "Person_resting_hand_on_arm_20260921185047.jpeg",
       "invitation": "Feel the boundary of your body through chosen contact.",
       "purpose": "Tactile awareness & self-boundary definition. Use a chosen self-contact point to notice the edges of your physical form, without gripping.",
-      "description": null,
+      "description": "Resting a hand with gentle, steady pressure on a comfortable part of the body brings attention to where your hand meets your skin and can help you sense the edges of your body.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3267,7 +3267,7 @@
       "artworkSource": "Pressure_choice_practice_sensory…_20260921185047.jpeg",
       "invitation": "Explore how much pressure feels right for you.",
       "purpose": "Pressure discrimination & sensory choice. Explore how different pressures feel to notice what feels right for you and to practise choosing.",
-      "description": null,
+      "description": "Pressing a palm into a cushion with light, then firmer pressure, lets you notice how the sensation changes with each level and which level feels comfortable to you.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3340,7 +3340,7 @@
       "artworkSource": "Hand_touching_forearm_contact_20260921185047.jpeg",
       "invitation": "Notice one part of your body through the contact of another.",
       "purpose": "Self-touch & localisation. Notice where one part of your body ends and another begins.",
-      "description": null,
+      "description": "Resting one hand on the opposite forearm gives the skin of both areas something to compare, which can help you notice temperature, texture and where one ends and the other begins.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3413,7 +3413,7 @@
       "artworkSource": "Thermal_map_body_practice_20260921185047.jpeg",
       "invitation": "Notice where warmth and coolness appear across your body.",
       "purpose": "Thermal localisation & sensory mapping. Notice where warmth and coolness appear in your body.",
-      "description": null,
+      "description": "Moving attention between your hands, face and other areas lets you notice where the body feels warmer or cooler, and whether those sensations change or stay the same.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3481,7 +3481,7 @@
       "artworkSource": "Hand_exploring_texture_map_20260921185047.jpeg",
       "invitation": "Notice how many different qualities your skin can distinguish.",
       "purpose": "Tactile comparison & sensory precision. Compare surfaces. Distinguish fine details through touch.",
-      "description": null,
+      "description": "Touching several different surfaces with the same fingertip lets you compare fine differences in texture, temperature and how easily the skin glides, one surface at a time.",
       "orientation": null,
       "practiceSteps": [
         {
