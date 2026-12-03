@@ -2287,27 +2287,27 @@
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand with feet comfortably apart."
+          "instruction": "Stand with your feet comfortably apart. Let your knees remain soft and notice the floor beneath both feet."
         },
         {
           "order": 1,
           "label": "Find Centre",
-          "instruction": "Distribute weight evenly."
+          "instruction": "Notice where your weight feels most evenly balanced. There is no need for your posture to be perfectly symmetrical."
         },
         {
           "order": 2,
           "label": "Initiate Shift",
-          "instruction": "Gently shift weight to one side."
+          "instruction": "Very gently allow your weight to move a little toward one side. Keep both feet connected to the floor."
         },
         {
           "order": 3,
           "label": "Notice Change",
-          "instruction": "Observe the feet and base."
+          "instruction": "Notice what changes under your feet and in your base as your weight moves."
         },
         {
           "order": 4,
           "label": "Return to Centre",
-          "instruction": "Slowly bring weight back."
+          "instruction": "Slowly allow your weight to travel back toward the middle."
         },
         {
           "order": 5,
@@ -2317,12 +2317,12 @@
         {
           "order": 6,
           "label": "Repeat & Observe",
-          "instruction": "Alternate sides, notice returns."
+          "instruction": "If comfortable, repeat toward the other side, then back. Notice each return."
         },
         {
           "order": 7,
           "label": "Final Stillness",
-          "instruction": "Come to a still centre."
+          "instruction": "Come to a quiet, still centre. Notice your feet and the space around you."
         }
       ],
       "whatToNotice": [
@@ -2384,7 +2384,7 @@
         {
           "order": 4,
           "label": "Notice Pressure",
-          "instruction": "Feel the increased pressure under the supporting foot."
+          "instruction": "Notice the pressure under the supporting foot."
         },
         {
           "order": 5,
@@ -2434,7 +2434,7 @@
       "sortOrder": 36,
       "artworkSource": "Person_performing_head_level_reset_20260921185047.jpeg",
       "invitation": "Move gently while keeping your head oriented.",
-      "purpose": "Head position & movement organisation. Explore head and eye organization during a gentle body shift. Keep your head level and oriented while the rest of your body moves. The goal is to notice stability in your visual field and return rather than create a large head turn.",
+      "purpose": "Head position & movement organisation. Explore head and eye organisation during a gentle body shift. Keep your head level and oriented while the rest of your body moves. The goal is to notice stability in your visual field and return rather than create a large head turn.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -2506,7 +2506,7 @@
       "sortOrder": 37,
       "artworkSource": "Person_taking_a_slow_step_20260921185047.jpeg",
       "invitation": "Take one small step — then let your body find the floor again.",
-      "purpose": "Movement transition & spatial confidence. Feel the moment of release between efforts.",
+      "purpose": "Movement transition & spatial confidence. Notice how the body settles after a small step.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -2562,7 +2562,7 @@
         },
         {
           "order": 2,
-          "text": "Support — How does the floor feel 'rising up' to meet you?"
+          "text": "Support — What do you notice about the floor beneath you?"
         }
       ],
       "gentleNote": "Move slowly, with curiosity. This can be adapted to sitting by taking a small step from a seated position. If you experience balance issues or dizziness, reduce the size of the step or take a break. Consult a somatic practitioner.",
@@ -2583,7 +2583,7 @@
       "sortOrder": 38,
       "artworkSource": "Person_rising_to_upright_posture_20260921185047.jpeg",
       "invitation": "Notice how your body finds an upright position again.",
-      "purpose": "Postural transition & bodily organisation. Feel the natural ease of rising. Move with intentional stability.",
+      "purpose": "Postural transition & bodily organisation. Notice how your body organises as you rise from sitting to standing.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -2595,7 +2595,7 @@
         {
           "order": 1,
           "label": "Engage",
-          "instruction": "Shift your weight toward your feet. Feel your lower body activate."
+          "instruction": "Shift your weight toward your feet. Notice your weight moving toward your feet."
         },
         {
           "order": 2,
@@ -2610,7 +2610,7 @@
         {
           "order": 4,
           "label": "Upright",
-          "instruction": "Achieve a natural, relaxed, tall standing posture."
+          "instruction": "Allow yourself to stand in whatever way feels natural and tall."
         },
         {
           "order": 5,
@@ -2662,7 +2662,7 @@
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand clear. Initial body scan."
+          "instruction": "Stand comfortably near a sturdy countertop. Notice your feet and the floor."
         },
         {
           "order": 1,
@@ -2682,7 +2682,7 @@
         {
           "order": 4,
           "label": "Pause & Observe",
-          "instruction": "Hold the pose. Notice sensations."
+          "instruction": "Pause here. Notice whatever you notice."
         },
         {
           "order": 5,
@@ -2692,7 +2692,7 @@
         {
           "order": 6,
           "label": "Return to Stance",
-          "instruction": "Take your hand away when you are ready. Return to a standard standing pose."
+          "instruction": "When you are ready, let your weight settle back toward both feet. You can keep your hand where it is or release it, whichever feels steadier."
         }
       ],
       "whatToNotice": [
@@ -2727,7 +2727,7 @@
       "sortOrder": 40,
       "artworkSource": "Person_standing_still_and_grounded_20260921185047.jpeg",
       "invitation": "Move gently — then notice what happens when you stop.",
-      "purpose": "Transition from movement to stillness. Find calmness through controlled release.",
+      "purpose": "Transition from movement to stillness. Notice what changes as movement settles into stillness.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -2775,7 +2775,7 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Sensation — What do you feel where your feet make contact? Feel the full sole."
+          "text": "Sensation — What do you notice where your feet make contact with the floor?"
         },
         {
           "order": 1,
