@@ -988,7 +988,7 @@
       "sortOrder": 15,
       "artworkSource": "Person_exhaling_with_pursed_lips_20260921185046.jpeg",
       "invitation": "Let the exhale leave slowly.",
-      "purpose": "Exhale pacing & breath control. Regulate airflow and CO2.",
+      "purpose": "Exhale pacing & breath control. Notice the airflow as the breath leaves.",
       "description": null,
       "orientation": null,
       "practiceSteps": [
@@ -1019,7 +1019,7 @@
         },
         {
           "order": 5,
-          "label": "Regulate",
+          "label": "Notice the Exhale",
           "instruction": "If comfortable, let the exhale be a little longer than the inhale."
         }
       ],
@@ -1234,14 +1234,14 @@
         },
         {
           "order": 1,
-          "text": "Position — Can you sense where your body is in space?"
+          "text": "Shoulders — What do you notice in your shoulders as you breathe out?"
         },
         {
           "order": 2,
-          "text": "Support — What changes when you allow the surface to hold some of your weight?"
+          "text": "Jaw and hands — What do you notice in your jaw and hands?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience discomfort or dizziness, pause the practice.",
+      "gentleNote": "Move at your own pace. This practice can be adapted to sitting if needed. If you experience discomfort or dizziness, pause the practice.",
       "anchor": "I can soften without forcing myself to relax.",
       "visualTreatment": null,
       "heroImageSource": null,
