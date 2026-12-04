@@ -1,0 +1,1807 @@
+{
+  "_comment": "Reflection tools, third file: 24 near-ready tools, in the wording approved on 2 Dec 2026 (Caroline) and rewritten into steps with opt-outs. The list of 24 was never written down, so Claude proposed this selection on 4 Dec 2026 at the owner’s request; Caroline to review on her return. Same engine as the guided exercises. Imports as draft practices; nothing is visible to members until published. Nothing a member enters is stored, except what they choose to save.",
+  "exercises": [
+    {
+      "slug": "borrowed-calm-scan",
+      "title": "Borrowed Calm Scan",
+      "subtitle": "For when you are on high alert and want to find what helps you ease",
+      "intro": "Look for the people, places and things that help you settle, and notice what your body does when you picture one. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "We often notice danger first. Looking for what helps you ease gives your attention somewhere else to rest.",
+      "steps": [
+        {
+          "id": "who",
+          "type": "text",
+          "question": "Who helps you breathe differently?",
+          "help": "Name one person, or a pet, or no one yet. All of those are fine.",
+          "placeholder": null
+        },
+        {
+          "id": "where",
+          "type": "text",
+          "question": "Where does your body soften?",
+          "help": "Think of a place, or a spot in a room.",
+          "placeholder": null
+        },
+        {
+          "id": "what",
+          "type": "text",
+          "question": "What environments ask less of you, and what kind of company lets you relax your guard?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "pick",
+          "type": "text",
+          "question": "Pick one of these and picture it for a moment. What does your body do?",
+          "help": "Notice anything: warmth, a loosening, a change in your breath, or nothing at all.",
+          "placeholder": null
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "What did you notice?",
+          "help": "Any answer is fine.",
+          "options": [
+            {
+              "id": "a-little-easier",
+              "label": "A little easier"
+            },
+            {
+              "id": "about-the-same",
+              "label": "About the same"
+            },
+            {
+              "id": "tighter",
+              "label": "Tighter"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Come back to it whenever you need it",
+        "message": "If nothing shifted today, that is okay. You now have a few places to look. You can add to the list another day."
+      }
+    },
+    {
+      "slug": "safe-harbour-mapping",
+      "title": "Safe Harbour Mapping",
+      "subtitle": "For when you feel on your own with things",
+      "intro": "Write down the support you already have, then read it back. Add as many or as few as you like. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "When we are stretched, we tend to overlook the support around us. Writing it down puts it in view.",
+      "steps": [
+        {
+          "id": "people",
+          "type": "text",
+          "question": "Who steadies you?",
+          "help": "Add as many or as few as you like.",
+          "placeholder": null
+        },
+        {
+          "id": "places",
+          "type": "text",
+          "question": "Where or when do you feel steadier?",
+          "help": "A place, a time of day or a routine.",
+          "placeholder": null
+        },
+        {
+          "id": "senses",
+          "type": "text",
+          "question": "Which communities, sounds, smells, textures or spiritual practices help you feel steady?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "look",
+          "type": "pause",
+          "title": "Look at your map",
+          "body": "Read it back slowly, to yourself. Notice what stands out.",
+          "actionLabel": "I've read it"
+        },
+        {
+          "id": "lean",
+          "type": "text",
+          "question": "Which one could you lean on this week?",
+          "help": "Choose something small and easy to reach.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Your map is yours",
+        "message": "You can add to it any time. Support does not have to be big to count."
+      }
+    },
+    {
+      "slug": "receiving-without-earning",
+      "title": "Receiving Without Earning",
+      "subtitle": "For when accepting help or kindness feels uncomfortable",
+      "intro": "Notice what you usually do when something good is offered to you. Only imagine receiving it if that feels okay. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Many people find giving easier than receiving. Noticing your usual response is the first step to choosing it.",
+      "steps": [
+        {
+          "id": "choose",
+          "type": "choice",
+          "question": "What has been offered to you lately?",
+          "help": "Choose the one that comes to mind first.",
+          "options": [
+            {
+              "id": "a-compliment",
+              "label": "A compliment"
+            },
+            {
+              "id": "help",
+              "label": "Help"
+            },
+            {
+              "id": "encouragement",
+              "label": "Encouragement"
+            },
+            {
+              "id": "kindness",
+              "label": "Kindness"
+            },
+            {
+              "id": "being-understood",
+              "label": "Being understood"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "response",
+          "type": "choice",
+          "question": "Thinking of a recent time, what did you do?",
+          "help": "There is no right answer. Choose the closest.",
+          "options": [
+            {
+              "id": "paid-it-back",
+              "label": "Paid it back"
+            },
+            {
+              "id": "played-it-down",
+              "label": "Played it down"
+            },
+            {
+              "id": "performed-or-tried-to-look-fine",
+              "label": "Performed or tried to look fine"
+            },
+            {
+              "id": "deflected",
+              "label": "Deflected"
+            },
+            {
+              "id": "let-it-in",
+              "label": "Let it in"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "pause",
+          "type": "pause",
+          "title": "Imagine receiving it",
+          "body": "Only if that feels okay: imagine receiving it and simply saying “thank you”. Notice what your body does. You can stop at any time.",
+          "actionLabel": "I've done that"
+        },
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "What did you notice?",
+          "help": "A word or a sentence is enough.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Nothing needs to change today",
+        "message": "Noticing is enough for now. You can come back and try it again whenever you like."
+      }
+    },
+    {
+      "slug": "borrowing-stability",
+      "title": "Borrowing Stability",
+      "subtitle": "For when you feel shaky and want to feel steadier",
+      "intro": "Bring to mind someone or something that steadies you, and notice what your body does. If a memory brings up pain, you can choose another or stop. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Remembering a supportive connection can bring some of its steadiness back. If this memory brings up pain, skip to another or stop.",
+      "steps": [
+        {
+          "id": "choose",
+          "type": "choice",
+          "question": "Who or what would you like to bring to mind?",
+          "help": "Pick one that feels safe.",
+          "options": [
+            {
+              "id": "a-trusted-person",
+              "label": "A trusted person"
+            },
+            {
+              "id": "a-therapist-or-mentor",
+              "label": "A therapist or mentor"
+            },
+            {
+              "id": "a-spiritual-figure",
+              "label": "A spiritual figure"
+            },
+            {
+              "id": "a-memory-of-being-supported",
+              "label": "A memory of being supported"
+            },
+            {
+              "id": "something-else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "recall",
+          "type": "pause",
+          "title": "Picture them",
+          "body": "Picture them, or the memory, for a moment. Take a comfortable breath.",
+          "actionLabel": "I've pictured it"
+        },
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "What happens in your body as you picture it?",
+          "help": "Anything counts, including nothing.",
+          "placeholder": null
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "Did anything shift?",
+          "help": null,
+          "options": [
+            {
+              "id": "yes-a-little",
+              "label": "Yes, a little"
+            },
+            {
+              "id": "not-really",
+              "label": "Not really"
+            },
+            {
+              "id": "i-d-like-to-try-another",
+              "label": "I'd like to try another"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You can borrow this again",
+        "message": "If it did not help today, try another person or memory another time. You are welcome to stop here."
+      }
+    },
+    {
+      "slug": "five-percent-lean",
+      "title": "The Five Percent Lean",
+      "subtitle": "For when you tend to carry more than your share",
+      "intro": "Think about leaning on someone just a little more. Nothing is sent to anyone. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Small steps are easier to try than big ones. You are looking for a little more shared load, not a big change.",
+      "steps": [
+        {
+          "id": "area",
+          "type": "text",
+          "question": "Where do you usually carry too much?",
+          "help": "Choose one area.",
+          "placeholder": null
+        },
+        {
+          "id": "imagine",
+          "type": "text",
+          "question": "What would it look like to lean on someone five percent more here?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "person",
+          "type": "text",
+          "question": "Who could you lean on?",
+          "help": "Pick someone you trust.",
+          "placeholder": null
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "What is one small ask you could make this week?",
+          "help": "You can leave this for another day.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A little is enough",
+        "message": "Leaning a little is still leaning. Staying quiet is also an option, and it is yours to choose."
+      }
+    },
+    {
+      "slug": "what-i-can-do-now",
+      "title": "What I Can Do Now",
+      "subtitle": "For when you want to notice how far you have come",
+      "intro": "Look back at what is possible for you now that was not before. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Looking back at what has changed gives you evidence that things can move.",
+      "steps": [
+        {
+          "id": "think",
+          "type": "text",
+          "question": "What are you doing today that would have felt impossible when protecting yourself ran most of your life?",
+          "help": "Take your time.",
+          "placeholder": null
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "question": "Write one thing, however small.",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "How does it feel to see it written down?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Nothing needs to change",
+        "message": "You can come back and add to this whenever you like."
+      }
+    },
+    {
+      "slug": "expansion-inventory",
+      "title": "The Expansion Inventory",
+      "subtitle": "For when you want to see where life is opening up",
+      "intro": "Look at the areas of your life and notice where something has become a little easier. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Looking for what is opening up balances the habit of watching for threat.",
+      "steps": [
+        {
+          "id": "area",
+          "type": "choice",
+          "question": "Which area would you like to look at?",
+          "help": "Pick the one that comes to mind first.",
+          "options": [
+            {
+              "id": "relationships",
+              "label": "Relationships"
+            },
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "self-expression",
+              "label": "Self-expression"
+            },
+            {
+              "id": "creativity",
+              "label": "Creativity"
+            },
+            {
+              "id": "leadership",
+              "label": "Leadership"
+            },
+            {
+              "id": "contribution",
+              "label": "Contribution"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "Where has something become a little easier or more available lately?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "name",
+          "type": "text",
+          "question": "Name it in one sentence.",
+          "help": "One sentence is enough.",
+          "placeholder": null
+        },
+        {
+          "id": "surprise",
+          "type": "text",
+          "question": "Which area surprised you?",
+          "help": "You can leave this blank.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Small openings count",
+        "message": "You do not need to do anything with this. Noticing it is enough."
+      }
+    },
+    {
+      "slug": "evidence-of-security",
+      "title": "The Evidence of Security",
+      "subtitle": "For when uncertainty makes you want to pull back",
+      "intro": "Record a time you took part even though things felt uncertain. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "A written record shows you what you have already managed.",
+      "steps": [
+        {
+          "id": "recall",
+          "type": "text",
+          "question": "Think of a recent moment when you were unsure but took part anyway. What was it?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "uncertain",
+          "type": "text",
+          "question": "What was uncertain, and what did you do?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "shows",
+          "type": "text",
+          "question": "What did it show you?",
+          "help": "Answer in a line or two.",
+          "placeholder": null
+        },
+        {
+          "id": "add",
+          "type": "pause",
+          "title": "Add it to your list",
+          "body": "You have a written record now. Come back and add to it whenever you like.",
+          "actionLabel": "Okay"
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You can build this list over time",
+        "message": "Each entry is evidence of something you have already managed."
+      }
+    },
+    {
+      "slug": "living-from-safety",
+      "title": "Living From Safety",
+      "subtitle": "For when you are ready to think about what comes next",
+      "intro": "This is only for if you feel steady today. Imagine what you would choose if you felt safe enough. You can skip any step or stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Thinking about what you want, rather than what you fear, turns your attention towards the future.",
+      "steps": [
+        {
+          "id": "settle",
+          "type": "pause",
+          "title": "Settle first",
+          "body": "Take a comfortable breath. This is only for if you feel steady today. If you do not, you can leave it for another day.",
+          "actionLabel": "I'm ready"
+        },
+        {
+          "id": "ask",
+          "type": "text",
+          "question": "If safety were already here, what would I choose next?",
+          "help": "Write whatever comes. One word is fine.",
+          "placeholder": null
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "Is there one small step towards it?",
+          "help": "It can be very small, or you can leave it blank.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "It will keep",
+        "message": "You can come back whenever it feels right. There is no timeline."
+      }
+    },
+    {
+      "slug": "track-your-states",
+      "title": "Track Your States",
+      "subtitle": "For when you want to know where you are before you respond",
+      "intro": "Name what state you are in without needing to change it. You can skip any step.",
+      "durationLabel": "About 1 minute",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Naming how you are can give you a moment to choose how you respond.",
+      "steps": [
+        {
+          "id": "state",
+          "type": "choice",
+          "question": "Am I in fight, flight, freeze, or settled?",
+          "help": "Say it to yourself. You do not have to change it.",
+          "options": [
+            {
+              "id": "fight",
+              "label": "Fight"
+            },
+            {
+              "id": "flight",
+              "label": "Flight"
+            },
+            {
+              "id": "freeze",
+              "label": "Freeze"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "space",
+          "type": "choice",
+          "question": "Did naming it give you any space?",
+          "help": null,
+          "options": [
+            {
+              "id": "a-little",
+              "label": "A little"
+            },
+            {
+              "id": "not-really",
+              "label": "Not really"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "That is enough",
+        "message": "You can come back and check in as often as you like."
+      }
+    },
+    {
+      "slug": "self-compassion-check-in",
+      "title": "Self-Compassion Check-In",
+      "subtitle": "For when you have been hard on yourself",
+      "intro": "Offer yourself a few kind words. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Self-criticism keeps you on guard. A few kind words give that a rest.",
+      "steps": [
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "When did I feel overwhelmed or self-critical today?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "offer",
+          "type": "text",
+          "question": "What kind words could I offer myself now?",
+          "help": "In whatever words feel true.",
+          "placeholder": null
+        },
+        {
+          "id": "tomorrow",
+          "type": "text",
+          "question": "How could I be a little kinder to myself tomorrow?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "read",
+          "type": "pause",
+          "title": "Read your kind words back once",
+          "body": "Read them slowly, to yourself.",
+          "actionLabel": "I've read them"
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Be gentle with yourself",
+        "message": "You can come back to your words whenever you need them."
+      }
+    },
+    {
+      "slug": "mine-yours-ours",
+      "title": "Mine, Yours, Ours",
+      "subtitle": "For when you feel weighed down by things that may not be all yours",
+      "intro": "Sort what you are carrying into mine, yours and ours. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Seeing it sorted can show how much is really yours to carry.",
+      "steps": [
+        {
+          "id": "list",
+          "type": "text",
+          "question": "What is weighing on you right now?",
+          "help": "Write up to six things.",
+          "placeholder": null
+        },
+        {
+          "id": "sort",
+          "type": "text",
+          "question": "For each one, is it mine, yours (someone else’s), or ours (shared)?",
+          "help": "Write the word next to each item.",
+          "placeholder": null
+        },
+        {
+          "id": "look",
+          "type": "text",
+          "question": "Which group is longest? Is anything in “mine” that could be “ours”?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "What do you notice?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You do not have to carry it all",
+        "message": "Come back and sort again whenever the load changes."
+      }
+    },
+    {
+      "slug": "responsibility-audit",
+      "title": "The Responsibility Audit",
+      "subtitle": "For when you are worrying about things you cannot fix",
+      "intro": "Tell the difference between caring about something and being responsible for it. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Caring about something is not the same as being responsible for it. Sorting them can lighten the load.",
+      "steps": [
+        {
+          "id": "burden",
+          "type": "text",
+          "question": "Pick one burden you are carrying.",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "which",
+          "type": "choice",
+          "question": "Which fits best?",
+          "help": null,
+          "options": [
+            {
+              "id": "i-am-responsible-for-this",
+              "label": "I am responsible for this"
+            },
+            {
+              "id": "i-am-influencing-this",
+              "label": "I am influencing this"
+            },
+            {
+              "id": "i-am-mostly-concerned-about-this",
+              "label": "I am mostly concerned about this"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "caring",
+          "type": "text",
+          "question": "If you are concerned but not responsible, what would caring look like without carrying it?",
+          "help": "You can leave this blank.",
+          "placeholder": null
+        },
+        {
+          "id": "set-down",
+          "type": "text",
+          "question": "Is there anything you can set down?",
+          "help": null,
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Care does not have to be heavy",
+        "message": "You can look at another burden another time."
+      }
+    },
+    {
+      "slug": "borrowed-pressure-check",
+      "title": "Borrowed Pressure Check",
+      "subtitle": "For when you feel rushed by other people’s urgency",
+      "intro": "Find out whose pressure it is. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Pressure taken on from others can feel like your own. Asking whose it is can help you choose your pace.",
+      "steps": [
+        {
+          "id": "name",
+          "type": "text",
+          "question": "What is the pressure?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "who",
+          "type": "text",
+          "question": "Who is creating it? Is this timeline mine?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "pace",
+          "type": "choice",
+          "question": "Would you still choose this pace if no one else expected it?",
+          "help": null,
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "no",
+              "label": "No"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "better",
+          "type": "text",
+          "question": "Is there a pace that suits you better?",
+          "help": "You can leave this blank.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Your pace is allowed to be your own",
+        "message": "You can do this again whenever the rush returns."
+      }
+    },
+    {
+      "slug": "capacity-signal-scan",
+      "title": "Capacity Signal Scan",
+      "subtitle": "For when you want to spot strain early",
+      "intro": "Notice the early signs that you are near your limit. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Noticing the early signs gives you time to respond.",
+      "steps": [
+        {
+          "id": "body",
+          "type": "choice",
+          "question": "Body: what is true today?",
+          "help": null,
+          "options": [
+            {
+              "id": "tiredness",
+              "label": "Tiredness"
+            },
+            {
+              "id": "tension",
+              "label": "Tension"
+            },
+            {
+              "id": "heaviness",
+              "label": "Heaviness"
+            },
+            {
+              "id": "agitation",
+              "label": "Agitation"
+            },
+            {
+              "id": "none-of-these",
+              "label": "None of these"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "mind",
+          "type": "choice",
+          "question": "Mind: what is true today?",
+          "help": null,
+          "options": [
+            {
+              "id": "fog",
+              "label": "Fog"
+            },
+            {
+              "id": "trouble-deciding",
+              "label": "Trouble deciding"
+            },
+            {
+              "id": "none-of-these",
+              "label": "None of these"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "feelings",
+          "type": "choice",
+          "question": "Feelings: what is true today?",
+          "help": null,
+          "options": [
+            {
+              "id": "irritable",
+              "label": "Irritable"
+            },
+            {
+              "id": "flat",
+              "label": "Flat"
+            },
+            {
+              "id": "overwhelmed",
+              "label": "Overwhelmed"
+            },
+            {
+              "id": "none-of-these",
+              "label": "None of these"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "others",
+          "type": "choice",
+          "question": "Relationships and behaviour: what is true today?",
+          "help": null,
+          "options": [
+            {
+              "id": "withdrawing",
+              "label": "Withdrawing"
+            },
+            {
+              "id": "impatient",
+              "label": "Impatient"
+            },
+            {
+              "id": "putting-things-off",
+              "label": "Putting things off"
+            },
+            {
+              "id": "rushing",
+              "label": "Rushing"
+            },
+            {
+              "id": "avoiding",
+              "label": "Avoiding"
+            },
+            {
+              "id": "none-of-these",
+              "label": "None of these"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "first",
+          "type": "text",
+          "question": "Which one tends to show up first for you?",
+          "help": "If tiredness, pain or fog keep going, they can have physical causes. It is worth speaking to a doctor.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Early signs are useful",
+        "message": "You can come back to this scan as often as you like."
+      }
+    },
+    {
+      "slug": "limit-translation-practice",
+      "title": "The Limit Translation Practice",
+      "subtitle": "For when a limit feels like failure",
+      "intro": "Read a limit as information rather than a verdict on you. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Limits are easier to work with when you read them as information, not as a verdict on you.",
+      "steps": [
+        {
+          "id": "signal",
+          "type": "text",
+          "question": "Pick one signal of strain you have right now.",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "telling",
+          "type": "text",
+          "question": "What is this signal telling you? What is missing, and what is running low?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "adjust",
+          "type": "text",
+          "question": "What adjustment is it asking for?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "small",
+          "type": "text",
+          "question": "What is one small adjustment you could try?",
+          "help": "Choose something small.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A limit is information",
+        "message": "You can come back to this signal later and see what has changed."
+      }
+    },
+    {
+      "slug": "five-percent-adjustment",
+      "title": "The Five Percent Adjustment",
+      "subtitle": "For when big changes feel out of reach",
+      "intro": "Find one small thing that would make something feel more manageable. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Small changes are easier to start when you are already stretched.",
+      "steps": [
+        {
+          "id": "pick",
+          "type": "text",
+          "question": "Pick something that feels like too much.",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "ask",
+          "type": "text",
+          "question": "What would make this five percent more sustainable?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "choose",
+          "type": "choice",
+          "question": "Which small change could you try?",
+          "help": null,
+          "options": [
+            {
+              "id": "slow-the-pace",
+              "label": "Slow the pace"
+            },
+            {
+              "id": "drop-one-demand",
+              "label": "Drop one demand"
+            },
+            {
+              "id": "ask-for-clarity",
+              "label": "Ask for clarity"
+            },
+            {
+              "id": "take-a-short-pause",
+              "label": "Take a short pause"
+            },
+            {
+              "id": "change-the-timing",
+              "label": "Change the timing"
+            },
+            {
+              "id": "drink-some-water",
+              "label": "Drink some water"
+            },
+            {
+              "id": "step-outside",
+              "label": "Step outside"
+            },
+            {
+              "id": "name-a-boundary",
+              "label": "Name a boundary"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "try",
+          "type": "text",
+          "question": "Which will you try?",
+          "help": "You can leave this for another day.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Five percent is enough",
+        "message": "A small change can be a good place to start."
+      }
+    },
+    {
+      "slug": "three-minute-mental-declutter",
+      "title": "3-Minute Mental Declutter",
+      "subtitle": "For when your head is full of everything at once",
+      "intro": "Get what is in your head onto paper, sort it, and choose one thing. Set a timer for three minutes. You can skip any step.",
+      "durationLabel": "About 3 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Putting everything down and sorting it can lighten how much you are holding at once.",
+      "steps": [
+        {
+          "id": "how",
+          "type": "prompt",
+          "title": "How this works",
+          "body": "Set a timer for three minutes and use a notebook or a note on your phone.\n\nMinute 1: empty. Write down everything in your head: tasks, worries, reminders, half-thoughts. No order, no editing.\n\nMinute 2: sort. Mark each item T (today), L (later) or N (not mine).\n\nMinute 3: choose. Circle one T item to do next. Cross out every N item, or note who it belongs to."
+        },
+        {
+          "id": "go",
+          "type": "pause",
+          "title": "Start your timer",
+          "body": "Do the three minutes on paper, then come back.",
+          "actionLabel": "I've finished"
+        },
+        {
+          "id": "wait",
+          "type": "text",
+          "question": "What on your list can wait without anything bad happening?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "others",
+          "type": "text",
+          "question": "Which items are you carrying for someone else?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "body",
+          "type": "text",
+          "question": "How does your body feel now that it is on paper?",
+          "help": "Close the notebook and breathe out slowly.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Close the notebook",
+        "message": "You can do this again whenever your head feels full."
+      }
+    },
+    {
+      "slug": "boundaried-yes",
+      "title": "The Boundaried Yes",
+      "subtitle": "For when you say yes out of fear rather than choice",
+      "intro": "Practise saying yes with a small limit named at the start. Nothing is sent to anyone. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Adding one small limit can show you that a yes can have a condition. You are not required to say yes at all.",
+      "steps": [
+        {
+          "id": "pause",
+          "type": "pause",
+          "title": "Pause for one breath",
+          "body": "When someone asks something of you, pause for one breath before you answer. Think of a recent request.",
+          "actionLabel": "I have one in mind"
+        },
+        {
+          "id": "which",
+          "type": "choice",
+          "question": "Was it a yes you were choosing, or a yes you were afraid to withhold?",
+          "help": null,
+          "options": [
+            {
+              "id": "a-yes-i-was-choosing",
+              "label": "A yes I was choosing"
+            },
+            {
+              "id": "a-yes-i-was-afraid-to-withhold",
+              "label": "A yes I was afraid to withhold"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "limit",
+          "type": "choice",
+          "question": "If it is a yes, which kind of limit could you add?",
+          "help": null,
+          "options": [
+            {
+              "id": "time",
+              "label": "Time"
+            },
+            {
+              "id": "amount",
+              "label": "Amount"
+            },
+            {
+              "id": "a-condition",
+              "label": "A condition"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "examples",
+          "type": "prompt",
+          "title": "Some starting points",
+          "body": "• “Yes, I can help until 4pm.”\n• “Yes to the report, not the slides.”\n• “Yes, if we move the deadline to Friday.”"
+        },
+        {
+          "id": "write",
+          "type": "text",
+          "question": "Write your own boundaried yes.",
+          "help": "Say it simply, in your own words.",
+          "placeholder": null
+        },
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "What does your body do as you picture saying it?",
+          "help": "Does anything soften, tighten or settle?",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A yes can have a limit",
+        "message": "If you try it this week, notice what happens. Saying no is also yours to choose."
+      }
+    },
+    {
+      "slug": "inner-boardroom",
+      "title": "The Inner Boardroom",
+      "subtitle": "For when you are unsure what you really want to decide",
+      "intro": "Hear from different parts of you before you answer. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Listening to different parts of yourself gives you more to decide with.",
+      "steps": [
+        {
+          "id": "decision",
+          "type": "text",
+          "question": "What are you deciding?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "mind",
+          "type": "text",
+          "question": "The part of you that thinks and plans: what does this voice need right now?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "feelings",
+          "type": "text",
+          "question": "The part of you with feelings and needs: what does this voice need right now?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "body",
+          "type": "text",
+          "question": "Your body, a quick check of what feels safe: what does this voice need right now?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "all",
+          "type": "text",
+          "question": "Which decision would work for all three?",
+          "help": "You do not have to decide today.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You do not have to decide today",
+        "message": "You can come back to this with another decision."
+      }
+    },
+    {
+      "slug": "people-pleasing-reflection",
+      "title": "The People-Pleasing Reflection",
+      "subtitle": "For when you often say yes and regret it",
+      "intro": "Look back over your day at times you said yes but wanted to say no. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Noticing the pattern at the end of the day makes it easier to change.",
+      "steps": [
+        {
+          "id": "yes",
+          "type": "text",
+          "question": "When did I say yes but wanted to say no?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "feelings",
+          "type": "text",
+          "question": "What feelings came up?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "support",
+          "type": "text",
+          "question": "How can I support myself differently next time?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "tomorrow",
+          "type": "text",
+          "question": "What is one small intention for tomorrow?",
+          "help": "For example, practising a small no, or setting a small limit, somewhere safe.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Tomorrow is a new chance",
+        "message": "You can come back to this at the end of any day."
+      }
+    },
+    {
+      "slug": "self-worth-inventory",
+      "title": "The Self-Worth Inventory",
+      "subtitle": "For when your sense of worth depends on others’ approval",
+      "intro": "List what you value in yourself, apart from what you do for others. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Having your own list to read can steady you when you feel the pull to please.",
+      "steps": [
+        {
+          "id": "five",
+          "type": "text",
+          "question": "Write five things you value about yourself that have nothing to do with what you do for others.",
+          "help": "For example: kindness, creativity, resilience, humour, empathy.",
+          "placeholder": null
+        },
+        {
+          "id": "read",
+          "type": "pause",
+          "title": "Read your list aloud",
+          "body": "Read it aloud, or quietly to yourself. You can come back to it in the morning, or when you feel the pull to please.",
+          "actionLabel": "I've read it"
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "This list is yours",
+        "message": "You can add to it or change it whenever you like."
+      }
+    },
+    {
+      "slug": "a-daily-statement",
+      "title": "A Daily Statement",
+      "subtitle": "For when your voice gets smaller around other people",
+      "intro": "Write three short lines in your own steady voice. Nothing is sent to anyone. You can skip any step.",
+      "durationLabel": "About 2 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Practising in private makes it easier to speak plainly with others.",
+      "steps": [
+        {
+          "id": "decided",
+          "type": "text",
+          "question": "Today I decided…",
+          "help": "Write it, or say it quietly to yourself.",
+          "placeholder": null
+        },
+        {
+          "id": "need",
+          "type": "text",
+          "question": "What I need is…",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "apologise",
+          "type": "text",
+          "question": "One thing I won’t apologise for is…",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "tone",
+          "type": "choice",
+          "question": "How does your tone sound when you read it back?",
+          "help": "Notice your tone more than your words.",
+          "options": [
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "hurried",
+              "label": "Hurried"
+            },
+            {
+              "id": "apologetic",
+              "label": "Apologetic"
+            },
+            {
+              "id": "warm",
+              "label": "Warm"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "smaller",
+          "type": "text",
+          "question": "Where did my voice get smaller today? What would I say if nobody needed to approve of it?",
+          "help": "You can leave this blank.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Your voice is allowed",
+        "message": "You can do this daily, or whenever you like."
+      }
+    },
+    {
+      "slug": "turning-comparison-into-information",
+      "title": "Turning Comparison into Information",
+      "subtitle": "For when you compare yourself with someone and feel small",
+      "intro": "Find out what a comparison is pointing to. You can skip any step.",
+      "durationLabel": "About 4 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Comparison can tell you what you long for.",
+      "steps": [
+        {
+          "id": "name",
+          "type": "pause",
+          "title": "Name it",
+          "body": "Say to yourself: “I’m comparing.”",
+          "actionLabel": "I've said it"
+        },
+        {
+          "id": "showing",
+          "type": "text",
+          "question": "What is this person showing me that I want more of?",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "quality",
+          "type": "choice",
+          "question": "Name the quality, not the person.",
+          "help": null,
+          "options": [
+            {
+              "id": "confidence",
+              "label": "Confidence"
+            },
+            {
+              "id": "rest",
+              "label": "Rest"
+            },
+            {
+              "id": "visibility",
+              "label": "Visibility"
+            },
+            {
+              "id": "ease",
+              "label": "Ease"
+            },
+            {
+              "id": "joy",
+              "label": "Joy"
+            },
+            {
+              "id": "something-else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "choose",
+          "type": "text",
+          "question": "Choose one small thing this week that lets that quality show up in you, about 5% more than usual.",
+          "help": null,
+          "placeholder": null
+        },
+        {
+          "id": "reflect",
+          "type": "text",
+          "question": "Who do I compare myself to most often? What would it look like to give myself permission for that?",
+          "help": "You can leave this blank.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Comparison can point somewhere",
+        "message": "You can come back to this the next time you notice it."
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "borrowed-calm-scan",
+      "title": "Borrowed Calm Scan",
+      "description": "Notice the people, places and things that help you settle. About four minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "safe-harbour-mapping",
+      "title": "Safe Harbour Mapping",
+      "description": "See the support you already have. About five minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "receiving-without-earning",
+      "title": "Receiving Without Earning",
+      "description": "Notice what happens when something good is offered to you. About five minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "borrowing-stability",
+      "title": "Borrowing Stability",
+      "description": "Remember someone or something that steadies you. About four minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "five-percent-lean",
+      "title": "The Five Percent Lean",
+      "description": "Try leaning on someone a little more. About four minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "what-i-can-do-now",
+      "title": "What I Can Do Now",
+      "description": "See what is possible for you now. About three minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "expansion-inventory",
+      "title": "The Expansion Inventory",
+      "description": "Notice where things are becoming more available to you. About five minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "evidence-of-security",
+      "title": "The Evidence of Security",
+      "description": "Record times you took part even though things felt uncertain. About four minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "living-from-safety",
+      "title": "Living From Safety",
+      "description": "Imagine what you would choose if you felt safe enough. About four minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "track-your-states",
+      "title": "Track Your States",
+      "description": "Name what state you are in without needing to change it. About one minute.",
+      "tags": ["Safety"],
+      "durationSeconds": 60
+    },
+    {
+      "slug": "self-compassion-check-in",
+      "title": "Self-Compassion Check-In",
+      "description": "Offer yourself some kindness. About three minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "mine-yours-ours",
+      "title": "Mine, Yours, Ours",
+      "description": "Sort what you are carrying. About five minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "responsibility-audit",
+      "title": "The Responsibility Audit",
+      "description": "Tell concern apart from responsibility. About four minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "borrowed-pressure-check",
+      "title": "Borrowed Pressure Check",
+      "description": "Find out whose pressure it is. About three minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "capacity-signal-scan",
+      "title": "Capacity Signal Scan",
+      "description": "Notice early signs that you are near your limit. About three minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "limit-translation-practice",
+      "title": "The Limit Translation Practice",
+      "description": "Treat a limit as information. About four minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "five-percent-adjustment",
+      "title": "The Five Percent Adjustment",
+      "description": "Find one small thing that makes this more manageable. About three minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "three-minute-mental-declutter",
+      "title": "3-Minute Mental Declutter",
+      "description": "Clear your mental load in three minutes. About three minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "boundaried-yes",
+      "title": "The Boundaried Yes",
+      "description": "Say yes from choice rather than fear, with your limit named. About four minutes.",
+      "tags": ["Availability"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "inner-boardroom",
+      "title": "The Inner Boardroom",
+      "description": "Hear from different parts of you before you answer. About five minutes.",
+      "tags": ["Availability"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "people-pleasing-reflection",
+      "title": "The People-Pleasing Reflection",
+      "description": "Notice when you said yes but meant no. About four minutes, at the end of the day.",
+      "tags": ["Availability"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "self-worth-inventory",
+      "title": "The Self-Worth Inventory",
+      "description": "List what you value in yourself, apart from what you do for others. About five minutes.",
+      "tags": ["Availability"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "a-daily-statement",
+      "title": "A Daily Statement",
+      "description": "Say what you need and decide, in your own steady voice. About two minutes a day.",
+      "tags": ["Availability"],
+      "durationSeconds": 120
+    },
+    {
+      "slug": "turning-comparison-into-information",
+      "title": "Turning Comparison into Information",
+      "description": "Find out what comparison is pointing to. About four minutes.",
+      "tags": ["Availability"],
+      "durationSeconds": 240
+    }
+  ]
+}
