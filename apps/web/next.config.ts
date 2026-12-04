@@ -46,6 +46,13 @@ const nextConfig: NextConfig = {
         destination: '/terms',
         permanent: true,
       },
+      // Short, memorable address for the TNSI app sales page (used in ads and on social).
+      // Temporary on purpose: the destination may move. Query strings (UTM tags) are kept.
+      {
+        source: '/app',
+        destination: '/programs/regulation-suite',
+        permanent: false,
+      },
     ];
   },
 };

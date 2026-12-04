@@ -113,6 +113,13 @@
       "when": 1794855418860,
       "tag": "0015_add_journal_consents",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796388256998,
+      "tag": "0016_add_app_waitlist",
+      "breakpoints": true
     }
   ]
 }

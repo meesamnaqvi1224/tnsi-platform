@@ -23,7 +23,7 @@ import {
  */
 
 export type CrmEventKind =
-  'contact_form' | 'newsletter' | 'assessment' | 'app_signup' | 'membership';
+  'contact_form' | 'newsletter' | 'assessment' | 'app_signup' | 'membership' | 'app_waitlist';
 
 /**
  * Account-deletion jobs. They share the outbox (claiming, back-off, give-up, visibility of
@@ -119,6 +119,13 @@ export function newsletterPayload(): OutboxPayload {
   // The marketing-consent field is deliberately NOT set: what the signup form tells
   // people, and whether a signup counts as consent, is an open owner decision.
   return { source: 'TNSI website — newsletter', tags: ['TNSI Website Newsletter'] };
+}
+
+export function appWaitlistPayload(): OutboxPayload {
+  // As with the newsletter, the marketing-consent field is deliberately NOT set: what the
+  // sign-up form promises ("one email, on launch day") and whether it counts as consent for
+  // anything more is an open owner decision.
+  return { source: 'TNSI website — app launch list', tags: ['TNSI App Waitlist'] };
 }
 
 export function assessmentPayload(input: {

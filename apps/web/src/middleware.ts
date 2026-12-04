@@ -48,6 +48,11 @@ const isPublicRoute = createRouteMatcher([
   '/api/internal/crm-outbox', // secured by CRON_SECRET inside the route
   '/api/health',
   '/api/newsletter',
+  // The TNSI app sales page: the page itself (/app redirects to it), its ad page and launch-list sign-up.
+  // /app/welcome is deliberately NOT public - it needs an account.
+  '/app',
+  '/app/start',
+  '/api/app/waitlist',
   '/api/contact',
   '/api/assessments(.*)',
   // Articles/Resources are public, unauthenticated content on the web (see

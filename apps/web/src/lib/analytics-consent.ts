@@ -90,7 +90,10 @@ export function isAnalyticsCookie(name: string): boolean {
     name.startsWith('_ga_') ||
     name === '_gid' ||
     name === '_gat' ||
-    name.startsWith('_gat_')
+    name.startsWith('_gat_') ||
+    // Meta pixel cookies, expired on reject / withdrawal like Google's.
+    name === '_fbp' ||
+    name === '_fbc'
   );
 }
 
