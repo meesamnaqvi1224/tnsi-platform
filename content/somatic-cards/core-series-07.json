@@ -1,0 +1,753 @@
+{
+  "collection": "core-series",
+  "series": [
+    {
+      "seriesNumber": 7,
+      "title": "Agency, Protective Action & State Transition",
+      "coreQuestion": "Can my body act, create distance, stop, reach or change what happens next?"
+    }
+  ],
+  "cards": [
+    {
+      "cardNumber": 61,
+      "seriesNumber": 7,
+      "title": "The Boundary Push",
+      "slug": "the-boundary-push",
+      "sortOrder": 61,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-boundary-push.jpg",
+      "invitation": "Push gently against a wall and feel where your strength is.",
+      "purpose": "Boundary sensation & protective action. Use a gentle push against a wall to notice how your body can create distance.",
+      "description": "Pressing the palms against a wall gives the arms, back and legs clear feedback about force and direction. This gives you a chance to notice what pushing feels like in your body.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Stand an arm's length from a wall, feet apart, knees soft."
+        },
+        {
+          "order": 1,
+          "label": "Place",
+          "instruction": "Rest both palms flat on the wall at about shoulder height."
+        },
+        {
+          "order": 2,
+          "label": "Push Gently",
+          "instruction": "Slowly press your palms into the wall, as little or as much as feels comfortable."
+        },
+        {
+          "order": 3,
+          "label": "Feel the Whole Body",
+          "instruction": "Notice your arms, shoulders, back and feet as you push."
+        },
+        {
+          "order": 4,
+          "label": "Hold",
+          "instruction": "Keep the push steady for a few breaths, without straining."
+        },
+        {
+          "order": 5,
+          "label": "Release",
+          "instruction": "Slowly ease the push, keeping your hands on the wall."
+        },
+        {
+          "order": 6,
+          "label": "Step Back",
+          "instruction": "Lower your hands and notice the space around you."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Force — What do you notice in your arms and shoulders as you push?"
+        },
+        {
+          "order": 1,
+          "text": "Support — Where do you feel your feet and legs responding?"
+        },
+        {
+          "order": 2,
+          "text": "Space — What do you notice when the push eases?"
+        }
+      ],
+      "gentleNote": "Keep the push gentle and stop if you feel pain, strain or discomfort. You can skip this practice, or push a cushion on a table while seated.",
+      "anchor": "I can push against a surface and feel my own strength.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-boundary-push.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman stands barefoot facing a wall, both palms flat on it at shoulder height, her body upright and not leaning, eyes open and soft."
+    },
+    {
+      "cardNumber": 62,
+      "seriesNumber": 7,
+      "title": "The Stop Gesture",
+      "slug": "the-stop-gesture",
+      "sortOrder": 62,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-stop-gesture.jpg",
+      "invitation": "Raise a hand to mark the space in front of you.",
+      "purpose": "Boundary gesture & spatial awareness. Use a simple hand-out gesture to notice the space between you and what is in front of you.",
+      "description": "Holding an arm out with the palm facing forward is a familiar way of marking space. This gives you a chance to notice how the arm, shoulder and breath feel as you make a clear gesture.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Stand or sit comfortably."
+        },
+        {
+          "order": 1,
+          "label": "Soften",
+          "instruction": "Let your shoulders and jaw soften."
+        },
+        {
+          "order": 2,
+          "label": "Raise",
+          "instruction": "Slowly lift one hand in front of you, palm facing forward, elbow slightly bent."
+        },
+        {
+          "order": 3,
+          "label": "Hold",
+          "instruction": "Keep the gesture in the air for a few breaths, only as long as is comfortable."
+        },
+        {
+          "order": 4,
+          "label": "Notice the Space",
+          "instruction": "Notice the space between your palm and what is in front of you."
+        },
+        {
+          "order": 5,
+          "label": "Lower",
+          "instruction": "Slowly lower your arm."
+        },
+        {
+          "order": 6,
+          "label": "Repeat",
+          "instruction": "If you wish, repeat with the other hand."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Arm — What do you notice in your arm and shoulder?"
+        },
+        {
+          "order": 1,
+          "text": "Breath — What do you notice about your breath as you hold the gesture?"
+        },
+        {
+          "order": 2,
+          "text": "Space — What do you notice about the space in front of you?"
+        }
+      ],
+      "gentleNote": "Make the gesture towards open air, not towards a person. Rest your arm whenever you like and stop if you feel strain or discomfort.",
+      "anchor": "I can mark the space in front of me.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-stop-gesture.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman stands barefoot in a bright room with one arm raised in front of her, palm facing forward, her other arm relaxed, eyes open and soft."
+    },
+    {
+      "cardNumber": 63,
+      "seriesNumber": 7,
+      "title": "The Supported Push",
+      "slug": "the-supported-push",
+      "sortOrder": 63,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-supported-push.jpg",
+      "invitation": "Push while something steady supports you.",
+      "purpose": "Supported action & force awareness. Notice how being supported changes the feeling of pushing.",
+      "description": "Pushing while the back and feet are supported lets you compare effort with and without support. This gives you a chance to notice what changes when you feel held up.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit with your back against a chair and both feet flat on the floor."
+        },
+        {
+          "order": 1,
+          "label": "Feel Support",
+          "instruction": "Notice the chair behind you and the floor beneath you."
+        },
+        {
+          "order": 2,
+          "label": "Place",
+          "instruction": "Rest your palms on your thighs or on the edge of a table."
+        },
+        {
+          "order": 3,
+          "label": "Push Gently",
+          "instruction": "Slowly press your palms into your thighs or the table, as lightly as you like."
+        },
+        {
+          "order": 4,
+          "label": "Notice Support",
+          "instruction": "As you push, notice whether you can feel the chair and floor supporting you."
+        },
+        {
+          "order": 5,
+          "label": "Release",
+          "instruction": "Slowly ease the push."
+        },
+        {
+          "order": 6,
+          "label": "Compare",
+          "instruction": "Rest for a few breaths and notice how the body feels now."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Support — What do you notice through your back and feet as you push?"
+        },
+        {
+          "order": 1,
+          "text": "Force — What do you notice in your arms and shoulders?"
+        },
+        {
+          "order": 2,
+          "text": "Difference — What do you notice when the push eases?"
+        }
+      ],
+      "gentleNote": "Keep the push gentle. Stop if you feel pain, strain or discomfort. You can do this practice without pushing at all and simply notice the support.",
+      "anchor": "I can push and be supported at the same time.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-supported-push.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman sits in side view on a wooden chair with her back against the chair back, both bare feet flat, palms resting on her thighs, eyes open and soft."
+    },
+    {
+      "cardNumber": 64,
+      "seriesNumber": 7,
+      "title": "The Protective Turn",
+      "slug": "the-protective-turn",
+      "sortOrder": 64,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-protective-turn.jpg",
+      "invitation": "Turn slowly towards what is beside you, then turn back.",
+      "purpose": "Orientation & protective movement. Use a slow turn of the head and body to notice how you orient to the space around you.",
+      "description": "Turning the head, shoulders and hips in sequence is a natural way of orienting to your surroundings. This gives you a chance to notice how turning and returning feel.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Stand with your feet about hip-width apart and your knees soft."
+        },
+        {
+          "order": 1,
+          "label": "Look",
+          "instruction": "Slowly turn your head to one side and let your eyes take in the room."
+        },
+        {
+          "order": 2,
+          "label": "Follow",
+          "instruction": "Let your shoulders and chest turn gently after your head, as far as is comfortable."
+        },
+        {
+          "order": 3,
+          "label": "Pause",
+          "instruction": "Stop at a comfortable point and notice what you can see."
+        },
+        {
+          "order": 4,
+          "label": "Return",
+          "instruction": "Slowly turn back to face forward."
+        },
+        {
+          "order": 5,
+          "label": "Other Side",
+          "instruction": "Repeat to the other side."
+        },
+        {
+          "order": 6,
+          "label": "Settle",
+          "instruction": "Stand facing forward and notice your feet and the floor."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Turning — What do you notice in your neck, shoulders and back as you turn?"
+        },
+        {
+          "order": 1,
+          "text": "Space — What do you notice about the room as you look?"
+        },
+        {
+          "order": 2,
+          "text": "Return — What do you notice as you come back to the front?"
+        }
+      ],
+      "gentleNote": "Keep each turn small and slow. Rest a hand on a chair or table if you wish, and stop if you feel dizzy or unsteady.",
+      "anchor": "I can turn towards what is around me and turn back.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-protective-turn.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman stands barefoot with her upper body gently turned to one side and her head looking over her shoulder at the room, eyes open and soft."
+    },
+    {
+      "cardNumber": 65,
+      "seriesNumber": 7,
+      "title": "The Step-Back Reset",
+      "slug": "the-step-back-reset",
+      "sortOrder": 65,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-step-back-reset.jpg",
+      "invitation": "Take one small step back and notice the space.",
+      "purpose": "Distance & spatial awareness. Use one small step back to notice how it feels to create a little more space.",
+      "description": "Stepping backwards changes the distance between you and what is in front of you. This gives you a chance to notice how your balance and your sense of space respond.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Stand with something steady within reach and a clear floor behind you."
+        },
+        {
+          "order": 1,
+          "label": "Notice Where You Are",
+          "instruction": "Notice your feet and the space around you."
+        },
+        {
+          "order": 2,
+          "label": "Step Back",
+          "instruction": "Take one small step backwards with one foot."
+        },
+        {
+          "order": 3,
+          "label": "Settle",
+          "instruction": "Let your weight settle over both feet."
+        },
+        {
+          "order": 4,
+          "label": "Look",
+          "instruction": "Notice the space in front of you."
+        },
+        {
+          "order": 5,
+          "label": "Step Forward",
+          "instruction": "When you are ready, step back to where you started."
+        },
+        {
+          "order": 6,
+          "label": "Repeat",
+          "instruction": "Repeat with the other foot if you wish."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Balance — What do you notice in your feet and legs as you step?"
+        },
+        {
+          "order": 1,
+          "text": "Space — What do you notice about the space in front of you?"
+        },
+        {
+          "order": 2,
+          "text": "Choice — What do you notice about deciding when to step?"
+        }
+      ],
+      "gentleNote": "Check the floor behind you first and keep a hand near something steady. Stop if you feel unsteady. You can do this seated by sliding your feet back a little.",
+      "anchor": "I can create a little more space.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-step-back-reset.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman stands barefoot in side view beside a kitchen counter, one foot a small step behind the other, one hand resting lightly on the counter, eyes open and soft."
+    },
+    {
+      "cardNumber": 66,
+      "seriesNumber": 7,
+      "title": "The Protective Reach",
+      "slug": "the-protective-reach",
+      "sortOrder": 66,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-protective-reach.jpg",
+      "invitation": "Reach one arm slowly towards the space in front of you.",
+      "purpose": "Reach & spatial awareness. Use a slow reach to notice how your body extends into the space around you.",
+      "description": "Reaching an arm forward at chest height lets the shoulder, arm and hand move out into space. This gives you a chance to notice how reaching feels and what you sense in front of you.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably and let your shoulders soften."
+        },
+        {
+          "order": 1,
+          "label": "Prepare",
+          "instruction": "Rest one hand on your chest."
+        },
+        {
+          "order": 2,
+          "label": "Reach",
+          "instruction": "Slowly extend that arm forward at about chest height, fingers relaxed."
+        },
+        {
+          "order": 3,
+          "label": "Sense",
+          "instruction": "Notice the space your hand is moving into."
+        },
+        {
+          "order": 4,
+          "label": "Pause",
+          "instruction": "Stop where it feels comfortable, with the elbow slightly bent."
+        },
+        {
+          "order": 5,
+          "label": "Draw Back",
+          "instruction": "Slowly bring your hand back to your chest."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Let both arms rest and notice what you feel now."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Reach — What do you notice in your arm and shoulder as you reach?"
+        },
+        {
+          "order": 1,
+          "text": "Space — What do you notice about the space in front of you?"
+        },
+        {
+          "order": 2,
+          "text": "Return — What do you notice as your hand comes back?"
+        }
+      ],
+      "gentleNote": "Reach only as far as is comfortable and stop if you feel strain or discomfort. Rest your arm whenever you like.",
+      "anchor": "I can reach out and bring my hand back.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-protective-reach.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman sits upright on a wooden stool with one arm extended forward at chest height, her other hand resting on her lap, eyes open and soft."
+    },
+    {
+      "cardNumber": 67,
+      "seriesNumber": 7,
+      "title": "The Elbow Expansion",
+      "slug": "the-elbow-expansion",
+      "sortOrder": 67,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-elbow-expansion.jpg",
+      "invitation": "Widen your elbows and make a little more room.",
+      "purpose": "Chest space & postural awareness. Use a gentle widening of the elbows to notice the space around your chest and ribs.",
+      "description": "Lifting the elbows out to the sides opens the front of the chest and moves the shoulder blades. This gives you a chance to notice how your ribs, shoulders and breath feel.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably and let your shoulders soften."
+        },
+        {
+          "order": 1,
+          "label": "Place",
+          "instruction": "Rest your fingertips lightly on your shoulders or on your chest."
+        },
+        {
+          "order": 2,
+          "label": "Widen",
+          "instruction": "Slowly lift your elbows out to the sides, only as far as is comfortable."
+        },
+        {
+          "order": 3,
+          "label": "Hold",
+          "instruction": "Stay for a few easy breaths."
+        },
+        {
+          "order": 4,
+          "label": "Notice the Space",
+          "instruction": "Notice the space around your chest and under your arms."
+        },
+        {
+          "order": 5,
+          "label": "Lower",
+          "instruction": "Slowly lower your elbows."
+        },
+        {
+          "order": 6,
+          "label": "Repeat",
+          "instruction": "Repeat if you wish."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Chest — What do you notice across your chest and ribs?"
+        },
+        {
+          "order": 1,
+          "text": "Breath — What do you notice about your breath as your elbows widen?"
+        },
+        {
+          "order": 2,
+          "text": "Shoulders — What do you notice in your shoulders and upper back?"
+        }
+      ],
+      "gentleNote": "Do not push the elbows higher than is comfortable. Stop if you feel pain in your shoulders, neck or chest.",
+      "anchor": "I can take up a little more room.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-elbow-expansion.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman stands barefoot facing forward with her fingertips resting on her shoulders and her elbows lifted out to the sides, neck relaxed."
+    },
+    {
+      "cardNumber": 68,
+      "seriesNumber": 7,
+      "title": "The Reach-and-Return",
+      "slug": "the-reach-and-return",
+      "sortOrder": 68,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-reach-and-return.jpg",
+      "invitation": "Reach out, bring your hand back, and notice the rhythm.",
+      "purpose": "Rhythm & coordination. Alternate a slow reach with a return to notice how movement out and back feel.",
+      "description": "Alternating a reach with a return to the chest creates a simple back-and-forth rhythm. This gives you a chance to notice how each direction of movement feels.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet flat and your hands resting on your lap."
+        },
+        {
+          "order": 1,
+          "label": "Reach",
+          "instruction": "Slowly extend one arm forward at chest height."
+        },
+        {
+          "order": 2,
+          "label": "Pause",
+          "instruction": "Stay for a moment where it feels comfortable."
+        },
+        {
+          "order": 3,
+          "label": "Return",
+          "instruction": "Slowly bring that hand back to your chest."
+        },
+        {
+          "order": 4,
+          "label": "Rest",
+          "instruction": "Rest your hand on your chest for a breath."
+        },
+        {
+          "order": 5,
+          "label": "Other Arm",
+          "instruction": "Reach with the other arm and return in the same way."
+        },
+        {
+          "order": 6,
+          "label": "Alternate",
+          "instruction": "Continue alternating at a slow pace, as long as is comfortable."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Out — What do you notice as your arm goes out?"
+        },
+        {
+          "order": 1,
+          "text": "Back — What do you notice as your hand returns?"
+        },
+        {
+          "order": 2,
+          "text": "Rhythm — What do you notice about the pace you choose?"
+        }
+      ],
+      "gentleNote": "Keep the pace slow and the reach comfortable. Stop if you feel strain, dizziness or discomfort.",
+      "anchor": "I can reach out and come back at my own pace.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-reach-and-return.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman sits on a wooden chair with both bare feet flat, one arm extended forward at chest height and her other hand resting on her chest, eyes open and soft."
+    },
+    {
+      "cardNumber": 69,
+      "seriesNumber": 7,
+      "title": "The Press-and-Release",
+      "slug": "the-press-and-release",
+      "sortOrder": 69,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-press-and-release.jpg",
+      "invitation": "Press your hands together, then let go, and notice the difference.",
+      "purpose": "Effort & release awareness. Use a gentle press and a slow release to notice the difference between holding and letting go.",
+      "description": "Pressing the palms together engages the arms and chest, and releasing lets that effort ease. This gives you a chance to notice the contrast between the two.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably and let your shoulders soften."
+        },
+        {
+          "order": 1,
+          "label": "Palms Together",
+          "instruction": "Bring your palms together in front of your chest."
+        },
+        {
+          "order": 2,
+          "label": "Press",
+          "instruction": "Gently press your palms together, as lightly or as firmly as feels comfortable."
+        },
+        {
+          "order": 3,
+          "label": "Hold",
+          "instruction": "Keep the press steady for a few breaths."
+        },
+        {
+          "order": 4,
+          "label": "Release",
+          "instruction": "Slowly let the pressure go, keeping your hands lightly touching."
+        },
+        {
+          "order": 5,
+          "label": "Pause",
+          "instruction": "Stay for a few breaths and notice the change."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Let your hands rest on your lap."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Effort — What do you notice in your hands, arms and chest as you press?"
+        },
+        {
+          "order": 1,
+          "text": "Release — What do you notice as the pressure eases?"
+        },
+        {
+          "order": 2,
+          "text": "Difference — What is different between pressing and resting?"
+        }
+      ],
+      "gentleNote": "Keep the press gentle. Stop if you feel pain or strain in your hands, wrists or shoulders.",
+      "anchor": "I can press, and I can let go.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-press-and-release.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman stands barefoot facing forward with her palms pressed together at chest height, shoulders relaxed, eyes open and soft."
+    },
+    {
+      "cardNumber": 70,
+      "seriesNumber": 7,
+      "title": "The Shake-and-Settle Reset",
+      "slug": "the-shake-and-settle-reset",
+      "sortOrder": 70,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-shake-and-settle-reset.jpg",
+      "invitation": "Shake your hands out gently, then let everything settle.",
+      "purpose": "Movement release & settling. Use a small, loose shake of the hands and arms and notice what you feel as the movement stops.",
+      "description": "Loose, easy shaking of the hands and arms moves the muscles and joints through quick, small movements. This gives you a chance to notice what the body feels like during movement and after it stops.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably and let your arms hang or rest."
+        },
+        {
+          "order": 1,
+          "label": "Hands",
+          "instruction": "Let your hands go loose."
+        },
+        {
+          "order": 2,
+          "label": "Shake Gently",
+          "instruction": "Shake your hands and wrists loosely for a few seconds, keeping the movement small."
+        },
+        {
+          "order": 3,
+          "label": "Widen",
+          "instruction": "If it feels comfortable, let the movement spread to your forearms."
+        },
+        {
+          "order": 4,
+          "label": "Stop",
+          "instruction": "Stop shaking and let your arms rest."
+        },
+        {
+          "order": 5,
+          "label": "Settle",
+          "instruction": "Sit or stand still and notice your hands and arms."
+        },
+        {
+          "order": 6,
+          "label": "Pause",
+          "instruction": "Stay for a few breaths and notice anything that has changed."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Movement — What do you notice in your hands and arms as they shake?"
+        },
+        {
+          "order": 1,
+          "text": "Stillness — What do you notice as the movement stops?"
+        },
+        {
+          "order": 2,
+          "text": "Afterwards — What do you notice in your body now?"
+        }
+      ],
+      "gentleNote": "Keep the shaking small and easy and stop at any point. Skip this practice if you feel lightheaded or if the movement feels uncomfortable.",
+      "anchor": "I can move, and I can settle.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 7 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 7 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-shake-and-settle-reset.jpg. Created in Sanity as a draft (not shown to members). The Shake-and-Settle Reset needs a clinical read before it is published; The Freeze Mobilisation Sequence is held back.",
+      "imageAlt": "A woman stands barefoot facing forward with her arms loose at her sides and her hands relaxed, shoulders soft, eyes open and soft."
+    }
+  ],
+  "excludedSource": []
+}
