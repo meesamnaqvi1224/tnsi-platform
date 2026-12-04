@@ -158,3 +158,63 @@ describe('content/exercises/reflection-tools-v2.json', () => {
     expect(all).not.toMatch(/tells the brain|breaks the loop|prevents burnout|guilt-free/i);
   });
 });
+
+/** The 24 near-ready reflection tools in `content/exercises/reflection-tools-v3.json`. */
+const reflection3 = JSON.parse(
+  readFileSync(
+    new URL('../../../../content/exercises/reflection-tools-v3.json', import.meta.url),
+    'utf8',
+  ),
+) as { exercises: Record<string, unknown>[]; practices: { slug: string; tags: string[] }[] };
+
+describe('content/exercises/reflection-tools-v3.json', () => {
+  it('holds 24 valid reflection tools, each with a Why this works', () => {
+    expect(reflection3.exercises).toHaveLength(24);
+    for (const raw of reflection3.exercises) {
+      const parsed = parseGuidedExercise(raw);
+      expect(parsed, `tool ${raw.slug as string}`).not.toBeNull();
+      expect(parsed!.kind).toBe('reflection');
+      expect(parsed!.whyThisWorks, `${raw.slug as string} has a Why this works`).toBeTruthy();
+    }
+  });
+
+  it('gives every tool one practice record tagged with a condition, and no slug clashes with other files', () => {
+    const slugs = reflection3.exercises.map((e) => e.slug as string).sort();
+    expect(reflection3.practices.map((p) => p.slug).sort()).toEqual(slugs);
+    expect(new Set(slugs).size).toBe(24);
+    const others = [...manifest.exercises, ...reflection.exercises].map(
+      (e) => (e as { slug: string }).slug,
+    );
+    for (const slug of slugs) expect(others.includes(slug), slug).toBe(false);
+    for (const p of reflection3.practices) {
+      expect(['Safety', 'Capacity', 'Availability']).toContain(p.tags[0]);
+      expect(
+        guidedExerciseSlug({
+          contentType: 'interactive',
+          interactiveKey: exerciseInteractiveKey(p.slug),
+        }),
+      ).toBe(p.slug);
+    }
+  });
+
+  it('puts the safe-place line on the speak-up and ask-for-help tools', () => {
+    const by = (slug: string) =>
+      parseGuidedExercise(reflection3.exercises.find((e) => e.slug === slug))!;
+    for (const slug of [
+      'five-percent-lean',
+      'boundaried-yes',
+      'people-pleasing-reflection',
+      'a-daily-statement',
+    ])
+      expect(by(slug).safePlace, slug).toBe(true);
+  });
+
+  it('follows the approved wording rules', () => {
+    const all = JSON.stringify(reflection3.exercises);
+    expect(all).not.toMatch(/deep breath/i);
+    expect(all).not.toMatch(/practitioner/i);
+    expect(all).not.toMatch(/\b(color|center|stabilize|organize)\b/i);
+    expect(all).not.toMatch(/tells the brain|breaks the loop|prevents burnout/i);
+    expect(all).not.toMatch(/trauma|nervous system|polyvagal|\bheal(s|ing)?\b/i);
+  });
+});
