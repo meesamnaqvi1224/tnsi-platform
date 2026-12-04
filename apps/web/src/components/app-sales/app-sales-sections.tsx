@@ -33,7 +33,7 @@ interface SectionProps {
  */
 const HERO_SCREENS = [
   {
-    src: '/images/app/app-home.jpg',
+    src: '/images/app/app-home-blur.jpg',
     alt: 'The TNSI app home screen with the daily check-in, asking how you are feeling right now.',
     className: s.p1,
   },
