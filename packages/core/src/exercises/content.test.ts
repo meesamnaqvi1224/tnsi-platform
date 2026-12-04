@@ -110,6 +110,55 @@ describe('content/exercises/reflection-tools-v1.json', () => {
   });
 });
 
+/**
+ * The reflection tools (second file) in `content/exercises/reflection-tools-v2.json`: A Gentle No, with
+ * the boundary scripts approved by the owner on 4 Dec 2026.
+ */
+const reflectionV2 = JSON.parse(
+  readFileSync(
+    new URL('../../../../content/exercises/reflection-tools-v2.json', import.meta.url),
+    'utf8',
+  ),
+) as { exercises: Record<string, unknown>[]; practices: { slug: string; tags: string[] }[] };
+
+describe('content/exercises/reflection-tools-v2.json', () => {
+  it('holds A Gentle No as a valid reflection tool with the safe-place line and a Why this works', () => {
+    expect(reflectionV2.exercises).toHaveLength(1);
+    const e = parseGuidedExercise(reflectionV2.exercises[0])!;
+    expect(e).not.toBeNull();
+    expect(e.slug).toBe('a-gentle-no');
+    expect(e.kind).toBe('reflection');
+    expect(e.safePlace).toBe(true);
+    expect(e.whyThisWorks).toBeTruthy();
+    expect(e.steps.map((s) => s.type)).toEqual([
+      'text',
+      'prompt',
+      'prompt',
+      'text',
+      'text',
+      'text',
+    ]);
+  });
+
+  it('gives it one practice record, and no slug clashes with any other exercise', () => {
+    expect(reflectionV2.practices.map((p) => p.slug)).toEqual(['a-gentle-no']);
+    expect(reflectionV2.practices[0]!.tags).toEqual(['Availability']);
+    const taken = new Set([
+      ...manifest.exercises.map((e) => (e as { slug: string }).slug),
+      ...reflection.exercises.map((e) => e.slug as string),
+    ]);
+    expect(taken.has('a-gentle-no')).toBe(false);
+  });
+
+  it('follows the approved wording rules', () => {
+    const all = JSON.stringify(reflectionV2.exercises);
+    expect(all).not.toMatch(/deep breath/i);
+    expect(all).not.toMatch(/practitioner|community/i);
+    expect(all).not.toMatch(/\b(color|center|stabilize|organize)\b/i);
+    expect(all).not.toMatch(/tells the brain|breaks the loop|prevents burnout|guilt-free/i);
+  });
+});
+
 /** The 24 near-ready reflection tools in `content/exercises/reflection-tools-v3.json`. */
 const reflection3 = JSON.parse(
   readFileSync(
