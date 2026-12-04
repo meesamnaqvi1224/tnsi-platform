@@ -1,0 +1,753 @@
+{
+  "collection": "core-series",
+  "series": [
+    {
+      "seriesNumber": 9,
+      "title": "Visceral Regulation and Gut–Brain Communication",
+      "coreQuestion": "What is my digestive system communicating, and can I respond without ignoring or catastrophising its signals?"
+    }
+  ],
+  "cards": [
+    {
+      "cardNumber": 81,
+      "seriesNumber": 9,
+      "title": "The Abdominal Softening Reset",
+      "slug": "the-abdominal-softening-reset",
+      "sortOrder": 81,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-abdominal-softening-reset.jpg",
+      "invitation": "Notice your belly and let it be as soft as it wants to be.",
+      "purpose": "Abdominal awareness & softening. Notice how the belly feels and see what changes when you stop holding it in.",
+      "description": "Many people hold the belly in without noticing. This gives you a chance to notice whether you are holding it, and what you notice when you let it be.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported and your clothing loose around your waist, if you can."
+        },
+        {
+          "order": 1,
+          "label": "Rest a Hand",
+          "instruction": "Rest one hand lightly on your belly."
+        },
+        {
+          "order": 2,
+          "label": "Notice",
+          "instruction": "Notice the warmth and the gentle movement under your hand."
+        },
+        {
+          "order": 3,
+          "label": "Check for Holding",
+          "instruction": "Notice whether your belly feels held in, drawn up or simply still."
+        },
+        {
+          "order": 4,
+          "label": "Let It Be",
+          "instruction": "If you wish, let your belly be a little softer, without pushing it out."
+        },
+        {
+          "order": 5,
+          "label": "Breathe",
+          "instruction": "Let your breathing be ordinary and notice the belly moving with it."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Rest your hand on your lap and notice how your belly feels now."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Holding — What do you notice about how your belly is held?"
+        },
+        {
+          "order": 1,
+          "text": "Movement — What do you notice under your hand?"
+        },
+        {
+          "order": 2,
+          "text": "Change — What changes when you let it be?"
+        }
+      ],
+      "gentleNote": "There is no right shape for your belly. Skip this practice if touching or noticing this area feels uncomfortable, or if it brings up difficult feelings about your body. Stop whenever you like.",
+      "anchor": "My belly does not have to be held in.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-abdominal-softening-reset.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits upright on a wooden chair in a sunny room, one hand resting lightly on her belly and the other on her thigh, eyes softly closed, a quiet expression."
+    },
+    {
+      "cardNumber": 82,
+      "seriesNumber": 9,
+      "title": "The Belly–Back Support Map",
+      "slug": "the-belly-back-support-map",
+      "sortOrder": 82,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-belly-back-support-map.jpg",
+      "invitation": "Notice the space between your belly and your back, and what supports it.",
+      "purpose": "Trunk awareness & support. Notice the front and back of the middle of your body and where you feel supported.",
+      "description": "The belly at the front and the back muscles behind work together to hold the trunk upright. This gives you a chance to notice both sides and what is supporting you.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Front",
+          "instruction": "Rest one hand lightly on your belly and notice what you feel."
+        },
+        {
+          "order": 2,
+          "label": "Back",
+          "instruction": "Rest the other hand on your lower back, if you can reach, and notice what you feel."
+        },
+        {
+          "order": 3,
+          "label": "Between",
+          "instruction": "Notice the space between your two hands."
+        },
+        {
+          "order": 4,
+          "label": "Support",
+          "instruction": "Notice where the chair, the floor or your own muscles support you."
+        },
+        {
+          "order": 5,
+          "label": "Breathe",
+          "instruction": "Let your breathing be ordinary and notice any movement at the front and the back."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Rest your hands on your lap and notice your whole middle."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Front — What do you notice at the front?"
+        },
+        {
+          "order": 1,
+          "text": "Back — What do you notice at the back?"
+        },
+        {
+          "order": 2,
+          "text": "Support — Where do you notice support?"
+        }
+      ],
+      "gentleNote": "Keep your hands light. If reaching the lower back is uncomfortable, rest it against the chair instead. Stop if you feel pain or discomfort.",
+      "anchor": "I am supported at the front and the back.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-belly-back-support-map.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "Seen from the side, a woman sits upright on a wooden chair, one hand resting on her belly and the other behind her on her lower back, eyes softly closed."
+    },
+    {
+      "cardNumber": 83,
+      "seriesNumber": 9,
+      "title": "The Hunger Signal Pause",
+      "slug": "the-hunger-signal-pause",
+      "sortOrder": 83,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-hunger-signal-pause.jpg",
+      "invitation": "Pause and notice what your body is saying about hunger, without needing to act.",
+      "purpose": "Hunger awareness. Pause to notice any sensations you connect with hunger, and where you feel them.",
+      "description": "Hunger can show up as different sensations in different people, and sometimes not clearly at all. This gives you a chance to pause and notice what is there, without deciding anything.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Settle",
+          "instruction": "Let your eyes soften or close, if that is comfortable."
+        },
+        {
+          "order": 2,
+          "label": "Scan",
+          "instruction": "Notice your belly, throat, chest and hands."
+        },
+        {
+          "order": 3,
+          "label": "Notice",
+          "instruction": "Notice any sensations you might connect with hunger, such as emptiness, tightness, gnawing or nothing at all."
+        },
+        {
+          "order": 4,
+          "label": "Describe",
+          "instruction": "Find a plain word for what you notice, or notice that there is no clear signal."
+        },
+        {
+          "order": 5,
+          "label": "Pause",
+          "instruction": "Stay with what you find for a breath, without deciding what to do."
+        },
+        {
+          "order": 6,
+          "label": "Return",
+          "instruction": "Look around the room and notice your feet on the floor."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Sensation — What do you notice in your belly and body?"
+        },
+        {
+          "order": 1,
+          "text": "Words — Which word fits best, if any?"
+        },
+        {
+          "order": 2,
+          "text": "Quiet — Where do you notice very little?"
+        }
+      ],
+      "gentleNote": "This practice does not tell you whether or when to eat. There is no right answer, and it is fine to notice nothing. Skip it if noticing hunger is difficult for you, including if you have a history of eating difficulties, and speak to a health professional if you are worried about your eating.",
+      "anchor": "I can notice what my body is saying.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-hunger-signal-pause.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits upright on a wooden stool, both bare feet flat on the floor and both hands resting on her thighs, eyes softly closed, a calm, curious expression."
+    },
+    {
+      "cardNumber": 84,
+      "seriesNumber": 9,
+      "title": "The Fullness Recognition Practice",
+      "slug": "the-fullness-recognition-practice",
+      "sortOrder": 84,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-fullness-recognition-practice.jpg",
+      "invitation": "Notice what your body tells you about how full or settled you feel.",
+      "purpose": "Fullness awareness. Notice any sensations you connect with fullness or satisfaction, and where you feel them.",
+      "description": "Feelings of fullness vary from person to person and from day to day. This gives you a chance to notice what you feel without judging it or needing to act.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Rest a Hand",
+          "instruction": "If you wish, rest a hand lightly on your belly."
+        },
+        {
+          "order": 2,
+          "label": "Notice",
+          "instruction": "Notice any sensations you connect with fullness, such as stretch, weight, warmth or nothing in particular."
+        },
+        {
+          "order": 3,
+          "label": "Locate",
+          "instruction": "Notice where in your body you feel them."
+        },
+        {
+          "order": 4,
+          "label": "Describe",
+          "instruction": "Find a plain word for what you notice, or notice that there is no clear signal."
+        },
+        {
+          "order": 5,
+          "label": "Pause",
+          "instruction": "Stay with what you find for a breath, without judging it."
+        },
+        {
+          "order": 6,
+          "label": "Return",
+          "instruction": "Look around the room and notice your feet on the floor."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Sensation — What do you notice in your belly and body?"
+        },
+        {
+          "order": 1,
+          "text": "Location — Where do you notice it?"
+        },
+        {
+          "order": 2,
+          "text": "Words — Which word fits best, if any?"
+        }
+      ],
+      "gentleNote": "This practice does not tell you how much to eat. There is no right answer, and it is fine to notice nothing. Skip it if noticing fullness is difficult for you, including if you have a history of eating difficulties, and speak to a health professional if you are worried about your eating.",
+      "anchor": "I can notice what my body is telling me.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-fullness-recognition-practice.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits on a wooden chair by a window, one hand resting lightly on her belly and the other on her thigh, eyes softly closed, a quiet, attentive expression."
+    },
+    {
+      "cardNumber": 85,
+      "seriesNumber": 9,
+      "title": "The Digestive Transition",
+      "slug": "the-digestive-transition",
+      "sortOrder": 85,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-digestive-transition.jpg",
+      "invitation": "Give yourself a short pause between what you were doing and what comes next.",
+      "purpose": "Transition & body awareness. Take a short pause to notice your body before moving on to the next thing, such as a meal or a break.",
+      "description": "We often move from one activity to the next without a pause. This gives you a chance to stop briefly and notice how your body feels before you move on.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Stop what you are doing and sit or stand comfortably."
+        },
+        {
+          "order": 1,
+          "label": "Feet",
+          "instruction": "Notice your feet and the floor."
+        },
+        {
+          "order": 2,
+          "label": "Hands",
+          "instruction": "Let your hands rest, and notice them."
+        },
+        {
+          "order": 3,
+          "label": "Belly",
+          "instruction": "Notice your belly and breathing, without changing them."
+        },
+        {
+          "order": 4,
+          "label": "Whole Body",
+          "instruction": "Notice your body as a whole."
+        },
+        {
+          "order": 5,
+          "label": "Look Around",
+          "instruction": "Look around the room and notice where you are."
+        },
+        {
+          "order": 6,
+          "label": "Move On",
+          "instruction": "When you are ready, move on to what comes next."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Body — What do you notice in your body as you stop?"
+        },
+        {
+          "order": 1,
+          "text": "Belly — What do you notice in your belly?"
+        },
+        {
+          "order": 2,
+          "text": "Moving on — What do you notice as you get ready to move on?"
+        }
+      ],
+      "gentleNote": "This is a short pause, not a task, and a few breaths is enough. Stop whenever you like.",
+      "anchor": "I can pause before I move on.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-digestive-transition.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits upright on a rustic wooden stool, both bare feet flat on the floor and both hands resting on her thighs, eyes softly closed, shoulders relaxed."
+    },
+    {
+      "cardNumber": 86,
+      "seriesNumber": 9,
+      "title": "The Gut Sensation Map",
+      "slug": "the-gut-sensation-map",
+      "sortOrder": 86,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-gut-sensation-map.jpg",
+      "invitation": "Notice the different sensations in your belly, one area at a time.",
+      "purpose": "Abdominal sensation mapping. Notice what is present in different areas of the belly, without needing to change it.",
+      "description": "Different areas of the belly can feel different from each other. This gives you a chance to notice what is there, using plain words, without needing to change it.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Rest Your Hands",
+          "instruction": "Rest your hands lightly on your lower belly."
+        },
+        {
+          "order": 2,
+          "label": "Lower Belly",
+          "instruction": "Notice what you feel under your hands, such as warmth, movement, pressure or quiet."
+        },
+        {
+          "order": 3,
+          "label": "Sides",
+          "instruction": "Move your attention to the sides of your belly."
+        },
+        {
+          "order": 4,
+          "label": "Upper Belly",
+          "instruction": "Move your attention to the upper belly, below your ribs."
+        },
+        {
+          "order": 5,
+          "label": "Compare",
+          "instruction": "Notice which areas feel busier and which feel quieter."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Rest your hands on your lap and let your attention settle."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Sensation — What sensations are easiest to notice?"
+        },
+        {
+          "order": 1,
+          "text": "Quiet — Where do you notice very little?"
+        },
+        {
+          "order": 2,
+          "text": "Words — Which words fit best?"
+        }
+      ],
+      "gentleNote": "Keep your hands light and do not press. Any gurgling or movement is normal. Stop if you feel pain or discomfort, and speak to a health professional about pain or symptoms that worry you.",
+      "anchor": "I can notice what is happening in my belly.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-gut-sensation-map.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits upright on a wooden chair in a bright room, both hands resting lightly on her lower belly, eyes softly closed."
+    },
+    {
+      "cardNumber": 87,
+      "seriesNumber": 9,
+      "title": "The Post-Meal Support Position",
+      "slug": "the-post-meal-support-position",
+      "sortOrder": 87,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-post-meal-support-position.jpg",
+      "invitation": "Find a comfortable, supported position to rest in after eating.",
+      "purpose": "Supported rest & body awareness. Find a position that feels comfortable and supported after a meal, and notice what you feel there.",
+      "description": "Comfortable positions are different for different people after a meal. This gives you a chance to try a supported position and notice how it feels for you.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your back supported, perhaps with a cushion behind it."
+        },
+        {
+          "order": 1,
+          "label": "Adjust",
+          "instruction": "Move a little until you find a position that feels comfortable."
+        },
+        {
+          "order": 2,
+          "label": "Check Clothing",
+          "instruction": "Loosen anything tight around your waist, if you wish."
+        },
+        {
+          "order": 3,
+          "label": "Feel the Support",
+          "instruction": "Notice where the chair, cushion or floor supports you."
+        },
+        {
+          "order": 4,
+          "label": "Belly",
+          "instruction": "Notice your belly and breathing, without changing them."
+        },
+        {
+          "order": 5,
+          "label": "Rest",
+          "instruction": "Stay for a few breaths."
+        },
+        {
+          "order": 6,
+          "label": "Change If You Like",
+          "instruction": "Shift your position if another feels better."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Support — Where do you feel supported?"
+        },
+        {
+          "order": 1,
+          "text": "Comfort — What makes the position more or less comfortable?"
+        },
+        {
+          "order": 2,
+          "text": "Belly — What do you notice in your belly?"
+        }
+      ],
+      "gentleNote": "There is no correct position, and you can change it at any time. Do not lie flat if that is uncomfortable. If you often feel unwell after eating, speak to a health professional.",
+      "anchor": "I can find a position that supports me.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-post-meal-support-position.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits well back in a wooden chair with a small cushion behind her lower back, both hands resting on her thighs, eyes softly closed."
+    },
+    {
+      "cardNumber": 88,
+      "seriesNumber": 9,
+      "title": "The Jaw-to-Belly Transition",
+      "slug": "the-jaw-to-belly-transition",
+      "sortOrder": 88,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-jaw-to-belly-transition.jpg",
+      "invitation": "Notice how the jaw, throat and belly are connected, one after the other.",
+      "purpose": "Whole-body scanning. Move your attention slowly from the jaw, down the throat and chest, to the belly.",
+      "description": "Jaw, throat, chest and belly sit along one line, and tension or ease in one place can be noticed in the next. This gives you a chance to notice each in turn.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Jaw",
+          "instruction": "Notice your jaw and let your teeth part a little, if that is comfortable."
+        },
+        {
+          "order": 2,
+          "label": "Throat",
+          "instruction": "Notice your throat and the way you swallow."
+        },
+        {
+          "order": 3,
+          "label": "Chest",
+          "instruction": "Notice your chest and ribs."
+        },
+        {
+          "order": 4,
+          "label": "Belly",
+          "instruction": "Notice your belly."
+        },
+        {
+          "order": 5,
+          "label": "Whole Line",
+          "instruction": "Notice all four together, from jaw to belly."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Let your attention rest for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Jaw — What do you notice in your jaw?"
+        },
+        {
+          "order": 1,
+          "text": "Throat and chest — What do you notice in between?"
+        },
+        {
+          "order": 2,
+          "text": "Belly — What do you notice in your belly?"
+        }
+      ],
+      "gentleNote": "Do not force any area to loosen. Stop if you feel discomfort, and look around the room if noticing the body feels uncomfortable.",
+      "anchor": "I can notice from my jaw to my belly.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-jaw-to-belly-transition.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits upright on a wooden stool, fingertips of one hand resting lightly against the side of her jaw and her other hand resting on her belly, eyes softly closed."
+    },
+    {
+      "cardNumber": 89,
+      "seriesNumber": 9,
+      "title": "The Nourishment Arrival Pause",
+      "slug": "the-nourishment-arrival-pause",
+      "sortOrder": 89,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-nourishment-arrival-pause.jpg",
+      "invitation": "Before you eat or drink, pause and notice how you are.",
+      "purpose": "Pre-meal pause & attention. Take a short pause before eating or drinking to notice your body and the moment.",
+      "description": "A short pause before a meal or drink gives you a moment to arrive. This gives you a chance to notice how your body feels before you start.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your meal or drink in front of you, or imagine one."
+        },
+        {
+          "order": 1,
+          "label": "Feet",
+          "instruction": "Notice your feet on the floor."
+        },
+        {
+          "order": 2,
+          "label": "Breath",
+          "instruction": "Notice your breathing, without changing it."
+        },
+        {
+          "order": 3,
+          "label": "Look",
+          "instruction": "Look at what is in front of you, such as its colours and shapes."
+        },
+        {
+          "order": 4,
+          "label": "Notice",
+          "instruction": "Notice anything you feel in your body as you look."
+        },
+        {
+          "order": 5,
+          "label": "Pause",
+          "instruction": "Stay for a few breaths."
+        },
+        {
+          "order": 6,
+          "label": "Begin When Ready",
+          "instruction": "Begin, or not, when you are ready."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Body — What do you notice in your body as you pause?"
+        },
+        {
+          "order": 1,
+          "text": "Sight — What do you notice about what is in front of you?"
+        },
+        {
+          "order": 2,
+          "text": "Readiness — What do you notice about starting?"
+        }
+      ],
+      "gentleNote": "This practice does not tell you what or how much to eat. A few breaths is enough. Skip it if pausing around food feels hard, including if you have a history of eating difficulties.",
+      "anchor": "I can pause and arrive.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-nourishment-arrival-pause.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "A woman sits at a wooden table in a bright room, both hands resting on the table and a plain empty white plate beside her, eyes softly closed."
+    },
+    {
+      "cardNumber": 90,
+      "seriesNumber": 9,
+      "title": "The Visceral Tension Map",
+      "slug": "the-visceral-tension-map",
+      "sortOrder": 90,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-visceral-tension-map.jpg",
+      "invitation": "Find where your middle holds tension, and where it feels softer.",
+      "purpose": "Abdominal tension awareness. Notice where tension is present in the belly and lower trunk and where there is less, without needing to release it.",
+      "description": "The belly and lower trunk can hold effort without us noticing. This gives you a chance to compare tighter and softer areas, without needing to change them.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Scan",
+          "instruction": "Move your attention slowly over your belly, ribs, lower back and hips."
+        },
+        {
+          "order": 2,
+          "label": "Mark",
+          "instruction": "Notice any places that feel tight, held or busy, without changing them."
+        },
+        {
+          "order": 3,
+          "label": "Find Softer",
+          "instruction": "Notice any places that feel softer or quieter."
+        },
+        {
+          "order": 4,
+          "label": "Compare",
+          "instruction": "Notice the difference between a tighter place and a softer one."
+        },
+        {
+          "order": 5,
+          "label": "Soften a Little",
+          "instruction": "If you wish, let one tight place soften by a very small amount."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Let your attention settle on your whole middle for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Tension — Where do you notice tension?"
+        },
+        {
+          "order": 1,
+          "text": "Softer — Where do you notice more softness?"
+        },
+        {
+          "order": 2,
+          "text": "Change — What do you notice if you leave a tight place alone?"
+        }
+      ],
+      "gentleNote": "Do not force any area to release. Stop if you feel pain or discomfort, and speak to a health professional about belly pain that worries you.",
+      "anchor": "I can notice where my middle holds tension.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 9 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 9 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-visceral-tension-map.jpg. Created in Sanity as a draft (not shown to members). The Hunger Signal Pause, The Fullness Recognition Practice, The Nourishment Arrival Pause and The Post-Meal Support Position need a clinical read before they are published; The Nausea Orientation Reset and The Supported Digestion Reset are held back.",
+      "imageAlt": "Seen from the side, a woman stands barefoot by a window with both hands resting lightly on her lower ribs and belly, shoulders relaxed, eyes softly closed."
+    }
+  ],
+  "excludedSource": []
+}
