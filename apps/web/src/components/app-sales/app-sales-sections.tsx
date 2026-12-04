@@ -33,21 +33,21 @@ interface SectionProps {
  */
 const HERO_SCREENS = [
   {
-    src: '/images/app/app-checkin.jpg',
-    alt: 'The daily check-in in the TNSI app, asking how you are arriving today with five gentle options.',
+    src: '/images/app/app-home.jpg',
+    alt: 'The TNSI app home screen with the daily check-in, asking how you are feeling right now.',
     className: s.p1,
   },
   {
-    src: '/images/app/app-practice.jpg',
-    alt: 'Quick practices in the TNSI app: Breathe, Regulate, Ground and Reconnect.',
+    src: '/images/app/app-card-1.jpg',
+    alt: 'A somatic practice card in the TNSI app: The Ground and Press Drop, with a woman standing at a kitchen counter.',
     className: s.p2,
   },
 ] as const;
 
 /** Somatic card tile: a real card illustration (clean image; the card text lives in the app). */
 const SOMATIC_TILE_IMAGE = {
-  src: '/images/app/somatic-card.jpg',
-  alt: 'A woman seated on a wooden chair in a bright room, hands resting on her knees, from a somatic practice card.',
+  src: '/images/app/somatic-card-1.jpg',
+  alt: 'A somatic practice card, The Ground and Press Drop: a woman standing at a kitchen counter, hands resting on the surface.',
 } as const;
 
 function PhoneScreens() {
@@ -60,8 +60,8 @@ function PhoneScreens() {
             <Image
               src={screen.src}
               alt={screen.alt}
-              width={600}
-              height={1216}
+              width={722}
+              height={1376}
               sizes="248px"
               priority
               className={s.shot}
@@ -250,8 +250,8 @@ export function InsideTheApp({ content }: SectionProps) {
                     <Image
                       src={SOMATIC_TILE_IMAGE.src}
                       alt={SOMATIC_TILE_IMAGE.alt}
-                      width={640}
-                      height={1147}
+                      width={558}
+                      height={1037}
                       sizes="(min-width: 768px) 50vw, 100vw"
                       className={s.tileImg}
                     />
