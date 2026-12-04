@@ -1,0 +1,753 @@
+{
+  "collection": "core-series",
+  "series": [
+    {
+      "seriesNumber": 10,
+      "title": "Rest, Rhythm and Recovery",
+      "coreQuestion": "Can I stop, rest and notice what my body needs, without having to earn it first?"
+    }
+  ],
+  "cards": [
+    {
+      "cardNumber": 91,
+      "seriesNumber": 10,
+      "title": "The Stopping Point Practice",
+      "slug": "the-stopping-point-practice",
+      "sortOrder": 91,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-stopping-point-practice.jpg",
+      "invitation": "Notice the moment you stop, and what your body does when you do.",
+      "purpose": "Transition awareness. Notice what happens in the body when an activity ends.",
+      "description": "Many people move straight from one thing to the next. This gives you a chance to stop on purpose and notice what is there.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably."
+        },
+        {
+          "order": 1,
+          "label": "Finish",
+          "instruction": "Finish what you are doing, or imagine finishing it."
+        },
+        {
+          "order": 2,
+          "label": "Stop",
+          "instruction": "Let your hands and arms be still."
+        },
+        {
+          "order": 3,
+          "label": "Notice",
+          "instruction": "Notice what your body does when everything stops."
+        },
+        {
+          "order": 4,
+          "label": "Feet",
+          "instruction": "Notice your feet and the floor."
+        },
+        {
+          "order": 5,
+          "label": "Breath",
+          "instruction": "Notice your breathing, without changing it."
+        },
+        {
+          "order": 6,
+          "label": "Stay",
+          "instruction": "Stay for a few breaths before you do anything else."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Stopping — What do you notice as you stop?"
+        },
+        {
+          "order": 1,
+          "text": "Body — Where do you notice the most movement or the most stillness?"
+        },
+        {
+          "order": 2,
+          "text": "Urge — What do you notice about the urge to start again?"
+        }
+      ],
+      "gentleNote": "Stopping can feel uncomfortable at first, and a few breaths is enough. Stop whenever you like.",
+      "anchor": "I can stop.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-stopping-point-practice.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "Seen from the side, a woman stands barefoot by a sunny window with her arms relaxed at her sides, eyes open and soft, a quiet expression."
+    },
+    {
+      "cardNumber": 92,
+      "seriesNumber": 10,
+      "title": "The Heavy Limbs Rest",
+      "slug": "the-heavy-limbs-rest",
+      "sortOrder": 92,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-heavy-limbs-rest.jpg",
+      "invitation": "Notice the weight of your arms and legs and what is holding it.",
+      "purpose": "Weight & support awareness. Notice the weight of the limbs and where they are supported.",
+      "description": "Arms and legs have weight, and the chair, bed or floor carries it. This gives you a chance to notice that support.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or lie in a position that feels comfortable and supported."
+        },
+        {
+          "order": 1,
+          "label": "Right Arm",
+          "instruction": "Notice the weight of your right arm and where it rests."
+        },
+        {
+          "order": 2,
+          "label": "Left Arm",
+          "instruction": "Notice the weight of your left arm."
+        },
+        {
+          "order": 3,
+          "label": "Legs",
+          "instruction": "Notice the weight of your legs and where they are supported."
+        },
+        {
+          "order": 4,
+          "label": "Contact",
+          "instruction": "Notice the places where your body meets the surface under it."
+        },
+        {
+          "order": 5,
+          "label": "Whole Body",
+          "instruction": "Notice your body as a whole."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Rest for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Weight — Where do you notice the most weight?"
+        },
+        {
+          "order": 1,
+          "text": "Support — Where do you notice support?"
+        },
+        {
+          "order": 2,
+          "text": "Lightness — Where do you notice less weight, if anywhere?"
+        }
+      ],
+      "gentleNote": "There is no right way to feel. If lying down is uncomfortable, stay seated. Stop if you feel discomfort.",
+      "anchor": "I am held.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-heavy-limbs-rest.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "Seen from the side, a woman sits well back in a wooden armchair with her arms resting along the arms of the chair, feet flat on the floor, eyes softly closed."
+    },
+    {
+      "cardNumber": 93,
+      "seriesNumber": 10,
+      "title": "The Unhurried Minute",
+      "slug": "the-unhurried-minute",
+      "sortOrder": 93,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-unhurried-minute.jpg",
+      "invitation": "Take one minute with nothing to do.",
+      "purpose": "Pace awareness. Notice what it is like to give yourself one minute without a task.",
+      "description": "A minute is short enough to try and long enough to notice something. This gives you a chance to be with a slower pace.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Set",
+          "instruction": "If you like, set a timer for one minute, or just estimate."
+        },
+        {
+          "order": 2,
+          "label": "Let Go",
+          "instruction": "Let your hands rest and your jaw be easy."
+        },
+        {
+          "order": 3,
+          "label": "Look",
+          "instruction": "Let your eyes rest on one place in the room."
+        },
+        {
+          "order": 4,
+          "label": "Notice",
+          "instruction": "Notice what your body does with nothing to do."
+        },
+        {
+          "order": 5,
+          "label": "Wait",
+          "instruction": "There is nothing to achieve."
+        },
+        {
+          "order": 6,
+          "label": "End",
+          "instruction": "When the minute is up, look around the room."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Pace — What do you notice about the pace of your body?"
+        },
+        {
+          "order": 1,
+          "text": "Restlessness — Where do you notice restlessness, if any?"
+        },
+        {
+          "order": 2,
+          "text": "Ease — Where do you notice ease, if any?"
+        }
+      ],
+      "gentleNote": "Feeling restless is common and nothing has gone wrong. End early whenever you like.",
+      "anchor": "I can take a minute.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-unhurried-minute.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits on a wooden chair beside a wooden table in a sunny room, one hand resting on the table and the other on her thigh, her gaze soft toward the window, a quiet expression."
+    },
+    {
+      "cardNumber": 94,
+      "seriesNumber": 10,
+      "title": "The Eyes-Closed Rest",
+      "slug": "the-eyes-closed-rest",
+      "sortOrder": 94,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-eyes-closed-rest.jpg",
+      "invitation": "Let your eyes rest, closed or soft, and notice what changes.",
+      "purpose": "Visual rest & attention. Give your eyes a break from looking and notice what you feel.",
+      "description": "Eyes work most of the day. This gives you a chance to let them rest, in whichever way feels comfortable.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Choose",
+          "instruction": "Decide whether your eyes will be closed, or open and unfocused."
+        },
+        {
+          "order": 2,
+          "label": "Rest",
+          "instruction": "Let your eyes rest without looking at anything in particular."
+        },
+        {
+          "order": 3,
+          "label": "Brow",
+          "instruction": "Notice your forehead and the skin around your eyes."
+        },
+        {
+          "order": 4,
+          "label": "Sounds",
+          "instruction": "Notice the sounds around you."
+        },
+        {
+          "order": 5,
+          "label": "Stay",
+          "instruction": "Stay for a few breaths."
+        },
+        {
+          "order": 6,
+          "label": "Return",
+          "instruction": "Open your eyes, or refocus slowly, and look around the room."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Eyes — What do you notice in and around your eyes?"
+        },
+        {
+          "order": 1,
+          "text": "Space — What do you notice about the room without looking?"
+        },
+        {
+          "order": 2,
+          "text": "Return — What do you notice as you look again?"
+        }
+      ],
+      "gentleNote": "Keep your eyes open if closing them feels uncomfortable or unsafe. That is a valid choice. Stop whenever you like.",
+      "anchor": "I can rest my eyes.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-eyes-closed-rest.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits upright on a wooden chair with her hands resting on her thighs, eyes softly closed, a quiet expression."
+    },
+    {
+      "cardNumber": 95,
+      "seriesNumber": 10,
+      "title": "The Effort Wind-Down",
+      "slug": "the-effort-wind-down",
+      "sortOrder": 95,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-effort-wind-down.jpg",
+      "invitation": "Notice where you are working and let some of it ease, a little at a time.",
+      "purpose": "Effort awareness. Notice muscular effort in the body and see whether it can reduce gently.",
+      "description": "We often hold more effort than a task needs. This gives you a chance to notice where, and to let it ease if it wants to.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Scan",
+          "instruction": "Move your attention slowly from your forehead to your feet."
+        },
+        {
+          "order": 2,
+          "label": "Find Effort",
+          "instruction": "Notice any places working harder than they need to, such as jaw, shoulders or hands."
+        },
+        {
+          "order": 3,
+          "label": "Choose One",
+          "instruction": "Choose one place."
+        },
+        {
+          "order": 4,
+          "label": "Ease a Little",
+          "instruction": "If you wish, let that place ease by a small amount."
+        },
+        {
+          "order": 5,
+          "label": "Leave Others",
+          "instruction": "Leave the other places as they are."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Rest your attention on your whole body for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Effort — Where do you notice effort?"
+        },
+        {
+          "order": 1,
+          "text": "Ease — What changes in the place you chose?"
+        },
+        {
+          "order": 2,
+          "text": "Unchanged — What stays the same?"
+        }
+      ],
+      "gentleNote": "Nothing has to let go. Noticing is enough. Stop if you feel discomfort or pain.",
+      "anchor": "I do not have to work this hard.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-effort-wind-down.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits upright on a wooden stool with level, relaxed shoulders, hands open on her thighs, eyes softly closed."
+    },
+    {
+      "cardNumber": 96,
+      "seriesNumber": 10,
+      "title": "The Energy Tide Map",
+      "slug": "the-energy-tide-map",
+      "sortOrder": 96,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-energy-tide-map.jpg",
+      "invitation": "Notice how your energy rises and falls through a day.",
+      "purpose": "Rhythm awareness. Notice when during the day your body feels more or less energised.",
+      "description": "Energy is not the same all day. This gives you a chance to look back over today and notice your own pattern, without judging it.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Morning",
+          "instruction": "Think back to this morning and notice how your body felt."
+        },
+        {
+          "order": 2,
+          "label": "Midday",
+          "instruction": "Think of the middle of the day and notice how your body felt."
+        },
+        {
+          "order": 3,
+          "label": "Afternoon",
+          "instruction": "Think of the afternoon or evening and notice how your body feels."
+        },
+        {
+          "order": 4,
+          "label": "Compare",
+          "instruction": "Notice where energy was higher and where it was lower."
+        },
+        {
+          "order": 5,
+          "label": "Now",
+          "instruction": "Notice how your body feels right now."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Rest for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "High — When did you notice more energy?"
+        },
+        {
+          "order": 1,
+          "text": "Low — When did you notice less?"
+        },
+        {
+          "order": 2,
+          "text": "Now — What do you notice right now?"
+        }
+      ],
+      "gentleNote": "Energy changes for many reasons, including health, sleep and stress. There is no right pattern. Speak to a health professional if tiredness is constant or worries you.",
+      "anchor": "My energy has a rhythm.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-energy-tide-map.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits on a wooden chair with a plain closed notebook and a pen resting on her knee, her hands still, eyes lowered and thoughtful, in a sunny room."
+    },
+    {
+      "cardNumber": 97,
+      "seriesNumber": 10,
+      "title": "The End-of-Day Landing",
+      "slug": "the-end-of-day-landing",
+      "sortOrder": 97,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-end-of-day-landing.jpg",
+      "invitation": "Notice your body as the day ends, before you do anything else.",
+      "purpose": "Transition & body awareness. Take a short pause at the end of the day to notice how your body is.",
+      "description": "The end of the day is a natural place to stop and check in. This gives you a few minutes to notice, before moving on to the evening.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand somewhere comfortable."
+        },
+        {
+          "order": 1,
+          "label": "Feet",
+          "instruction": "Notice your feet and the floor."
+        },
+        {
+          "order": 2,
+          "label": "Legs",
+          "instruction": "Notice your legs and what they carried today."
+        },
+        {
+          "order": 3,
+          "label": "Back",
+          "instruction": "Notice your back and the support behind it."
+        },
+        {
+          "order": 4,
+          "label": "Hands",
+          "instruction": "Notice your hands and let them rest."
+        },
+        {
+          "order": 5,
+          "label": "Day",
+          "instruction": "Notice anything you are carrying from today."
+        },
+        {
+          "order": 6,
+          "label": "Close",
+          "instruction": "When you are ready, move on to your evening."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Body — Where do you notice tiredness or tension?"
+        },
+        {
+          "order": 1,
+          "text": "Support — Where do you feel supported?"
+        },
+        {
+          "order": 2,
+          "text": "Carrying — What do you notice about what you are carrying?"
+        }
+      ],
+      "gentleNote": "This is not about sleeping better or finishing anything. A few breaths is enough. Stop whenever you like.",
+      "anchor": "I can land.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-end-of-day-landing.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits on the edge of a wooden bench by the front door, feet flat on the floor, hands resting on her knees, eyes softly closed."
+    },
+    {
+      "cardNumber": 98,
+      "seriesNumber": 10,
+      "title": "The Quiet Corner Practice",
+      "slug": "the-quiet-corner-practice",
+      "sortOrder": 98,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-quiet-corner-practice.jpg",
+      "invitation": "Turn the volume of the room down a little and notice what is left.",
+      "purpose": "Sensory input awareness. Notice what changes when you reduce noise, light or screens a little.",
+      "description": "Many rooms are louder and brighter than we realise. This gives you a chance to lower what you can and notice the difference.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Find a corner or seat where you can reduce what is around you."
+        },
+        {
+          "order": 1,
+          "label": "Reduce",
+          "instruction": "If you can, lower the light, put a screen down or turn something off."
+        },
+        {
+          "order": 2,
+          "label": "Sounds",
+          "instruction": "Notice the sounds that are still there."
+        },
+        {
+          "order": 3,
+          "label": "Skin",
+          "instruction": "Notice the air on your skin."
+        },
+        {
+          "order": 4,
+          "label": "Eyes",
+          "instruction": "Let your eyes rest on a plain surface."
+        },
+        {
+          "order": 5,
+          "label": "Stay",
+          "instruction": "Stay for a few breaths."
+        },
+        {
+          "order": 6,
+          "label": "Return",
+          "instruction": "Look around, and take anything back on when you are ready."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Sound — What do you notice in the quiet?"
+        },
+        {
+          "order": 1,
+          "text": "Body — What do you notice in your body?"
+        },
+        {
+          "order": 2,
+          "text": "Difference — What is different from before?"
+        }
+      ],
+      "gentleNote": "Quiet can feel uncomfortable for some people. Keep some sound on if you prefer. Skip this practice if being still in a quiet place feels unsafe.",
+      "anchor": "I can turn things down.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-quiet-corner-practice.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits in a wooden chair in a quiet corner of the room beside a plain wall, a small lamp turned low beside her, eyes softly closed."
+    },
+    {
+      "cardNumber": 99,
+      "seriesNumber": 10,
+      "title": "The Recovery Check-In",
+      "slug": "the-recovery-check-in",
+      "sortOrder": 99,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-recovery-check-in.jpg",
+      "invitation": "Ask what kind of rest your body might want right now.",
+      "purpose": "Rest awareness. Notice whether you want physical, mental, sensory or social rest, or something else.",
+      "description": "Rest means different things at different times. This gives you a chance to ask yourself what you notice, without having to act on it.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Body",
+          "instruction": "Notice whether your body feels like it wants to be still or to move."
+        },
+        {
+          "order": 2,
+          "label": "Mind",
+          "instruction": "Notice whether your thoughts feel busy or quiet."
+        },
+        {
+          "order": 3,
+          "label": "Senses",
+          "instruction": "Notice whether sounds, light or screens feel like too much."
+        },
+        {
+          "order": 4,
+          "label": "People",
+          "instruction": "Notice whether you would like company or time alone."
+        },
+        {
+          "order": 5,
+          "label": "Choose",
+          "instruction": "Notice which one feels most true right now."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Stay with that for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Body — What does your body seem to want?"
+        },
+        {
+          "order": 1,
+          "text": "Mind — What do you notice about your thoughts?"
+        },
+        {
+          "order": 2,
+          "text": "Most true — Which one stands out?"
+        }
+      ],
+      "gentleNote": "You do not have to act on what you notice. Speak to a health professional if you feel unwell, exhausted all the time, or low for a long time.",
+      "anchor": "I can ask what I need.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-recovery-check-in.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits upright on a wooden chair with one hand resting on her chest and the other on her thigh, eyes softly closed, a thoughtful expression."
+    },
+    {
+      "cardNumber": 100,
+      "seriesNumber": 10,
+      "title": "The Closing Rest",
+      "slug": "the-closing-rest",
+      "sortOrder": 100,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-closing-rest.jpg",
+      "invitation": "End your practice with a short rest and notice how you are.",
+      "purpose": "Closing & integration. Finish a practice with a pause, and notice what is different from when you began.",
+      "description": "Ending on a pause gives you a moment to notice before you go back to your day. This is a simple way to close any practice.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Stay where you are when your practice finishes."
+        },
+        {
+          "order": 1,
+          "label": "Stillness",
+          "instruction": "Let your body be still."
+        },
+        {
+          "order": 2,
+          "label": "Feet",
+          "instruction": "Notice your feet and the floor."
+        },
+        {
+          "order": 3,
+          "label": "Breath",
+          "instruction": "Notice your breathing, without changing it."
+        },
+        {
+          "order": 4,
+          "label": "Compare",
+          "instruction": "Notice how you feel now compared with when you began."
+        },
+        {
+          "order": 5,
+          "label": "Look Around",
+          "instruction": "Look around the room and notice where you are."
+        },
+        {
+          "order": 6,
+          "label": "Move On",
+          "instruction": "When you are ready, move on slowly."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Now — What do you notice in your body?"
+        },
+        {
+          "order": 1,
+          "text": "Difference — What is different from before, if anything?"
+        },
+        {
+          "order": 2,
+          "text": "Next — What do you notice about moving on?"
+        }
+      ],
+      "gentleNote": "It is fine if nothing feels different. Stop whenever you like.",
+      "anchor": "I can finish gently.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from a proposed theme (no source text); see Notion: Somatic Cards, Series 10 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 10 drafted 5 Dec 2026 from a proposed theme (the master sheet defines nine body systems and no Series 10; theme, question and titles are an owner decision). No source text existed. Wording and picture lines approved by the owner as an owner decision on 5 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-closing-rest.jpg. Created in Sanity as a draft (not shown to members). The Eyes-Closed Rest, The Quiet Corner Practice, The Energy Tide Map and The Recovery Check-In need a clinical read before they are published.",
+      "imageAlt": "A woman sits upright on a wooden chair with her hands resting on her thighs, eyes softly closed, a faint calm expression."
+    }
+  ],
+  "excludedSource": []
+}
