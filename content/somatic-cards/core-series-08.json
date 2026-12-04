@@ -1,0 +1,753 @@
+{
+  "collection": "core-series",
+  "series": [
+    {
+      "seriesNumber": 8,
+      "title": "Interoception, Effort and Capacity Recognition",
+      "coreQuestion": "What is happening inside me, how hard is my system working, and where is my limit?"
+    }
+  ],
+  "cards": [
+    {
+      "cardNumber": 71,
+      "seriesNumber": 8,
+      "title": "The Internal Weather Scan",
+      "slug": "the-internal-weather-scan",
+      "sortOrder": 71,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-internal-weather-scan.jpg",
+      "invitation": "Check in with what is happening inside, the way you might notice the weather.",
+      "purpose": "Interoceptive awareness & body scanning. Move your attention through the body and notice what is present, without needing to change it.",
+      "description": "Moving attention slowly through the body lets you notice which sensations are present and which are quiet. This gives you a chance to describe what you find without needing to change it.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Settle",
+          "instruction": "Let your eyes soften or close, if that is comfortable."
+        },
+        {
+          "order": 2,
+          "label": "Upper Body",
+          "instruction": "Notice your head, face, neck and shoulders."
+        },
+        {
+          "order": 3,
+          "label": "Middle",
+          "instruction": "Notice your chest, ribs and belly."
+        },
+        {
+          "order": 4,
+          "label": "Lower Body",
+          "instruction": "Notice your hips, legs and feet."
+        },
+        {
+          "order": 5,
+          "label": "Whole Body",
+          "instruction": "Notice anything that stands out across your whole body."
+        },
+        {
+          "order": 6,
+          "label": "Describe",
+          "instruction": "Find a few plain words for what you notice, such as warm, heavy, tight or quiet."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Sensation — What sensations are easiest to notice?"
+        },
+        {
+          "order": 1,
+          "text": "Quiet — Where do you notice very little?"
+        },
+        {
+          "order": 2,
+          "text": "Words — Which words fit best?"
+        }
+      ],
+      "gentleNote": "There is no right answer. If noticing the inside of your body feels uncomfortable, open your eyes, feel your feet on the floor and look around the room. Stop whenever you like.",
+      "anchor": "I can notice what is happening inside me.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-internal-weather-scan.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits upright on a wooden stool in a sunny room, both bare feet flat on the floor, hands resting on her thighs, eyes softly closed, a calm, curious expression."
+    },
+    {
+      "cardNumber": 72,
+      "seriesNumber": 8,
+      "title": "The Capacity Gauge",
+      "slug": "the-capacity-gauge",
+      "sortOrder": 72,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-capacity-gauge.jpg",
+      "invitation": "Notice how much room you have right now.",
+      "purpose": "Capacity recognition & self-monitoring. Use a simple full, half or low check to notice how much energy and room you feel you have right now.",
+      "description": "Checking in with your sense of energy and room gives a quick, plain way to describe where you are. This gives you a chance to notice your current capacity without judging it.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably and let your breathing be ordinary."
+        },
+        {
+          "order": 1,
+          "label": "Notice Energy",
+          "instruction": "Notice how much energy you feel in your body right now."
+        },
+        {
+          "order": 2,
+          "label": "Notice Room",
+          "instruction": "Notice how much room you feel you have for what is around you today, from easy to tight."
+        },
+        {
+          "order": 3,
+          "label": "Choose a Word",
+          "instruction": "Pick a word or picture for how you are, such as full, half or low."
+        },
+        {
+          "order": 4,
+          "label": "Notice Where",
+          "instruction": "Notice where in your body you sense that."
+        },
+        {
+          "order": 5,
+          "label": "Pause",
+          "instruction": "Stay with that for a breath, without trying to change it."
+        },
+        {
+          "order": 6,
+          "label": "Return",
+          "instruction": "Let your attention come back to the room."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Energy — What do you notice about your energy?"
+        },
+        {
+          "order": 1,
+          "text": "Room — What do you notice about how much room you have?"
+        },
+        {
+          "order": 2,
+          "text": "Location — Where in your body do you notice it?"
+        }
+      ],
+      "gentleNote": "There is no right or wrong answer and no need to score yourself. Skip the picture or word if it feels pressured, and just notice your body.",
+      "anchor": "I can notice how much I have right now.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-capacity-gauge.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits on a wooden chair by a window, one hand resting low on her belly and one on her chest, eyes softly closed, a quiet, attentive expression."
+    },
+    {
+      "cardNumber": 73,
+      "seriesNumber": 8,
+      "title": "The Tension Map",
+      "slug": "the-tension-map",
+      "sortOrder": 73,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-tension-map.jpg",
+      "invitation": "Find where your body holds tension, and where it feels softer.",
+      "purpose": "Muscle tension awareness & mapping. Notice where tension is present and where there is less, without needing to release it.",
+      "description": "Scanning for tension and for softer areas lets you compare different parts of the body. This gives you a chance to notice where effort is held, without needing to change it.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably with your feet supported."
+        },
+        {
+          "order": 1,
+          "label": "Scan Slowly",
+          "instruction": "Move your attention slowly from your forehead down to your feet."
+        },
+        {
+          "order": 2,
+          "label": "Mark",
+          "instruction": "Notice any places that feel tight, held or busy, without changing them."
+        },
+        {
+          "order": 3,
+          "label": "Find Softer",
+          "instruction": "Notice any places that feel softer, quieter or more neutral."
+        },
+        {
+          "order": 4,
+          "label": "Compare",
+          "instruction": "Notice the difference between a tighter place and a softer one."
+        },
+        {
+          "order": 5,
+          "label": "Soften a Little",
+          "instruction": "If you wish, let one tight place soften by a very small amount."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Let your attention settle on the whole body for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Tension — Where do you notice tension?"
+        },
+        {
+          "order": 1,
+          "text": "Softer — Where do you notice more softness or quiet?"
+        },
+        {
+          "order": 2,
+          "text": "Change — What do you notice if you leave a tight place alone?"
+        }
+      ],
+      "gentleNote": "Do not try to force any area to release. Stop if you feel pain or discomfort, and look around the room if noticing the body feels uncomfortable.",
+      "anchor": "I can notice where I hold tension.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-tension-map.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman stands barefoot by a window with one hand resting lightly on the back of her neck, head level, shoulders relaxed, eyes softly closed."
+    },
+    {
+      "cardNumber": 74,
+      "seriesNumber": 8,
+      "title": "The Pulse Anchor",
+      "slug": "the-pulse-anchor",
+      "sortOrder": 74,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-pulse-anchor.jpg",
+      "invitation": "Rest your attention on your own pulse.",
+      "purpose": "Heartbeat awareness & steady attention. Find a place where you can feel your pulse and rest your attention there.",
+      "description": "Resting fingertips on the wrist or a hand on the chest can make the pulse easier to feel. This gives you a chance to rest your attention on a steady rhythm in your own body.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet on the floor."
+        },
+        {
+          "order": 1,
+          "label": "Place",
+          "instruction": "Rest two fingertips lightly on the inside of your wrist, or a hand on your chest."
+        },
+        {
+          "order": 2,
+          "label": "Find",
+          "instruction": "See whether you can feel a pulse or a gentle movement."
+        },
+        {
+          "order": 3,
+          "label": "Stay",
+          "instruction": "If you find it, rest your attention there for a few breaths."
+        },
+        {
+          "order": 4,
+          "label": "Notice Rhythm",
+          "instruction": "Notice whether it feels steady, quick, slow or hard to find."
+        },
+        {
+          "order": 5,
+          "label": "Release",
+          "instruction": "Rest your hand on your lap."
+        },
+        {
+          "order": 6,
+          "label": "Return",
+          "instruction": "Look around the room and notice your feet on the floor."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Finding — What do you notice as you look for your pulse?"
+        },
+        {
+          "order": 1,
+          "text": "Rhythm — What do you notice about its rhythm?"
+        },
+        {
+          "order": 2,
+          "text": "Attention — What do you notice about how your attention stays or moves?"
+        }
+      ],
+      "gentleNote": "It is fine if you cannot find your pulse. Do not press hard. If noticing your heartbeat feels uncomfortable, stop, rest your hands, look around the room and feel your feet on the floor.",
+      "anchor": "I can notice my own pulse without needing to change it.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-pulse-anchor.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits upright on a wooden chair with two fingertips resting on the inside of her other wrist, eyes softly closed, a quiet expression."
+    },
+    {
+      "cardNumber": 75,
+      "seriesNumber": 8,
+      "title": "The Temperature Map",
+      "slug": "the-temperature-map",
+      "sortOrder": 75,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-temperature-map.jpg",
+      "invitation": "Notice where you feel warm, cool or in between.",
+      "purpose": "Internal temperature awareness. Notice where your body feels warm, cool or neutral, without needing to change it.",
+      "description": "Different parts of the body can feel warmer or cooler at the same moment. This gives you a chance to notice those differences from the inside, without needing to change them.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably."
+        },
+        {
+          "order": 1,
+          "label": "Hands",
+          "instruction": "Notice whether your hands feel warm, cool or in between."
+        },
+        {
+          "order": 2,
+          "label": "Face and Neck",
+          "instruction": "Notice the temperature of your face and neck."
+        },
+        {
+          "order": 3,
+          "label": "Chest and Belly",
+          "instruction": "Notice the temperature of your chest and belly."
+        },
+        {
+          "order": 4,
+          "label": "Legs and Feet",
+          "instruction": "Notice the temperature of your legs and feet."
+        },
+        {
+          "order": 5,
+          "label": "Compare",
+          "instruction": "Notice which places feel warmest and which feel coolest."
+        },
+        {
+          "order": 6,
+          "label": "Pause",
+          "instruction": "Stay with the whole picture for a few breaths."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Warm — Where do you notice warmth?"
+        },
+        {
+          "order": 1,
+          "text": "Cool — Where do you notice coolness?"
+        },
+        {
+          "order": 2,
+          "text": "Change — What do you notice if you wait a little?"
+        }
+      ],
+      "gentleNote": "There is no need to warm or cool yourself. If you feel too hot or too cold, adjust your clothing or surroundings. Stop if noticing the body feels uncomfortable.",
+      "anchor": "I can notice where I feel warm or cool.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-temperature-map.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits on a rustic wooden stool by a window, both palms resting open on her thighs, eyes softly closed, a quiet, attentive expression."
+    },
+    {
+      "cardNumber": 76,
+      "seriesNumber": 8,
+      "title": "The Edge of Enough",
+      "slug": "the-edge-of-enough",
+      "sortOrder": 76,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-edge-of-enough.jpg",
+      "invitation": "Notice the first sign of enough, and ease back.",
+      "purpose": "Limit recognition & pacing. Use a small effort to notice the earliest signs that it is becoming a lot, and ease back.",
+      "description": "Slowly adding a small amount of effort lets you notice the first signals that you have had enough. This gives you a chance to practise noticing early and easing back, well before any strain.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your feet on the floor."
+        },
+        {
+          "order": 1,
+          "label": "Choose a Small Action",
+          "instruction": "Choose something gentle, such as pressing your palms together or lifting your hands off your lap."
+        },
+        {
+          "order": 2,
+          "label": "Begin Easy",
+          "instruction": "Start with only a little effort."
+        },
+        {
+          "order": 3,
+          "label": "Add a Little",
+          "instruction": "Slowly add a little more effort, staying well within comfort."
+        },
+        {
+          "order": 4,
+          "label": "Notice the First Sign",
+          "instruction": "Stop adding effort as soon as you notice the first sign that it is becoming a lot."
+        },
+        {
+          "order": 5,
+          "label": "Ease Back",
+          "instruction": "Slowly reduce the effort to a level that feels comfortable."
+        },
+        {
+          "order": 6,
+          "label": "Choose",
+          "instruction": "Notice what level you would choose to keep."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Early Signs — What do you notice first as the effort grows?"
+        },
+        {
+          "order": 1,
+          "text": "Easing — What do you notice as you ease back?"
+        },
+        {
+          "order": 2,
+          "text": "Choice — What do you notice about the level you choose?"
+        }
+      ],
+      "gentleNote": "Never push to the point of pain, strain or tiredness. Stop at the very first sign, stay well inside what is comfortable, and skip this practice if effort feels uncomfortable.",
+      "anchor": "I can notice when I have had enough, and I can ease back.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-edge-of-enough.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits upright on a wooden chair with her palms pressed lightly together in front of her chest, elbows relaxed, eyes softly closed."
+    },
+    {
+      "cardNumber": 77,
+      "seriesNumber": 8,
+      "title": "The Recovery Window",
+      "slug": "the-recovery-window",
+      "sortOrder": 77,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-recovery-window.jpg",
+      "invitation": "After a small effort, give your body time to settle.",
+      "purpose": "Recovery awareness. After a small effort, notice how your body settles and what changes as time passes.",
+      "description": "After a brief, light effort, the body gradually settles back. This gives you a chance to notice what that settling is like and how long it takes.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with your hands resting on your lap."
+        },
+        {
+          "order": 1,
+          "label": "Small Effort",
+          "instruction": "Press your palms together lightly for a few seconds."
+        },
+        {
+          "order": 2,
+          "label": "Release",
+          "instruction": "Let your hands go and rest them on your lap."
+        },
+        {
+          "order": 3,
+          "label": "Wait",
+          "instruction": "There is nothing to do. Simply notice your hands and arms."
+        },
+        {
+          "order": 4,
+          "label": "Notice Changes",
+          "instruction": "Notice whatever changes as time passes."
+        },
+        {
+          "order": 5,
+          "label": "Mark the Moment",
+          "instruction": "Notice when it feels settled enough for you."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Rest for a few breaths, then repeat once if you wish."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Release — What do you notice as the effort ends?"
+        },
+        {
+          "order": 1,
+          "text": "Time — What changes as time passes?"
+        },
+        {
+          "order": 2,
+          "text": "Settling — How do you know it feels settled enough?"
+        }
+      ],
+      "gentleNote": "If nothing seems to change, that is fine. Keep the effort light and stop if you feel strain or discomfort.",
+      "anchor": "I can give my body time to settle.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-recovery-window.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits on a wooden stool by a window, both hands resting open at her sides after a small effort, eyes softly closed, a quiet, still expression."
+    },
+    {
+      "cardNumber": 78,
+      "seriesNumber": 8,
+      "title": "The Effort Map",
+      "slug": "the-effort-map",
+      "sortOrder": 78,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-effort-map.jpg",
+      "invitation": "Notice where you use effort in a simple, everyday movement.",
+      "purpose": "Effort awareness. Notice where and how much effort you use in a simple movement.",
+      "description": "Everyday movements use more effort in some places than others. This gives you a chance to notice where you use effort, and how it changes when you try the movement more lightly.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably with something light, such as a cup, within reach."
+        },
+        {
+          "order": 1,
+          "label": "Choose a Movement",
+          "instruction": "Choose a simple movement, such as lifting the cup to chest height."
+        },
+        {
+          "order": 2,
+          "label": "Do It Slowly",
+          "instruction": "Move slowly and notice what you feel."
+        },
+        {
+          "order": 3,
+          "label": "Notice Where",
+          "instruction": "Notice where you feel effort, such as your hand, arm, shoulder or back."
+        },
+        {
+          "order": 4,
+          "label": "Try Lighter",
+          "instruction": "Try the movement again with a little less effort."
+        },
+        {
+          "order": 5,
+          "label": "Compare",
+          "instruction": "Notice the difference between the two."
+        },
+        {
+          "order": 6,
+          "label": "Rest",
+          "instruction": "Put the cup down and rest your arms."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Where — Where do you notice effort?"
+        },
+        {
+          "order": 1,
+          "text": "How Much — What do you notice about how much?"
+        },
+        {
+          "order": 2,
+          "text": "Difference — What changes when you use less?"
+        }
+      ],
+      "gentleNote": "Choose something light and stop if you feel strain, pain or discomfort. You can do this practice with no object at all.",
+      "anchor": "I can notice how much effort I am using.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-effort-map.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits on a wooden chair holding a small cup of tea at chest height with both hands, elbows relaxed, her eyes open and soft on the cup."
+    },
+    {
+      "cardNumber": 79,
+      "seriesNumber": 8,
+      "title": "The Shoulder Load Drop",
+      "slug": "the-shoulder-load-drop",
+      "sortOrder": 79,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-shoulder-load-drop.jpg",
+      "invitation": "Notice the weight your shoulders hold, and let it drop.",
+      "purpose": "Load awareness & release. Notice the weight held in the shoulders and see what changes when you let them lower.",
+      "description": "Lifting the shoulders a little and letting them fall makes the held weight easier to notice. This gives you a chance to notice what the shoulders feel like before and after.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit or stand comfortably and let your arms hang."
+        },
+        {
+          "order": 1,
+          "label": "Notice the Load",
+          "instruction": "Notice how your shoulders feel right now."
+        },
+        {
+          "order": 2,
+          "label": "Lift a Little",
+          "instruction": "Slowly lift your shoulders a small amount towards your ears."
+        },
+        {
+          "order": 3,
+          "label": "Hold Briefly",
+          "instruction": "Hold for a breath, keeping the lift small."
+        },
+        {
+          "order": 4,
+          "label": "Drop",
+          "instruction": "Let your shoulders fall and rest."
+        },
+        {
+          "order": 5,
+          "label": "Notice",
+          "instruction": "Notice how your shoulders and neck feel now."
+        },
+        {
+          "order": 6,
+          "label": "Repeat",
+          "instruction": "Repeat once or twice if you wish."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Load — What do you notice in your shoulders before you lift?"
+        },
+        {
+          "order": 1,
+          "text": "Release — What do you notice as they drop?"
+        },
+        {
+          "order": 2,
+          "text": "Afterwards — What do you notice in your neck and shoulders now?"
+        }
+      ],
+      "gentleNote": "Keep the lift small and gentle. Stop if you feel pain in your neck or shoulders. Skip the lift if it is uncomfortable and simply notice your shoulders.",
+      "anchor": "I can notice what my shoulders are holding.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-shoulder-load-drop.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman stands barefoot facing slightly to one side by a window, arms hanging loosely, shoulders level and soft, eyes softly closed."
+    },
+    {
+      "cardNumber": 80,
+      "seriesNumber": 8,
+      "title": "The Internal Deadline Reset",
+      "slug": "the-internal-deadline-reset",
+      "sortOrder": 80,
+      "artworkSource": null,
+      "artworkCorrection": "artwork-corrections/the-internal-deadline-reset.jpg",
+      "invitation": "Notice the pressure of time in your body, and pause.",
+      "purpose": "Internal pressure awareness. Notice where time pressure shows up in the body and what you notice when you pause.",
+      "description": "Thinking about a small task with a deadline can bring a sense of pressure into the body. This gives you a chance to notice where that is felt, and what you notice when you pause.",
+      "orientation": null,
+      "practiceSteps": [
+        {
+          "order": 0,
+          "label": "Arrive",
+          "instruction": "Sit comfortably and let your breathing be ordinary."
+        },
+        {
+          "order": 1,
+          "label": "Name a Small Deadline",
+          "instruction": "Bring to mind a mild, everyday deadline, nothing heavy."
+        },
+        {
+          "order": 2,
+          "label": "Notice Pressure",
+          "instruction": "Notice where, if anywhere, you feel it in your body."
+        },
+        {
+          "order": 3,
+          "label": "Breathe",
+          "instruction": "Take an ordinary breath, without trying to change it."
+        },
+        {
+          "order": 4,
+          "label": "Pause",
+          "instruction": "Set the deadline aside for a moment."
+        },
+        {
+          "order": 5,
+          "label": "Notice What Changes",
+          "instruction": "Notice anything that changes in your body."
+        },
+        {
+          "order": 6,
+          "label": "Return",
+          "instruction": "Look around the room and notice where you are."
+        }
+      ],
+      "whatToNotice": [
+        {
+          "order": 0,
+          "text": "Pressure — Where, if anywhere, do you notice pressure?"
+        },
+        {
+          "order": 1,
+          "text": "Pause — What do you notice when you set it aside?"
+        },
+        {
+          "order": 2,
+          "text": "Change — What changes in your body?"
+        }
+      ],
+      "gentleNote": "Choose something mild. You do not need to solve anything. If thinking about it brings strong feelings, stop, look around the room, feel your feet on the floor and come back another time.",
+      "anchor": "I can pause, even when there is something to do.",
+      "visualTreatment": null,
+      "heroImageSource": null,
+      "supportingImages": [],
+      "demonstrationSequence": [],
+      "sourceReference": "Drafted from titles (no source text); see Notion: Somatic Cards, Series 8 practice drafts",
+      "needsReview": true,
+      "reviewNote": "Series 8 drafted 4 Dec 2026 from the card titles and series question only (no source text existed). Wording and picture lines approved by the owner as an owner decision on 4 Dec 2026; Caroline to review on her return. Clean text-free image generated 4 Dec 2026, kept in content/somatic-cards/artwork-corrections/the-internal-deadline-reset.jpg. Created in Sanity as a draft (not shown to members). The Pulse Anchor, The Edge of Enough and The Internal Deadline Reset need a clinical read before they are published; The State Transition Map is held back; The Temperature Map overlaps Series 5's The Thermal Map (Caroline to decide whether both stay).",
+      "imageAlt": "A woman sits at a wooden table in a bright room, one hand resting flat on a small closed notebook, her other hand on the table, eyes softly closed."
+    }
+  ],
+  "excludedSource": []
+}
