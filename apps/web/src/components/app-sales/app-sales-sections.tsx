@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import NextLink from 'next/link';
 import { formatPrice, type AppSalesContent, type PageState } from '@/content/app-sales-page';
 import { SIGN_UP_TO_WELCOME_HREF } from '@/lib/app-sales-state';
@@ -26,30 +27,48 @@ interface SectionProps {
   state: PageState;
 }
 
-/** Placeholder phone frames. Real screenshots replace these once supplied. */
-function PhonePlaceholders() {
+/**
+ * Real app screenshots (captured from the iOS app with no personal data in frame). The notch is
+ * decorative; the images carry the alt text.
+ */
+const HERO_SCREENS = [
+  {
+    src: '/images/app/app-checkin.jpg',
+    alt: 'The daily check-in in the TNSI app, asking how you are arriving today with five gentle options.',
+    className: s.p1,
+  },
+  {
+    src: '/images/app/app-practice.jpg',
+    alt: 'Quick practices in the TNSI app: Breathe, Regulate, Ground and Reconnect.',
+    className: s.p2,
+  },
+] as const;
+
+/** Somatic card tile: a real card illustration (clean image; the card text lives in the app). */
+const SOMATIC_TILE_IMAGE = {
+  src: '/images/app/somatic-card.jpg',
+  alt: 'A woman seated on a wooden chair in a bright room, hands resting on her knees, from a somatic practice card.',
+} as const;
+
+function PhoneScreens() {
   return (
-    <div className={s.phones} aria-hidden>
-      <div className={cx(s.phone, s.p1)}>
-        <div className={s.notch} />
-        <div className={s.scr}>
-          <span className={s.phLabel}>App screen</span>
-          <span className={s.phTitle}>Check-in</span>
-          <span className={s.phBar} />
-          <span className={s.phBlock} />
-          <span className={s.phBlock} />
+    <div className={s.phones}>
+      {HERO_SCREENS.map((screen) => (
+        <div className={cx(s.phone, screen.className)} key={screen.src}>
+          <div className={s.notch} aria-hidden />
+          <div className={s.scr}>
+            <Image
+              src={screen.src}
+              alt={screen.alt}
+              width={600}
+              height={1216}
+              sizes="248px"
+              priority
+              className={s.shot}
+            />
+          </div>
         </div>
-      </div>
-      <div className={cx(s.phone, s.p2)}>
-        <div className={s.notch} />
-        <div className={s.scr}>
-          <span className={s.phLabel}>App screen</span>
-          <span className={s.phTitle}>Your practice</span>
-          <span className={s.phBar} />
-          <span className={s.phBlock} />
-          <span className={s.phBlock} />
-        </div>
-      </div>
+      ))}
     </div>
   );
 }
@@ -89,7 +108,7 @@ export function Hero({ content, state }: SectionProps) {
             </>
           )}
         </div>
-        <PhonePlaceholders />
+        <PhoneScreens />
       </div>
     </section>
   );
@@ -225,9 +244,18 @@ export function InsideTheApp({ content }: SectionProps) {
                     visual === 'slate' && s.phSlate,
                     (visual === 'wave' || visual === 'label') && s.phSand,
                   )}
-                  aria-hidden
+                  aria-hidden={visual === 'photo' ? undefined : true}
                 >
-                  {visual === 'photo' ? <span>Image to come</span> : null}
+                  {visual === 'photo' ? (
+                    <Image
+                      src={SOMATIC_TILE_IMAGE.src}
+                      alt={SOMATIC_TILE_IMAGE.alt}
+                      width={640}
+                      height={1147}
+                      sizes="(min-width: 768px) 50vw, 100vw"
+                      className={s.tileImg}
+                    />
+                  ) : null}
                   {visual === 'slate' ? (
                     <span className={s.bigNum} style={{ color: 'var(--gold)' }}>
                       {feature.label}
