@@ -1,0 +1,77 @@
+{
+  "_comment": "Reflection tools, second file. A Gentle No (from Integration + Reflection), with the boundary scripts written by us and approved by the owner on 4 Dec 2026 (owner decision while Caroline is unavailable; Caroline to review on her return). Same engine as the guided exercises. Imports as a draft practice; nothing is visible to members until it is published. Nothing a member enters is stored, except what they choose to save.",
+  "exercises": [
+    {
+      "slug": "a-gentle-no",
+      "title": "A Gentle No",
+      "subtitle": "For when you are drained and want to say no more gently",
+      "intro": "Notice what happens when you imagine setting a boundary, using plain wording you can make your own. Nothing is sent to anyone. You can skip any step or stop at any time.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Imagining a boundary first can make it feel more possible. Plain wording with no reasons attached is easier to say and easier to keep.",
+      "steps": [
+        {
+          "id": "notice",
+          "type": "text",
+          "question": "Where in your life do you feel most drained right now?",
+          "help": "Choose something manageable today. A person, a task or a habit is enough.",
+          "placeholder": null
+        },
+        {
+          "id": "starting-points",
+          "type": "prompt",
+          "title": "Some starting points",
+          "body": "A simple no\n• “Thank you for asking. I can’t take that on.”\n• “That doesn’t work for me.”\n• “I’m not able to do that.”\n\nNot now\n• “I can’t do that this week. I could look at it again next month.”\n• “I’m not able to take this on at the moment.”\n• “I need to finish what I have first. I’ll let you know if that changes.”\n\nBuying time\n• “Let me think about it and get back to you by [day].”\n• “I don’t want to say yes and then regret it. Can I come back to you tomorrow?”\n\nA yes with a limit\n• “Yes, I can help until 4pm.”\n• “Yes to this part, not the rest.”\n• “Yes, if we move the deadline to Friday.”\n\nInvitations\n• “Thank you for thinking of me. I’m going to stay in this time.”\n• “I’d love to, but I’m keeping that evening free. I hope it goes well.”\n• “I can’t make it, but I’d like to see you another time.”"
+        },
+        {
+          "id": "more-starting-points",
+          "type": "prompt",
+          "title": "More starting points",
+          "body": "At work\n• “I’m at capacity with [task]. If this is the priority, what would you like me to move?”\n• “I can do this, but not by Thursday. Would Monday work?”\n• “I’m not the right person for this. Could [name] help?”\n\nWith family and friends\n• “I care about you, and I can’t do this one.”\n• “I’d like to help, and I need to look after myself today.”\n• “I hear that it matters to you. My answer is still no.”\n\nWhen someone pushes back\n• “I understand it’s disappointing. My answer is still no.”\n• “I’ve thought about it, and it’s still no.”\n• You can repeat it calmly, once or twice. You do not need a new reason."
+        },
+        {
+          "id": "choose",
+          "type": "text",
+          "question": "Which one sounds most like you? Write it in your own words.",
+          "help": "Change any words you like, or write your own. Nothing is sent to anyone.",
+          "placeholder": null
+        },
+        {
+          "id": "imagine",
+          "type": "text",
+          "question": "Picture yourself saying it. What do you notice in your body and your feelings?",
+          "help": "There is no right answer. If it feels like too much, stop, look around the room and feel your feet on the floor.",
+          "placeholder": null
+        },
+        {
+          "id": "try",
+          "type": "text",
+          "question": "Choose one gentle no to try this week. With whom, and when?",
+          "help": "Choose someone you trust or a low-stakes moment. You can leave this for another day.",
+          "placeholder": null
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You can leave this for another day",
+        "message": "If you try a gentle no this week, notice what happened and how you felt. Staying quiet can also be the safe choice, and that choice is yours to make."
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "a-gentle-no",
+      "title": "A Gentle No",
+      "description": "Imagine setting a boundary, using plain wording you can make your own. About five minutes.",
+      "tags": ["Availability"],
+      "durationSeconds": 300
+    }
+  ]
+}
