@@ -1,3 +1,4 @@
+import { AppSection } from '@/components/home/app-section';
 import { CtaBand } from '@/components/home/cta-band';
 import { EditorialPause } from '@/components/home/editorial-pause';
 import { FrameworkSection } from '@/components/home/framework-section';
@@ -35,6 +36,7 @@ export default function Home() {
         <MethodPanel />
         <InstitutionalCredibility />
         <ProgramsSection />
+        <AppSection />
         <TransformationSection />
         <CtaBand />
       </main>

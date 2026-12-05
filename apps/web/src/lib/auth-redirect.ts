@@ -1,4 +1,5 @@
 import { MEMBERSHIP_PAGE_PATH, PRESELECTABLE_PLANS } from '@/lib/membership-links';
+import { APP_WELCOME_PATH } from '@/lib/app-sales-state';
 
 /**
  * Where sign-up and sign-in may send a visitor afterwards, beyond the default.
@@ -14,6 +15,7 @@ import { MEMBERSHIP_PAGE_PATH, PRESELECTABLE_PLANS } from '@/lib/membership-link
  *   /dashboard/billing
  *   /dashboard/billing?plan=monthly | /dashboard/billing?plan=annual
  *   /dashboard/account                 (the public account-deletion page's "sign in to delete" button)
+ *   /app/welcome                       (the TNSI app sales page's trial buttons)
  *
  * Anything else - an absolute or protocol-relative URL, another path, extra or
  * unknown query parameters, a fragment, a different casing, encoded or control
@@ -27,7 +29,7 @@ const MAX_LENGTH = 64;
 export const ACCOUNT_PAGE_PATH = '/dashboard/account';
 
 const ALLOWED = new RegExp(
-  `^(?:${escapeRegExp(MEMBERSHIP_PAGE_PATH)}(?:\\?plan=(?:${PRESELECTABLE_PLANS.join('|')}))?|${escapeRegExp(ACCOUNT_PAGE_PATH)})$`,
+  `^(?:${escapeRegExp(MEMBERSHIP_PAGE_PATH)}(?:\\?plan=(?:${PRESELECTABLE_PLANS.join('|')}))?|${escapeRegExp(ACCOUNT_PAGE_PATH)}|${escapeRegExp(APP_WELCOME_PATH)})$`,
 );
 
 function escapeRegExp(value: string): string {

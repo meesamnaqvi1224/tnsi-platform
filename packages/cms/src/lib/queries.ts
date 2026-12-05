@@ -240,6 +240,14 @@ export const RETURN_PATH_CONTENT_QUERY = groq`*[_id == "returnPathContent"][0]{
 }`;
 
 /**
+ * The TNSI app sales page's copy - the `appSalesPage` singleton. Missing fields are filled from the
+ * code defaults by the caller (apps/web/src/content/app-sales-page.ts).
+ */
+export const APP_SALES_PAGE_QUERY = groq`*[_id == "appSalesPage"][0]{
+  settings, hero, recognition, how, states, inside, foundation, fit, plans, faq, final, companions, seo
+}`;
+
+/**
  * A guided exercise by slug, shaped exactly as `parseGuidedExercise` (packages/core) expects:
  * `slug` flattened from the slug object, and the Sanity `_key`s left out. The app validates the
  * result, so a half-edited document is shown as "not available" rather than a broken exercise.

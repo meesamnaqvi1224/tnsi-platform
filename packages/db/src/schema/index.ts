@@ -15,3 +15,4 @@ export * from './power-drop-usages';
 export * from './somatic-series';
 export * from './somatic-cards';
 export * from './crm-outbox';
+export * from './app-waitlist';
