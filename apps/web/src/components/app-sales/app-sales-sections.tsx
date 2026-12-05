@@ -44,11 +44,51 @@ const HERO_SCREENS = [
   },
 ] as const;
 
-/** Somatic card tile: a real card illustration (clean image; the card text lives in the app). */
-const SOMATIC_TILE_IMAGE = {
-  src: '/images/app/somatic-card-1.jpg',
-  alt: 'A somatic practice card, The Ground and Press Drop: a woman standing at a kitchen counter, hands resting on the surface.',
-} as const;
+/**
+ * Pictures for the "Inside the app" tiles, by tile position. Somatic cards, Guided meditation,
+ * Today's Practice and My Reflections use practice-card artwork; PowerDrops uses the app screen.
+ * `position` keeps faces in frame when the portrait art is cropped to the tile.
+ */
+const TILE_IMAGES: Record<
+  number,
+  { src: string; alt: string; w: number; h: number; position: string }
+> = {
+  0: {
+    src: '/images/app/somatic-card-1.jpg',
+    alt: 'A somatic practice card, The Ground and Press Drop: a woman standing at a kitchen counter, hands resting on the surface.',
+    w: 558,
+    h: 1037,
+    position: '50% 12%',
+  },
+  1: {
+    src: '/images/app/tile-powerdrops.jpg',
+    alt: 'The PowerDrops list in the TNSI app, showing The Exhale Drop with a woman seated, one hand on her chest and one on her belly.',
+    w: 636,
+    h: 398,
+    position: '50% 50%',
+  },
+  2: {
+    src: '/images/app/tile-guided.jpg',
+    alt: 'A woman sitting upright on a wooden chair in a sunlit room, eyes softly closed, hands resting on her thighs.',
+    w: 640,
+    h: 1147,
+    position: '50% 22%',
+  },
+  3: {
+    src: '/images/app/tile-today.jpg',
+    alt: 'A woman sitting on a wooden bench by the front door at the end of the day, eyes softly closed, hands on her knees.',
+    w: 640,
+    h: 1147,
+    position: '50% 25%',
+  },
+  4: {
+    src: '/images/app/tile-reflections.jpg',
+    alt: 'A woman seated on a wooden chair with a closed notebook on her knee, eyes lowered and thoughtful.',
+    w: 640,
+    h: 1147,
+    position: '50% 50%',
+  },
+};
 
 function PhoneScreens() {
   return (
@@ -235,33 +275,35 @@ export function InsideTheApp({ content }: SectionProps) {
         <ul className={s.feat}>
           {inside.features.map((feature, index) => {
             const visual = TILE_VISUALS[index] ?? 'label';
+            const image = TILE_IMAGES[index];
             return (
               <li className={cx(s.f, WIDE_TILES.has(index) && s.fWide)} key={feature.title}>
                 <div
                   className={cx(
                     s.ph,
-                    visual === 'photo' && s.phPhoto,
-                    visual === 'slate' && s.phSlate,
-                    (visual === 'wave' || visual === 'label') && s.phSand,
+                    image ? s.phPhoto : undefined,
+                    !image && visual === 'slate' && s.phSlate,
+                    !image && (visual === 'wave' || visual === 'label') && s.phSand,
                   )}
-                  aria-hidden={visual === 'photo' ? undefined : true}
+                  aria-hidden={image ? undefined : true}
                 >
-                  {visual === 'photo' ? (
+                  {image ? (
                     <Image
-                      src={SOMATIC_TILE_IMAGE.src}
-                      alt={SOMATIC_TILE_IMAGE.alt}
-                      width={558}
-                      height={1037}
+                      src={image.src}
+                      alt={image.alt}
+                      width={image.w}
+                      height={image.h}
                       sizes="(min-width: 768px) 50vw, 100vw"
                       className={s.tileImg}
+                      style={{ objectPosition: image.position }}
                     />
                   ) : null}
-                  {visual === 'slate' ? (
+                  {!image && visual === 'slate' ? (
                     <span className={s.bigNum} style={{ color: 'var(--gold)' }}>
                       {feature.label}
                     </span>
                   ) : null}
-                  {visual === 'wave' ? (
+                  {!image && visual === 'wave' ? (
                     <svg
                       className={s.wave}
                       viewBox="0 0 200 40"
@@ -272,7 +314,9 @@ export function InsideTheApp({ content }: SectionProps) {
                       <path d="M0 20 Q12 4 25 20 T50 20 T75 20 T100 20 T125 20 T150 20 T175 20 T200 20" />
                     </svg>
                   ) : null}
-                  {visual === 'label' ? <span className={s.bigNum}>{feature.label}</span> : null}
+                  {!image && visual === 'label' ? (
+                    <span className={s.bigNum}>{feature.label}</span>
+                  ) : null}
                 </div>
                 <div className={s.fBody}>
                   <h3>{feature.title}</h3>
