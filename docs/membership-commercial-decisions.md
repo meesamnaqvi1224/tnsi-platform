@@ -103,6 +103,13 @@ note wins.
 - **Stripe live mode:** not checked (no access); `docs/09-launch-checklist.md`
   still records that the live Prices, portal and webhook have not been created.
 
+**Free content rules and recommendations after a trial — 7 December 2026 (owner decision; Caroline to review).**
+
+- **How free content is chosen.** (1) Safety floor: grounding and breathing practices a person in distress might need always stay free. (2) Coverage: every check-in answer has at least two free matches. (3) Best-of, not leftovers: short, standalone, representative. (4) Depth stays paid: series, longer practices, the reflection tools, the full Somatic Card library, progress history. (5) Size: roughly 10-15% of the library.
+- **Free practices (10):** 90-Second Reset, Root to Rise, The Mountain State, The Forest Walk, The Empty Chair, plus Shut Down the Day, The Inner Compass, The Growing Edge, The Return Path and Small Moments of Connection (the last five set free in Sanity on 7 December). Free PowerDrops: The Exhale Drop, The PowerDown Ritual, The Return.
+- **After the trial ends** the member returns to Free and is recommended only from the free pool, falling back along the check-in's preference order so a free member always gets a free practice. After an answer of 3-5 a single quiet line may name the best members-only match ("Your best match today is members-only: ..."); **never after an answer of 1 or 2**. History is kept; nothing is deleted.
+- **Open:** whether to remove the free tier altogether is deferred until there is conversion data. The Sanity webhook projection must include `freeAccess` for the database's `practices.is_free` to follow Sanity (see the README in `apps/web/src/app/api/webhooks/sanity`).
+
 ### 0.2a Implemented on a feature branch — not committed, not deployed
 
 The confirmed policy above is now **implemented in code**, first on the local

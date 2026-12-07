@@ -11,7 +11,11 @@ import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { db, checkIns, practices, practiceCompletions } from '@tnsi/db';
 import { eq, and, inArray, gte, lte, desc } from 'drizzle-orm';
 import { success } from '@/lib/api-response';
-import { getRecommendedPractices, getPracticeProgressSummary } from '@/lib/practices';
+import {
+  getLockedMatch,
+  getRecommendedPractices,
+  getPracticeProgressSummary,
+} from '@/lib/practices';
 import { getHetSuggestions } from '@/lib/het-suggestions';
 import { everyCheckInDrives, toPublicCheckIn } from '@/lib/check-ins';
 import { contentAccessFor, withPracticeAccess } from '@/lib/membership';
@@ -114,6 +118,8 @@ export async function GET() {
     condition: recommendedCondition,
   } = await getRecommendedPractices(user.id, { freeOnly });
   const progressSummary = await getPracticeProgressSummary(user.id);
+  // A free member's real suggestion is free; this is the one members-only match, for a quiet line (answers 3-5 only).
+  const lockedMatchPractice = freeOnly ? await getLockedMatch(user.id) : null;
   // The wider library for this moment: a PowerDrop and a Somatic Card alongside the guided practice (additive).
   const suggestions = await getHetSuggestions(user.id, { freeOnly, practice: recommendedPractice });
   let todayPractice = null;
@@ -165,5 +171,9 @@ export async function GET() {
     suggestions,
     // Observable engagement only (completed sessions, latest one), for Home's progress widget.
     progressSummary,
+    // Additive: the best members-only match for free members, or null (see getLockedMatch).
+    lockedMatch: lockedMatchPractice
+      ? { id: lockedMatchPractice.id, title: lockedMatchPractice.title }
+      : null,
   });
 }

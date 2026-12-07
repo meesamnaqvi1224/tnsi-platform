@@ -11,6 +11,7 @@ import { followUpOfCheckIn } from './check-in-follow-up';
 import { drivingDayKey } from './check-in-driving';
 import { paginateRows } from './practice-sessions';
 import type { PracticeReflection as PracticeReflectionRow } from '@tnsi/db/schema';
+import { decideLockedMatch } from './locked-match';
 
 /**
  * Fields the member-facing UI is allowed to see. Deliberately excludes
@@ -227,6 +228,24 @@ export async function getRecommendedPractices(
   }
   const [primary = null, alternative = null] = picks;
   return { primary, alternative, condition };
+}
+
+/**
+ * The paid practice that best matches today's check-in, for a quiet "members-only" line under a FREE member's
+ * real (free) suggestion (see `decideLockedMatch`). `null` when there is no check-in.
+ */
+export async function getLockedMatch(userId: string): Promise<PracticeSummary | null> {
+  const latestCheckIn = await getLatestCheckIn(userId);
+  if (!latestCheckIn) return null;
+  const [free, full] = await Promise.all([
+    getRecommendedPractices(userId, { freeOnly: true }),
+    getRecommendedPractices(userId),
+  ]);
+  return decideLockedMatch({
+    capacityScore: latestCheckIn.capacityScore,
+    best: full.primary,
+    freePrimaryId: free.primary?.id ?? null,
+  });
 }
 
 /**

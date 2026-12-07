@@ -51,6 +51,7 @@ import {
   getInProgressPracticeCount,
   getInProgressPractices,
   getRecentCompletions,
+  getLockedMatch,
   getRecommendedPractices,
   getTodayPractice,
   isPracticeCompleted,
@@ -212,6 +213,8 @@ export default async function DashboardPage() {
   // for their answer. Before that (or if nothing is tagged yet) the display-order pick stays as the fallback.
   const recommended = todayCheckIn ? await getRecommendedPractices(user.id, { freeOnly }) : null;
   const recommendedPractice = recommended?.primary ?? null;
+  // A free member gets a free practice as today's, plus one quiet line about the best members-only match (answers 3-5 only).
+  const lockedMatch = todayCheckIn && freeOnly ? await getLockedMatch(user.id) : null;
   const todayPractice = recommendedPractice
     ? {
         practice: recommendedPractice,
@@ -528,6 +531,12 @@ export default async function DashboardPage() {
                                   >
                                     View the Practice Library
                                   </NextLink>
+
+                                  {lockedMatch ? (
+                                    <Text tone="muted" size="sm">
+                                      Your best match today is members-only: {lockedMatch.title}.
+                                    </Text>
+                                  ) : null}
                                 </Stack>
                               ) : (
                                 <EmptyState
