@@ -180,6 +180,19 @@ describe.skipIf(!enabled)(
       }
     });
 
+    it('a free member is never left empty-handed: an answer with no matching free condition falls back to another free practice', async () => {
+      const u = await newUser('free-fallback');
+      const safety = await newPractice('free-safety-only', ['Safety'], { isFree: true });
+      await newPractice('paid-expansion', ['Expansion'], { isFree: false });
+      await checkInToday(u, 5); // Expansion first; this file's only free practices are Safety-tagged
+      const r = await m.lib.getRecommendedPractices(u, { freeOnly: true });
+      expect(r.primary?.isFree).toBe(true);
+      expect([
+        safety.id,
+        (await m.lib.getRecommendedPractice(u, { freeOnly: true }))?.id,
+      ]).toContain(r.primary?.id);
+    });
+
     it('the progress summary counts completed sessions (repeats included) and names the latest', async () => {
       const u = await newUser('progress');
       const p = await newPractice('prog-a', ['Safety']);

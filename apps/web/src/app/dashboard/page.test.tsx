@@ -43,9 +43,11 @@ vi.mock('@/lib/practices', () => ({
   getRecentCompletions: () => Promise.resolve([]),
   getTodayPractice: () => mockGetTodayPractice(),
   getRecommendedPractices: (...args: unknown[]) => mockGetRecommendedPractices(...args),
+  getLockedMatch: () => mockGetLockedMatch(),
   isPracticeCompleted: (...args: unknown[]) => mockIsPracticeCompleted(...args),
 }));
 
+const mockGetLockedMatch = vi.fn();
 const mockFetchSomaticSeriesList = vi.fn();
 const mockFetchSomaticSeriesDetail = vi.fn();
 vi.mock('@/lib/somatic-cards-client', () => ({
@@ -345,6 +347,52 @@ describe('DashboardPage — the practice of the day follows the check-in', () =>
     await DashboardPage();
     const [, options] = mockGetHetSuggestions.mock.calls[0]!;
     expect(options.practice).toEqual(recommended);
+  });
+
+  describe('the members-only match line', () => {
+    const lockedMatch = { id: 'p-locked', title: 'The Body Softening Experience' };
+    const checkedIn = () => {
+      mockGetTodayCheckIn.mockResolvedValue({ id: 'c1' });
+      mockGetRecommendedPractices.mockResolvedValue({
+        primary: recommended,
+        alternative: null,
+        condition: 'Expansion',
+      });
+      mockGetLockedMatch.mockResolvedValue(lockedMatch);
+    };
+    const openMembership = () => {
+      vi.stubEnv('REGULATION_SUITE_MEMBERSHIP_OPEN', 'true');
+      vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_x');
+      vi.stubEnv('STRIPE_WEBHOOK_SECRET', 'whsec_x');
+      vi.stubEnv('STRIPE_PRICE_ID_MONTHLY', 'price_m');
+      vi.stubEnv('STRIPE_PRICE_ID_ANNUAL', 'price_a');
+    };
+
+    it('shows one quiet line to a free member once membership is open, under their free practice', async () => {
+      openMembership();
+      checkedIn();
+      const html = renderToStaticMarkup(await DashboardPage());
+      expect(html).toContain('Future Self Integration');
+      expect(html).toContain('Your best match today is members-only');
+      expect(html).toContain('The Body Softening Experience');
+      vi.unstubAllEnvs();
+    });
+
+    it('shows nothing while membership is closed (nothing is locked, so nothing is members-only)', async () => {
+      checkedIn();
+      const html = renderToStaticMarkup(await DashboardPage());
+      expect(html).not.toContain('members-only');
+      expect(mockGetLockedMatch).not.toHaveBeenCalled();
+    });
+
+    it('shows nothing when there is no members-only match to mention', async () => {
+      openMembership();
+      checkedIn();
+      mockGetLockedMatch.mockResolvedValue(null);
+      const html = renderToStaticMarkup(await DashboardPage());
+      expect(html).not.toContain('members-only');
+      vi.unstubAllEnvs();
+    });
   });
 
   it('falls back to the display-order practice when nothing is tagged for the check-in', async () => {
