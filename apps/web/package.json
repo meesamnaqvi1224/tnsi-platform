@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.0.0",
+    "@notionhq/client": "^5.34.0",
     "@react-three/drei": "^10",
     "@react-three/fiber": "^9",
     "@sanity/client": "^7.26.2",
