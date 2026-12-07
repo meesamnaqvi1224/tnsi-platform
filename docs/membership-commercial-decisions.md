@@ -6,9 +6,10 @@ and answer it without understanding any code.
 
 **Status (updated 27 October 2026):** Section 0 is the current source of
 truth: the owner-confirmed policy, what is implemented today, and what is
-planned but not yet built. Nothing is live — membership is closed, no real
-payment can happen, and no Stripe credentials are configured in the production
-project. Sections 1–17 are the original question set, kept unchanged as the
+planned but not yet built. Nothing is live — membership is closed and no real
+payment can happen. The membership code is on `main` (dormant), migrations up to
+`0016` are applied to production, and Stripe settings are present in the
+production project (see the 7 December 2026 check below). Sections 1–17 are the original question set, kept unchanged as the
 historical record; where they conflict with Section 0, Section 0 wins.
 
 ---
@@ -76,10 +77,31 @@ note wins.
   created yet.
 - **Closed by default.** Membership stays dormant — website closed, no
   checkout, no content locked — until `REGULATION_SUITE_MEMBERSHIP_OPEN=true`
-  _and_ Stripe is fully configured. No Stripe credentials are configured in the
-  production project (checked 13 October 2026).
+  _and_ Stripe is fully configured. As of 13 October 2026 no Stripe credentials
+  were configured; by 7 December 2026 they are (see the check below), and
+  `REGULATION_SUITE_MEMBERSHIP_OPEN` is still `false` in production.
 - **Membership page.** `/dashboard/billing` is the member's Regulation Suite™
   membership page (see 0.5).
+
+**Status check — 7 December 2026 (read-only; nothing was changed).**
+
+- **Production database.** Every migration on `main` from `0000` to `0015` is
+  recorded as applied, including `0012` (trial, grace period, free content),
+  `0013` (multiple daily check-ins), `0014` and `0015` (journal). `0016`
+  (`app_waitlist`) was applied by hand, so the table exists but Drizzle's
+  tracking table does not list it; re-running it is harmless (`IF NOT EXISTS`).
+- **Production environment (Vercel).** `STRIPE_SECRET_KEY`,
+  `STRIPE_WEBHOOK_SECRET`, `STRIPE_PRICE_ID_MONTHLY`, `STRIPE_PRICE_ID_ANNUAL`,
+  `STRIPE_PORTAL_CONFIGURATION_ID`, `TRIAL_ELIGIBILITY_SECRET` and
+  `TRIAL_ELIGIBILITY_KEY_VERSION` exist (values are secret and were not read, so
+  whether they are test or live is **unverified**). `REGULATION_SUITE_MEMBERSHIP_OPEN`
+  is `false`.
+- **Stripe test mode (read with a test key).** Monthly £5.99 and annual £59.99,
+  GBP, no trial; the billing portal configuration is active and cancels at the
+  end of the billing period. **No webhook endpoint exists in test mode.** The
+  production webhook route answers an unsigned request with 400.
+- **Stripe live mode:** not checked (no access); `docs/09-launch-checklist.md`
+  still records that the live Prices, portal and webhook have not been created.
 
 ### 0.2a Implemented on a feature branch — not committed, not deployed
 
@@ -167,8 +189,9 @@ collided). They were replaced by one regenerated migration, `0012`.
 
 ### 0.3 Not yet done
 
-- Review of the integration branch, and applying migration `0012` (which carries
-  what the old `0010` and `0011` did) to production before any deploy.
+- ~~Review of the integration branch, and applying migration `0012`~~ — done:
+  the work is on `main` and `0012` is applied to production (7 December 2026
+  check above).
 - The verification still outstanding after the 27 October Sandbox run: the
   Stripe-to-localhost browser redirect after a hosted payment (**unverified**,
   and not checked with a production Clerk configuration), the visible price on
