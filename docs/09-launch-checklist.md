@@ -140,6 +140,12 @@ Test at: **1440px**, **1280px**, **1024px**, **768px**, **390px**, ultra-wide (1
     - [ ] Manual screen-reader pass (VoiceOver on iOS Safari and macOS Safari; NVDA on Windows Chrome/Firefox): banner announced as a dialog with its title, description and (when present) the GPC notice; Reject and Accept reachable in order and announced by name; choice announced; "Cookie preferences" reopens with focus on the heading and the current choice announced; Escape/Close and a first-visit choice return focus to the footer control. Not run in the build environment.
     - [ ] CI: the `tnsi-platform-somatic-prod` Vercel check fails on every recent PR (#7, #8, #9) and is outside this change; the `tnsi-platform` preview build must be green. Two web test files need `DATABASE_URL` and do not load without it (`sync-somatic.integration.test.ts`, `somatic-cards.integration.test.ts`).
     - [ ] Set `NEXT_PUBLIC_GA_MEASUREMENT_ID` in Vercel **Production only**, then redeploy (value is inlined at build); check the live site sends nothing to Google before Accept and that a browser with GPC on stays silent after Accept
+- [ ] Public form security (owner-approved task; PR `feat/form-security`)
+  - [x] Same-origin check, hidden honeypot field, per-email and per-form rate limits (counted from the existing `crm_outbox` rows, no new table or service), stricter newsletter email validation, 429 + `Retry-After`, silent success for bot submissions. Applies to contact, newsletter and assessment. Fails open if the limiter itself errors.
+  - [ ] **Email verification / double opt-in is NOT built.** It needs a way to send mail (a Flowi workflow or a transactional email provider; owner decision #8 is open). Until then anyone can sign up another person's address (limited to 5/hour per address). Build this together with the Flowi workflows.
+  - [ ] No CAPTCHA (would add a third-party service and a privacy disclosure); revisit if abuse persists.
+  - [ ] The Return Path sign-up (`/api/the-return-path/subscribe`) is unchanged and unlaunched; apply the same guard before launch.
+  - [ ] `crm_outbox` has no index on `(kind, email, created_at)`; add one (a migration, separately authorised) if the table grows large.
 - [ ] Set up error monitoring (Sentry or equivalent)
 - [ ] Run full Visual + Responsive + Accessibility QA on production URL
 
