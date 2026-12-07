@@ -1,9 +1,17 @@
 import { db, practices, practiceCompletions, practiceReflections, practiceSaves } from '@tnsi/db';
 import { eq, and, desc, gt, count, countDistinct, inArray } from 'drizzle-orm';
-import { categoryForCapacityScore, pickDeterministicCandidate } from '@tnsi/core';
-import { getLatestCheckIn } from './check-ins';
+import {
+  exerciseInteractiveKey,
+  hetPreferenceForFollowUp,
+  pickHetPrimaryAndAlternative,
+  type HetCondition,
+} from '@tnsi/core';
+import { everyCheckInDrives, getLatestCheckIn, getShownEarlierToday } from './check-ins';
+import { followUpOfCheckIn } from './check-in-follow-up';
+import { drivingDayKey } from './check-in-driving';
 import { paginateRows } from './practice-sessions';
 import type { PracticeReflection as PracticeReflectionRow } from '@tnsi/db/schema';
+import { decideLockedMatch } from './locked-match';
 
 /**
  * Fields the member-facing UI is allowed to see. Deliberately excludes
@@ -25,6 +33,7 @@ const PRACTICE_SUMMARY_COLUMNS = {
   category: practices.category,
   tags: practices.tags,
   difficulty: practices.difficulty,
+  isFree: practices.isFree,
 } as const;
 
 export type PracticeSummary = {
@@ -40,6 +49,8 @@ export type PracticeSummary = {
   category: string | null;
   tags: string[];
   difficulty: number;
+  /** Part of the free introductory selection (editorial `freeAccess`). Only meaningful once membership is open. */
+  isFree: boolean;
 };
 
 /**
@@ -66,6 +77,26 @@ export async function getPublishedPracticeById(id: string): Promise<PracticeSumm
 }
 
 /**
+ * The published practice that opens a guided exercise (`contentType = 'interactive'`, key
+ * `exercise:<slug>`), or `null` when there is none. A draft practice is therefore not reachable
+ * by its slug, even though the exercise's own content may already exist in the CMS.
+ */
+export async function getPublishedExercisePractice(slug: string): Promise<PracticeSummary | null> {
+  const result = await db
+    .select(PRACTICE_SUMMARY_COLUMNS)
+    .from(practices)
+    .where(
+      and(
+        eq(practices.contentType, 'interactive'),
+        eq(practices.interactiveKey, exerciseInteractiveKey(slug)),
+        eq(practices.isPublished, true),
+      ),
+    )
+    .limit(1);
+  return result[0] ?? null;
+}
+
+/**
  * "Today's Practice": the existing `/api/v1/today` route already returns
  * published practices in this same order with no explicit per-day
  * selection algorithm — it just lists them. There is no scheduling concept
@@ -76,11 +107,16 @@ export async function getPublishedPracticeById(id: string): Promise<PracticeSumm
  */
 export async function getTodayPractice(
   userId: string,
+  options: { freeOnly?: boolean } = {},
 ): Promise<{ practice: PracticeSummary; completed: boolean } | null> {
   const [practice] = await db
     .select(PRACTICE_SUMMARY_COLUMNS)
     .from(practices)
-    .where(eq(practices.isPublished, true))
+    .where(
+      options.freeOnly
+        ? and(eq(practices.isPublished, true), eq(practices.isFree, true))
+        : eq(practices.isPublished, true),
+    )
     .orderBy(practices.category, practices.difficulty, practices.title)
     .limit(1);
 
@@ -91,33 +127,160 @@ export async function getTodayPractice(
 }
 
 /**
- * "Today's recommended practice" — deterministic content routing from the
- * user's latest capacity check-in to a practice category (see
- * `@tnsi/core`'s `categoryForCapacityScore`), not a display-order pick like
- * `getTodayPractice` above. Mechanical only: no LLM, no clinical inference,
- * just a fixed capacity-state -> category table.
- *
- * Returns `null` (never a silent `practices[0]`-style fallback) when:
- * - the user has no check-in yet (no capacity signal to route on), or
- * - no published practice is tagged with the mapped category yet.
- * Both are real, expected states right now since no practice in the
- * database currently carries any of the five category values this routes
- * to — that's a content-tagging gap in Sanity, not a bug here. A caller
- * wanting a guaranteed non-null result must pass an explicitly-designated
- * fallback practice id once one exists; none is hardcoded here.
+ * "Today's recommended practice": the primary pick of `getRecommendedPractices`
+ * below (Human Expansion Theory™ conditions, not a display-order pick like
+ * `getTodayPractice`). `freeOnly` restricts candidates to the free
+ * introductory selection - set by callers when the member can't open paid
+ * practices, so the daily suggestion is never something they'd immediately
+ * hit a lock on. `null` when there is no check-in yet or nothing tagged.
  */
-export async function getRecommendedPractice(userId: string): Promise<PracticeSummary | null> {
-  const latestCheckIn = await getLatestCheckIn(userId);
-  if (!latestCheckIn) return null;
+export async function getRecommendedPractice(
+  userId: string,
+  options: { freeOnly?: boolean } = {},
+): Promise<PracticeSummary | null> {
+  return (await getRecommendedPractices(userId, options)).primary;
+}
 
-  const category = categoryForCapacityScore(latestCheckIn.capacityScore);
+/**
+ * The primary recommendation plus one optional alternative, chosen by Human
+ * Expansion Theory™ conditions rather than the legacy category: the latest
+ * primary check-in's answer gives an order of preference over the five
+ * Developmental Conditions (`@tnsi/core`'s `pickHetRecommendations`), and
+ * published practices carrying those conditions as tags are ranked against
+ * it. Mechanical routing on a self-reported answer - no LLM and no clinical
+ * inference - and the conditions are never shown as a label for the member.
+ *
+ * Returns nothing (never a `practices[0]`-style fallback) when the member has
+ * no check-in or no published practice carries a HET condition tag.
+ * `condition` is the condition the primary pick answers to, for explaining
+ * why it was offered.
+ */
+export async function getRecommendedPractices(
+  userId: string,
+  options: { freeOnly?: boolean } = {},
+): Promise<{
+  primary: PracticeSummary | null;
+  alternative: PracticeSummary | null;
+  condition: HetCondition | null;
+}> {
+  const latestCheckIn = await getLatestCheckIn(userId);
+  if (!latestCheckIn) return { primary: null, alternative: null, condition: null };
 
   const candidates = await db
     .select(PRACTICE_SUMMARY_COLUMNS)
     .from(practices)
-    .where(and(eq(practices.isPublished, true), eq(practices.category, category)));
+    .where(
+      and(
+        eq(practices.isPublished, true),
+        ...(options.freeOnly ? [eq(practices.isFree, true)] : []),
+      ),
+    );
 
-  return pickDeterministicCandidate(candidates);
+  // Practices finished in the last week are offered after unseen ones of the same relevance.
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+  const recent = await db
+    .selectDistinct({ practiceId: practiceCompletions.practiceId })
+    .from(practiceCompletions)
+    .where(
+      and(
+        eq(practiceCompletions.userId, userId),
+        eq(practiceCompletions.completed, true),
+        gt(practiceCompletions.completedAt, since),
+      ),
+    );
+
+  // A member who chose to grow in the check-in follow-up gets that condition first (feature-flagged).
+  const followUp = followUpOfCheckIn(latestCheckIn);
+  // A later check-in the same day (when every check-in drives) prefers what the member has not been
+  // shown yet today. Where nothing new is left, an earlier pick is allowed to repeat.
+  const shown = await getShownEarlierToday(latestCheckIn);
+  const pickFrom = (pool: typeof candidates) =>
+    pickHetPrimaryAndAlternative(
+      pool,
+      {
+        capacityScore: latestCheckIn.capacityScore,
+        preference: hetPreferenceForFollowUp(latestCheckIn.capacityScore, followUp),
+        userKey: userId,
+        // The check-in's own day, so the pick stays the same all day and moves on with the next day's
+        // check-in. A later check-in the same day (every check-in drives) adds its own id, so it rotates.
+        dayKey: drivingDayKey(latestCheckIn, everyCheckInDrives()),
+        recentlyCompletedIds: new Set(recent.map((r) => r.practiceId)),
+      },
+      // "Show up more fully in my life": Today's Practice only ever has Participation first, but the
+      // alternative may also be one that holds Participation second, so all seven can appear.
+      {
+        alternativeFromCondition:
+          followUp?.path === 'grow' && followUp.growArea === 'participation'
+            ? 'Participation'
+            : undefined,
+      },
+    );
+  const full = pickFrom(candidates);
+  let { picks, condition } = full;
+  if (shown.size > 0) {
+    const fresh = pickFrom(candidates.filter((c) => !shown.has(c.id)));
+    if (fresh.picks.length > 0) {
+      // Fresh picks first; fill any slot they cannot (nothing new left) from the unrestricted result.
+      const rest = full.picks.filter((p) => !fresh.picks.some((f) => f.id === p.id));
+      picks = [...fresh.picks, ...rest].slice(0, full.picks.length);
+      condition = fresh.condition;
+    }
+  }
+  const [primary = null, alternative = null] = picks;
+  return { primary, alternative, condition };
+}
+
+/**
+ * The paid practice that best matches today's check-in, for a quiet "members-only" line under a FREE member's
+ * real (free) suggestion (see `decideLockedMatch`). `null` when there is no check-in.
+ */
+export async function getLockedMatch(userId: string): Promise<PracticeSummary | null> {
+  const latestCheckIn = await getLatestCheckIn(userId);
+  if (!latestCheckIn) return null;
+  const [free, full] = await Promise.all([
+    getRecommendedPractices(userId, { freeOnly: true }),
+    getRecommendedPractices(userId),
+  ]);
+  return decideLockedMatch({
+    capacityScore: latestCheckIn.capacityScore,
+    best: full.primary,
+    freePrimaryId: free.primary?.id ?? null,
+  });
+}
+
+/**
+ * Observable engagement only, for Home's compact progress widget: how many
+ * completed sessions this member has (a repeat is its own session) and the
+ * most recent one. Not a score and not a claim about any outcome.
+ */
+export async function getPracticeProgressSummary(userId: string): Promise<{
+  completedSessions: number;
+  lastCompleted: { practiceId: string; title: string; completedAt: Date } | null;
+}> {
+  const [totals] = await db
+    .select({ total: count() })
+    .from(practiceCompletions)
+    .where(and(eq(practiceCompletions.userId, userId), eq(practiceCompletions.completed, true)));
+
+  const [latest] = await db
+    .select({
+      practiceId: practices.id,
+      title: practices.title,
+      completedAt: practiceCompletions.completedAt,
+    })
+    .from(practiceCompletions)
+    .innerJoin(practices, eq(practices.id, practiceCompletions.practiceId))
+    .where(and(eq(practiceCompletions.userId, userId), eq(practiceCompletions.completed, true)))
+    .orderBy(desc(practiceCompletions.completedAt))
+    .limit(1);
+
+  return {
+    completedSessions: Number(totals?.total ?? 0),
+    lastCompleted:
+      latest && latest.completedAt
+        ? { practiceId: latest.practiceId, title: latest.title, completedAt: latest.completedAt }
+        : null,
+  };
 }
 
 /**

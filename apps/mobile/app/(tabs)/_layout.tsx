@@ -1,7 +1,10 @@
+import { useState } from 'react';
+import { useUser } from '@clerk/clerk-expo';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, usePathname } from 'expo-router';
+import { Image, StyleSheet } from 'react-native';
 import type { ColorValue } from 'react-native';
-import { HomeHeaderButton } from '@/components';
+import { BackButton } from '@/components';
 import { colors, typography } from '@/theme';
 
 /** The one route that should feel like a dedicated full-screen experience
@@ -28,16 +31,61 @@ function tabIcon(outline: keyof typeof Ionicons.glyphMap, filled: keyof typeof I
   return TabIcon;
 }
 
+/**
+ * The Profile tab shows the member's own photo when they have set one (Clerk's `hasImage` is false for
+ * the generated default avatar), ringed in the active colour while selected; otherwise the usual icon.
+ */
+function ProfileTabIcon({
+  color,
+  size,
+  focused,
+}: {
+  color: ColorValue;
+  size: number;
+  focused: boolean;
+}) {
+  const { user } = useUser();
+  const [failed, setFailed] = useState(false);
+  if (user?.hasImage && user.imageUrl && !failed) {
+    return (
+      <Image
+        source={{ uri: user.imageUrl }}
+        onError={() => setFailed(true)}
+        accessible={false}
+        style={[
+          styles.profilePhoto,
+          { width: size + 2, height: size + 2, borderRadius: (size + 2) / 2 },
+          focused ? styles.profilePhotoActive : null,
+        ]}
+      />
+    );
+  }
+  return (
+    <Ionicons
+      name={focused ? 'person-circle' : 'person-circle-outline'}
+      size={size}
+      color={color as string}
+    />
+  );
+}
+
+const styles = StyleSheet.create({
+  profilePhoto: { borderWidth: 1.5, borderColor: 'transparent' },
+  profilePhotoActive: { borderColor: '#A87942' },
+});
+
 export default function TabsLayout() {
   const pathname = usePathname();
   const hideTabBar = TAB_BAR_HIDDEN_ROUTES.has(pathname);
 
   return (
     <Tabs
+      // Back follows the order the member visited sections in, instead of jumping to the first tab.
+      backBehavior="history"
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: colors.navy,
-        tabBarInactiveTintColor: colors.charcoal + '80',
+        tabBarActiveTintColor: '#A87942',
+        tabBarInactiveTintColor: '#4B5563',
         // `display: 'none'` rather than unmounting anything - the tab bar
         // is still the same persistent React Navigation component, just
         // not drawn while the session route is active, so nothing about
@@ -46,7 +94,7 @@ export default function TabsLayout() {
         // again (leaving the session, e.g. via End or natural completion).
         tabBarStyle: hideTabBar
           ? { display: 'none' }
-          : { backgroundColor: colors.cream, borderTopColor: colors.border },
+          : { backgroundColor: '#FFFFFF', borderTopColor: '#DDE1E5' },
         tabBarLabelStyle: { fontFamily: typography.caption.fontFamily, fontSize: 11 },
       }}
     >
@@ -55,36 +103,39 @@ export default function TabsLayout() {
         options={{ title: 'Home', tabBarIcon: tabIcon('home-outline', 'home') }}
       />
       <Tabs.Screen
-        name="practices"
-        options={{ title: 'Practices', tabBarIcon: tabIcon('leaf-outline', 'leaf') }}
+        name="theory"
+        options={{
+          title: 'Human Expansion Theory',
+          // The full name does not fit under a tab icon; the page itself carries it.
+          tabBarLabel: 'Theory',
+          tabBarIcon: tabIcon('compass-outline', 'compass'),
+        }}
       />
       <Tabs.Screen
         name="my-learning"
         options={{
-          title: 'My Learning',
-          tabBarIcon: tabIcon('school-outline', 'school'),
-          // The only tab with no nested Stack of its own (a single flat
-          // screen), so unlike Practices/Resources/Profile it never had a
-          // header at all under the shared `headerShown: false` above -
-          // opted back in here specifically so it can carry the same
-          // Home button the other three tab roots now have.
+          title: 'My Progress',
+          tabBarIcon: tabIcon('stats-chart-outline', 'stats-chart'),
+          // The only tab with no nested Stack of its own (a single flat screen), so it opts back in to a
+          // header to carry the same Home button the other tab roots have.
           headerShown: true,
-          headerStyle: { backgroundColor: colors.cream },
+          // The page title is drawn in the screen itself, so the bar carries only the Home button.
+          headerTitle: '',
+          headerStyle: { backgroundColor: '#FFFFFF' },
           headerTintColor: colors.navy,
           headerTitleStyle: { fontFamily: typography.heading.fontFamily },
           headerShadowVisible: false,
-          headerLeft: () => <HomeHeaderButton />,
+          headerLeft: () => <BackButton inset />,
         }}
       />
-      <Tabs.Screen
-        name="resources"
-        options={{ title: 'Resources', tabBarIcon: tabIcon('book-outline', 'book') }}
-      />
+      {/* Practices are reached through Home's recommendation and the Human Expansion Theory pages, not
+          from the tab bar. The routes stay (practice detail, history, PowerDrops, ...), just not as a tab. */}
+      <Tabs.Screen name="practices" options={{ href: null }} />
       <Tabs.Screen
         name="profile"
         options={{
           title: 'Profile',
-          tabBarIcon: tabIcon('person-circle-outline', 'person-circle'),
+          tabBarIcon: ProfileTabIcon,
         }}
       />
     </Tabs>

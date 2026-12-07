@@ -4,7 +4,7 @@
     {
       "seriesNumber": 1,
       "title": "Support, Pressure & Proprioception",
-      "coreQuestion": "Where am I in my body, and what is supporting me?"
+      "coreQuestion": "Where is my body, what is supporting me, and how much force am I producing?"
     },
     {
       "seriesNumber": 2,
@@ -31,13 +31,13 @@
     {
       "cardNumber": 1,
       "seriesNumber": 1,
-      "title": "The Ground + Press Drop",
+      "title": "The Ground & Press Drop",
       "slug": "the-ground-press-drop",
       "sortOrder": 1,
       "artworkSource": "Woman_leaning_against_wall_20260921185046.jpeg",
       "invitation": "Reconnect with support. Regulate from the ground up.",
       "purpose": "Grounding & bodily support. Feel where you are. Use what supports you.",
-      "description": null,
+      "description": "Pressing gently into a stable surface while your feet are on the floor gives your muscles and joints clear feedback about force and support, helping the body register where it is and what is holding it.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -63,7 +63,7 @@
         {
           "order": 4,
           "label": "Pause",
-          "instruction": "Stay for a few slow breaths. Notice your feet, hands, posture, and the space your body occupies."
+          "instruction": "Pause for a few natural breaths. Notice your feet, hands, posture and the space your body occupies."
         },
         {
           "order": 5,
@@ -86,14 +86,15 @@
         }
       ],
       "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience pain or dizziness, reduce the pressure or take a break.",
-      "anchor": "I have weight. I can create pressure. I can be supported.",
+      "anchor": "I press into the ground. The ground supports me.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-ground-press-drop.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-ground-press-drop.jpg"
     },
     {
       "cardNumber": 2,
@@ -104,7 +105,7 @@
       "artworkSource": "Bare_feet_standing_on_floor_20260921185046.jpeg",
       "invitation": "Find support through your feet.",
       "purpose": "Grounding & bodily support. Feel where you are. Use what supports you.",
-      "description": null,
+      "description": "Gently pressing the heels into the floor gives clear feedback through the feet and ankles, which can help the body register its contact with the ground and its own position.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -152,7 +153,7 @@
           "text": "Support — What changes when you let the floor hold your heel weight?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface to steady yourself if needed. This practice should not cause pain. If you experience pain, dizziness, or sharp discomfort, stop immediately.",
+      "gentleNote": "Move at your own pace. Use a stable, secure surface to steady yourself if needed. This practice should not cause pain. If you experience pain, dizziness or sharp discomfort, reduce the pressure or take a break.",
       "anchor": "I can feel the ground beneath me.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -160,7 +161,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-heel-press-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-heel-press-reset.jpg"
     },
     {
       "cardNumber": 3,
@@ -170,8 +172,8 @@
       "sortOrder": 3,
       "artworkSource": "Bare_feet_standing_on_floor_20260921185047.jpeg",
       "invitation": "Notice how your feet meet the ground.",
-      "purpose": "Foot awareness & bodily orientation. (Feel where you stand. Understand your foundation.)",
-      "description": null,
+      "purpose": "Foot awareness & bodily orientation. Feel where you stand. Understand your foundation.",
+      "description": "Attending separately to the heel, the outer edge, the inner edge and the toe pads can sharpen the body's map of how the feet meet the ground, helping it register its base of support.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -182,7 +184,7 @@
         {
           "order": 1,
           "label": "Heel Point",
-          "instruction": "Find the point under the center of your heel. Feel its dense contact with the ground."
+          "instruction": "Notice the contact beneath the centre of each heel."
         },
         {
           "order": 2,
@@ -208,11 +210,11 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Distribution — Are all four points equally weighted?"
+          "text": "Distribution — How does the pressure differ across these areas?"
         },
         {
           "order": 1,
-          "text": "Position — How does clearer foot contact affect your overall alignment?"
+          "text": "Position — What do you notice about your position as you attend to your feet?"
         },
         {
           "order": 2,
@@ -227,7 +229,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-four-point-foot-map.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-four-point-foot-map.jpg"
     },
     {
       "cardNumber": 4,
@@ -238,23 +241,23 @@
       "artworkSource": "Person_performing_wall_support_p…_20260921185047.jpeg",
       "invitation": "Meet support with your own pressure.",
       "purpose": "Support, pressure & physical orientation. Feel where you are. Use what supports you.",
-      "description": null,
+      "description": "Pressing into a stable surface creates clear sensory feedback through muscles and joints, helping the body register force, support and position.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand with both feet on floor. Relax knees."
+          "instruction": "Stand comfortably with both feet on the floor and your knees soft."
         },
         {
           "order": 1,
           "label": "Press",
-          "instruction": "Place palms flat on wall at shoulder height. Press firmly."
+          "instruction": "Place your palms against a stable wall at shoulder height. Apply a comfortable amount of pressure."
         },
         {
           "order": 2,
           "label": "Feel",
-          "instruction": "Notice wall pressure beneath palms & ground support under feet."
+          "instruction": "Notice the contact beneath your palms and the support beneath your feet."
         },
         {
           "order": 3,
@@ -264,7 +267,7 @@
         {
           "order": 4,
           "label": "Pause",
-          "instruction": "Take slow breaths. Sense your body's shape & position."
+          "instruction": "Let your breathing remain natural. Notice your body's position."
         },
         {
           "order": 5,
@@ -287,14 +290,15 @@
         }
       ],
       "gentleNote": "Move at your own pace. Use a stable wall. Adapt to sitting if needed. Lessen pressure if discomfort occurs.",
-      "anchor": "I can meet support with my own strength.",
+      "anchor": "I can meet pressure and remain connected to myself.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-wall-support-press.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-wall-support-press.jpg"
     },
     {
       "cardNumber": 5,
@@ -303,9 +307,9 @@
       "slug": "the-chair-support-drop",
       "sortOrder": 5,
       "artworkSource": "Person_seated_in_upholstered_chair_20260921185047.jpeg",
-      "invitation": "Reconnect with support, let your body receive support.",
+      "invitation": "Reconnect with support. Let your body receive support.",
       "purpose": "Seated grounding & bodily support. Feel the chair beneath you. Allow yourself to be held.",
-      "description": null,
+      "description": "Noticing where the seat, back and feet meet the chair and floor lets the body register how much of its weight is already being supported, so effort can soften where that feels comfortable.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -326,7 +330,7 @@
         {
           "order": 3,
           "label": "Receive",
-          "instruction": "Allow the chair to fully support your weight. You don't need to hold yourself up."
+          "instruction": "Notice how the chair supports your weight. Allow any unnecessary effort to soften, if comfortable."
         },
         {
           "order": 4,
@@ -350,10 +354,10 @@
         },
         {
           "order": 2,
-          "text": "Support — What changes when you fully trust the chair to hold your weight?"
+          "text": "Support — What do you notice when you allow the chair to take some of your weight?"
         }
       ],
-      "gentleNote": "This practice can be done in any stable chair. If you experience discomfort, adjust your position or take a break.",
+      "gentleNote": "Move at your own pace. This practice can be done in any stable chair. If you experience discomfort, adjust your position or take a break.",
       "anchor": "I can receive support and remain present.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -361,7 +365,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format; the master sheet flagged the old image: back contact with the chair). Clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-chair-support-drop.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-chair-support-drop.jpg"
     },
     {
       "cardNumber": 6,
@@ -372,7 +377,7 @@
       "artworkSource": "Person_seated_in_refined_chair_20260921185047.jpeg",
       "invitation": "Feel what is supporting you from behind.",
       "purpose": "Back-body awareness & physical support. Feel what is behind you. Lean into existing support.",
-      "description": null,
+      "description": "Leaning back into a chair brings sensation to the back and shoulders, helping the body register support from behind and where its weight is already being held.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -427,8 +432,9 @@
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "Artwork badge reads 'CORE SERIES | 02' (should be 01) and title renders as 'The Back-BODY' with the artwork visibly cut off before any 'Anchor' suffix - eyebrow text and Purpose/Anchor content match Series 01's xlsx-listed title 'The Back-Body Anchor' exactly, so series/title are used from the xlsx master list, not the artwork's own badge/title rendering. Flagged for human confirmation."
+      "needsReview": false,
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-back-body-anchor.jpg. Do not re-import this card from the original artwork file. Earlier note: Resolved 20 Nov 2026: Artwork badge corrected to Series 01 and title completed to \"The Back-Body Anchor\". Corrected artwork is in content/somatic-cards/artwork-corrections/the-back-body-anchor.jpg and is live in Sanity. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-back-body-anchor.jpg"
     },
     {
       "cardNumber": 7,
@@ -438,19 +444,19 @@
       "sortOrder": 7,
       "artworkSource": "Person_practicing_somatic_weight…_20260921185047.jpeg",
       "invitation": "Notice how your weight moves through your feet.",
-      "purpose": "Weight awareness & postural organisation. Feel the change. Align your center.",
-      "description": null,
+      "purpose": "Weight awareness & postural organisation. Feel the change. Align your centre.",
+      "description": "Small, slow shifts of weight from one foot to the other change the pressure under each foot, giving the body clear information about balance and where its centre is.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand with natural posture, feet hip-width. Notice the ground beneath you."
+          "instruction": "Stand comfortably with your feet hip-width apart. Notice the ground beneath you."
         },
         {
           "order": 1,
           "label": "Shift (A)",
-          "instruction": "Slowly move your body's weight towards your right foot. Observe the sensation on the inner arch."
+          "instruction": "Slowly move your body's weight towards your right foot. Observe the sensation on the inner arch. Keep both feet in contact with the floor and the movement small."
         },
         {
           "order": 2,
@@ -460,17 +466,17 @@
         {
           "order": 3,
           "label": "Shift (B)",
-          "instruction": "Move weight back through center and then smoothly to the left foot."
+          "instruction": "Move your weight back through centre, then gently towards your left foot."
         },
         {
           "order": 4,
           "label": "Pause & Breathe",
-          "instruction": "Hold the position, taking a calm breath. How does balance feel in this spot?"
+          "instruction": "Pause briefly, allowing your breathing to remain natural. What do you notice about your balance here?"
         },
         {
           "order": 5,
           "label": "Settle",
-          "instruction": "Gradually move weight back to center, allowing your whole body to find a soft, centered state."
+          "instruction": "Gradually bring your weight back towards the middle. Notice what feels different or unchanged."
         }
       ],
       "whatToNotice": [
@@ -495,7 +501,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format; the master sheet flagged the old image: feet hip-width apart, legs uncrossed). Clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-weight-shift.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-weight-shift.jpg"
     },
     {
       "cardNumber": 8,
@@ -504,10 +511,10 @@
       "slug": "the-midline-press",
       "sortOrder": 8,
       "artworkSource": "Person_standing_with_hands_together_20260921185046.jpeg",
-      "invitation": null,
+      "invitation": "Meet your centre with steady pressure.",
       "purpose": "Midline awareness & bodily organisation.",
-      "description": null,
-      "orientation": "Meet your centre with steady pressure.",
+      "description": "Pressing the palms together at the centre of the chest creates steady, self-generated pressure with even feedback from both sides, which can help the body register its midline.",
+      "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
@@ -517,7 +524,7 @@
         {
           "order": 1,
           "label": "Press",
-          "instruction": "Bring your palms together, fingers up, at the chest center. Apply steady pressure."
+          "instruction": "Bring your palms together, fingers up, at the centre of your chest. Apply comfortable pressure."
         },
         {
           "order": 2,
@@ -527,12 +534,12 @@
         {
           "order": 3,
           "label": "Organise",
-          "instruction": "Notice how this central connection organises your core and breath."
+          "instruction": "Notice what, if anything, changes in your body or breathing while your palms meet."
         },
         {
           "order": 4,
           "label": "Maintain",
-          "instruction": "Hold the steady pressure and breathe deeply for several counts."
+          "instruction": "Maintain comfortable pressure for a brief pause, allowing your breathing to remain natural."
         },
         {
           "order": 5,
@@ -554,7 +561,7 @@
           "text": "Support — How does this practice provide internal structure and support?"
         }
       ],
-      "gentleNote": "Adapt pressure for comfort. Practice at your own pace. If pain occurs, reduce intensity or stop.",
+      "gentleNote": "Adapt pressure for comfort. Practise at your own pace. If pain occurs, reduce the intensity or take a break.",
       "anchor": "I can meet myself at the centre.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -562,7 +569,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-midline-press.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-midline-press.jpg"
     },
     {
       "cardNumber": 9,
@@ -573,23 +581,23 @@
       "artworkSource": "Person_practicing_seated_groundi…_20260921185047.jpeg",
       "invitation": "Feel your feet while you are supported.",
       "purpose": "Seated grounding & lower-body pressure awareness. Feel where you are. Use what supports you.",
-      "description": null,
+      "description": "Gently pressing the feet into the floor while the chair holds the body gives feedback through the legs and feet, helping the body register support from both the seat and the ground.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Sit tall with both feet flat on the floor."
+          "instruction": "Sit comfortably with both feet resting on the floor."
         },
         {
           "order": 1,
           "label": "Press",
-          "instruction": "Rest your hands comfortably in your lap. Focus your attention on your feet."
+          "instruction": "Rest your hands in your lap. If comfortable, gently press your feet into the floor without lifting yourself from the chair."
         },
         {
           "order": 2,
           "label": "Feel",
-          "instruction": "Notice the exact sensation of the floor beneath your bare feet."
+          "instruction": "Notice whatever sensations are available where your feet meet the floor. Shoes may remain on."
         },
         {
           "order": 3,
@@ -604,7 +612,7 @@
         {
           "order": 5,
           "label": "Release",
-          "instruction": "Gradually soften any holding in your body, keeping your feet gently connected."
+          "instruction": "Ease off the extra pressure, keeping your feet in contact with the floor."
         }
       ],
       "whatToNotice": [
@@ -618,7 +626,7 @@
         },
         {
           "order": 2,
-          "text": "Support — What changes when you allow the chair to hold your upper body and the floor to hold your lower body?"
+          "text": "Support — What do you notice at the points where your body meets the chair and your feet meet the floor?"
         }
       ],
       "gentleNote": "Move at your own pace. This practice can be done at a desk or table. Use a stable, secure surface. If you experience pain or dizziness, take a break.",
@@ -629,7 +637,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-seated-grounding-press.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-seated-grounding-press.jpg"
     },
     {
       "cardNumber": 10,
@@ -638,9 +647,9 @@
       "slug": "the-axial-alignment-reset",
       "sortOrder": 10,
       "artworkSource": "Person_standing_for_postural_reset_20260921185046.jpeg",
-      "invitation": "Find your length without forcing your posture. Regulate from the axial spine out.",
-      "purpose": "Postural awareness & whole-body organisation. Find your centered length and integrated structure.",
-      "description": null,
+      "invitation": "Find your length without forcing your posture.",
+      "purpose": "Postural awareness & whole-body organisation. Find your centred length and integrated structure.",
+      "description": "Noticing the length of the spine and how weight is spread through the feet helps the body register its upright position with less unnecessary muscular effort.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -661,23 +670,23 @@
         {
           "order": 3,
           "label": "Release",
-          "instruction": "Scan your body for any rigidity and consciously let it go, especially in the neck and shoulders."
+          "instruction": "Notice any effort in your neck and shoulders. See whether a little less effort feels comfortable."
         },
         {
           "order": 4,
           "label": "Balance",
-          "instruction": "Notice how your center of gravity self-adjusts without forceful holding."
+          "instruction": "Notice how your weight is distributed, without holding yourself rigid."
         },
         {
           "order": 5,
           "label": "Breathe",
-          "instruction": "Integration. Savor several natural breaths in this new feeling of space."
+          "instruction": "Pause for a few natural breaths. Notice whether anything feels different or unchanged."
         }
       ],
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Pressure — What do you feel where your hands and feet make contact?"
+          "text": "Pressure — What do you notice where your feet meet the floor?"
         },
         {
           "order": 1,
@@ -685,10 +694,10 @@
         },
         {
           "order": 2,
-          "text": "Support — What changes when you allow the surface to hold some of your weight?"
+          "text": "Support — What changes when you allow the floor to hold some of your weight?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience pain or dizziness, reduce the pressure or take a break.",
+      "gentleNote": "Move at your own pace. Stand somewhere stable and secure. This practice can be adapted to sitting if needed. If you experience discomfort or dizziness, pause the practice.",
       "anchor": "I can be upright without holding myself rigid.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -696,7 +705,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-axial-alignment-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-axial-alignment-reset.jpg"
     },
     {
       "cardNumber": 11,
@@ -706,8 +716,8 @@
       "sortOrder": 11,
       "artworkSource": "ChatGPT_Image_Sep_21,_2026,_20260921185047.jpeg",
       "invitation": "Let your breath complete itself.",
-      "purpose": "Breath recovery & respiratory awareness. Explore a natural two-part inhale followed by a longer, easy exhale. The practice brings attention to the changing shape and rhythm of your breath without asking you to breathe as deeply or forcefully as possible.",
-      "description": null,
+      "purpose": "Breath recovery & respiratory awareness. Explore a natural two-part inhale and a longer, easy exhale.",
+      "description": "Taking a small second sip of air at the top of an easy inhale, then letting a longer exhale follow, brings attention to how the breath finds its own rhythm again, without asking for a deeper or more forceful breath.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -763,7 +773,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-physiological-sigh.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-physiological-sigh.jpg"
     },
     {
       "cardNumber": 12,
@@ -774,12 +785,12 @@
       "artworkSource": "Person_practicing_breath_pacing_20260921185046.jpeg",
       "invitation": "Give your exhale a little more time.",
       "purpose": "Breath pacing & recovery. Notice the natural rhythm of your breath. Invite the exhale to complete.",
-      "description": null,
+      "description": "Giving the exhale a little more time, with one hand on the chest and one on the lower ribs, can help you notice breath pacing and what changes as the breath leaves, without needing to count or force it.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
-          "label": "Find Your Seat",
+          "label": "Find Your Position",
           "instruction": "Stand with both feet on the floor. Or sit with feet on floor and spine supported."
         },
         {
@@ -800,12 +811,12 @@
         {
           "order": 4,
           "label": "Slow It Down",
-          "instruction": "Count as you exhale, making it last 2-3 seconds longer than the inhale."
+          "instruction": "If comfortable, allow the exhale a little more time, without forcing it or needing to meet a count."
         },
         {
           "order": 5,
           "label": "Pause & Notice",
-          "instruction": "Feel the end of the exhale. Notice any sense of relaxation or grounding."
+          "instruction": "Feel the end of the exhale. Notice what, if anything, has changed."
         }
       ],
       "whatToNotice": [
@@ -819,7 +830,7 @@
         },
         {
           "order": 2,
-          "text": "State — Notice any feelings of calmness or settling."
+          "text": "State — Notice how you feel, whether changed or unchanged."
         }
       ],
       "gentleNote": "Move at your own pace. If you feel lightheaded, return to a natural rhythm. This practice can be modified for any position. Discontinue if you feel strain.",
@@ -830,7 +841,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-extended-exhale.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-extended-exhale.jpg"
     },
     {
       "cardNumber": 13,
@@ -841,7 +853,7 @@
       "artworkSource": "Person_practicing_rib_expansion_…_20260921185047.jpeg",
       "invitation": "Notice your breath moving through your ribs.",
       "purpose": "Rib awareness & respiratory movement. Feel the space your ribs create. Use your hands to sense movement.",
-      "description": null,
+      "description": "Resting the hands on the lower and back ribs gives touch feedback about how the ribcage moves forward, sideways and backward as you breathe, helping you notice your own range of breathing movement.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -867,12 +879,12 @@
         {
           "order": 4,
           "label": "Breathing Out",
-          "instruction": "As you exhale, notice the gentle softening and return to center. Feel the ribcage move back."
+          "instruction": "As you exhale, notice the gentle softening and return to centre. Feel the ribcage move back."
         },
         {
           "order": 5,
           "label": "Gentle Release",
-          "instruction": "Gradually reduce the hands-on focus but keep the awareness. Continue to breathe with this expanded sensation."
+          "instruction": "Let your hands rest when you are ready. Notice whether the sensations change or stay the same."
         }
       ],
       "whatToNotice": [
@@ -886,7 +898,7 @@
         },
         {
           "order": 2,
-          "text": "Internal Space — How much space does your breath create? What changes when you breathe fully into your ribs?"
+          "text": "Internal Space — What movement or change, if any, do you notice around your ribs?"
         }
       ],
       "gentleNote": "Move at your own pace. There is no 'right' amount of expansion. This practice can also be done while standing or lying down. If you feel dizzy, reduce the depth of your breath or take a break.",
@@ -897,7 +909,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-rib-expansion-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-rib-expansion-reset.jpg"
     },
     {
       "cardNumber": 14,
@@ -908,12 +921,12 @@
       "artworkSource": "Person_practicing_back_rib_breath_20260921185047.jpeg",
       "invitation": "Notice the breath you cannot see.",
       "purpose": "Posterior rib awareness & breath location. Feel the movement of breath behind you. Use your hands to sense the invisible.",
-      "description": null,
+      "description": "Placing the hands on the back ribs, just below the shoulder blades, gives touch feedback that can help you notice breathing movement at the back of the ribcage, which is often harder to feel than at the front.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
-          "label": "Seat",
+          "label": "Sit",
           "instruction": "Sit comfortably and tall on a stool. Keep feet flat on the floor."
         },
         {
@@ -928,13 +941,13 @@
         },
         {
           "order": 3,
-          "label": "Breath (Gentle)",
+          "label": "Breathe Gently",
           "instruction": "Inhale gently, noticing where your breath naturally flows, without forcing anything."
         },
         {
           "order": 4,
           "label": "Invite",
-          "instruction": "With patience, observe if breath can be gently invited to expand into the area under your hands."
+          "instruction": "Notice whether you can feel any movement under your hands as you breathe naturally."
         },
         {
           "order": 5,
@@ -964,7 +977,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-back-rib-breath.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-back-rib-breath.jpg"
     },
     {
       "cardNumber": 15,
@@ -974,8 +988,8 @@
       "sortOrder": 15,
       "artworkSource": "Person_exhaling_with_pursed_lips_20260921185046.jpeg",
       "invitation": "Let the exhale leave slowly.",
-      "purpose": "Exhale pacing & breath control. Regulate airflow and CO2.",
-      "description": null,
+      "purpose": "Exhale pacing & breath control. Notice the airflow as the breath leaves.",
+      "description": "Letting the exhale leave slowly through softly pursed lips gently changes how easily the air flows out, helping you notice how much effort your breathing needs.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -986,7 +1000,7 @@
         {
           "order": 1,
           "label": "Inhale",
-          "instruction": "Take a normal, deep breath through your nose."
+          "instruction": "Take a comfortable breath in through your nose, without deliberately making it deep."
         },
         {
           "order": 2,
@@ -1005,8 +1019,8 @@
         },
         {
           "order": 5,
-          "label": "Regulate",
-          "instruction": "Extend the duration of your exhale relative to your inhale."
+          "label": "Notice the Exhale",
+          "instruction": "If comfortable, let the exhale be a little longer than the inhale."
         }
       ],
       "whatToNotice": [
@@ -1020,7 +1034,7 @@
         },
         {
           "order": 2,
-          "text": "Diaphragm Engagement — Notice the core support."
+          "text": "Effort — How much effort does the breath feel like it requires?"
         }
       ],
       "gentleNote": "Move at your own pace. This practice can be done lying down. If you experience dizziness, pause and breathe normally.",
@@ -1031,7 +1045,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-pursed-lip-exhale.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-pursed-lip-exhale.jpg"
     },
     {
       "cardNumber": 16,
@@ -1042,7 +1057,7 @@
       "artworkSource": "Person_holding_hands_on_ribs_20260921185047.jpeg",
       "invitation": "Feel your breath through your hands.",
       "purpose": "Respiratory awareness & breath rhythm. Feel where your body expands. Use your hands for feedback.",
-      "description": null,
+      "description": "Resting the hands on the sides of the ribs gives touch feedback that can help you notice where breathing movement is felt and its natural rhythm, without trying to control it.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1068,11 +1083,11 @@
         {
           "order": 4,
           "label": "Rhythm",
-          "instruction": "Track the natural pause. Is it after the inhale, or after the exhale?"
+          "instruction": "Notice any pauses that occur naturally, without adding or extending them."
         },
         {
           "order": 5,
-          "label": "Regulate",
+          "label": "Notice the Pace",
           "instruction": "Notice the pace. Is it faster or slower than you expected?"
         }
       ],
@@ -1098,7 +1113,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-hand-on-ribs-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-hand-on-ribs-reset.jpg"
     },
     {
       "cardNumber": 17,
@@ -1109,7 +1125,7 @@
       "artworkSource": "Person_sitting_by_window_20260921185047.jpeg",
       "invitation": "Find a breathing rhythm you can stay with.",
       "purpose": "Breath pacing & predictability. Feel the stability of a steady, calm rhythm.",
-      "description": null,
+      "description": "Following a comfortable, easy breathing rhythm for a short while can help you notice how steady pacing feels in the body, without needing to keep to a particular count.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1120,7 +1136,7 @@
         {
           "order": 1,
           "label": "Observe Inhale",
-          "instruction": "Breathe in naturally. Follow the path of the air into your lungs."
+          "instruction": "Breathe in naturally. Notice the sensations of breathing in."
         },
         {
           "order": 2,
@@ -1135,12 +1151,12 @@
         {
           "order": 4,
           "label": "Gentle Counting",
-          "instruction": "Try a simple, comfortable rhythm, e.g., count 4 for inhale, count 4 for exhale."
+          "instruction": "If comfortable, try counting with a rhythm that feels easy for you. There is no need to use a particular count."
         },
         {
           "order": 5,
-          "label": "Stabilize",
-          "instruction": "Maintain this predictable count for 5 minutes. Find predictability."
+          "label": "Stabilise",
+          "instruction": "Continue briefly while comfortable, then return to your natural breathing."
         }
       ],
       "whatToNotice": [
@@ -1165,7 +1181,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-breath-pace-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-breath-pace-reset.jpg"
     },
     {
       "cardNumber": 18,
@@ -1176,23 +1193,23 @@
       "artworkSource": "Person_standing_near_window_20260921185047.jpeg",
       "invitation": "Let the exhale invite a little less effort.",
       "purpose": "Exhale awareness & muscular softening. Feel your body let go with each breath.",
-      "description": null,
+      "description": "Letting each breath leave naturally while noticing the shoulders, jaw and hands can help you register muscular effort that is not needed, and let it ease without forcing it.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand naturally, shoulders back, arms loose, near a softly lit window. Notice the ground beneath your feet."
+          "instruction": "Stand comfortably with your arms resting naturally. Notice the ground beneath your feet."
         },
         {
           "order": 1,
           "label": "Exhale",
-          "instruction": "Take a long, natural, unforced exhale. Feel your body sink slightly into the support of your skeletal structure."
+          "instruction": "Let your breath leave naturally, without pushing it longer. Notice the support beneath your feet."
         },
         {
           "order": 2,
           "label": "Drop",
-          "instruction": "As you exhale, let your shoulders subtly lower and your ribcage compress without forcing."
+          "instruction": "As you breathe out, let your shoulders soften downwards if they want to, without forcing."
         },
         {
           "order": 3,
@@ -1202,7 +1219,7 @@
         {
           "order": 4,
           "label": "Repeat",
-          "instruction": "Do this for several breath cycles, emphasizing the complete exhale."
+          "instruction": "Repeat only while comfortable, allowing each breath to remain unforced."
         },
         {
           "order": 5,
@@ -1213,18 +1230,18 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Pressure — What do you feel where your hands and feet make contact?"
+          "text": "Pressure — What do you notice where your feet meet the floor?"
         },
         {
           "order": 1,
-          "text": "Position — Can you sense where your body is in space?"
+          "text": "Shoulders — What do you notice in your shoulders as you breathe out?"
         },
         {
           "order": 2,
-          "text": "Support — What changes when you allow the surface to hold some of your weight?"
+          "text": "Jaw and hands — What do you notice in your jaw and hands?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience pain or dizziness, reduce the pressure or take a break.",
+      "gentleNote": "Move at your own pace. This practice can be adapted to sitting if needed. If you experience discomfort or dizziness, pause the practice.",
       "anchor": "I can soften without forcing myself to relax.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -1232,7 +1249,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-exhale-and-drop.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-exhale-and-drop.jpg"
     },
     {
       "cardNumber": 19,
@@ -1243,7 +1261,7 @@
       "artworkSource": "Person_seated_near_window_20260921185046.jpeg",
       "invitation": "Let one breath finish before the next begins.",
       "purpose": "Breath completion & respiratory awareness. Notice the full excursion of your exhale. Discover the silent space between.",
-      "description": null,
+      "description": "Noticing where an exhale comes to its natural end, and any pause before the next breath, can help you sense a breath finishing on its own, without holding the breath or delaying the next one.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1269,7 +1287,7 @@
         {
           "order": 4,
           "label": "Pause",
-          "instruction": "Wait for a moment in the space after the exhale. Notice stillness."
+          "instruction": "Notice any pause that occurs naturally after the exhale, without holding your breath or delaying the next inhale."
         },
         {
           "order": 5,
@@ -1298,8 +1316,9 @@
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "Artwork badge reads 'CORE SERIES | 01' (should be 02) - eyebrow text and content ('Breath & Cardiorespiratory Rhythm', an exhale-focused practice) match Series 02, and the title matches the xlsx Series-02 master list exactly. Series assignment uses content/xlsx match, not the artwork's own badge number. Flagged for human confirmation."
+      "needsReview": false,
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-completion-exhale.jpg. Do not re-import this card from the original artwork file. Earlier note: Resolved 20 Nov 2026: Artwork badge corrected to Series 02. Corrected artwork is in content/somatic-cards/artwork-corrections/the-completion-exhale.jpg and is live in Sanity. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-completion-exhale.jpg"
     },
     {
       "cardNumber": 20,
@@ -1310,23 +1329,23 @@
       "artworkSource": "Person_practicing_breath_awarene…_20260921185047.jpeg",
       "invitation": "Notice where your breath moves today.",
       "purpose": "Breath location & interoceptive awareness. Notice where the breath is felt. Track its path.",
-      "description": null,
+      "description": "Noticing where breathing movement is felt, in the chest, belly, ribs or back, builds awareness of where the breath shows up and how that can change, without changing the breath itself.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Seated comfortably with your back supported. Close your eyes or soften your gaze."
+          "instruction": "Sit comfortably with your back supported. Close your eyes or soften your gaze."
         },
         {
           "order": 1,
           "label": "Inhale",
-          "instruction": "Begin a slow, deep inhale. Where do you feel it first?"
+          "instruction": "Let your breathing continue naturally. Where do you first notice movement?"
         },
         {
           "order": 2,
           "label": "Trace",
-          "instruction": "Mentally track the air as it moves down the trachea and into the lungs."
+          "instruction": "Notice where you can feel the movement of breathing, without needing to imagine the path of the air."
         },
         {
           "order": 3,
@@ -1336,7 +1355,7 @@
         {
           "order": 4,
           "label": "Exhale",
-          "instruction": "Note the feeling of release and contraction as you slowly exhale."
+          "instruction": "As you breathe out naturally, notice any movement or change."
         },
         {
           "order": 5,
@@ -1366,7 +1385,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 2 Dec 2026 with a clean image with no printed text (owner and Caroline approved the clean-image-with-text-below format). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-breath-location-scan.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-breath-location-scan.jpg"
     },
     {
       "cardNumber": 21,
@@ -1376,8 +1396,8 @@
       "sortOrder": 21,
       "artworkSource": "ChatGPT_Image_Sep_21,_2026,_20260921185047_2.jpeg",
       "invitation": "Find a steady point in the space around you.",
-      "purpose": "Visual orientation & present-time location. Choose a stable point in your environment and allow your eyes to rest there. Use the visual reference to notice where you are and how your body exists within the space around you.",
-      "description": null,
+      "purpose": "Visual orientation & present-time location. Choose a stable point in your environment and let your eyes rest there.",
+      "description": "Letting the eyes rest on one stable point while the space around it stays in view gives a steady visual reference, which can help you register where you are in the room and how your body sits within it.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1433,7 +1453,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-horizon-lock.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-horizon-lock.jpg"
     },
     {
       "cardNumber": 22,
@@ -1442,9 +1463,9 @@
       "slug": "the-orienting-sweep",
       "sortOrder": 22,
       "artworkSource": "Person_scanning_room_environment_20260921185047.jpeg",
-      "invitation": "Orientation: let your eyes discover the space around you.",
-      "purpose": "Environmental orientation & attentional flexibility. Feel visually connected and aware. Use sight to regulate your state.",
-      "description": null,
+      "invitation": "Let your eyes discover the space around you.",
+      "purpose": "Environmental orientation & attentional flexibility. Feel visually connected and aware. Notice what the eyes find in the space around you.",
+      "description": "Slowly turning the head and letting the eyes travel across the room brings attention to what is around you, which can help you notice distance, depth and the layout of your surroundings.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1465,7 +1486,7 @@
         {
           "order": 3,
           "label": "Notice",
-          "instruction": "Without analyzing, just notice objects, colors, and shapes."
+          "instruction": "Without analysing, just notice objects, colours and shapes."
         },
         {
           "order": 4,
@@ -1505,7 +1526,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-orienting-sweep.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-orienting-sweep.jpg"
     },
     {
       "cardNumber": 23,
@@ -1516,7 +1538,7 @@
       "artworkSource": "Person_performing_somatic_anatom…_20260921185047.jpeg",
       "invitation": "Cultivate visual flexibility. Notice what's around you without looking directly.",
       "purpose": "Softening visual focus & widening attention.",
-      "description": null,
+      "description": "Softening the gaze and letting the edges of your vision stay available can broaden how much of the room you notice, without needing to look at everything directly.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1537,17 +1559,17 @@
         {
           "order": 3,
           "label": "Notice Details",
-          "instruction": "Without moving your eyes, can you perceive the shape or color of an object to your far left?"
+          "instruction": "With your gaze resting comfortably ahead, notice what is available toward either side."
         },
         {
           "order": 4,
           "label": "Feel the Field",
-          "instruction": "Sense the entire visual field as a whole, rather than picking out specific objects."
+          "instruction": "Notice as much of the surrounding space as is comfortably available, without needing to take in everything."
         },
         {
           "order": 5,
           "label": "Allow the Space",
-          "instruction": "Remain in this state for a few breaths. Notice the felt sense of expanded space."
+          "instruction": "Pause for a few easy breaths. Notice whether your sense of the surrounding space changes or stays the same."
         }
       ],
       "whatToNotice": [
@@ -1557,7 +1579,7 @@
         },
         {
           "order": 1,
-          "text": "Tension — Is there less tension in your eyes or facial muscles?"
+          "text": "Tension — What do you notice in your eyes or facial muscles?"
         },
         {
           "order": 2,
@@ -1571,8 +1593,9 @@
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "Artwork's own eyebrow label reads 'SUPPORT, FOCUS, & AWARENESS' rather than the standard 'ORIENTATION & VISUAL-SPATIAL ATTENTION' used on every other Series 03 card - the subtitle line beneath the title and the badge number ('03') both confirm Series 03, so this is treated as a labeling inconsistency in the artwork, not a series-assignment ambiguity. Flagged for awareness."
+      "needsReview": false,
+      "reviewNote": "Resolved 20 Nov 2026: Artwork eyebrow corrected to \"Orientation & Visual-Spatial Attention\". Corrected artwork is in content/somatic-cards/artwork-corrections/the-peripheral-vision-reset.jpg and is live in Sanity. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-peripheral-vision-reset.jpg"
     },
     {
       "cardNumber": 24,
@@ -1581,9 +1604,9 @@
       "slug": "the-near-far-focus-shift",
       "sortOrder": 24,
       "artworkSource": "Person_near_window_focusing_20260921185047.jpeg",
-      "invitation": "Recenter your perception. Adapt your vision from the inside out.",
+      "invitation": "Re-centre your perception. Adapt your vision from the inside out.",
       "purpose": "Orientation & attention flexibility. Feel your eyes and vision adapt. Experience environmental connection.",
-      "description": null,
+      "description": "Moving the gaze between a near object and a distant one changes how the eyes focus and how depth is sensed, which can help you notice the space between you and what you see.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1599,7 +1622,7 @@
         {
           "order": 2,
           "label": "Study Details",
-          "instruction": "Notice the texture, color, and sharp lines. See it clearly without tension."
+          "instruction": "Notice whatever texture, colour and detail are comfortably available."
         },
         {
           "order": 3,
@@ -1619,12 +1642,12 @@
         {
           "order": 6,
           "label": "Return Near",
-          "instruction": "Bring your attention back to the near object. Allow it to come into sharp focus again."
+          "instruction": "Bring your attention back to the near object. Notice whatever detail is comfortably available as your gaze returns."
         },
         {
           "order": 7,
-          "label": "Repeating",
-          "instruction": "Gently cycle your focus 3-5 times, noticing the transitions."
+          "label": "Repeat",
+          "instruction": "Repeat a few times if comfortable, noticing the transitions."
         }
       ],
       "whatToNotice": [
@@ -1638,7 +1661,7 @@
         },
         {
           "order": 2,
-          "text": "Detail Notice — How do textures and colors seem different between points of focus?"
+          "text": "Detail Notice — How do textures and colours seem different between points of focus?"
         }
       ],
       "gentleNote": "Move at your own pace. If your eyes feel strained, soften your gaze or close them for a moment. This practice is about ease, not forced effort. Adapt as needed.",
@@ -1649,7 +1672,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-near-far-focus-shift.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-near-far-focus-shift.jpg"
     },
     {
       "cardNumber": 25,
@@ -1657,15 +1681,15 @@
       "title": "The Horizontal Eye Sweep",
       "slug": "the-horizontal-eye-sweep",
       "sortOrder": 25,
-      "artworkSource": "Person_doing_horizontal_eye_sweep_20260921185047.jpeg",
-      "invitation": "Regulate the nervous system with controlled visual scanning.",
+      "artworkSource": null,
+      "invitation": "Let your gaze move gently from side to side.",
       "purpose": "Orientation & spatial awareness. Feel where you are visually. Connect to your environment.",
-      "description": null,
+      "description": "Moving the eyes a small, comfortable distance to each side, without turning the head, brings attention to the visual field and to where you are in the room, at an easy pace.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
-          "label": "Seat & Stabilize",
+          "label": "Sit & Stabilise",
           "instruction": "Sit comfortably on a chair. Place both feet flat on the floor. Feel your sit bones and let your posture be relaxed yet upright."
         },
         {
@@ -1681,33 +1705,33 @@
         {
           "order": 3,
           "label": "Right Sweep",
-          "instruction": "Gently and slowly sweep your eyes to the far right, taking in the scene without moving your head. Pause for one soft breath."
+          "instruction": "Gently and slowly sweep your eyes a small, comfortable distance to the right, taking in the scene without moving your head. Pause for one soft breath."
         },
         {
           "order": 4,
-          "label": "Return Center",
-          "instruction": "Slowly return your gaze to the center line. Pause."
+          "label": "Return to Centre",
+          "instruction": "Slowly return your gaze to the centre line. Pause."
         },
         {
           "order": 5,
           "label": "Left Sweep",
-          "instruction": "Repeat the sweep gently to the far left, taking in the scene without moving your head. Pause for one soft breath."
+          "instruction": "Gently move your gaze a small, comfortable distance to the left. Pause."
         },
         {
           "order": 6,
           "label": "Full Cycle",
-          "instruction": "Perform a complete smooth cycle from the center to the right, then center to the left, and back to center."
+          "instruction": "If comfortable, repeat the sequence: centre, right, centre, left, centre."
         },
         {
           "order": 7,
           "label": "Re-Orient",
-          "instruction": "Stop. Close your eyes for a moment. Then open them, looking all around the room naturally. Notice any changes."
+          "instruction": "Pause. Keep your eyes open, or close them briefly if comfortable. Then let your gaze move naturally around the room. Notice any changes."
         }
       ],
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Visual Field — What do you see at the far edges? How wide is your range?"
+          "text": "Visual Field — What do you notice at the edges of your view, without straining?"
         },
         {
           "order": 1,
@@ -1718,15 +1742,16 @@
           "text": "Sensation — Notice any changes in tension in your neck, face, or chest."
         }
       ],
-      "gentleNote": "Practice in a room with varied objects for visual richness. If you feel dizzy, slow down or take a break.",
+      "gentleNote": "Practise in a room with varied objects for visual richness. If you feel dizzy, slow down or take a break.",
       "anchor": "I can look from side to side and stay connected to the space around me.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "The card's own step numbering is inconsistent (shows 01-06 then '07.' with step 8 rendered as a separate side callout rather than in the main list) - all 8 step instructions were transcribed and re-numbered sequentially 0-7 here; a 'Left Sweep' step (labeled step 6 above) is implied by the practice's own symmetry description but its instruction text had to be inferred from the 'Full Cycle' step's own description of a left-then-center movement, since the artwork's step list skips directly from 'Right Sweep'/'Return Center' to 'Full Cycle' without its own explicit 'Left Sweep' line. Flagged for human verification against the original source."
+      "needsReview": false,
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-horizontal-eye-sweep.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-horizontal-eye-sweep.jpg"
     },
     {
       "cardNumber": 26,
@@ -1737,7 +1762,7 @@
       "artworkSource": "Person_looking_in_warm_interior_20260921185047.jpeg",
       "invitation": "Let colour help you notice what is actually around you.",
       "purpose": "Environmental orientation & attentional flexibility. Feel where you are. See what surrounds you.",
-      "description": null,
+      "description": "Choosing one colour at a time and noticing its shade gives the eyes a simple, specific thing to follow, which can help you register what is actually around you.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1758,21 +1783,21 @@
         {
           "order": 3,
           "label": "Choose A Colour",
-          "instruction": "Allow your eyes to find and settle on one primary color in your environment (e.g., a blue vase or red book)."
+          "instruction": "Allow your eyes to find and settle on one colour in your environment (e.g., a blue vase or red book)."
         },
         {
           "order": 4,
           "label": "Observe The Shade",
-          "instruction": "Notice the specific hue, shade, texture, and how light interacts with that color."
+          "instruction": "Notice its colour, shade and texture, and whether it looks lighter or darker in different places."
         },
         {
           "order": 5,
-          "label": "Repeat",
-          "instruction": "Gently shift your gaze to a different color and notice its unique features in the same way."
+          "label": "Choose Another Colour",
+          "instruction": "Gently shift your gaze to a different colour and notice its unique features in the same way."
         },
         {
           "order": 6,
-          "label": "Re-Orient / Allow Experience",
+          "label": "Re-Orient",
           "instruction": "Remain still for a moment. Notice how your visual perspective feels now."
         }
       ],
@@ -1798,7 +1823,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-colour-orientation-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-colour-orientation-reset.jpg"
     },
     {
       "cardNumber": 27,
@@ -1809,7 +1835,7 @@
       "artworkSource": "Person_mapping_architectural_space_20260921185047.jpeg",
       "invitation": "Let your eyes notice the shapes that define your space.",
       "purpose": "Visual mapping & environmental awareness. Feel where you are in relation to your surroundings. Use your vision as a form of spatial touch.",
-      "description": null,
+      "description": "Following the edges, lines and gaps in a room gives the eyes a map of the space, which can help you sense distance, depth and where you sit within it.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -1835,7 +1861,7 @@
         {
           "order": 4,
           "label": "Observe Depth",
-          "instruction": "Look between objects. Notice the negative space. Is there a defined path or container?"
+          "instruction": "Look between objects. Notice the gaps and distances between objects."
         },
         {
           "order": 5,
@@ -1845,7 +1871,7 @@
         {
           "order": 6,
           "label": "Pause",
-          "instruction": "Stay for a few slow breaths. Let your eyes move smoothly. Notice the stability."
+          "instruction": "Stay for a few slow breaths. Let your eyes move smoothly. Notice what is present or what has changed."
         },
         {
           "order": 7,
@@ -1867,7 +1893,7 @@
           "text": "Spatial Relationships — Can you sense the distance and depth of objects?"
         }
       ],
-      "gentleNote": "Practice on surfaces you trust. This can be adapted to any environment. If you feel visually overwhelmed or motion-sick, pause and refocus on a single stationary object.",
+      "gentleNote": "Choose a position and environment that feel comfortable. This can be adapted to any environment. If you feel visually overwhelmed or motion-sick, pause and refocus on a single stationary object.",
       "anchor": "I can see the shape of the space I am in.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -1875,7 +1901,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-shape-mapping-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-shape-mapping-reset.jpg"
     },
     {
       "cardNumber": 28,
@@ -1885,14 +1912,14 @@
       "sortOrder": 28,
       "artworkSource": "Person_standing_near_window_20260921185047_2.jpeg",
       "invitation": "Notice a steady source of light in the space around you.",
-      "purpose": "Visual anchoring & environmental orientation. Use a steady light source to stabilize your gaze and spatial awareness.",
-      "description": null,
+      "purpose": "Visual anchoring & environmental orientation. Use a steady, softly lit area to settle your gaze and notice the space around you.",
+      "description": "Resting the gaze on a softly lit area, while the rest of the view stays in awareness, gives a steady visual reference and can help you notice your position in the surrounding space.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Locate",
-          "instruction": "Look around and select one steady, soft light source, like daylight from a window."
+          "instruction": "Look around and choose one softly lit area or surface, such as a wall lit by daylight."
         },
         {
           "order": 1,
@@ -1902,12 +1929,12 @@
         {
           "order": 2,
           "label": "Soften Gaze",
-          "instruction": "Direct your eyes to the light and soften your eyes."
+          "instruction": "Let your gaze rest comfortably on the chosen area."
         },
         {
           "order": 3,
           "label": "Focus",
-          "instruction": "Gently maintain visual contact with the light."
+          "instruction": "Keep the chosen area available to your vision without staring."
         },
         {
           "order": 4,
@@ -1936,7 +1963,7 @@
         },
         {
           "order": 2,
-          "text": "Spatial Calm — The sense of visual stability in your environment."
+          "text": "Spatial Awareness — What do you notice about your position in the surrounding space?"
         }
       ],
       "gentleNote": "Focus gently, without intense staring. Keep your vision expansive. If you experience visual strain, look away and take a break.",
@@ -1947,7 +1974,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-light-anchor.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-light-anchor.jpg"
     },
     {
       "cardNumber": 29,
@@ -1958,28 +1986,28 @@
       "artworkSource": "Person_mapping_spatial_depth_20260921185047.jpeg",
       "invitation": "Notice what is near, what is far, and where you are between them.",
       "purpose": "Spatial depth awareness & environmental mapping. Explore your relationship to space and perspective.",
-      "description": null,
+      "description": "Noticing what is near, within reach and far away, with your feet on the floor, builds a layered sense of distance and can help you register where you are among the things around you.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
-          "label": "Close Focus",
+          "label": "Near",
           "instruction": "Stand comfortably and orient to your immediate space. Feel the floor beneath your feet."
         },
         {
           "order": 1,
-          "label": "Mid Focus",
-          "instruction": "Notice something within your reach. Its texture, its color. Feel your physical connection to it."
+          "label": "Within Reach",
+          "instruction": "Notice something within your reach. Its texture, its colour. Notice where it is in relation to you."
         },
         {
           "order": 2,
-          "label": "Distant Focus",
+          "label": "Far",
           "instruction": "Look through a window to the furthest point in your field. Observe the light, details far away."
         },
         {
           "order": 3,
-          "label": "Re-Center",
-          "instruction": "Bring attention back to your feet. They are your stable center point."
+          "label": "Re-Centre",
+          "instruction": "Bring attention back to your feet. They are your stable centre point."
         },
         {
           "order": 4,
@@ -2000,7 +2028,7 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Pressure — How does your grounding feel as your gaze moves between distances?"
+          "text": "Grounding — How does your grounding feel as your gaze moves between distances?"
         },
         {
           "order": 1,
@@ -2008,7 +2036,7 @@
         },
         {
           "order": 2,
-          "text": "Support — Do you feel more spacious yet connected as you notice your surroundings?"
+          "text": "Support — What do you notice about the space around you?"
         }
       ],
       "gentleNote": "Move at your own pace. Visual tracking can be adapted. If spatial perception feels challenging, start with fewer points. If you experience dizziness or eye strain, reduce the focus points or take a break.",
@@ -2019,7 +2047,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-distance-map.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-distance-map.jpg"
     },
     {
       "cardNumber": 30,
@@ -2029,8 +2058,8 @@
       "sortOrder": 30,
       "artworkSource": "Person_practicing_visual_attenti…_20260921185047.jpeg",
       "invitation": "Let your attention move away — then come back to the space around you.",
-      "purpose": "Attentional flexibility & environmental return. Feel where you are. Build awareness of visual spatial.",
-      "description": null,
+      "purpose": "Attentional flexibility & environmental return. Feel where you are. Build awareness of the space around you.",
+      "description": "Letting attention move away to a distant point and then back to something close lets you practise shifting focus and noticing where you are, at your own pace.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2051,7 +2080,7 @@
         {
           "order": 3,
           "label": "Sense Your Body",
-          "instruction": "While gazing, briefly check-in with your physical grounding."
+          "instruction": "While gazing, briefly check in with your physical grounding."
         },
         {
           "order": 4,
@@ -2081,11 +2110,11 @@
         },
         {
           "order": 1,
-          "text": "Attention — Can you sense the shift in how your attention is moving?"
+          "text": "Attention — What do you notice as your attention moves?"
         },
         {
           "order": 2,
-          "text": "Clarity — Does the environment seem sharper upon your return?"
+          "text": "Clarity — What, if anything, seems different when your attention returns?"
         }
       ],
       "gentleNote": "If you experience eye strain or dizziness, soften your gaze or take a break. Move at your own pace.",
@@ -2095,8 +2124,9 @@
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "Artwork's own eyebrow label reads 'SUPPORT, PRESSURE & PROPRIOCEPTION' (Series 01's theme) rather than Series 03's - the badge number ('03') is correct and the title matches the xlsx Series-03 master list exactly, so this is treated as a labeling inconsistency in the artwork, not a series-assignment ambiguity. Flagged for awareness."
+      "needsReview": false,
+      "reviewNote": "Resolved 20 Nov 2026: Artwork eyebrow corrected to \"Orientation & Visual-Spatial Attention\". Corrected artwork is in content/somatic-cards/artwork-corrections/the-visual-return.jpg and is live in Sanity. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-visual-return.jpg"
     },
     {
       "cardNumber": 31,
@@ -2107,7 +2137,7 @@
       "artworkSource": "Core_series_04_card_31st.png_20260921185047.jpeg",
       "invitation": "Let your body move a little without losing your place.",
       "purpose": "Gentle movement & spatial organisation. Explore a small, comfortable side-to-side movement while staying connected to your feet and the surface beneath you. The goal is to notice movement and return rather than create a large or challenging sway.",
-      "description": null,
+      "description": "Letting your weight travel a small distance from side to side while your feet stay in contact with the floor gives you a simple way to notice where your weight is and how the body finds its way back toward the middle.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2168,7 +2198,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-gentle-sway.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-gentle-sway.jpg"
     },
     {
       "cardNumber": 32,
@@ -2179,7 +2210,7 @@
       "artworkSource": "Person_practicing_seated_rock_mo…_20260921185047.jpeg",
       "invitation": "Explore small movement while something steady supports you.",
       "purpose": "Supported movement & positional awareness. Explore small, forward and back movements while your body is supported by a sturdy chair. The goal is to notice the gentle shift and return without straining, using the chair for stability.",
-      "description": null,
+      "description": "Rocking a small distance forward and back on a sturdy seat shifts the pressure through your sit bones and feet, which can help you notice how the chair supports you and where your weight settles.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2240,7 +2271,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-seated-rock.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-seated-rock.jpg"
     },
     {
       "cardNumber": 33,
@@ -2251,48 +2283,48 @@
       "artworkSource": "Person_practicing_postural_orien…_20260921185047.jpeg",
       "invitation": "Move away from centre — then notice your way back.",
       "purpose": "Postural orientation & return to centre. Explore gentle movement away from midline, then focus on the sensory awareness of precisely returning to your vertical axis. This develops spatial organisation and stability.",
-      "description": null,
+      "description": "Moving a little away from the middle and then noticing the way back draws attention to how weight returns through the feet, which can help you sense where your centre sits.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand with feet comfortably apart."
+          "instruction": "Stand with your feet comfortably apart. Let your knees remain soft and notice the floor beneath both feet."
         },
         {
           "order": 1,
           "label": "Find Centre",
-          "instruction": "Distribute weight evenly."
+          "instruction": "Notice where your weight feels most evenly balanced. There is no need for your posture to be perfectly symmetrical."
         },
         {
           "order": 2,
           "label": "Initiate Shift",
-          "instruction": "Gently shift weight to one side."
+          "instruction": "Very gently allow your weight to move a little toward one side. Keep both feet connected to the floor."
         },
         {
           "order": 3,
           "label": "Notice Change",
-          "instruction": "Observe the feet and base."
+          "instruction": "Notice what changes under your feet and in your base as your weight moves."
         },
         {
           "order": 4,
           "label": "Return to Centre",
-          "instruction": "Slowly bring weight back."
+          "instruction": "Slowly allow your weight to travel back toward the middle."
         },
         {
           "order": 5,
           "label": "Sense the Return",
-          "instruction": "Feel the midline re-engaging."
+          "instruction": "Notice what changes as your weight returns towards the middle."
         },
         {
           "order": 6,
           "label": "Repeat & Observe",
-          "instruction": "Alternate sides, notice returns."
+          "instruction": "If comfortable, repeat toward the other side, then back. Notice each return."
         },
         {
           "order": 7,
           "label": "Final Stillness",
-          "instruction": "Come to a still centre."
+          "instruction": "Come to a quiet, still centre. Notice your feet and the space around you."
         }
       ],
       "whatToNotice": [
@@ -2306,7 +2338,7 @@
         },
         {
           "order": 2,
-          "text": "Return — Describe the sensation of finding your exact midline."
+          "text": "Return — What do you notice as your weight returns towards the middle?"
         }
       ],
       "gentleNote": "Keep the initial movement very small. Focus on the sensory return. This practice is not about the sway, but about the return to alignment. If balance is a concern, hold a surface. If discomfort arises, please stop and rest.",
@@ -2317,84 +2349,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
-    },
-    {
-      "cardNumber": 34,
-      "seriesNumber": 4,
-      "title": "The Slow Turn",
-      "slug": "the-slow-turn",
-      "sortOrder": 34,
-      "artworkSource": "Person_practicing_slow_turn_20260921185047.jpeg",
-      "invitation": "Turn slowly and let your body update with the movement.",
-      "purpose": "Explore a controlled, full-body rotation. Notice how your sense of space and orientation updates with each degree of movement. The goal is a seamless update of your inner map, not a fast spin.",
-      "description": null,
-      "orientation": null,
-      "practiceSteps": [
-        {
-          "order": 0,
-          "label": "Arrive & Ground",
-          "instruction": "Stand with your feet comfortably apart. Sense the floor beneath you. Soften your knees."
-        },
-        {
-          "order": 1,
-          "label": "Choose a Reference Point",
-          "instruction": "Select a clear visual object or point in front of you as your starting orientation."
-        },
-        {
-          "order": 2,
-          "label": "Begin the Rotation",
-          "instruction": "Start a very slow, controlled turn towards one side (e.g., right), keeping your body integrated."
-        },
-        {
-          "order": 3,
-          "label": "Lead With Your Intention",
-          "instruction": "Direct your attention to the destination. Let the turn originate from your core."
-        },
-        {
-          "order": 4,
-          "label": "Let Your Head Follow",
-          "instruction": "Your head should naturally rotate with your spine, keeping your eyes updated."
-        },
-        {
-          "order": 5,
-          "label": "Continue Gently",
-          "instruction": "Turn as far as is comfortable and controlled. The key is to avoid jerky movements."
-        },
-        {
-          "order": 6,
-          "label": "Update Your Map",
-          "instruction": "As you turn, mentally update the positions of objects around you in your spatial awareness."
-        },
-        {
-          "order": 7,
-          "label": "Return to Stillness",
-          "instruction": "Slow the turn to a stop. Face your original reference point or a new one. Recalibrate your sense of 'front'."
-        }
-      ],
-      "whatToNotice": [
-        {
-          "order": 0,
-          "text": "Weight — Where is the pressure in your feet shifting as you rotate?"
-        },
-        {
-          "order": 1,
-          "text": "Support — How does your central balance line feel during rotation?"
-        },
-        {
-          "order": 2,
-          "text": "Return — How does it feel to return your gaze to your starting point?"
-        }
-      ],
-      "gentleNote": "Practice on a stable surface. Use small, partial turns initially to build control. If turning triggers vertigo or significant imbalance, reduce the degree of turn or practice seated, turning your head and torso.",
-      "anchor": "I can rotate my view and still return to my center.",
-      "visualTreatment": null,
-      "heroImageSource": null,
-      "supportingImages": [],
-      "demonstrationSequence": [],
-      "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-centre-line-return.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-centre-line-return.jpg"
     },
     {
       "cardNumber": 35,
@@ -2405,7 +2361,7 @@
       "artworkSource": "Weight_transfer_reset_practice_20260921185047.jpeg",
       "invitation": "Feel your weight move from one foot to the other.",
       "purpose": "Weight transfer & balance awareness. Learn to consciously shift weight from foot to foot while maintaining connection and awareness. The goal is a controlled, mindful transfer rather than a fast or unstable move.",
-      "description": null,
+      "description": "Slowly moving weight from one foot to the other changes the pressure under each foot, which can help you notice how support shifts and where you feel steady.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2431,7 +2387,7 @@
         {
           "order": 4,
           "label": "Notice Pressure",
-          "instruction": "Feel the increased pressure under the supporting foot."
+          "instruction": "Notice the pressure under the supporting foot."
         },
         {
           "order": 5,
@@ -2464,14 +2420,15 @@
         }
       ],
       "gentleNote": "Keep the movement smaller than you think you need. Hold a stable surface if balance is uncertain, or practise seated if standing does not feel appropriate. If you experience dizziness, nausea, pain, or significant discomfort, stop and return to a stable position.",
-      "anchor": "I can transfer weight and remain perfectly grounded.",
+      "anchor": "I can transfer weight and notice the support beneath me.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-weight-transfer-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-weight-transfer-reset.jpg"
     },
     {
       "cardNumber": 36,
@@ -2481,8 +2438,8 @@
       "sortOrder": 36,
       "artworkSource": "Person_performing_head_level_reset_20260921185047.jpeg",
       "invitation": "Move gently while keeping your head oriented.",
-      "purpose": "Head position & movement organisation. Explore head and eye organization during a gentle body shift. Keep your head level and oriented while the rest of your body moves. The goal is to notice stability in your visual field and return rather than create a large head turn.",
-      "description": null,
+      "purpose": "Head position & movement organisation. Explore head and eye organisation during a gentle body shift. Keep your head level and oriented while the rest of your body moves. The goal is to notice stability in your visual field and return rather than create a large head turn.",
+      "description": "Keeping the head comfortably level while your body weight shifts gives the eyes and the sense of balance a steady reference, which can help you notice how head position and balance relate.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2508,7 +2465,7 @@
         {
           "order": 4,
           "label": "Maintain Orientation",
-          "instruction": "Challenge yourself to keep your head from tilting or turning as you shift."
+          "instruction": "Keep your head comfortably oriented as you shift, without holding it rigid."
         },
         {
           "order": 5,
@@ -2518,7 +2475,7 @@
         {
           "order": 6,
           "label": "Return to Stillness",
-          "instruction": "Gradually stop the shift. Return to standing with head level and centered. Notice how it feels."
+          "instruction": "Gradually stop the shift. Return to standing with head level and centred. Notice how it feels."
         }
       ],
       "whatToNotice": [
@@ -2532,7 +2489,7 @@
         },
         {
           "order": 2,
-          "text": "Return — How easily can you find center and head orientation?"
+          "text": "Return — How easily can you find centre and head orientation?"
         }
       ],
       "gentleNote": "Keep the movement smaller than you think you need. Hold a stable surface if balance is uncertain, or practise seated if standing does not feel appropriate. If you experience dizziness, nausea, pain, or significant discomfort, stop and return to a stable position.",
@@ -2543,7 +2500,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-head-level-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-head-level-reset.jpg"
     },
     {
       "cardNumber": 37,
@@ -2553,8 +2511,8 @@
       "sortOrder": 37,
       "artworkSource": "Person_taking_a_slow_step_20260921185047.jpeg",
       "invitation": "Take one small step — then let your body find the floor again.",
-      "purpose": "Movement transition & spatial confidence. Feel the moment of release between efforts.",
-      "description": null,
+      "purpose": "Movement transition & spatial confidence. Notice how the body settles after a small step.",
+      "description": "Taking one small, slow step and letting your weight settle onto the new foot brings attention to the moment of transfer, which can help you notice how the floor supports you as you land.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2575,7 +2533,7 @@
         {
           "order": 3,
           "label": "Extend",
-          "instruction": "Reach the lifted leg forward or to the side, maintaining balance."
+          "instruction": "Reach the lifted leg forward, maintaining balance."
         },
         {
           "order": 4,
@@ -2585,7 +2543,7 @@
         {
           "order": 5,
           "label": "Settle",
-          "instruction": "Full weight transfer. Allow your body weight to fully drop into the new base."
+          "instruction": "Transfer weight gradually onto the placed foot, noticing the support beneath it."
         },
         {
           "order": 6,
@@ -2609,7 +2567,7 @@
         },
         {
           "order": 2,
-          "text": "Support — How does the floor feel 'rising up' to meet you?"
+          "text": "Support — What do you notice about the floor beneath you?"
         }
       ],
       "gentleNote": "Move slowly, with curiosity. This can be adapted to sitting by taking a small step from a seated position. If you experience balance issues or dizziness, reduce the size of the step or take a break. Consult a somatic practitioner.",
@@ -2620,7 +2578,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-step-and-settle.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-step-and-settle.jpg"
     },
     {
       "cardNumber": 38,
@@ -2630,19 +2589,19 @@
       "sortOrder": 38,
       "artworkSource": "Person_rising_to_upright_posture_20260921185047.jpeg",
       "invitation": "Notice how your body finds an upright position again.",
-      "purpose": "Postural transition & bodily organisation. Feel the natural ease of rising. Move with intentional stability.",
-      "description": null,
+      "purpose": "Postural transition & bodily organisation. Notice how your body organises as you rise from sitting to standing.",
+      "description": "Rising from sitting to standing with a hand on a steady surface lets you notice how your weight moves toward your feet and how the body organises as it comes upright.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand near a low stool or seated on a low cushion. Settle into your base and notice your breath."
+          "instruction": "Sit on a low stool with both feet on the floor. Rest one hand on a stable surface, such as a chair back or table. Settle into your base and notice your breath."
         },
         {
           "order": 1,
           "label": "Engage",
-          "instruction": "Shift your weight toward your feet. Feel your lower body activate."
+          "instruction": "Shift your weight toward your feet. Notice your weight moving toward your feet."
         },
         {
           "order": 2,
@@ -2652,16 +2611,16 @@
         {
           "order": 3,
           "label": "Rise",
-          "instruction": "Continue the movement, rising from the low position."
+          "instruction": "Continue the movement, rising from the stool to standing."
         },
         {
           "order": 4,
           "label": "Upright",
-          "instruction": "Achieve a natural, relaxed, tall standing posture."
+          "instruction": "Allow yourself to stand in whatever way feels natural and tall."
         },
         {
           "order": 5,
-          "label": "Center",
+          "label": "Centre",
           "instruction": "Pause in this upright position. Focus gently on a stable horizon."
         },
         {
@@ -2692,7 +2651,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-upright-return.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-upright-return.jpg"
     },
     {
       "cardNumber": 39,
@@ -2703,13 +2663,13 @@
       "artworkSource": "Person_demonstrating_supported_b…_20260921185047.jpeg",
       "invitation": "Let support be part of how you balance.",
       "purpose": "Supported balance & stability awareness. Sense how external support can help you feel stable.",
-      "description": null,
+      "description": "Resting a hand on a sturdy surface while you stand adds another point of contact, which can help you notice how support contributes to feeling steady.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand clear. Initial body scan."
+          "instruction": "Stand comfortably near a sturdy countertop. Notice your feet and the floor."
         },
         {
           "order": 1,
@@ -2724,27 +2684,22 @@
         {
           "order": 3,
           "label": "Find Balance",
-          "instruction": "Lift a foot. Discover new points of connection."
+          "instruction": "Keep both feet on the floor. Discover new points of connection."
         },
         {
           "order": 4,
           "label": "Pause & Observe",
-          "instruction": "Hold the pose. Notice sensations."
+          "instruction": "Pause here. Notice whatever you notice."
         },
         {
           "order": 5,
-          "label": "Engage Core",
-          "instruction": "Connect core muscles. Increase inner support."
+          "label": "Keep Support",
+          "instruction": "Keep your chosen hand support in place. Notice how it contributes to your balance."
         },
         {
           "order": 6,
-          "label": "Release Hand",
-          "instruction": "Temporarily lift your hand. Test your own balance."
-        },
-        {
-          "order": 7,
           "label": "Return to Stance",
-          "instruction": "Step down. Standard standing pose."
+          "instruction": "When you are ready, let your weight settle back toward both feet. You can keep your hand where it is or release it, whichever feels steadier."
         }
       ],
       "whatToNotice": [
@@ -2754,7 +2709,7 @@
         },
         {
           "order": 1,
-          "text": "Position — Can you sense your center of gravity shifting?"
+          "text": "Position — Can you sense your centre of gravity shifting?"
         },
         {
           "order": 2,
@@ -2762,14 +2717,15 @@
         }
       ],
       "gentleNote": "Move with intention. Ensure the countertop is sturdy and will not move. If you feel unbalanced or dizzy, stop and rest immediately. Adapt to a seated balance pose if needed.",
-      "anchor": "I can sense support. My body finds balance. I am steady and organized.",
+      "anchor": "I can sense support.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-supported-balance-pause.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-supported-balance-pause.jpg"
     },
     {
       "cardNumber": 40,
@@ -2779,14 +2735,14 @@
       "sortOrder": 40,
       "artworkSource": "Person_standing_still_and_grounded_20260921185047.jpeg",
       "invitation": "Move gently — then notice what happens when you stop.",
-      "purpose": "Transition from movement to stillness. Find calmness through controlled release.",
-      "description": null,
+      "purpose": "Transition from movement to stillness. Notice what changes as movement settles into stillness.",
+      "description": "Letting movement gradually become smaller and then stop gives you a clear contrast between moving and being still, which can help you notice what remains once the outward movement ends.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Stand with feet hip-width. Soft knees. Take 3 deep breaths."
+          "instruction": "Stand with feet hip-width. Soft knees. Let your breathing remain easy."
         },
         {
           "order": 1,
@@ -2796,7 +2752,7 @@
         {
           "order": 2,
           "label": "Expand",
-          "instruction": "Slowly let the sway grow larger, engaging the hips."
+          "instruction": "If comfortable, slowly let the sway grow larger, engaging the hips."
         },
         {
           "order": 3,
@@ -2806,7 +2762,7 @@
         {
           "order": 4,
           "label": "Flow",
-          "instruction": "Move freely and comfortably for one minute. Find a rhythm."
+          "instruction": "If you like, move freely and comfortably for up to one minute. Find a rhythm."
         },
         {
           "order": 5,
@@ -2815,8 +2771,8 @@
         },
         {
           "order": 6,
-          "label": "Almost Still",
-          "instruction": "Movements become almost imperceptible, internal only."
+          "label": "Smaller Movement",
+          "instruction": "Let the movement become smaller, if comfortable. Notice what remains as you come towards stillness."
         },
         {
           "order": 7,
@@ -2827,26 +2783,27 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Sensation — What do you feel where your feet make contact? Feel the full sole."
+          "text": "Sensation — What do you notice where your feet make contact with the floor?"
         },
         {
           "order": 1,
-          "text": "Balance — Can you sense your center of gravity? Are you shifting or centered?"
+          "text": "Balance — Can you sense your centre of gravity? Are you shifting or centred?"
         },
         {
           "order": 2,
-          "text": "Internal Shifts — What is moving internally now that the outside is still? Find micro-pulsations."
+          "text": "Internal Shifts — What, if anything, do you notice after the outward movement stops?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience pain or dizziness, reduce the pressure or take a break.",
-      "anchor": "I have movement. I have stillness. I can integrate them. I can find calm.",
+      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience pain or dizziness, reduce the movement or take a break.",
+      "anchor": "I have movement. I have stillness. I can integrate them.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-movement-to-stillness-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-movement-to-stillness-reset.jpg"
     },
     {
       "cardNumber": 41,
@@ -2857,7 +2814,7 @@
       "artworkSource": "Core_series_5,_card_41.png_20260921185047.jpeg",
       "invitation": "Let your skin notice what it is touching.",
       "purpose": "Tactile awareness & sensory discrimination. Use a familiar object with a distinct texture to explore how your skin receives information through contact. Rather than trying to create a particular sensation, notice qualities such as smoothness, roughness, softness, firmness, and temperature.",
-      "description": null,
+      "description": "Resting your fingertips on a familiar surface and moving them slowly across it lets you notice qualities such as smoothness, roughness and firmness, and how what you feel changes with contact and pressure.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -2928,7 +2885,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-texture-return.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-texture-return.jpg"
     },
     {
       "cardNumber": 42,
@@ -2939,13 +2897,13 @@
       "artworkSource": "Person_comparing_everyday_object…_20260921185047.jpeg",
       "invitation": "Notice how temperature changes through contact.",
       "purpose": "Thermal awareness & sensory comparison. Learn to differentiate and notice subtle differences in temperature between skin and objects, and how these sensations evolve with contact. Rather than judging as \"hot\" or \"cold,\" explore the gradient and rate of thermal transfer.",
-      "description": null,
+      "description": "Holding a warm object and a cool one lets you compare how temperature feels on the skin, and notice how those sensations change as your hands and the objects exchange warmth.",
       "orientation": null,
       "practiceSteps": [
         {
           "order": 0,
           "label": "Arrive",
-          "instruction": "Sit comfortably and let your hands test for a moment. Notice the contact between your hands and whatever is supporting them."
+          "instruction": "Sit comfortably and let your hands rest for a moment. Notice the contact between your hands and whatever is supporting them."
         },
         {
           "order": 1,
@@ -2975,17 +2933,17 @@
         {
           "order": 6,
           "label": "Compare & Repeat",
-          "instruction": "Pause and compare the sensations before and after contact. Let the objects return to their neutral states before repeating."
+          "instruction": "Pause and compare the sensations before and after contact. If repeating, allow the objects to return towards their starting temperatures."
         }
       ],
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Thermal Gradient — What is the specific 'flavor' of warmth or coolness? How does it differ across the skin?"
+          "text": "Thermal Gradient — What is the quality of the warmth or coolness? How does it differ across the skin?"
         },
         {
           "order": 1,
-          "text": "Rate of Transfer — How quickly does the sensation change? Notice how your body's temperature reacts."
+          "text": "Rate of Transfer — How quickly does the sensation change? What do you notice in your hands as the sensation changes?"
         },
         {
           "order": 2,
@@ -3000,7 +2958,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-temperature-shift.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-temperature-shift.jpg"
     },
     {
       "cardNumber": 43,
@@ -3010,8 +2969,8 @@
       "sortOrder": 43,
       "artworkSource": "Person_touching_cool_object_20260921185047.jpeg",
       "invitation": "Explore a cool sensation without making it intense.",
-      "purpose": "Tactile awareness & sensory discrimination. Use a familiar object with a distinct texture to explore how your skin receives information through contact. Rather than trying to create a particular sensation, notice qualities such as smoothness, roughness, softness, firmness, and temperature.",
-      "description": null,
+      "purpose": "Thermal awareness & sensory discrimination. Use a safe, cool object to explore how your skin registers temperature through contact. Rather than trying to create a particular sensation, notice whether it feels cool, cold or close to room temperature, and how that changes with contact.",
+      "description": "Resting your hand on a cool object, lightly and at your own pace, lets you notice how coolness feels on the skin and how it changes with movement or a little more pressure.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3064,7 +3023,7 @@
           "text": "Change — What do you notice when your hand moves compared with when it stays still?"
         }
       ],
-      "gentleNote": "Choose an object that feels safe and comfortable to touch. There is no need to use extreme temperatures. Keep exploration within a comfortable range. You can practise with a damp cloth, a smooth stone, or a metal object if preferred. If direct cold contact feels uncomfortable, use a thin barrier cloth.",
+      "gentleNote": "Choose an object that feels safe and comfortable to touch. There is no need to use extreme temperatures. Keep exploration within a comfortable range. You can use a damp cloth, a smooth stone or a metal object. If direct cool contact feels uncomfortable, use a thin barrier cloth.",
       "anchor": "I can notice sensation and choose how I make contact.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -3072,7 +3031,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-cool-contact-reset.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-cool-contact-reset.jpg"
     },
     {
       "cardNumber": 44,
@@ -3080,10 +3040,10 @@
       "title": "The Warmth Return",
       "slug": "the-warmth-return",
       "sortOrder": 44,
-      "artworkSource": "Warmth_awareness_sensory_return_…_20260921185047.jpeg",
+      "artworkSource": null,
       "invitation": "Notice warmth, then notice what changes when contact ends.",
-      "purpose": "Warmth awareness & sensory return. Use a safe, pre-warmed object (like a folded, warm cloth) to explore how your skin registers temperature and how that comforting sensation is perceived and how it lingers after the object is removed.",
-      "description": null,
+      "purpose": "Warmth awareness & sensory return. Use a safe, pre-warmed object (like a folded, warm cloth) to explore how your skin registers warmth, and what you notice after the object is removed.",
+      "description": "Resting your hand on something gently warm, and then lifting it away, lets you notice how warmth feels on the skin and what you notice once contact has ended.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3099,17 +3059,17 @@
         {
           "order": 2,
           "label": "Initial Contact",
-          "instruction": "Gently place your palm or fingertips against the warm object. Start with light, light contact."
+          "instruction": "Gently place your palm or fingertips against the warm object. Start with light contact."
         },
         {
           "order": 3,
           "label": "Registering Warmth",
-          "instruction": "Focus only on the warmth. Notice how it feels — comfortable, soothing, deep, or stable."
+          "instruction": "Notice the warmth and how it feels to you, without needing a particular sensation."
         },
         {
           "order": 4,
           "label": "Sustained Contact",
-          "instruction": "Keep the contact stable for 1-2 minutes. Feel the warmth deepening into the tissues."
+          "instruction": "Keep contact for a short, comfortable pause. Notice whether the sensation changes or stays the same."
         },
         {
           "order": 5,
@@ -3119,7 +3079,7 @@
         {
           "order": 6,
           "label": "Compare Sensations",
-          "instruction": "Compare what you noticed with the object held still versus when your hand was moving across it."
+          "instruction": "Compare what you noticed before contact, during contact and after release."
         },
         {
           "order": 7,
@@ -3130,7 +3090,7 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Sensation — What is the quality of the warmth? (Sustained, comforting, radiant)"
+          "text": "Sensation — What is the quality of the warmth? (for example steady, gentle or spreading)"
         },
         {
           "order": 1,
@@ -3141,15 +3101,16 @@
           "text": "The After-Effect — What sensations remain in your skin after the object is gone?"
         }
       ],
-      "gentleNote": "Select an object with a safe, comfortable level of warmth. Do not use items that are hot enough to burn or cause distress. A slightly pre-warmed cloth is ideal. If you have temperature sensitivities, practice with caution.",
-      "anchor": "I can notice and hold the feeling of comfort and warmth, even after the source is gone.",
+      "gentleNote": "Select an object with a safe, comfortable level of warmth. Do not use items that are hot enough to burn or cause distress. A slightly pre-warmed cloth is ideal. If you have temperature sensitivities, practise with caution.",
+      "anchor": "I can notice warmth and what remains after contact ends.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "The card's own step numbering is duplicated in the artwork ('ARRIVE' appears as both step 3's heading text and again as a separate step 4 heading, and the final two steps are both labeled '07') - all 8 distinct step entries visible on the card were transcribed and re-numbered sequentially 0-7 here, preserving each entry's own instruction text exactly as shown (including the apparent duplication of an 'Arrive'-labeled entry as a separate step). Flagged for human verification against the original source."
+      "needsReview": false,
+      "reviewNote": "Clean image added 3 Dec 2026 (owner decision), reversing the 25 Nov no-image decision (#84): the old image printed text that no longer matched the approved wording, but the new image has no printed text. It is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-warmth-return.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-warmth-return.jpg"
     },
     {
       "cardNumber": 45,
@@ -3159,8 +3120,8 @@
       "sortOrder": 45,
       "artworkSource": "Hand_sweeping_across_forearm_20260921185047.jpeg",
       "invitation": "Let your skin notice the difference between contact and movement.",
-      "purpose": "Tactile movement & sensory mapping. Using deliberate movement to map skin sensitivity and note how tactile input changes with motion.",
-      "description": null,
+      "purpose": "Tactile movement & sensory mapping. Use a slow, deliberate sweep to notice how touch changes with movement.",
+      "description": "Sweeping one hand slowly along the forearm, and then resting it still, lets you compare how touch feels in motion and in stillness, and how speed changes what you notice.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3191,7 +3152,7 @@
         {
           "order": 5,
           "label": "Compare Speed",
-          "instruction": "Try a faster sweep, then slow down. Notice the difference in sensation at different speeds."
+          "instruction": "If comfortable, try a faster sweep, then slow down. Notice the difference in sensation at different speeds."
         },
         {
           "order": 6,
@@ -3202,7 +3163,7 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Texture — How does movement help you define the texture and contours of your forearm?"
+          "text": "Texture — What do you notice about the texture and contours of your forearm as your hand moves?"
         },
         {
           "order": 1,
@@ -3213,15 +3174,16 @@
           "text": "Change — What specific changes in sensation do you feel with motion versus static contact?"
         }
       ],
-      "gentleNote": "Choose a time when you are calm and free from distraction. You can practice with clothing or another surface if direct skin contact is uncomfortable.",
+      "gentleNote": "Choose a reasonably comfortable moment. You can practise with clothing or another surface if direct skin contact is uncomfortable.",
       "anchor": "I can notice sensation and choose how I make contact.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "The final step's instruction text ('Notice the sensation in stillness. Then return your hands to rest.') is printed twice in sequence within the same step on the artwork - transcribed exactly as shown rather than silently de-duplicated. Flagged for human verification against the original source."
+      "needsReview": false,
+      "reviewNote": "Resolved 20 Nov 2026: Duplicated last sentence removed from the artwork. Corrected artwork is in content/somatic-cards/artwork-corrections/the-forearm-sweep.jpg and is live in Sanity. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-forearm-sweep.jpg"
     },
     {
       "cardNumber": 46,
@@ -3231,8 +3193,8 @@
       "sortOrder": 46,
       "artworkSource": "Person_resting_hand_on_arm_20260921185047.jpeg",
       "invitation": "Feel the boundary of your body through chosen contact.",
-      "purpose": "Tactile awareness & self-boundary definition. Use specific self-contact points to explore the edges of your physical form. Create a sense of containment and safe boundary without gripping. Focus on the sensation of being held by yourself.",
-      "description": null,
+      "purpose": "Tactile awareness & self-boundary definition. Use a chosen self-contact point to notice the edges of your physical form, without gripping.",
+      "description": "Resting a hand with gentle, steady pressure on a comfortable part of the body brings attention to where your hand meets your skin and can help you sense the edges of your body.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3257,7 +3219,7 @@
         },
         {
           "order": 4,
-          "label": "Notice the Containee",
+          "label": "Notice the Contact",
           "instruction": "Become aware of the sensation of being held. How does the area under your hand feel contained or defined?"
         },
         {
@@ -3268,7 +3230,7 @@
         {
           "order": 6,
           "label": "Compare",
-          "instruction": "After letting go, notice how your body and awareness feel now. Does the area feel more defined or settled? Compare it with the other side."
+          "instruction": "After letting go, notice how your body and awareness feel now. Notice how the area feels now. Compare it with the other side."
         }
       ],
       "whatToNotice": [
@@ -3285,15 +3247,16 @@
           "text": "Change — How does the sense of containment change when contact stays still?"
         }
       ],
-      "gentleNote": "Choose areas that feel safe and comfortable to hold. Avoid any areas of tension or pain. If self-contact is not comfortable, you can practice with a blanket or pillow for the sensation of containment. Keep the exploration within a pleasant and defining range.",
+      "gentleNote": "Choose areas that feel safe and comfortable to hold. Avoid any areas of tension or pain. If self-contact is not comfortable, you can practise with a blanket or pillow for the sensation of containment. Keep the exploration within a comfortable range.",
       "anchor": "I can create my own sense of safety and defined boundary through my touch.",
       "visualTreatment": null,
       "heroImageSource": null,
       "supportingImages": [],
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
-      "needsReview": true,
-      "reviewNote": "The card's own step numbering repeats ('SLOWLY RELEASE' appears as step 6 and its text is repeated verbatim as a separate step 7, both labeled '07' on the artwork) - all distinct step entries visible were transcribed and re-numbered sequentially 0-6 here (the verbatim-repeated entry was not duplicated in this transcription, since its text was identical to the preceding step, not new content). Flagged for human verification against the original source."
+      "needsReview": false,
+      "reviewNote": "Resolved 20 Nov 2026: Duplicate \"Slowly Release\" step removed from the artwork; steps now 01-07. Corrected artwork is in content/somatic-cards/artwork-corrections/the-containment-hold.jpg and is live in Sanity. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-containment-hold.jpg"
     },
     {
       "cardNumber": 47,
@@ -3302,9 +3265,9 @@
       "slug": "the-pressure-choice-practice",
       "sortOrder": 47,
       "artworkSource": "Pressure_choice_practice_sensory…_20260921185047.jpeg",
-      "invitation": "Explore how much pressure feels right for you. Regulate your sensory experience.",
-      "purpose": "Pressure discrimination & sensory choice. Explore how different pressures feel to discover your ideal sensation and foster choice.",
-      "description": null,
+      "invitation": "Explore how much pressure feels right for you.",
+      "purpose": "Pressure discrimination & sensory choice. Explore how different pressures feel to notice what feels right for you and to practise choosing.",
+      "description": "Pressing a palm into a cushion with light, then firmer pressure, lets you notice how the sensation changes with each level and which level feels comfortable to you.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3330,7 +3293,7 @@
         {
           "order": 4,
           "label": "Reduce",
-          "instruction": "Slowly begin to ease off the pressure. Feel the moment the tension recedes."
+          "instruction": "Slowly begin to ease off the pressure. Notice what changes as you reduce the pressure."
         },
         {
           "order": 5,
@@ -3346,18 +3309,18 @@
       "whatToNotice": [
         {
           "order": 0,
-          "text": "Touch Clarity — What do you feel where your hands and feet make contact?"
+          "text": "Touch Clarity — What do you notice where your palm meets the cushion?"
         },
         {
           "order": 1,
-          "text": "Tactile Range — What can sense where your body is in space with this difference?"
+          "text": "Tactile Range — What changes as you vary the pressure?"
         },
         {
           "order": 2,
-          "text": "Choice and Comfort — What changes when choice and comfort?"
+          "text": "Choice and Comfort — What changes when you choose a comfortable level of pressure?"
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience pain or dizziness, reduce the pressure or take a break.",
+      "gentleNote": "Move at your own pace. Use a stable, secure surface. If you experience pain or dizziness, reduce the pressure or take a break.",
       "anchor": "I can notice subtle differences. I have a choice in how I engage with pressure.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -3365,7 +3328,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-pressure-choice-practice.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-pressure-choice-practice.jpg"
     },
     {
       "cardNumber": 48,
@@ -3375,8 +3339,8 @@
       "sortOrder": 48,
       "artworkSource": "Hand_touching_forearm_contact_20260921185047.jpeg",
       "invitation": "Notice one part of your body through the contact of another.",
-      "purpose": "Self-touch & localisation. Feel your own presence. Define boundaries and edges.",
-      "description": null,
+      "purpose": "Self-touch & localisation. Notice where one part of your body ends and another begins.",
+      "description": "Resting one hand on the opposite forearm gives the skin of both areas something to compare, which can help you notice temperature, texture and where one ends and the other begins.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3407,7 +3371,7 @@
         {
           "order": 5,
           "label": "Pause",
-          "instruction": "Hold the position. Breathe slowly. Let the sensations deepen."
+          "instruction": "Hold the position. Breathe slowly. Pause and notice whether the sensations change."
         },
         {
           "order": 6,
@@ -3437,7 +3401,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-hand-to-arm-contact.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-hand-to-arm-contact.jpg"
     },
     {
       "cardNumber": 49,
@@ -3447,8 +3412,8 @@
       "sortOrder": 49,
       "artworkSource": "Thermal_map_body_practice_20260921185047.jpeg",
       "invitation": "Notice where warmth and coolness appear across your body.",
-      "purpose": "Thermal localisation & sensory mapping. Feel temperature shifts and create a full-body map.",
-      "description": null,
+      "purpose": "Thermal localisation & sensory mapping. Notice where warmth and coolness appear in your body.",
+      "description": "Moving attention between your hands, face and other areas lets you notice where the body feels warmer or cooler, and whether those sensations change or stay the same.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3469,17 +3434,17 @@
         {
           "order": 3,
           "label": "Track",
-          "instruction": "Trace the flow of temperature shifts over your skin as they move."
+          "instruction": "Notice whether temperature sensations change or stay the same."
         },
         {
           "order": 4,
           "label": "Map",
-          "instruction": "Become aware of multiple temperature zones simultaneously, building a complete picture."
+          "instruction": "If comfortable, include more than one area in your attention. You do not need to build a complete picture."
         },
         {
           "order": 5,
           "label": "Ground",
-          "instruction": "Use the clearest feeling of warmth or coolness as a sensory anchor to ground yourself."
+          "instruction": "Let your attention rest on the clearest feeling of warmth or coolness."
         }
       ],
       "whatToNotice": [
@@ -3493,10 +3458,10 @@
         },
         {
           "order": 2,
-          "text": "Full Body Map — Perceive multiple zones at once and see the full bodily thermal landscape."
+          "text": "Full Body Map — If comfortable, notice more than one area at once."
         }
       ],
-      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If you experience pain or dizziness, reduce the pressure or take a break.",
+      "gentleNote": "Move at your own pace. Use a stable, secure surface. This practice can be adapted to sitting if needed. If the practice feels uncomfortable, pause or return your attention to one comfortable area.",
       "anchor": "My body is a landscape of feeling. I can track the change.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -3504,7 +3469,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-thermal-map.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-thermal-map.jpg"
     },
     {
       "cardNumber": 50,
@@ -3515,7 +3481,7 @@
       "artworkSource": "Hand_exploring_texture_map_20260921185047.jpeg",
       "invitation": "Notice how many different qualities your skin can distinguish.",
       "purpose": "Tactile comparison & sensory precision. Compare surfaces. Distinguish fine details through touch.",
-      "description": null,
+      "description": "Touching several different surfaces with the same fingertip lets you compare fine differences in texture, temperature and how easily the skin glides, one surface at a time.",
       "orientation": null,
       "practiceSteps": [
         {
@@ -3546,7 +3512,7 @@
         {
           "order": 5,
           "label": "Focus",
-          "instruction": "Close your eyes to sharpen texture sensations."
+          "instruction": "Keep your eyes open, or close them if comfortable. Notice whether the sensation changes."
         },
         {
           "order": 6,
@@ -3573,7 +3539,7 @@
           "text": "Friction — How easily does your skin glide across the surface?"
         }
       ],
-      "gentleNote": "Move with curiosity. Use various skin parts (fingertips, palm). If any sensation feels uncomfortable, discontinue.",
+      "gentleNote": "Move with curiosity. Use various skin parts (fingertips, palm). If any sensation feels uncomfortable, stop.",
       "anchor": "I can sense distinction. I can explore surface. I am perceptive.",
       "visualTreatment": null,
       "heroImageSource": null,
@@ -3581,7 +3547,8 @@
       "demonstrationSequence": [],
       "sourceReference": "Meesam Somatic Batch 1-5.zip",
       "needsReview": false,
-      "reviewNote": null
+      "reviewNote": "Replaced 3 Dec 2026 with a clean image with no printed text (owner decision; clean-image-with-text-below format approved 2 Dec 2026). The clean image is live in Sanity and kept in content/somatic-cards/artwork-corrections/the-texture-discrimination-map.jpg. Do not re-import this card from the original artwork file.",
+      "artworkCorrection": "artwork-corrections/the-texture-discrimination-map.jpg"
     }
   ],
   "excludedSource": [
@@ -3589,6 +3556,11 @@
       "artworkSource": "Hand_holding_smooth_stone_20260921185047.jpeg",
       "title": "The Object-To-Palm Reset",
       "reason": "Card title does not appear anywhere in the Somatic_Anatomy_System_Master.xlsx 'Primary Card List' for Series 05 (or any other series) - the master list names exactly 10 Series-05 cards and this is an 11th, unlisted title. Not assigned a card number and not imported, since no authoritative position exists for it. Flagged for human review - it may be a genuine additional card requiring a manifest/architecture decision outside this importer's scope, a duplicate/renamed version of an existing card, or draft material not yet finalized."
+    },
+    {
+      "artworkSource": "Person_practicing_slow_turn_20260921185047.jpeg",
+      "title": "The Slow Turn",
+      "reason": "Taken out of the active cards by Caroline (VA guide, 10 Nov 2026). Archived in Sanity on 26 Nov 2026; kept here as history only. Do not re-import."
     }
   ]
 }

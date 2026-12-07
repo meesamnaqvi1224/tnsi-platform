@@ -1,7 +1,11 @@
 'use client';
 
 import * as React from 'react';
+import { useRouter } from 'next/navigation';
 import { Alert, Button, Label, Stack, Text, Textarea } from '@tnsi/ui';
+import { FOLLOW_UP_ROUTING, type FollowUp } from '@tnsi/core';
+import { browserTimeZone, buildCheckInBody } from '@/lib/check-in-request';
+import { CheckInFollowUp } from './check-in-follow-up';
 
 const SCALE = [1, 2, 3, 4, 5] as const;
 
@@ -60,7 +64,7 @@ function ScaleField({
               <label
                 htmlFor={id}
                 aria-label={`${n} - ${valueLabels[n - 1]}`}
-                className="peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:ring-ring border-border text-muted-foreground duration-base ease-standard flex size-11 min-w-11 cursor-pointer items-center justify-center rounded-full border text-sm font-medium transition-colors peer-checked:border-2 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
+                className="peer-checked:border-foreground peer-checked:bg-foreground peer-checked:text-background peer-focus-visible:ring-ring border-foreground/30 bg-background/70 text-foreground/80 duration-base ease-standard flex size-11 min-w-11 cursor-pointer items-center justify-center rounded-full border text-sm font-medium transition-colors peer-checked:border-2 peer-checked:font-semibold peer-focus-visible:ring-2 peer-focus-visible:ring-offset-2 peer-disabled:cursor-not-allowed peer-disabled:opacity-50"
               >
                 {n}
               </label>
@@ -80,15 +84,39 @@ function ScaleField({
   );
 }
 
-export function CheckInForm() {
+interface CheckInFormProps {
+  /**
+   * Ask the follow-up question after the member has chosen how they feel. Set from the server switch
+   * (`CHECKIN_FOLLOW_UP_ENABLED`); off by default, in which case the form behaves exactly as before.
+   */
+  followUpEnabled?: boolean;
+}
+
+export function CheckInForm({ followUpEnabled = false }: CheckInFormProps) {
+  const router = useRouter();
   const [mood, setMood] = React.useState<number | null>(null);
   const [capacity, setCapacity] = React.useState<number | null>(null);
   const [notes, setNotes] = React.useState('');
+  // The note is optional, so it starts folded away; it opens on request (or stays open once it has text).
+  const [noteOpen, setNoteOpen] = React.useState(false);
   const [status, setStatus] = React.useState<Status>('idle');
+  // The member answers how they feel first; the follow-up question (when switched on) comes next.
+  const [stage, setStage] = React.useState<'answers' | 'followUp'>('answers');
+  const followUpAvailable = followUpEnabled && FOLLOW_UP_ROUTING !== null;
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
 
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (mood === null || capacity === null) return;
+    if (followUpAvailable) {
+      setErrorMessage(null);
+      setStage('followUp');
+      return;
+    }
+    void save(null);
+  }
+
+  async function save(followUp: FollowUp | null) {
     if (mood === null || capacity === null) return;
 
     setStatus('submitting');
@@ -98,15 +126,20 @@ export function CheckInForm() {
       const response = await fetch('/api/v1/check-ins', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          moodScore: mood,
-          capacityScore: capacity,
-          notes: notes.trim() || undefined,
-        }),
+        body: JSON.stringify(
+          buildCheckInBody(
+            { moodScore: mood, capacityScore: capacity, notes: notes.trim() || undefined },
+            browserTimeZone(),
+            followUp,
+          ),
+        ),
       });
 
       if (response.ok) {
         setStatus('success');
+        // The dashboard is rendered on the server and shows today's suggestions only once a check-in
+        // exists, so re-render it now rather than leaving the member to reload the page.
+        router.refresh();
         return;
       }
 
@@ -119,6 +152,8 @@ export function CheckInForm() {
         json?.error?.message === 'Check-in already exists for this date'
       ) {
         setStatus('already');
+        // A check-in exists for today but this page was rendered without it: bring it up to date.
+        router.refresh();
         return;
       }
 
@@ -154,9 +189,25 @@ export function CheckInForm() {
 
   const submitting = status === 'submitting';
 
+  if (stage === 'followUp' && capacity !== null) {
+    return (
+      <CheckInFollowUp
+        capacity={capacity}
+        disabled={submitting}
+        error={status === 'error' ? errorMessage : null}
+        onDone={(followUp) => void save(followUp)}
+        onSkip={() => void save(null)}
+        onExit={() => {
+          setStatus('idle');
+          setStage('answers');
+        }}
+      />
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} noValidate={false}>
-      <Stack gap="xl">
+      <Stack gap="lg">
         {status === 'error' && errorMessage ? (
           <Alert variant="destructive">{errorMessage}</Alert>
         ) : null}
@@ -182,24 +233,35 @@ export function CheckInForm() {
           disabled={submitting}
         />
 
-        <Stack gap="sm">
-          <Label htmlFor="check-in-notes">Anything you&rsquo;d like to note (optional)</Label>
-          <Textarea
-            id="check-in-notes"
-            name="notes"
-            rows={3}
-            maxLength={2000}
-            value={notes}
-            onChange={(event) => setNotes(event.target.value)}
-            disabled={submitting}
-            className="border-border/80 bg-background rounded-sm"
-          />
-        </Stack>
+        {noteOpen || notes ? (
+          <Stack gap="sm">
+            <Label htmlFor="check-in-notes">Anything you&rsquo;d like to note (optional)</Label>
+            <Textarea
+              id="check-in-notes"
+              name="notes"
+              rows={3}
+              maxLength={2000}
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+              disabled={submitting}
+              className="border-border/80 bg-background rounded-sm"
+            />
+          </Stack>
+        ) : (
+          <button
+            type="button"
+            onClick={() => setNoteOpen(true)}
+            className="interaction-text-link-underline text-foreground/80 w-fit text-sm underline underline-offset-4"
+          >
+            Add a note
+          </button>
+        )}
 
         <Stack gap="xs">
           {mood === null || capacity === null ? (
             <Text tone="muted" size="sm">
-              Select a mood and capacity above to save your check-in.
+              Select a mood and capacity above to{' '}
+              {followUpAvailable ? 'continue' : 'save your check-in'}.
             </Text>
           ) : null}
           <Button
@@ -207,7 +269,7 @@ export function CheckInForm() {
             disabled={submitting || mood === null || capacity === null}
             className="w-full shadow-sm sm:w-fit"
           >
-            {submitting ? 'Saving…' : 'Save Check-In'}
+            {submitting ? 'Saving…' : followUpAvailable ? 'Continue' : 'Save Check-In'}
           </Button>
         </Stack>
       </Stack>

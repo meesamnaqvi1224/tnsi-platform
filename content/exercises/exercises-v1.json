@@ -1,0 +1,2694 @@
+{
+  "_comment": "Guided exercises, batch 1. Adapted by the assistant from the titles and one-line purposes in the Strong for Yourself workbook index (Early Warning Sign Tracker, State Before / State After Tracker, Capacity Expansion Tracker). They are NOT extracts from the book and are drafts for Caroline to review and rewrite. Nothing a member enters is stored.",
+  "exercises": [
+    {
+      "slug": "early-warning-signs",
+      "title": "Early Warning Signs",
+      "subtitle": "Noticing sooner",
+      "intro": "Before a stress response builds, your system usually gives small signals. Noticing them sooner gives you more choice about what to do next. There are no right or wrong answers, and you can skip anything that doesn't fit. You can stop at any time.",
+      "durationLabel": "About 3 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Early signs come first",
+          "body": "Think of a recent time you felt stretched or on edge. You don't need to relive it. Just keep it loosely in mind while you answer, and choose whatever feels true. If nothing fits, choose \"Not sure yet\"."
+        },
+        {
+          "id": "body",
+          "type": "choice",
+          "multiple": true,
+          "question": "In your body, what do you usually notice first?",
+          "help": "Choose as many as fit.",
+          "options": [
+            {
+              "id": "jaw",
+              "label": "A tight jaw or clenched teeth"
+            },
+            {
+              "id": "shoulders",
+              "label": "Tense shoulders or neck"
+            },
+            {
+              "id": "breath",
+              "label": "Shallow or held breath"
+            },
+            {
+              "id": "heart",
+              "label": "A racing heart"
+            },
+            {
+              "id": "chest",
+              "label": "A tight chest"
+            },
+            {
+              "id": "stomach",
+              "label": "Stomach tension"
+            },
+            {
+              "id": "heavy",
+              "label": "Heaviness or tiredness"
+            },
+            {
+              "id": "restless",
+              "label": "Restlessness or fidgeting"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure yet"
+            }
+          ]
+        },
+        {
+          "id": "feelings",
+          "type": "choice",
+          "multiple": true,
+          "question": "Emotionally, what tends to show up early?",
+          "help": "Choose as many as fit.",
+          "options": [
+            {
+              "id": "irritable",
+              "label": "Irritability"
+            },
+            {
+              "id": "on-edge",
+              "label": "Feeling on edge"
+            },
+            {
+              "id": "overwhelm",
+              "label": "Overwhelm"
+            },
+            {
+              "id": "flat",
+              "label": "Numbness or flatness"
+            },
+            {
+              "id": "sad",
+              "label": "Sadness"
+            },
+            {
+              "id": "worry",
+              "label": "Worry"
+            },
+            {
+              "id": "rushed",
+              "label": "Feeling rushed"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure yet"
+            }
+          ]
+        },
+        {
+          "id": "thoughts",
+          "type": "choice",
+          "multiple": true,
+          "question": "What tends to happen in your thinking?",
+          "help": "Choose as many as fit.",
+          "options": [
+            {
+              "id": "racing",
+              "label": "Racing thoughts"
+            },
+            {
+              "id": "foggy",
+              "label": "Going blank or foggy"
+            },
+            {
+              "id": "replay",
+              "label": "Replaying conversations"
+            },
+            {
+              "id": "planning",
+              "label": "Planning ahead non-stop"
+            },
+            {
+              "id": "harsh",
+              "label": "Harsh self-talk"
+            },
+            {
+              "id": "deciding",
+              "label": "Finding it hard to decide"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure yet"
+            }
+          ]
+        },
+        {
+          "id": "actions",
+          "type": "choice",
+          "multiple": true,
+          "question": "What do you tend to do?",
+          "help": "Choose as many as fit.",
+          "options": [
+            {
+              "id": "withdraw",
+              "label": "Go quiet or withdraw"
+            },
+            {
+              "id": "say-yes",
+              "label": "Say yes when I mean no"
+            },
+            {
+              "id": "over-explain",
+              "label": "Over-explain or apologise"
+            },
+            {
+              "id": "push",
+              "label": "Push harder or work faster"
+            },
+            {
+              "id": "numb",
+              "label": "Scroll or numb out"
+            },
+            {
+              "id": "snap",
+              "label": "Get short with people"
+            },
+            {
+              "id": "control",
+              "label": "Tidy or try to control things"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure yet"
+            }
+          ]
+        },
+        {
+          "id": "early",
+          "type": "scale",
+          "question": "How early do you usually notice these signs?",
+          "lowLabel": "Only once it is big",
+          "highLabel": "Right at the start"
+        },
+        {
+          "id": "watch",
+          "type": "text",
+          "question": "Which one early sign would be most helpful to watch for this week?",
+          "help": "A word or a few words is enough.",
+          "placeholder": "For example: my shoulders rising"
+        }
+      ],
+      "summary": {
+        "heading": "Your early signs",
+        "intro": "This is your own list, in one place. Seeing it together can make the signs easier to spot.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Noticing is the first step",
+        "message": "Early signs are information, not a problem. You are not expected to catch every one. Even noticing one a little sooner gives you a little more choice."
+      }
+    },
+    {
+      "slug": "state-before-after",
+      "title": "State Before / State After",
+      "subtitle": "What changes, and what doesn't",
+      "intro": "A short check-in either side of a practice, so you can see how your own system responds. You are not aiming for a particular result, and nothing here is a test. You can stop at any time.",
+      "durationLabel": "About 2 minutes, plus your practice",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Before you start",
+          "body": "Choose a practice you are about to do, or have just decided to do. It can be anything from a breath to a full guided practice. First, a quick check of how you are right now."
+        },
+        {
+          "id": "before-settled",
+          "type": "scale",
+          "question": "Right now, how settled do you feel in your body?",
+          "lowLabel": "Not settled",
+          "highLabel": "Very settled"
+        },
+        {
+          "id": "before-words",
+          "type": "choice",
+          "question": "Which word feels closest right now?",
+          "options": [
+            {
+              "id": "tense",
+              "label": "Tense"
+            },
+            {
+              "id": "wound-up",
+              "label": "Wound up"
+            },
+            {
+              "id": "flat",
+              "label": "Flat or numb"
+            },
+            {
+              "id": "tired",
+              "label": "Tired"
+            },
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "calm",
+              "label": "Calm"
+            },
+            {
+              "id": "mixed",
+              "label": "Mixed"
+            }
+          ]
+        },
+        {
+          "id": "practice",
+          "type": "pause",
+          "title": "Now do your practice",
+          "body": "Do the practice you chose, at your own pace. You can keep your eyes open, adapt it, or stop if it doesn't feel right. When you have finished, come back here.",
+          "actionLabel": "I have finished"
+        },
+        {
+          "id": "after-settled",
+          "type": "scale",
+          "question": "How settled do you feel in your body now?",
+          "lowLabel": "Not settled",
+          "highLabel": "Very settled"
+        },
+        {
+          "id": "after-words",
+          "type": "choice",
+          "question": "Which word feels closest now?",
+          "options": [
+            {
+              "id": "tense",
+              "label": "Tense"
+            },
+            {
+              "id": "wound-up",
+              "label": "Wound up"
+            },
+            {
+              "id": "flat",
+              "label": "Flat or numb"
+            },
+            {
+              "id": "tired",
+              "label": "Tired"
+            },
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "calm",
+              "label": "Calm"
+            },
+            {
+              "id": "mixed",
+              "label": "Mixed"
+            }
+          ]
+        },
+        {
+          "id": "noticed",
+          "type": "text",
+          "question": "Anything you noticed, however small?",
+          "placeholder": "For example: my breathing slowed"
+        }
+      ],
+      "summary": {
+        "heading": "What you noticed",
+        "intro": "Here is your check-in, side by side.",
+        "showAnswers": true,
+        "compare": [
+          {
+            "label": "How settled in your body",
+            "beforeStepId": "before-settled",
+            "afterStepId": "after-settled"
+          }
+        ]
+      },
+      "closing": {
+        "heading": "Thank you for checking in",
+        "message": "Whether things shifted, stayed the same or felt different, you have learned something about how your system responds. That is useful, whichever way it went."
+      }
+    },
+    {
+      "slug": "capacity-expansion-tracker",
+      "title": "Capacity Expansion Tracker",
+      "subtitle": "Where your resource is, right now",
+      "intro": "Capacity is the resource you have available to hold what life is asking of you. This is a snapshot of where it is growing, steady, running low or draining away. It is not a score and there is no right answer. You can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "A snapshot, not a score",
+          "body": "We'll look at five areas of life. For each, choose what feels closest this week. \"Draining away\" means resource that leaks out without you choosing it, such as hours lost to worry or energy spent on things you didn't mean to take on."
+        },
+        {
+          "id": "physical",
+          "type": "choice",
+          "question": "Physical: your sleep, energy and body",
+          "options": [
+            {
+              "id": "growing",
+              "label": "Growing"
+            },
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "low",
+              "label": "Running low"
+            },
+            {
+              "id": "draining",
+              "label": "Draining away"
+            }
+          ]
+        },
+        {
+          "id": "emotional",
+          "type": "choice",
+          "question": "Emotional: how much you can feel and hold",
+          "options": [
+            {
+              "id": "growing",
+              "label": "Growing"
+            },
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "low",
+              "label": "Running low"
+            },
+            {
+              "id": "draining",
+              "label": "Draining away"
+            }
+          ]
+        },
+        {
+          "id": "mental",
+          "type": "choice",
+          "question": "Mental: your focus and decision-making",
+          "options": [
+            {
+              "id": "growing",
+              "label": "Growing"
+            },
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "low",
+              "label": "Running low"
+            },
+            {
+              "id": "draining",
+              "label": "Draining away"
+            }
+          ]
+        },
+        {
+          "id": "relational",
+          "type": "choice",
+          "question": "Relational: connection and support",
+          "options": [
+            {
+              "id": "growing",
+              "label": "Growing"
+            },
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "low",
+              "label": "Running low"
+            },
+            {
+              "id": "draining",
+              "label": "Draining away"
+            }
+          ]
+        },
+        {
+          "id": "practical",
+          "type": "choice",
+          "question": "Practical: your time, money and day-to-day load",
+          "options": [
+            {
+              "id": "growing",
+              "label": "Growing"
+            },
+            {
+              "id": "steady",
+              "label": "Steady"
+            },
+            {
+              "id": "low",
+              "label": "Running low"
+            },
+            {
+              "id": "draining",
+              "label": "Draining away"
+            }
+          ]
+        },
+        {
+          "id": "protect",
+          "type": "choice",
+          "question": "Which area feels most worth protecting this week?",
+          "options": [
+            {
+              "id": "physical",
+              "label": "Physical"
+            },
+            {
+              "id": "emotional",
+              "label": "Emotional"
+            },
+            {
+              "id": "mental",
+              "label": "Mental"
+            },
+            {
+              "id": "relational",
+              "label": "Relational"
+            },
+            {
+              "id": "practical",
+              "label": "Practical"
+            }
+          ]
+        },
+        {
+          "id": "small-thing",
+          "type": "text",
+          "question": "What is one small thing that could protect it?",
+          "help": "Small and realistic is best.",
+          "placeholder": "For example: a firm stop time in the evening"
+        }
+      ],
+      "summary": {
+        "heading": "Your capacity snapshot",
+        "intro": "This is where things stand this week. It will change with sleep, load, support and season.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A snapshot, not a verdict",
+        "message": "Seeing where your resource is running low is how you decide where to protect it. You don't have to fix everything at once. One small, realistic step is plenty."
+      }
+    },
+    {
+      "slug": "future-self-capacity-map",
+      "title": "Future Self Capacity Map",
+      "subtitle": "What would help it become possible",
+      "intro": "Think of something you would like to become possible for you, without turning it into pressure. This exercise connects it to the resources that would support it, so you can see what is already there and what is not yet. There are no right answers, and you can stop at any time.",
+      "durationLabel": "About 5 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Start small and real",
+          "body": "Choose one thing you would like to be possible in the next year. It might be a change at work, a different pace of life, a creative project or a closer relationship. Keep it modest. It only needs to matter to you."
+        },
+        {
+          "id": "goal",
+          "type": "text",
+          "question": "In a few words, what would you like to become possible?",
+          "help": "A phrase is enough.",
+          "placeholder": "For example: a calmer start to my mornings"
+        },
+        {
+          "id": "needs",
+          "type": "choice",
+          "question": "Which of these would it need most?",
+          "options": [
+            {
+              "id": "physical",
+              "label": "Physical energy and rest"
+            },
+            {
+              "id": "emotional",
+              "label": "Room to feel and recover"
+            },
+            {
+              "id": "mental",
+              "label": "Focus and headspace"
+            },
+            {
+              "id": "relational",
+              "label": "People who support me"
+            },
+            {
+              "id": "practical",
+              "label": "Time, money or practical set-up"
+            },
+            {
+              "id": "safety",
+              "label": "Feeling safe enough to try"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "have",
+          "type": "choice",
+          "question": "Which of those do you already have in place?",
+          "options": [
+            {
+              "id": "physical",
+              "label": "Physical energy and rest"
+            },
+            {
+              "id": "emotional",
+              "label": "Room to feel and recover"
+            },
+            {
+              "id": "mental",
+              "label": "Focus and headspace"
+            },
+            {
+              "id": "relational",
+              "label": "People who support me"
+            },
+            {
+              "id": "practical",
+              "label": "Time, money or practical set-up"
+            },
+            {
+              "id": "safety",
+              "label": "Feeling safe enough to try"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose any that feel at least partly true."
+        },
+        {
+          "id": "steady",
+          "type": "scale",
+          "question": "How steady does it feel to move toward this right now?",
+          "lowLabel": "Not steady",
+          "highLabel": "Very steady",
+          "help": "This is information, not a grade."
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "What is one small, supported step that could build what is missing?",
+          "help": "Small and realistic is best.",
+          "placeholder": "For example: asking a friend to check in weekly"
+        }
+      ],
+      "summary": {
+        "heading": "Your map",
+        "intro": "This is what you would like, what it would need, and what you already have.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A map, not a plan",
+        "message": "You do not have to build everything at once. Seeing what is already in place, and what is not yet, shows you where one small step could help most."
+      }
+    },
+    {
+      "slug": "receiving-and-support-map",
+      "title": "Receiving and Support Map",
+      "subtitle": "Who and what holds you up",
+      "intro": "Support is easier to use when you can see it. This exercise maps what supports you now, what kind of support it is, and what makes it hard to receive. There are no right answers, and you can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Looking at support",
+          "body": "Think about the past few weeks. Notice who or what helped you stay on your feet, even in small ways. Choose whatever feels true."
+        },
+        {
+          "id": "who",
+          "type": "choice",
+          "question": "Who or what supports you right now?",
+          "options": [
+            {
+              "id": "person",
+              "label": "A person close to me"
+            },
+            {
+              "id": "professional",
+              "label": "A professional or practitioner"
+            },
+            {
+              "id": "group",
+              "label": "A group or community"
+            },
+            {
+              "id": "routine",
+              "label": "A routine or practice"
+            },
+            {
+              "id": "nature",
+              "label": "Nature, movement or time outdoors"
+            },
+            {
+              "id": "faith",
+              "label": "Faith or a sense of meaning"
+            },
+            {
+              "id": "animal",
+              "label": "An animal"
+            },
+            {
+              "id": "little",
+              "label": "Not much yet"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "kind",
+          "type": "choice",
+          "question": "What kind of support is it?",
+          "options": [
+            {
+              "id": "practical",
+              "label": "Practical help"
+            },
+            {
+              "id": "listening",
+              "label": "Someone to listen"
+            },
+            {
+              "id": "advice",
+              "label": "Advice or guidance"
+            },
+            {
+              "id": "company",
+              "label": "Company"
+            },
+            {
+              "id": "reassurance",
+              "label": "Reassurance"
+            },
+            {
+              "id": "space",
+              "label": "Space and quiet"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "ease",
+          "type": "scale",
+          "question": "How easy is it for you to receive support?",
+          "lowLabel": "Very hard",
+          "highLabel": "Easy"
+        },
+        {
+          "id": "block",
+          "type": "choice",
+          "question": "What most gets in the way of receiving it?",
+          "options": [
+            {
+              "id": "burden",
+              "label": "I do not want to be a burden"
+            },
+            {
+              "id": "alone",
+              "label": "I am used to managing alone"
+            },
+            {
+              "id": "ask",
+              "label": "I do not know what to ask for"
+            },
+            {
+              "id": "trust",
+              "label": "I am not sure it will help"
+            },
+            {
+              "id": "nothing",
+              "label": "Nothing much gets in the way"
+            }
+          ]
+        },
+        {
+          "id": "week",
+          "type": "text",
+          "question": "What is one small way you could let in a little more support this week?",
+          "help": "One small thing is enough.",
+          "placeholder": "For example: telling one person how the week is going"
+        }
+      ],
+      "summary": {
+        "heading": "Your support map",
+        "intro": "Here is what holds you up, and what makes it harder to lean on.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Support is a skill, too",
+        "message": "Receiving is something you can practise in small steps. Noticing what already holds you up is a good place to begin."
+      }
+    },
+    {
+      "slug": "nervous-system-scorecard",
+      "title": "Nervous System Scorecard",
+      "subtitle": "A snapshot across the five conditions",
+      "intro": "This is a snapshot of how available five things feel to you right now: safety, capacity, availability, expansion and participation. It is not a grade and there is no good or bad result. It simply shows where you might want more support. You can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "A snapshot, not a grade",
+          "body": "Answer for roughly this past week. Go with your first sense. If a question does not fit, choose the number that feels closest."
+        },
+        {
+          "id": "safety",
+          "type": "scale",
+          "question": "Safety: how easy is it to feel safe enough to settle?",
+          "lowLabel": "Hard to access",
+          "highLabel": "Easy to access"
+        },
+        {
+          "id": "capacity",
+          "type": "scale",
+          "question": "Capacity: how easy is it to hold what life is asking of you?",
+          "lowLabel": "Hard to access",
+          "highLabel": "Easy to access"
+        },
+        {
+          "id": "availability",
+          "type": "scale",
+          "question": "Availability: how easy is it to reach your own feelings, needs and other people?",
+          "lowLabel": "Hard to access",
+          "highLabel": "Easy to access"
+        },
+        {
+          "id": "expansion",
+          "type": "scale",
+          "question": "Expansion: how easy is it to move beyond what is familiar, at your own pace?",
+          "lowLabel": "Hard to access",
+          "highLabel": "Easy to access"
+        },
+        {
+          "id": "participation",
+          "type": "scale",
+          "question": "Participation: how easy is it to take part in the parts of life that matter to you?",
+          "lowLabel": "Hard to access",
+          "highLabel": "Easy to access"
+        },
+        {
+          "id": "support",
+          "type": "choice",
+          "question": "Which one would you most like more support with right now?",
+          "options": [
+            {
+              "id": "safety",
+              "label": "Safety"
+            },
+            {
+              "id": "capacity",
+              "label": "Capacity"
+            },
+            {
+              "id": "availability",
+              "label": "Availability"
+            },
+            {
+              "id": "expansion",
+              "label": "Expansion"
+            },
+            {
+              "id": "participation",
+              "label": "Participation"
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "type": "text",
+          "question": "Anything you would like to remember about this snapshot?"
+        }
+      ],
+      "summary": {
+        "heading": "Your snapshot",
+        "intro": "This is how things feel this week. It will change.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Where support could go",
+        "message": "A lower number is not a failure. It points to where a little support or a small step could help. You can come back to this any time to see what has changed."
+      }
+    },
+    {
+      "slug": "smallest-meaningful-movement",
+      "title": "The Smallest Meaningful Movement",
+      "subtitle": "One manageable step toward your life",
+      "intro": "This exercise helps you choose one small, realistic step toward something that matters to you. Participation is not about doing more or being productive. It is about taking part in your own life, one ordinary moment at a time. You can stop at any time.",
+      "durationLabel": "About 3 minutes",
+      "steps": [
+        {
+          "id": "area",
+          "type": "choice",
+          "question": "Which area of life would you like to take part in a little more?",
+          "options": [
+            {
+              "id": "rest",
+              "label": "Rest"
+            },
+            {
+              "id": "relationships",
+              "label": "Relationships"
+            },
+            {
+              "id": "creativity",
+              "label": "Creativity"
+            },
+            {
+              "id": "contribution",
+              "label": "Contribution"
+            },
+            {
+              "id": "pleasure",
+              "label": "Pleasure"
+            },
+            {
+              "id": "purpose",
+              "label": "Purpose"
+            },
+            {
+              "id": "presence",
+              "label": "Being present"
+            }
+          ]
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "What is one small thing you could do in the next day or two?",
+          "help": "Smaller than you think. A few minutes is plenty.",
+          "placeholder": "For example: ten minutes with a friend, no phone"
+        },
+        {
+          "id": "support",
+          "type": "choice",
+          "question": "What would make it easier?",
+          "options": [
+            {
+              "id": "none",
+              "label": "Nothing, I can do it as it is"
+            },
+            {
+              "id": "tell",
+              "label": "Telling someone about it"
+            },
+            {
+              "id": "with",
+              "label": "Doing it with someone"
+            },
+            {
+              "id": "time",
+              "label": "Clearing a little time first"
+            },
+            {
+              "id": "rest",
+              "label": "Resting first"
+            }
+          ]
+        },
+        {
+          "id": "doable",
+          "type": "scale",
+          "question": "How doable does it feel?",
+          "lowLabel": "Not very",
+          "highLabel": "Very doable",
+          "help": "If it feels like a stretch, choose a smaller step."
+        },
+        {
+          "id": "when",
+          "type": "choice",
+          "question": "When could you do it?",
+          "options": [
+            {
+              "id": "today",
+              "label": "Today"
+            },
+            {
+              "id": "tomorrow",
+              "label": "Tomorrow"
+            },
+            {
+              "id": "week",
+              "label": "Sometime this week"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "heading": "Your step",
+        "intro": "Here is the step you chose.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Small is enough",
+        "message": "One ordinary moment of taking part counts. If the step turns out to be too big, make it smaller. There is no wrong way to begin."
+      }
+    },
+    {
+      "slug": "pause-before-responding",
+      "title": "Pause Before Responding",
+      "subtitle": "A moment before the automatic reply",
+      "intro": "Sometimes a message, a request or a conversation pulls an automatic reaction out of us before we have chosen anything. This exercise gives you a short pause first. You do not have to respond in any particular way, and you can stop at any time.",
+      "durationLabel": "About 3 minutes",
+      "steps": [
+        {
+          "id": "situation",
+          "type": "choice",
+          "question": "What are you about to respond to?",
+          "options": [
+            {
+              "id": "message",
+              "label": "A message I need to answer"
+            },
+            {
+              "id": "request",
+              "label": "A request I feel I should agree to"
+            },
+            {
+              "id": "conversation",
+              "label": "A conversation I am dreading"
+            },
+            {
+              "id": "apology",
+              "label": "Something I feel I should apologise for"
+            },
+            {
+              "id": "other",
+              "label": "Something else"
+            }
+          ]
+        },
+        {
+          "id": "pull",
+          "type": "choice",
+          "question": "What is the pull right now?",
+          "options": [
+            {
+              "id": "fast",
+              "label": "Reply right away"
+            },
+            {
+              "id": "yes",
+              "label": "Say yes automatically"
+            },
+            {
+              "id": "explain",
+              "label": "Over-explain"
+            },
+            {
+              "id": "apologise",
+              "label": "Apologise"
+            },
+            {
+              "id": "smooth",
+              "label": "Smooth things over"
+            },
+            {
+              "id": "withdraw",
+              "label": "Go quiet or withdraw"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "pause",
+          "type": "pause",
+          "title": "Take a short pause",
+          "body": "Let your feet rest on the floor and notice what is supporting you. Breathe out a little more slowly than you breathe in, only if that feels comfortable. Notice your jaw and shoulders, and let them soften if they will. There is no hurry.",
+          "actionLabel": "I have paused"
+        },
+        {
+          "id": "room",
+          "type": "scale",
+          "question": "How much room do you feel you have now?",
+          "lowLabel": "Very little",
+          "highLabel": "A lot of room"
+        },
+        {
+          "id": "next",
+          "type": "choice",
+          "question": "What would you like to do next?",
+          "options": [
+            {
+              "id": "now",
+              "label": "Respond now"
+            },
+            {
+              "id": "later",
+              "label": "Respond later"
+            },
+            {
+              "id": "time",
+              "label": "Ask for more time"
+            },
+            {
+              "id": "kind",
+              "label": "Say no kindly"
+            },
+            {
+              "id": "wait",
+              "label": "Not respond yet"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "heading": "Your pause",
+        "intro": "Here is what you noticed.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "The pause is yours",
+        "message": "You can take a moment before responding, whatever the situation asks. Even a few seconds can give you a little more choice."
+      }
+    },
+    {
+      "slug": "delegation-tracker",
+      "title": "Delegation Tracker",
+      "subtitle": "Sharing the load",
+      "intro": "Carrying everything yourself uses up capacity. This exercise helps you notice what you hold, what you could share, and how it feels to let others help. There are no right answers, and you can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "What are you carrying?",
+          "body": "Think about the past week. Notice the tasks and responsibilities that landed on you, big or small, and choose whatever feels true."
+        },
+        {
+          "id": "areas",
+          "type": "choice",
+          "question": "Where are you carrying most?",
+          "options": [
+            {
+              "id": "home",
+              "label": "Home and household"
+            },
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "caring",
+              "label": "Looking after other people"
+            },
+            {
+              "id": "admin",
+              "label": "Admin, money or planning"
+            },
+            {
+              "id": "social",
+              "label": "Keeping relationships going"
+            },
+            {
+              "id": "emotional",
+              "label": "Holding other people's feelings"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "one",
+          "type": "text",
+          "question": "Which one thing could someone else share or take on?",
+          "help": "One thing is enough.",
+          "placeholder": "For example: the weekly food shop"
+        },
+        {
+          "id": "who",
+          "type": "choice",
+          "question": "Who could help, or what could make it lighter?",
+          "options": [
+            {
+              "id": "partner",
+              "label": "A partner or family member"
+            },
+            {
+              "id": "friend",
+              "label": "A friend"
+            },
+            {
+              "id": "colleague",
+              "label": "A colleague or manager"
+            },
+            {
+              "id": "paid",
+              "label": "Paid help or a service"
+            },
+            {
+              "id": "system",
+              "label": "A simpler system or routine"
+            },
+            {
+              "id": "drop",
+              "label": "Letting it go for now"
+            }
+          ]
+        },
+        {
+          "id": "easy",
+          "type": "scale",
+          "question": "How easy would it be for you to ask or hand it over?",
+          "lowLabel": "Very hard",
+          "highLabel": "Easy",
+          "help": "If it feels hard, that is useful to notice."
+        },
+        {
+          "id": "block",
+          "type": "choice",
+          "question": "What makes handing things over hard?",
+          "options": [
+            {
+              "id": "faster",
+              "label": "It is quicker if I do it"
+            },
+            {
+              "id": "standards",
+              "label": "They will not do it my way"
+            },
+            {
+              "id": "burden",
+              "label": "I do not want to burden anyone"
+            },
+            {
+              "id": "worth",
+              "label": "I feel I should manage it myself"
+            },
+            {
+              "id": "nothing",
+              "label": "Nothing much"
+            }
+          ]
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "What is one small way to try it this week?",
+          "placeholder": "For example: asking for help with one task"
+        }
+      ],
+      "summary": {
+        "heading": "Your load",
+        "intro": "Here is what you are carrying and one way to share it.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You do not have to carry it all",
+        "message": "Sharing a little of the load protects the resource you need for what matters. Start with one small thing, and let it be imperfect."
+      }
+    },
+    {
+      "slug": "trigger-map",
+      "title": "Trigger Map",
+      "subtitle": "What sets you off, gently",
+      "intro": "Some situations set off a strong reaction faster than we expect. This exercise helps you notice one of them from a steady distance. Choose something mild, not the hardest thing in your life. You can stop at any time, and nothing you enter is saved.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Choose something mild",
+          "body": "Pick a situation that stirs a small to medium reaction, not the most painful thing. If thinking about it feels like too much, stop here and choose something smaller, or leave the exercise."
+        },
+        {
+          "id": "where",
+          "type": "choice",
+          "question": "Where does it tend to happen?",
+          "options": [
+            {
+              "id": "work",
+              "label": "At work"
+            },
+            {
+              "id": "home",
+              "label": "At home"
+            },
+            {
+              "id": "family",
+              "label": "With family"
+            },
+            {
+              "id": "partner",
+              "label": "With a partner"
+            },
+            {
+              "id": "friends",
+              "label": "With friends"
+            },
+            {
+              "id": "public",
+              "label": "In public"
+            },
+            {
+              "id": "online",
+              "label": "Online or on my phone"
+            },
+            {
+              "id": "other",
+              "label": "Somewhere else"
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "type": "choice",
+          "question": "What tends to set it off?",
+          "options": [
+            {
+              "id": "tone",
+              "label": "A tone of voice"
+            },
+            {
+              "id": "criticism",
+              "label": "Criticism or feeling judged"
+            },
+            {
+              "id": "pressure",
+              "label": "Time pressure"
+            },
+            {
+              "id": "ignored",
+              "label": "Feeling ignored or left out"
+            },
+            {
+              "id": "conflict",
+              "label": "Conflict or tension"
+            },
+            {
+              "id": "noise",
+              "label": "Noise or crowding"
+            },
+            {
+              "id": "demands",
+              "label": "Too many demands at once"
+            },
+            {
+              "id": "unsure",
+              "label": "I am not sure"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "body",
+          "type": "choice",
+          "question": "What do you notice in your body first?",
+          "options": [
+            {
+              "id": "jaw",
+              "label": "Jaw or shoulders tightening"
+            },
+            {
+              "id": "breath",
+              "label": "Breath changing"
+            },
+            {
+              "id": "heart",
+              "label": "Heart speeding up"
+            },
+            {
+              "id": "stomach",
+              "label": "Stomach tension"
+            },
+            {
+              "id": "heat",
+              "label": "Heat or flushing"
+            },
+            {
+              "id": "shut",
+              "label": "Going numb or blank"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "then",
+          "type": "choice",
+          "question": "What do you usually do next?",
+          "options": [
+            {
+              "id": "snap",
+              "label": "Snap or get short"
+            },
+            {
+              "id": "withdraw",
+              "label": "Go quiet or withdraw"
+            },
+            {
+              "id": "please",
+              "label": "Smooth things over or please"
+            },
+            {
+              "id": "push",
+              "label": "Push through"
+            },
+            {
+              "id": "avoid",
+              "label": "Avoid it afterwards"
+            },
+            {
+              "id": "unsure",
+              "label": "Not sure"
+            }
+          ]
+        },
+        {
+          "id": "intensity",
+          "type": "scale",
+          "question": "How strong is this reaction, usually?",
+          "lowLabel": "Mild",
+          "highLabel": "Very strong",
+          "help": "If it is high, choose a gentler situation next time."
+        },
+        {
+          "id": "early",
+          "type": "text",
+          "question": "What is one early sign you could watch for next time?",
+          "placeholder": "For example: my shoulders rising"
+        }
+      ],
+      "summary": {
+        "heading": "Your map",
+        "intro": "This is a picture of one pattern, from a steady distance.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Seeing it is enough for today",
+        "message": "A reaction that makes sense is not a flaw. Noticing what sets it off, and where you feel it first, gives you a little more room next time."
+      }
+    },
+    {
+      "slug": "evening-regulation-reflection",
+      "title": "Evening Regulation Reflection",
+      "subtitle": "Closing the day gently",
+      "intro": "A short reflection to close the day: what asked the most of you, what helped, and what you would like to set down. It is not a review or a grade. You can stop at any time.",
+      "durationLabel": "About 3 minutes",
+      "steps": [
+        {
+          "id": "day",
+          "type": "scale",
+          "question": "How did today feel overall for your system?",
+          "lowLabel": "Hard going",
+          "highLabel": "Steady",
+          "help": "There is no right answer."
+        },
+        {
+          "id": "asked",
+          "type": "choice",
+          "question": "What asked the most of you today?",
+          "options": [
+            {
+              "id": "people",
+              "label": "People or conversations"
+            },
+            {
+              "id": "tasks",
+              "label": "Tasks and demands"
+            },
+            {
+              "id": "body",
+              "label": "My body or energy"
+            },
+            {
+              "id": "feelings",
+              "label": "Strong feelings"
+            },
+            {
+              "id": "uncertainty",
+              "label": "Uncertainty or change"
+            },
+            {
+              "id": "nothing",
+              "label": "Not much, a lighter day"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "helped",
+          "type": "choice",
+          "question": "What helped, even a little?",
+          "options": [
+            {
+              "id": "rest",
+              "label": "A pause or rest"
+            },
+            {
+              "id": "movement",
+              "label": "Movement or fresh air"
+            },
+            {
+              "id": "connection",
+              "label": "Time with someone"
+            },
+            {
+              "id": "quiet",
+              "label": "Quiet or space"
+            },
+            {
+              "id": "practice",
+              "label": "A practice"
+            },
+            {
+              "id": "food",
+              "label": "Eating or drinking well"
+            },
+            {
+              "id": "nothing",
+              "label": "Not sure anything did"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "down",
+          "type": "text",
+          "question": "What would you like to set down before sleep?",
+          "placeholder": "For example: the unanswered email"
+        },
+        {
+          "id": "kind",
+          "type": "text",
+          "question": "What is one kind thing you can say to yourself about today?",
+          "help": "Plain and true is enough.",
+          "placeholder": "For example: I did what I could with what I had"
+        }
+      ],
+      "summary": {
+        "heading": "Today, in brief",
+        "intro": "Here is how the day looked.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "The day is done",
+        "message": "You can set down what is left until tomorrow. Rest is part of how your system recovers, and it does not have to be earned."
+      }
+    },
+    {
+      "slug": "looking-back-looking-forward",
+      "title": "Looking Back, Looking Forward",
+      "subtitle": "What you have carried, and where you are heading",
+      "intro": "This exercise looks briefly backward to what has been true for you, and then forward to a direction that feels like yours. It is not about fixing the past or planning everything ahead. You can stop at any time.",
+      "durationLabel": "About 5 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Two quiet glances",
+          "body": "First you will look back over a period of your life, gently. Then you will look toward a direction. Keep both modest. Choose what feels true, and leave out anything that feels too heavy."
+        },
+        {
+          "id": "period",
+          "type": "choice",
+          "question": "Which stretch of time are you looking back over?",
+          "options": [
+            {
+              "id": "week",
+              "label": "The past week"
+            },
+            {
+              "id": "month",
+              "label": "The past month"
+            },
+            {
+              "id": "season",
+              "label": "This season or year"
+            },
+            {
+              "id": "chapter",
+              "label": "A bigger chapter of my life"
+            }
+          ]
+        },
+        {
+          "id": "carried",
+          "type": "choice",
+          "question": "What have you carried or lived through in that time?",
+          "options": [
+            {
+              "id": "pressure",
+              "label": "A lot of pressure"
+            },
+            {
+              "id": "loss",
+              "label": "A loss or ending"
+            },
+            {
+              "id": "change",
+              "label": "A big change"
+            },
+            {
+              "id": "caring",
+              "label": "Looking after others"
+            },
+            {
+              "id": "uncertainty",
+              "label": "Uncertainty"
+            },
+            {
+              "id": "growth",
+              "label": "Something I grew into"
+            },
+            {
+              "id": "steady",
+              "label": "A steadier stretch"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "proud",
+          "type": "text",
+          "question": "What is something you got through, or did well, even if it was small?",
+          "placeholder": "For example: I kept going when it was hard"
+        },
+        {
+          "id": "toward",
+          "type": "choice",
+          "question": "What direction would you like to lean toward?",
+          "options": [
+            {
+              "id": "rest",
+              "label": "More rest and ease"
+            },
+            {
+              "id": "connection",
+              "label": "Closer connection"
+            },
+            {
+              "id": "creativity",
+              "label": "Creativity or play"
+            },
+            {
+              "id": "purpose",
+              "label": "Work or purpose that fits"
+            },
+            {
+              "id": "health",
+              "label": "Looking after my health"
+            },
+            {
+              "id": "boundaries",
+              "label": "Clearer boundaries"
+            },
+            {
+              "id": "unknown",
+              "label": "I am not sure yet, and that is okay"
+            }
+          ]
+        },
+        {
+          "id": "small",
+          "type": "text",
+          "question": "What is one small step that leans that way?",
+          "help": "Small and realistic is best.",
+          "placeholder": "For example: a short walk three times this week"
+        },
+        {
+          "id": "ready",
+          "type": "scale",
+          "question": "How ready does that step feel?",
+          "lowLabel": "Not ready",
+          "highLabel": "Ready",
+          "help": "Not ready is a valid answer."
+        }
+      ],
+      "summary": {
+        "heading": "Back and forward",
+        "intro": "Here is where you have been and the direction you chose.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "One step at a time",
+        "message": "Looking back shows what you have already carried. Looking forward does not have to be big. One small step in a direction that feels like yours is plenty."
+      }
+    },
+    {
+      "slug": "support-plan",
+      "title": "Support Plan",
+      "subtitle": "Who to turn to, and how to ask",
+      "intro": "A support plan is a short list you can reach for when things are hard, so you do not have to work it out in the moment. You choose who or what helps, and how you would ask. You can stop at any time, and nothing you enter is saved.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Before you need it",
+          "body": "Think of a time recently when things felt like too much. What would you have liked to have in place? Choose whatever feels true."
+        },
+        {
+          "id": "when",
+          "type": "choice",
+          "question": "When would you most like support?",
+          "options": [
+            {
+              "id": "overwhelm",
+              "label": "When I feel overwhelmed"
+            },
+            {
+              "id": "lonely",
+              "label": "When I feel lonely or cut off"
+            },
+            {
+              "id": "decision",
+              "label": "When I have a hard decision"
+            },
+            {
+              "id": "body",
+              "label": "When my body feels worn out"
+            },
+            {
+              "id": "conflict",
+              "label": "After a hard conversation"
+            },
+            {
+              "id": "night",
+              "label": "Late at night or early morning"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "who",
+          "type": "choice",
+          "question": "Who or what could you turn to?",
+          "options": [
+            {
+              "id": "person",
+              "label": "A person I trust"
+            },
+            {
+              "id": "professional",
+              "label": "A professional"
+            },
+            {
+              "id": "group",
+              "label": "A group or community"
+            },
+            {
+              "id": "practice",
+              "label": "A practice or routine"
+            },
+            {
+              "id": "outdoors",
+              "label": "Time outdoors"
+            },
+            {
+              "id": "service",
+              "label": "A helpline or service"
+            },
+            {
+              "id": "none",
+              "label": "I am not sure yet"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "ask",
+          "type": "text",
+          "question": "What could you say to ask for support?",
+          "help": "A line you could copy and paste is fine.",
+          "placeholder": "For example: I am having a hard day. Could I talk for ten minutes?"
+        },
+        {
+          "id": "kind",
+          "type": "choice",
+          "question": "What kind of help would you want most?",
+          "options": [
+            {
+              "id": "listen",
+              "label": "Someone to listen"
+            },
+            {
+              "id": "practical",
+              "label": "Practical help"
+            },
+            {
+              "id": "company",
+              "label": "Company"
+            },
+            {
+              "id": "advice",
+              "label": "Advice"
+            },
+            {
+              "id": "space",
+              "label": "Space, with someone knowing"
+            }
+          ]
+        },
+        {
+          "id": "willing",
+          "type": "scale",
+          "question": "How willing do you feel to use this plan?",
+          "lowLabel": "Not very",
+          "highLabel": "Very willing",
+          "help": "Not very is information, not failure."
+        },
+        {
+          "id": "first",
+          "type": "text",
+          "question": "What is one thing you could do this week to put it in place?",
+          "placeholder": "For example: telling one person they are on my list"
+        }
+      ],
+      "summary": {
+        "heading": "Your support plan",
+        "intro": "Here is the plan you can reach for.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Ready when you are",
+        "message": "Having a plan means you do not have to decide everything when you are low on resource. If you ever feel unsafe or in crisis, please contact a professional or emergency service."
+      }
+    },
+    {
+      "slug": "participation-goals",
+      "title": "Participation Goals",
+      "subtitle": "What taking part means to you",
+      "intro": "Participation is not about doing more or being productive. It is about taking part in the parts of your life that matter to you. This exercise helps you name what that means for you right now, in your own terms. There are no right answers, and you can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "In your own terms",
+          "body": "Think about the past few weeks. Notice where you felt most like a participant in your own life, and where you felt on the edge of it. Choose whatever feels true."
+        },
+        {
+          "id": "areas",
+          "type": "choice",
+          "question": "Where would you like to take part a little more?",
+          "options": [
+            {
+              "id": "rest",
+              "label": "Rest"
+            },
+            {
+              "id": "relationships",
+              "label": "Relationships"
+            },
+            {
+              "id": "creativity",
+              "label": "Creativity"
+            },
+            {
+              "id": "contribution",
+              "label": "Contribution"
+            },
+            {
+              "id": "pleasure",
+              "label": "Pleasure"
+            },
+            {
+              "id": "purpose",
+              "label": "Purpose"
+            },
+            {
+              "id": "presence",
+              "label": "Being present"
+            },
+            {
+              "id": "learning",
+              "label": "Learning"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "most",
+          "type": "choice",
+          "question": "Which matters most to you this season?",
+          "options": [
+            {
+              "id": "rest",
+              "label": "Rest"
+            },
+            {
+              "id": "relationships",
+              "label": "Relationships"
+            },
+            {
+              "id": "creativity",
+              "label": "Creativity"
+            },
+            {
+              "id": "contribution",
+              "label": "Contribution"
+            },
+            {
+              "id": "pleasure",
+              "label": "Pleasure"
+            },
+            {
+              "id": "purpose",
+              "label": "Purpose"
+            },
+            {
+              "id": "presence",
+              "label": "Being present"
+            },
+            {
+              "id": "learning",
+              "label": "Learning"
+            }
+          ]
+        },
+        {
+          "id": "look",
+          "type": "text",
+          "question": "What would taking part look like there, in your own words?",
+          "help": "A few words is enough.",
+          "placeholder": "For example: sharing a meal without checking my phone"
+        },
+        {
+          "id": "mine",
+          "type": "scale",
+          "question": "How much does this feel like yours, rather than something you should do?",
+          "lowLabel": "Feels like a should",
+          "highLabel": "Feels like mine",
+          "help": "If it feels like a should, that is worth noticing."
+        },
+        {
+          "id": "capacity",
+          "type": "choice",
+          "question": "How much capacity do you have for it right now?",
+          "options": [
+            {
+              "id": "plenty",
+              "label": "Plenty"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "little",
+              "label": "Very little"
+            },
+            {
+              "id": "unsure",
+              "label": "I am not sure"
+            }
+          ]
+        },
+        {
+          "id": "possible",
+          "type": "text",
+          "question": "What is one thing that would make it a little more possible?",
+          "help": "Small and realistic is best.",
+          "placeholder": "For example: clearing one evening a week"
+        }
+      ],
+      "summary": {
+        "heading": "Your goals",
+        "intro": "Here is what taking part means to you right now.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Yours to define",
+        "message": "What counts as taking part is yours to decide, and it can change with the season you are in. You do not have to do it all at once."
+      }
+    },
+    {
+      "slug": "participation-bridge-tracker",
+      "title": "Participation Bridge Tracker",
+      "subtitle": "From noticing to one small action",
+      "intro": "Reflection helps most when it connects to daily life. This exercise takes something you have noticed and builds a small bridge to one real action. There are no right answers, and you can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Carrying it across",
+          "body": "Bring to mind something from a recent practice, exercise or moment that stayed with you. It does not need to be big."
+        },
+        {
+          "id": "from",
+          "type": "choice",
+          "question": "What are you bringing across?",
+          "options": [
+            {
+              "id": "practice",
+              "label": "Something I noticed in a practice"
+            },
+            {
+              "id": "exercise",
+              "label": "Something from an exercise"
+            },
+            {
+              "id": "avoiding",
+              "label": "Something I have been avoiding"
+            },
+            {
+              "id": "more",
+              "label": "Something I would like more of"
+            },
+            {
+              "id": "other",
+              "label": "Something else"
+            }
+          ]
+        },
+        {
+          "id": "what",
+          "type": "text",
+          "question": "In a few words, what is it?",
+          "help": "A phrase is enough.",
+          "placeholder": "For example: I feel better after a walk"
+        },
+        {
+          "id": "where",
+          "type": "choice",
+          "question": "Where in daily life could it show up?",
+          "options": [
+            {
+              "id": "home",
+              "label": "At home"
+            },
+            {
+              "id": "work",
+              "label": "At work"
+            },
+            {
+              "id": "people",
+              "label": "With someone I care about"
+            },
+            {
+              "id": "alone",
+              "label": "On my own"
+            },
+            {
+              "id": "out",
+              "label": "Out and about"
+            }
+          ]
+        },
+        {
+          "id": "action",
+          "type": "text",
+          "question": "What is one small action that would carry it across?",
+          "help": "Small enough to do without much planning.",
+          "placeholder": "For example: a ten-minute walk after lunch"
+        },
+        {
+          "id": "doable",
+          "type": "scale",
+          "question": "How doable does it feel?",
+          "lowLabel": "Not very",
+          "highLabel": "Very doable",
+          "help": "If it feels like a stretch, make it smaller."
+        },
+        {
+          "id": "when",
+          "type": "choice",
+          "question": "When could you do it?",
+          "options": [
+            {
+              "id": "today",
+              "label": "Today"
+            },
+            {
+              "id": "tomorrow",
+              "label": "Tomorrow"
+            },
+            {
+              "id": "week",
+              "label": "Sometime this week"
+            }
+          ]
+        },
+        {
+          "id": "snag",
+          "type": "text",
+          "question": "What might get in the way, and what could help?",
+          "help": "One line is enough."
+        }
+      ],
+      "summary": {
+        "heading": "Your bridge",
+        "intro": "Here is what you noticed and the small action that carries it across.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "A small bridge is enough",
+        "message": "Connecting what you notice to one ordinary action is how reflection becomes part of your life. If the step is too big, make it smaller."
+      }
+    },
+    {
+      "slug": "capacity-protection-plan",
+      "title": "Capacity Protection Plan",
+      "subtitle": "Protecting what taking part needs",
+      "intro": "Taking part in your life takes resource. This exercise helps you notice what drains yours, what protects it, and one limit you could try. It is a plan for protecting your capacity, not a list of things you must do. There are no right answers, and you can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Protecting your resource",
+          "body": "Think about the weeks when you have had enough left for the things that matter, and the weeks when you have not. Notice what tends to make the difference."
+        },
+        {
+          "id": "drains",
+          "type": "choice",
+          "question": "What most drains the resource you need to take part?",
+          "options": [
+            {
+              "id": "commitments",
+              "label": "Too many commitments"
+            },
+            {
+              "id": "rest",
+              "label": "Not enough sleep or rest"
+            },
+            {
+              "id": "yes",
+              "label": "Saying yes automatically"
+            },
+            {
+              "id": "messages",
+              "label": "Always being reachable"
+            },
+            {
+              "id": "boundaries",
+              "label": "Unclear limits with others"
+            },
+            {
+              "id": "recovery",
+              "label": "Skipping recovery time"
+            },
+            {
+              "id": "feelings",
+              "label": "Taking on other people's feelings"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "protects",
+          "type": "choice",
+          "question": "What most helps protect it?",
+          "options": [
+            {
+              "id": "sleep",
+              "label": "Sleep and rest"
+            },
+            {
+              "id": "quiet",
+              "label": "Quiet time"
+            },
+            {
+              "id": "outdoors",
+              "label": "Time outdoors or movement"
+            },
+            {
+              "id": "stop",
+              "label": "A firm stop time"
+            },
+            {
+              "id": "no",
+              "label": "Saying no kindly"
+            },
+            {
+              "id": "help",
+              "label": "Asking for help"
+            },
+            {
+              "id": "routine",
+              "label": "A steady routine"
+            }
+          ],
+          "multiple": true,
+          "help": "Choose as many as fit."
+        },
+        {
+          "id": "limit",
+          "type": "text",
+          "question": "What is one limit or boundary you would like to try?",
+          "help": "One is enough.",
+          "placeholder": "For example: no work messages after 8pm"
+        },
+        {
+          "id": "hard",
+          "type": "scale",
+          "question": "How hard would it be to keep?",
+          "lowLabel": "Very hard",
+          "highLabel": "Easy",
+          "help": "If it feels very hard, choose a smaller limit."
+        },
+        {
+          "id": "easier",
+          "type": "text",
+          "question": "What could make it easier to keep?",
+          "help": "One line is enough."
+        },
+        {
+          "id": "tell",
+          "type": "choice",
+          "question": "Who could you tell, so it is easier to keep?",
+          "options": [
+            {
+              "id": "family",
+              "label": "A partner or family member"
+            },
+            {
+              "id": "friend",
+              "label": "A friend"
+            },
+            {
+              "id": "colleague",
+              "label": "A colleague or manager"
+            },
+            {
+              "id": "none",
+              "label": "No one yet"
+            },
+            {
+              "id": "myself",
+              "label": "Just myself. I will write it down"
+            }
+          ]
+        }
+      ],
+      "summary": {
+        "heading": "Your plan",
+        "intro": "Here is how you could protect your capacity.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Protection makes room",
+        "message": "Protecting your capacity is what makes taking part possible. Start with one small limit, and let it change as your life does."
+      }
+    },
+    {
+      "slug": "my-participation-plan",
+      "title": "My Participation Plan",
+      "subtitle": "One area, one small step",
+      "intro": "Taking part in your life is easier with a plan that is small enough to start. This exercise helps you choose one area, name why it matters, and shape one small step. It is a plan to try, not a promise. There are no right answers, and you can stop at any time.",
+      "durationLabel": "About 5 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "One area at a time",
+          "body": "You do not need to change everything. Think of one part of your life where you would like to take part a little more than you do now."
+        },
+        {
+          "id": "area",
+          "type": "choice",
+          "question": "Which area would you like to take part in more?",
+          "help": "Choose the one that feels most alive right now.",
+          "multiple": false,
+          "options": [
+            {
+              "id": "work",
+              "label": "Work or purpose"
+            },
+            {
+              "id": "relationships",
+              "label": "Close relationships"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "community",
+              "label": "Friends or community"
+            },
+            {
+              "id": "creative",
+              "label": "Creativity or play"
+            },
+            {
+              "id": "body",
+              "label": "Movement or my body"
+            },
+            {
+              "id": "rest",
+              "label": "Rest and enjoyment"
+            },
+            {
+              "id": "learning",
+              "label": "Learning or growing"
+            }
+          ]
+        },
+        {
+          "id": "why",
+          "type": "text",
+          "question": "Why does this matter to you?",
+          "help": "A few words are enough.",
+          "placeholder": "For example: I want to feel more connected"
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "What is one small step you could take?",
+          "help": "Make it small enough that it feels doable this week.",
+          "placeholder": "For example: message one friend"
+        },
+        {
+          "id": "when",
+          "type": "choice",
+          "question": "When could you try it?",
+          "multiple": false,
+          "options": [
+            {
+              "id": "today",
+              "label": "Today"
+            },
+            {
+              "id": "week",
+              "label": "This week"
+            },
+            {
+              "id": "month",
+              "label": "This month"
+            },
+            {
+              "id": "notyet",
+              "label": "I am not ready to pick a time yet"
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "type": "scale",
+          "question": "How ready do you feel for this step?",
+          "lowLabel": "Not ready",
+          "highLabel": "Ready",
+          "help": "If it feels low, the step may be too big. You can make it smaller."
+        },
+        {
+          "id": "support",
+          "type": "choice",
+          "question": "What could support you?",
+          "help": "Choose as many as fit.",
+          "multiple": true,
+          "options": [
+            {
+              "id": "rest",
+              "label": "Enough rest beforehand"
+            },
+            {
+              "id": "person",
+              "label": "Someone to do it with"
+            },
+            {
+              "id": "reminder",
+              "label": "A reminder"
+            },
+            {
+              "id": "time",
+              "label": "Protected time"
+            },
+            {
+              "id": "small",
+              "label": "Keeping it very small"
+            },
+            {
+              "id": "kind",
+              "label": "Being kind to myself if it slips"
+            }
+          ]
+        },
+        {
+          "id": "block",
+          "type": "choice",
+          "question": "What might get in the way?",
+          "help": "Choose as many as fit.",
+          "multiple": true,
+          "options": [
+            {
+              "id": "tired",
+              "label": "Feeling tired"
+            },
+            {
+              "id": "time",
+              "label": "Not enough time"
+            },
+            {
+              "id": "others",
+              "label": "Other people's needs"
+            },
+            {
+              "id": "worry",
+              "label": "Worry about getting it wrong"
+            },
+            {
+              "id": "energy",
+              "label": "Low energy"
+            },
+            {
+              "id": "nothing",
+              "label": "Nothing in particular"
+            }
+          ]
+        },
+        {
+          "id": "pause",
+          "type": "pause",
+          "title": "One breath",
+          "body": "Take one slow breath. Notice how the step feels now that you have named it.",
+          "actionLabel": "I am ready"
+        }
+      ],
+      "summary": {
+        "heading": "Your plan",
+        "intro": "Here is your plan for taking part a little more.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Small and steady",
+        "message": "A small step you actually take does more than a large one you do not. Come back to this plan and change it as your life does."
+      }
+    },
+    {
+      "slug": "participation-area-check-in",
+      "title": "Participation Area Check-In",
+      "subtitle": "A snapshot of how you are taking part",
+      "intro": "This is a short snapshot of how much you are taking part in six areas of your life. It is not a test and there is no target to reach. It helps you notice where you are already taking part and where you might like more. You can stop at any time.",
+      "durationLabel": "About 4 minutes",
+      "steps": [
+        {
+          "id": "intro",
+          "type": "prompt",
+          "title": "Where you are right now",
+          "body": "Taking part looks different in each area of life. For each area, notice how much you are taking part right now. This is a snapshot of today, not a score of how well you are doing."
+        },
+        {
+          "id": "a-work",
+          "type": "scale",
+          "question": "How much are you taking part in: Work or purpose?",
+          "lowLabel": "Barely",
+          "highLabel": "Fully",
+          "help": "Go with your first sense of it."
+        },
+        {
+          "id": "a-relationships",
+          "type": "scale",
+          "question": "How much are you taking part in: Close relationships?",
+          "lowLabel": "Barely",
+          "highLabel": "Fully",
+          "help": "Go with your first sense of it."
+        },
+        {
+          "id": "a-family",
+          "type": "scale",
+          "question": "How much are you taking part in: Family?",
+          "lowLabel": "Barely",
+          "highLabel": "Fully",
+          "help": "Go with your first sense of it."
+        },
+        {
+          "id": "a-community",
+          "type": "scale",
+          "question": "How much are you taking part in: Friends or community?",
+          "lowLabel": "Barely",
+          "highLabel": "Fully",
+          "help": "Go with your first sense of it."
+        },
+        {
+          "id": "a-creative",
+          "type": "scale",
+          "question": "How much are you taking part in: Creativity or play?",
+          "lowLabel": "Barely",
+          "highLabel": "Fully",
+          "help": "Go with your first sense of it."
+        },
+        {
+          "id": "a-body",
+          "type": "scale",
+          "question": "How much are you taking part in: Movement or my body?",
+          "lowLabel": "Barely",
+          "highLabel": "Fully",
+          "help": "Go with your first sense of it."
+        },
+        {
+          "id": "most",
+          "type": "choice",
+          "question": "Which area would you most like to take part in more?",
+          "multiple": false,
+          "help": "There is no right answer.",
+          "options": [
+            {
+              "id": "work",
+              "label": "Work or purpose"
+            },
+            {
+              "id": "relationships",
+              "label": "Close relationships"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "community",
+              "label": "Friends or community"
+            },
+            {
+              "id": "creative",
+              "label": "Creativity or play"
+            },
+            {
+              "id": "body",
+              "label": "Movement or my body"
+            }
+          ]
+        },
+        {
+          "id": "enough",
+          "type": "choice",
+          "question": "Which area already feels about right?",
+          "multiple": false,
+          "help": "It is worth noticing what is already working.",
+          "options": [
+            {
+              "id": "work",
+              "label": "Work or purpose"
+            },
+            {
+              "id": "relationships",
+              "label": "Close relationships"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "community",
+              "label": "Friends or community"
+            },
+            {
+              "id": "creative",
+              "label": "Creativity or play"
+            },
+            {
+              "id": "body",
+              "label": "Movement or my body"
+            },
+            {
+              "id": "none",
+              "label": "None of them yet"
+            }
+          ]
+        },
+        {
+          "id": "note",
+          "type": "text",
+          "question": "Is there anything you notice from this snapshot?",
+          "help": "One line is enough.",
+          "placeholder": "For example: I am doing more than I thought"
+        }
+      ],
+      "summary": {
+        "heading": "Your snapshot",
+        "intro": "Here is how you described taking part today.",
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Noticing is a start",
+        "message": "A snapshot is only a snapshot. It will look different next week, and that is expected. You can return to this whenever you want to check in."
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "early-warning-signs",
+      "title": "Early Warning Signs",
+      "description": "A short guided exercise to notice your own early signs of stress, in your body, feelings, thinking and behaviour. You choose what fits, see it back in one place, and decide one sign to watch for.",
+      "tags": ["Safety"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "state-before-after",
+      "title": "State Before / State After",
+      "description": "A quick check-in either side of any practice, so you can see how your own system responds. Rate how settled you feel before and after, and notice what changes, or doesn't.",
+      "tags": ["Safety"],
+      "durationSeconds": 150
+    },
+    {
+      "slug": "capacity-expansion-tracker",
+      "title": "Capacity Expansion Tracker",
+      "description": "A snapshot of your resource across five areas of life: physical, emotional, mental, relational and practical. See where it is growing, steady, running low or draining away, and choose one area to protect.",
+      "tags": ["Capacity"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "future-self-capacity-map",
+      "title": "Future Self Capacity Map",
+      "description": "Connect something you would like to become possible with the resources that would support it. See what is already in place and what is not yet, and choose one small step.",
+      "tags": ["Expansion"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "receiving-and-support-map",
+      "title": "Receiving and Support Map",
+      "description": "Map who and what supports you now, what kind of support it is, and what makes it hard to receive, then choose one small way to let in a little more.",
+      "tags": ["Availability"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "nervous-system-scorecard",
+      "title": "Nervous System Scorecard",
+      "description": "A snapshot of how available safety, capacity, availability, expansion and participation feel right now. Not a grade: it shows where a little support could help.",
+      "tags": ["Capacity"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "smallest-meaningful-movement",
+      "title": "The Smallest Meaningful Movement",
+      "description": "Choose one small, realistic step toward something that matters to you. Participation is about taking part in your life, not doing more.",
+      "tags": ["Participation"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "pause-before-responding",
+      "title": "Pause Before Responding",
+      "description": "A short pause before an automatic reply. Notice what is pulling at you, take a moment, then choose what to do next.",
+      "tags": ["Safety"],
+      "durationSeconds": 150
+    },
+    {
+      "slug": "delegation-tracker",
+      "title": "Delegation Tracker",
+      "description": "Notice what you are carrying, choose one thing that could be shared, and see what makes handing things over hard.",
+      "tags": ["Capacity"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "trigger-map",
+      "title": "Trigger Map",
+      "description": "Look at one mild trigger from a steady distance: where it happens, what sets it off, what you notice in your body first, and one early sign to watch for.",
+      "tags": ["Safety"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "evening-regulation-reflection",
+      "title": "Evening Regulation Reflection",
+      "description": "A short end-of-day reflection: what asked the most of you, what helped, what to set down, and one kind thing to say to yourself.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180
+    },
+    {
+      "slug": "looking-back-looking-forward",
+      "title": "Looking Back, Looking Forward",
+      "description": "Look gently back at what you have carried, then forward to a direction that feels like yours, and choose one small step.",
+      "tags": ["Participation"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "support-plan",
+      "title": "Support Plan",
+      "description": "A short plan you can reach for when things are hard: when you would want support, who or what could help, and how you would ask.",
+      "tags": ["Participation", "Availability"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "participation-goals",
+      "title": "Participation Goals",
+      "description": "Name what taking part in your life means to you right now: the areas that matter, what it would look like, and what would make it a little more possible.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "participation-bridge-tracker",
+      "title": "Participation Bridge Tracker",
+      "description": "Take something you have noticed and build a small bridge to one real action in daily life: what it is, where it fits, when, and what might get in the way.",
+      "tags": ["Participation"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "capacity-protection-plan",
+      "title": "Capacity Protection Plan",
+      "description": "Notice what drains the resource you need to take part, what protects it, and one limit you could try, with what would make it easier to keep.",
+      "tags": ["Participation", "Capacity"],
+      "durationSeconds": 240
+    },
+    {
+      "slug": "my-participation-plan",
+      "title": "My Participation Plan",
+      "description": "Choose one area of your life, name why it matters, and shape one small step you could try, with what could support you and what might get in the way.",
+      "tags": ["Participation", "Capacity"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "participation-area-check-in",
+      "title": "Participation Area Check-In",
+      "description": "A gentle snapshot of how much you are taking part in six areas of your life, and which area you might like to take part in more.",
+      "tags": ["Capacity", "Participation"],
+      "durationSeconds": 240
+    }
+  ]
+}

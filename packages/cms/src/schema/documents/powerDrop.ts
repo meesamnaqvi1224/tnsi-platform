@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity';
+import { protectionPatternsField } from '../protectionPatternOptions';
 
 /**
  * PowerDrops™ — short, practical interventions for a specific moment,
@@ -94,6 +95,34 @@ export const powerDrop = defineType({
       type: 'boolean',
       initialValue: false,
     }),
+    defineField({
+      name: 'freeAccess',
+      title: 'Free for all members',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Regulation Suite membership: switch on to make this PowerDrop part of the free introductory selection that every member can open. Leave off and it is part of the paid library. Has no effect until Regulation Suite membership is open. The approved model offers exactly three free PowerDrops; free Practices are a selected set.',
+    }),
+
+    defineField({
+      name: 'hetConditions',
+      title: 'Developmental Conditions (Human Expansion Theory)',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description:
+        'Which of the five Developmental Conditions this supports. The FIRST selected is the primary condition; add a second only where justified. This is what the daily recommendation matches on - leave empty to keep it out of recommendations. Not a diagnosis or a stage.',
+      options: {
+        list: [
+          { title: 'Safety', value: 'Safety' },
+          { title: 'Capacity', value: 'Capacity' },
+          { title: 'Availability', value: 'Availability' },
+          { title: 'Expansion', value: 'Expansion' },
+          { title: 'Participation', value: 'Participation' },
+        ],
+      },
+      validation: (r) => r.unique().max(3),
+    }),
+    protectionPatternsField,
     defineField({
       name: 'sortOrder',
       type: 'number',

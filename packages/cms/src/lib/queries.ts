@@ -201,7 +201,8 @@ export const POWER_DROPS_LIST_API_QUERY = groq`
       description,
       cardImage ${imageProjection},
       focus,
-      featured
+      featured,
+      "isFree": coalesce(freeAccess, false)
     },
     "total": count(*[
       _type == "powerDrop" && defined(slug.current) && status == "published"
@@ -224,7 +225,8 @@ export const POWER_DROP_API_BY_SLUG_QUERY = groq`
     focus,
     instructions,
     anchorStatement,
-    featured
+    featured,
+    "isFree": coalesce(freeAccess, false)
   }
 `;
 
@@ -236,3 +238,76 @@ export const POWER_DROP_API_BY_SLUG_QUERY = groq`
 export const RETURN_PATH_CONTENT_QUERY = groq`*[_id == "returnPathContent"][0]{
   intro, settings, choose, practice, checkpoints, ending, email, timings
 }`;
+
+/**
+ * The TNSI app sales page's copy - the `appSalesPage` singleton. Missing fields are filled from the
+ * code defaults by the caller (apps/web/src/content/app-sales-page.ts).
+ */
+export const APP_SALES_PAGE_QUERY = groq`*[_id == "appSalesPage"][0]{
+  settings, hero, recognition, how, states, inside, foundation, fit, plans, faq, final, companions, seo
+}`;
+
+/**
+ * A guided exercise by slug, shaped exactly as `parseGuidedExercise` (packages/core) expects:
+ * `slug` flattened from the slug object, and the Sanity `_key`s left out. The app validates the
+ * result, so a half-edited document is shown as "not available" rather than a broken exercise.
+ */
+export const GUIDED_EXERCISE_BY_SLUG_QUERY = groq`*[_type == "guidedExercise" && slug.current == $slug][0]{
+  "slug": slug.current,
+  title, subtitle, intro, durationLabel, kind, contentNote, safePlace, whyThisWorks,
+  "steps": steps[]{
+    id, type, title, body, actionLabel, question, help, multiple, skippable, max, lowLabel, highLabel, placeholder,
+    "options": options[]{ id, label }
+  },
+  "summary": summary{
+    heading, intro, showAnswers,
+    "compare": compare[]{ label, beforeStepId, afterStepId }
+  },
+  closing{ heading, message }
+}`;
+
+/**
+ * Recommendation candidates: published PowerDrops and Somatic Cards that
+ * carry Human Expansion Theory conditions. Untagged items are deliberately
+ * absent - an item with no `hetConditions` is never recommended.
+ */
+export const HET_POWER_DROPS_QUERY = groq`
+  *[_type == "powerDrop" && defined(slug.current) && status == "published" && count(hetConditions) > 0] {
+    "id": _id,
+    title,
+    "slug": slug.current,
+    description,
+    "tags": hetConditions,
+    "isFree": coalesce(freeAccess, false)
+  }
+`;
+
+export const HET_SOMATIC_CARDS_QUERY = groq`
+  *[_type == "somaticCard" && defined(slug.current) && status == "published" && count(hetConditions) > 0
+    && (!defined(series) || series->status == "published")] {
+    "id": _id,
+    title,
+    "slug": slug.current,
+    "description": coalesce(invitation, purpose),
+    "tags": hetConditions
+  }
+`;
+
+/**
+ * Every published PowerDrop and Somatic Card, with its draft protection-pattern tags, for the check-in
+ * follow-up. Unlike the recommendation pools above this does NOT require `hetConditions`: the cards a
+ * pattern's two picks name must be findable whatever their condition tags say. A Somatic Card has no
+ * free/paid switch, so it counts as free (the same as the recommendation pool treats it).
+ */
+export const CHECKIN_FOLLOW_UP_ITEMS_QUERY = groq`
+  *[_type in ["powerDrop", "somaticCard"] && defined(slug.current) && status == "published"
+    && (!defined(series) || series->status == "published")] {
+    "kind": _type,
+    "id": _id,
+    title,
+    "slug": slug.current,
+    "description": select(_type == "somaticCard" => coalesce(invitation, purpose), description),
+    "patterns": coalesce(protectionPatterns, []),
+    "isFree": select(_type == "powerDrop" => coalesce(freeAccess, false), true)
+  }
+`;

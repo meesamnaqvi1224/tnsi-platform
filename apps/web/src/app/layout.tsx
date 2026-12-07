@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import { Cormorant_Garamond, Geist_Mono, Inter } from 'next/font/google';
 import { ClerkProvider } from '@clerk/nextjs';
 import { SkipLink } from '@/components/layout/skip-link';
+import { CookieConsent } from '@/components/seo/cookie-consent';
 import { GoogleAnalytics } from '@/components/seo/google-analytics';
+import { MetaPixel } from '@/components/seo/meta-pixel';
 import { JsonLd } from '@/components/seo/json-ld';
 import { createOrganizationJsonLd, createPageMetadata, createWebSiteJsonLd } from '@/lib/seo';
 import './globals.css';
@@ -60,7 +62,9 @@ export default function RootLayout({
           className={`${sansBody.variable} ${displaySerif.variable} ${geistMono.variable} antialiased`}
         >
           <SkipLink />
+          <CookieConsent />
           <GoogleAnalytics />
+          <MetaPixel />
           <JsonLd data={[createOrganizationJsonLd(), createWebSiteJsonLd()]} />
           {children}
         </body>

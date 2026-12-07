@@ -1,10 +1,11 @@
 export { ScreenContainer } from './ScreenContainer';
 export { ThemedText } from './ThemedText';
 export { PrimaryButton } from './PrimaryButton';
+export { GoogleSignInButton } from './GoogleSignInButton';
 export { Card } from './Card';
 export { SectionLabel } from './SectionLabel';
 export { PageHeader } from './PageHeader';
 export { TextField } from './TextField';
 export { PlaceholderScreen } from './PlaceholderScreen';
 export { ErrorNotice } from './ErrorNotice';
-export { HomeHeaderButton } from './HomeHeaderButton';
+export { BackButton } from './BackButton';

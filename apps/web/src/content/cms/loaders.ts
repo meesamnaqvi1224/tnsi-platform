@@ -1,12 +1,20 @@
 import { sanityFetch } from '@tnsi/cms/server';
+import { parseGuidedExercise, type GuidedExercise } from '@tnsi/core';
 import {
   ARTICLES_QUERY,
   ASSESSMENT_BY_SLUG_QUERY,
+  GUIDED_EXERCISE_BY_SLUG_QUERY,
   PROGRAMS_QUERY,
   RETURN_PATH_CONTENT_QUERY,
+  APP_SALES_PAGE_QUERY,
 } from '@tnsi/cms';
 import type { ArticleItem } from '@/content/articles';
 import { programsOverviewContent } from '@/content/programs';
+import {
+  resolveAppSalesContent,
+  type AppSalesContent,
+  type AppSalesContentInput,
+} from '@/content/app-sales-page';
 import {
   resolveReturnPathContent,
   type ReturnPathContent,
@@ -174,4 +182,23 @@ export async function getAssessmentBySlug(slug: string): Promise<Assessment | nu
 export async function getReturnPathContent(): Promise<ReturnPathContent> {
   const data = await sanityFetch<ReturnPathContentInput>(RETURN_PATH_CONTENT_QUERY);
   return resolveReturnPathContent(data);
+}
+
+/**
+ * The TNSI app sales page's copy from its Sanity singleton, merged field by field over the approved
+ * defaults - never null, so the page renders even when Sanity is unconfigured or unreachable.
+ */
+export async function getAppSalesContent(): Promise<AppSalesContent> {
+  const data = await sanityFetch<AppSalesContentInput>(APP_SALES_PAGE_QUERY);
+  return resolveAppSalesContent(data);
+}
+
+/**
+ * A guided exercise's content from Sanity, validated. `null` when Sanity is unconfigured, the
+ * exercise does not exist, or the document is incomplete or malformed: callers show "not available"
+ * rather than a broken exercise, and there is deliberately no hardcoded fallback copy.
+ */
+export async function getGuidedExercise(slug: string): Promise<GuidedExercise | null> {
+  const data = await sanityFetch<unknown>(GUIDED_EXERCISE_BY_SLUG_QUERY, { slug });
+  return parseGuidedExercise(data);
 }

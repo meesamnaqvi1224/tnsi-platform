@@ -46,7 +46,7 @@ describe('public copy', () => {
     const regulation = programsOverviewContent.pathways.find((p) => p.id === 'regulation-suite')!;
     const text = regulation.paragraphs.join(' ');
     expect(text).toContain('£5.99 per month');
-    expect(text).toContain('£59 per year');
+    expect(text).toContain('£59.99 per year');
     expect(text).toContain('30-day free trial');
     expect(text).toContain('no payment card');
     expect(text).toContain('Payments are not refunded');
@@ -78,6 +78,10 @@ describe('claims withdrawn by owner decision (23 Oct 2026)', () => {
     ['a 16-module curriculum', /16[- ]module|sixteen[- ]module/i],
     ['"40+" source counts', /40\+ peer-reviewed/i],
     ['a longitudinal study', /longitudinal/i],
+    [
+      'plan switching in the billing portal (not approved)',
+      /change your plan|switch (your )?plan/i,
+    ],
     [
       '15 / 20 year biography durations',
       /fifteen years|twenty years|\b15 years|\b20\+ years|two decades/i,

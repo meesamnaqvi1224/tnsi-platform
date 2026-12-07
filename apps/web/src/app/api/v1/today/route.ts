@@ -11,7 +11,14 @@ import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { db, checkIns, practices, practiceCompletions } from '@tnsi/db';
 import { eq, and, inArray, gte, lte, desc } from 'drizzle-orm';
 import { success } from '@/lib/api-response';
-import { getRecommendedPractice } from '@/lib/practices';
+import {
+  getLockedMatch,
+  getRecommendedPractices,
+  getPracticeProgressSummary,
+} from '@/lib/practices';
+import { getHetSuggestions } from '@/lib/het-suggestions';
+import { everyCheckInDrives, toPublicCheckIn } from '@/lib/check-ins';
+import { contentAccessFor, withPracticeAccess } from '@/lib/membership';
 
 export const runtime = 'nodejs';
 
@@ -22,6 +29,10 @@ export async function GET() {
   } catch (err) {
     return memberAccessErrorResponse(err);
   }
+
+  const access = contentAccessFor(user.entitlements);
+  // When paid practices are locked for this member, don't recommend one.
+  const freeOnly = access.gatingActive && !access.membership.hasPaidAccess;
 
   const today = new Date();
   const startOfDay = new Date(today.getFullYear(), today.getMonth(), today.getDate());
@@ -36,8 +47,12 @@ export async function GET() {
         eq(checkIns.userId, user.id),
         gte(checkIns.completedAt, startOfDay),
         lte(checkIns.completedAt, endOfDay),
+        // Today's primary check-in only; additional check-ins never stand in for it. When every check-in
+        // drives the suggestions, today's check-in is the latest one, primary or not.
+        ...(everyCheckInDrives() ? [] : [eq(checkIns.isPrimary, true)]),
       ),
     )
+    .orderBy(desc(checkIns.completedAt), desc(checkIns.id))
     .limit(1);
 
   // Get recent practices (published, ordered by category and difficulty)
@@ -77,7 +92,7 @@ export async function GET() {
   const practicesWithProgress = recentPractices.map((practice) => {
     const completion = completionsMap.get(practice.id);
     return {
-      ...practice,
+      ...withPracticeAccess(practice, access),
       progress: completion
         ? {
             progressPct: completion.progressPct,
@@ -97,7 +112,16 @@ export async function GET() {
   // independent of `recentPractices`: the recommended category may not be
   // among the first 10 practices in category/difficulty order, so this is
   // its own lookup, not a re-slice of `practicesWithProgress`.
-  const recommendedPractice = await getRecommendedPractice(user.id);
+  const {
+    primary: recommendedPractice,
+    alternative: alternativeRecommendation,
+    condition: recommendedCondition,
+  } = await getRecommendedPractices(user.id, { freeOnly });
+  const progressSummary = await getPracticeProgressSummary(user.id);
+  // A free member's real suggestion is free; this is the one members-only match, for a quiet line (answers 3-5 only).
+  const lockedMatchPractice = freeOnly ? await getLockedMatch(user.id) : null;
+  // The wider library for this moment: a PowerDrop and a Somatic Card alongside the guided practice (additive).
+  const suggestions = await getHetSuggestions(user.id, { freeOnly, practice: recommendedPractice });
   let todayPractice = null;
   if (recommendedPractice) {
     const existingCompletion = completionsMap.get(recommendedPractice.id);
@@ -118,7 +142,7 @@ export async function GET() {
       )[0];
 
     todayPractice = {
-      ...recommendedPractice,
+      ...withPracticeAccess(recommendedPractice, access),
       progress: completion
         ? {
             progressPct: completion.progressPct,
@@ -134,8 +158,22 @@ export async function GET() {
 
   return success({
     date: startOfDay.toISOString().split('T')[0],
-    checkIn: todayCheckIn[0] ?? null,
+    checkIn: todayCheckIn[0] ? toPublicCheckIn(todayCheckIn[0]) : null,
     practices: practicesWithProgress,
     todayPractice,
+    // The Human Expansion Theory condition the primary pick answers to (additive; null when nothing is recommended).
+    recommendedCondition: recommendedCondition ?? null,
+    // One optional alternative, the next best match (see getRecommendedPractices).
+    alternativePractice: alternativeRecommendation
+      ? withPracticeAccess(alternativeRecommendation, access)
+      : null,
+    // Mixed suggestions across guided practices, PowerDrops and Somatic Cards, brief items first for a lower answer.
+    suggestions,
+    // Observable engagement only (completed sessions, latest one), for Home's progress widget.
+    progressSummary,
+    // Additive: the best members-only match for free members, or null (see getLockedMatch).
+    lockedMatch: lockedMatchPractice
+      ? { id: lockedMatchPractice.id, title: lockedMatchPractice.title }
+      : null,
   });
 }
