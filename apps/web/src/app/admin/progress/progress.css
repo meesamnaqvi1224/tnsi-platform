@@ -177,7 +177,7 @@
   color: var(--n400);
   margin-top: 6px;
 }
-.pd .ring {
+.pd .pdring {
   width: 92px;
   height: 92px;
   flex: none;

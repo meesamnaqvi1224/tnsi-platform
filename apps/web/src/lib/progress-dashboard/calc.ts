@@ -88,7 +88,7 @@ export function syncedLabel(iso: string): string {
     hour12: false,
   }).formatToParts(new Date(iso));
   const get = (type: string) => parts.find((p) => p.type === type)?.value ?? '';
-  return `${get('day')} ${get('month')} ${get('year')}, ${get('hour')}:${get('minute')}`;
+  return `${get('day')} ${get('month')} ${get('year')}, ${get('hour')}:${get('minute')} UK`;
 }
 
 export type StatusName = 'On track' | 'At risk' | 'Blocked';

@@ -121,7 +121,7 @@ describe('dates', () => {
 
   it('formats short dates and the sync stamp', () => {
     expect(shortDate('2026-12-04')).toBe('4 Dec');
-    expect(syncedLabel('2026-12-07T21:30:00+05:30')).toBe('7 Dec 2026, 16:00');
+    expect(syncedLabel('2026-12-07T21:30:00+05:30')).toBe('7 Dec 2026, 16:00 UK');
   });
 
   it('shows members from launch day', () => {

@@ -98,7 +98,7 @@ function Hero({ view }: { view: DashboardView }) {
         <h1>{view.title}</h1>
         <div className="kpis">
           <div className="kpi">
-            <svg className="ring" viewBox="0 0 100 100" aria-hidden="true">
+            <svg className="pdring" viewBox="0 0 100 100" aria-hidden="true">
               <circle
                 cx="50"
                 cy="50"
