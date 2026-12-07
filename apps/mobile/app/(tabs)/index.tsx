@@ -10,6 +10,7 @@ import { QuoteBlock } from '@/components/home/QuoteBlock';
 import { ClosingStatementCard } from '@/components/home/ClosingStatementCard';
 import { RecommendationExtras } from '@/components/home/RecommendationExtras';
 import { HomeSuggestions } from '@/components/home/HomeSuggestions';
+import { LockedMatchLine } from '@/components/home/LockedMatchLine';
 import { HomeProgressWidget } from '@/components/home/HomeProgressWidget';
 import { HomeSkeleton } from '@/components/home/HomeSkeleton';
 import { CheckInCard } from '@/components/check-in/CheckInCard';
@@ -120,6 +121,8 @@ export default function HomeScreen() {
                 ) : null}
               </>
             ) : null}
+
+            <LockedMatchLine data={state.data} />
 
             <HomeProgressWidget
               data={state.data}

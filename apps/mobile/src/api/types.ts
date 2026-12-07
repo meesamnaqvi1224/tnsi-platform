@@ -274,6 +274,11 @@ export interface TodayResponse {
    * apps/web/src/lib/het-suggestions.ts). Absent from older servers; empty when nothing matched.
    */
   suggestions?: HomeSuggestions;
+  /**
+   * For a free member only: the best members-only match for today's check-in (answers 3-5), shown as one
+   * quiet line. `null` for paid members, after a low answer, or when nothing applies; absent from older servers.
+   */
+  lockedMatch?: { id: string; title: string } | null;
   /** Observable engagement for Home's progress widget (completed sessions, latest one); absent from older servers. */
   progressSummary?: {
     completedSessions: number;

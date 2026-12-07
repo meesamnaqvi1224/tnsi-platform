@@ -14,6 +14,7 @@ export function withCheckInApplied(data: TodayResponse, checkIn: CheckIn): Today
     checkIn,
     todayPractice: null,
     alternativePractice: null,
+    lockedMatch: null,
     suggestions: { items: [], condition: null },
   };
 }
