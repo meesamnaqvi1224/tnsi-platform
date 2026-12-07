@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { currentUser } from '@clerk/nextjs/server';
 import { isAdminProgressEmail } from '@/lib/progress-dashboard/access';
-import { PROGRESS_REVALIDATE_SECONDS } from '@/lib/progress-dashboard/config';
 import { loadProgressData } from '@/lib/progress-dashboard/data';
 import { loadMembersSummary } from '@/lib/progress-dashboard/members';
 import { londonToday } from '@/lib/progress-dashboard/calc';
@@ -14,7 +13,8 @@ import { Dashboard, Unavailable } from './dashboard';
  * ADMIN_PROGRESS_EMAILS can open it; everyone else gets a 404. Not linked from any navigation,
  * not in the sitemap, and marked noindex.
  */
-export const revalidate = PROGRESS_REVALIDATE_SECONDS;
+// Must be a literal for Next's static analysis. Keep in step with PROGRESS_REVALIDATE_SECONDS (900).
+export const revalidate = 900;
 
 export const metadata: Metadata = {
   title: 'TNSI App Progress',
