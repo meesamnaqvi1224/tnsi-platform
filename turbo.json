@@ -25,7 +25,8 @@
         "FLOWI_LOCATION_ID",
         "NOTION_TOKEN",
         "ADMIN_PROGRESS_EMAILS",
-        "LAUNCH_DATE"
+        "LAUNCH_DATE",
+        "SANITY_SOMATIC_WEBHOOK_SECRET"
       ]
     },
     "dev": {
