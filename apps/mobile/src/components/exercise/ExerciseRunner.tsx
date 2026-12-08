@@ -22,6 +22,7 @@ import { useApiClient } from '@/hooks/useApiClient';
 import { useFeatures } from '@/hooks/useFeatures';
 import { useJournalConsent } from '@/hooks/useJournalConsent';
 import { ConsentNotice } from '@/components/reflections/ConsentNotice';
+import { stepBack } from '@/lib/practices-back';
 import { colors, radius, spacing } from '@/theme';
 
 /** The words the screen itself uses. Everything else comes from the exercise. */
@@ -108,7 +109,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
           ? { kind: 'step', index: total - 1 }
           : p,
     );
-  const exit = () => router.dismissTo('/practices');
+  const exit = () => stepBack(router);
   const setAnswer = (stepId: string, answer: ExerciseAnswer) =>
     setAnswers((prev) => ({ ...prev, [stepId]: answer }));
 

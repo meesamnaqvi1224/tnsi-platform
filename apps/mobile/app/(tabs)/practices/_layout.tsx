@@ -1,12 +1,79 @@
-import { Stack } from 'expo-router';
-import { BackButton } from '@/components';
+import { useCallback, useEffect } from 'react';
+import { BackHandler } from 'react-native';
+import { Stack, useFocusEffect, useNavigation } from 'expo-router';
+import { StepBackButton } from '@/components/StepBackButton';
+import {
+  isAtPracticesEntry,
+  leavePractices,
+  markPracticesAway,
+  markPracticesStackAt,
+  registerPracticesLeave,
+} from '@/lib/practices-back';
 import { colors, typography } from '@/theme';
 
-/** Practices tab's own stack: library at the root, detail pushed on top. */
+/** The slice of the tab bar's state this layout reads: its routes and the order they were visited. */
+type TabsState = {
+  index: number;
+  routes: { key: string; name: string; state?: { index?: number; routes: unknown[] } }[];
+  history?: { type: string; key: string }[];
+};
+
+/**
+ * Practices tab's own stack: library at the root, detail pushed on top. Back (the header button and
+ * the phone's own back) returns the member to the section they came from; see `lib/practices-back`.
+ */
 export default function PracticesLayout() {
+  // The tab screen this stack lives in: its state is the tab bar's, so it knows the visit history.
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    registerPracticesLeave(() => {
+      const tabs = navigation.getState() as unknown as TabsState;
+      const here = tabs.routes[tabs.index]?.key;
+      const previous = [...(tabs.history ?? [])]
+        .reverse()
+        .find((entry) => entry.type === 'route' && entry.key !== here);
+      const name = tabs.routes.find((route) => route.key === previous?.key)?.name ?? 'index';
+      navigation.navigate(name as never);
+    });
+    const unsubscribeBlur = navigation.addListener('blur', markPracticesAway);
+    // Coming back to a stack that did not change (no new screen) still starts a visit, on the screen
+    // that was left open.
+    const unsubscribeFocus = navigation.addListener('focus', () => {
+      const tabs = navigation.getState() as unknown as TabsState;
+      const here = tabs.routes.find((route) => route.name === 'practices');
+      const stack = here?.state;
+      if (stack) markPracticesStackAt(stack.index ?? stack.routes.length - 1);
+    });
+    return () => {
+      registerPracticesLeave(null);
+      unsubscribeBlur();
+      unsubscribeFocus();
+    };
+  }, [navigation]);
+
+  // The phone's back button follows the same rule as the on-screen one.
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        if (!isAtPracticesEntry()) return false;
+        leavePractices();
+        return true;
+      });
+      return () => subscription.remove();
+    }, []),
+  );
+
   return (
     <Stack
+      screenListeners={{
+        state: (event) => {
+          const stack = event.data.state;
+          if (stack) markPracticesStackAt(stack.index ?? stack.routes.length - 1);
+        },
+      }}
       screenOptions={{
+        headerLeft: () => <StepBackButton />,
         headerStyle: { backgroundColor: '#FFFFFF' },
         headerTintColor: colors.navy,
         headerTitleStyle: { fontFamily: typography.heading.fontFamily },
@@ -20,7 +87,6 @@ export default function PracticesLayout() {
           // The page title is drawn in the screen itself; the title text stays for back labels.
           headerTitle: '',
           headerStyle: { backgroundColor: '#FFFFFF' },
-          headerLeft: () => <BackButton />,
         }}
       />
       <Stack.Screen name="[id]" options={{ title: '' }} />
@@ -32,7 +98,6 @@ export default function PracticesLayout() {
         options={{
           title: 'PowerDrops',
           headerTitle: '',
-          headerLeft: () => <BackButton />,
         }}
       />
       <Stack.Screen name="powerdrops/[slug]" options={{ title: '' }} />

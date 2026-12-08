@@ -1,7 +1,9 @@
 import type { PropsWithChildren } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ScreenContainer, ErrorNotice, ThemedText } from '@/components';
+import { ScreenContainer, ErrorNotice, PrimaryButton, ThemedText } from '@/components';
+import { useApiClient } from '@/hooks/useApiClient';
 import { SomaticImageBlock } from '@/components/somatic-cards/SomaticImageBlock';
 import { SomaticCardsSkeleton } from '@/components/somatic-cards/SomaticCardsSkeleton';
 import { PracticeStepsList } from '@/components/somatic-cards/PracticeStepsList';
@@ -42,6 +44,44 @@ export default function SomaticCardDetailScreen() {
   const cardSlug = Array.isArray(params.cardSlug) ? params.cardSlug[0] : params.cardSlug;
   const { state, reload } = useSomaticCardDetail(cardSlug ?? '');
   const router = useRouter();
+  const api = useApiClient();
+  // How many times the member has marked this card done; null until known.
+  const [doneCount, setDoneCount] = useState<number | null>(null);
+  const [saving, setSaving] = useState(false);
+  const [saveFailed, setSaveFailed] = useState(false);
+
+  useEffect(() => {
+    if (!cardSlug) return;
+    let cancelled = false;
+    api
+      .get<{ completionCount: number }>(`/api/v1/somatic-cards/${cardSlug}/complete`)
+      .then((result) => {
+        if (!cancelled) setDoneCount(result.completionCount);
+      })
+      .catch(() => {
+        // Best-effort: without it the button simply reads "I've done this".
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- fetch once per card: `api`'s identity can change every render (see useApiClient.ts).
+  }, [cardSlug]);
+
+  const markDone = useCallback(async () => {
+    if (!cardSlug || saving) return;
+    setSaving(true);
+    setSaveFailed(false);
+    try {
+      const result = await api.post<{ completionCount: number }>(
+        `/api/v1/somatic-cards/${cardSlug}/complete`,
+      );
+      setDoneCount(result.completionCount);
+    } catch {
+      setSaveFailed(true);
+    } finally {
+      setSaving(false);
+    }
+  }, [api, cardSlug, saving]);
 
   if (state.status === 'loading') {
     return (
@@ -178,6 +218,27 @@ export default function SomaticCardDetailScreen() {
           </ThemedText>
         </Section>
       ) : null}
+
+      <View style={styles.doneArea}>
+        {doneCount !== null && doneCount > 0 ? (
+          <ThemedText variant="body" color={home.bronze} style={styles.doneNote}>
+            {doneCount === 1
+              ? 'You have done this card.'
+              : `You have done this card ${doneCount} times.`}
+          </ThemedText>
+        ) : null}
+        {saveFailed ? (
+          <ThemedText variant="body" style={styles.doneNote}>
+            We could not save that just now. Please try again.
+          </ThemedText>
+        ) : null}
+        <PrimaryButton
+          label={doneCount ? 'I’ve done this again' : 'I’ve done this'}
+          variant={doneCount ? 'secondary' : 'primary'}
+          onPress={markDone}
+          loading={saving}
+        />
+      </View>
     </ScreenContainer>
   );
 }
@@ -219,5 +280,11 @@ const styles = StyleSheet.create({
   },
   anchor: {
     fontWeight: '600',
+  },
+  doneArea: {
+    marginBottom: spacing.xl,
+  },
+  doneNote: {
+    marginBottom: spacing.sm,
   },
 });

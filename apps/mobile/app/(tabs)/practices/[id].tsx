@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { guidedExerciseSlug, RETURN_PATH_KEY, standaloneGuidedKey } from '@tnsi/core';
@@ -30,12 +30,14 @@ export default function PracticeDetailScreen() {
   // native player instance, a fresh load attempt) when the member taps
   // "Try Again" after a playback error.
   const [mediaAttempt, setMediaAttempt] = useState(0);
+  const completedThisVisit = useRef(false);
 
   const handleMarkComplete = useCallback(async () => {
     if (submitting) return;
     setSubmitting(true);
     try {
       await submitCompletion({ completed: true, progressPct: 1 });
+      completedThisVisit.current = true;
     } catch {
       // The completion request failed; the practice stays in its current
       // state and the button remains available to try again. No separate
@@ -47,6 +49,9 @@ export default function PracticeDetailScreen() {
   }, [submitCompletion, submitting]);
 
   const handlePlaybackComplete = useCallback(() => {
+    // Already recorded (the member tapped "Mark as Complete" before the end): don't count it twice.
+    if (completedThisVisit.current) return;
+    completedThisVisit.current = true;
     submitCompletion({ completed: true, progressPct: 1 }).catch(() => {
       // Best-effort: playback already finished for the user regardless of
       // whether this save succeeds; a failed save just means the
@@ -69,6 +74,9 @@ export default function PracticeDetailScreen() {
   // threshold the resume logic already uses.
   const handleProgress = useCallback(
     (positionSeconds: number, durationSeconds: number) => {
+      // Once finished this visit (at the end, or by tapping Mark as Complete), leaving mid-track must
+      // not open a fresh in-progress session.
+      if (completedThisVisit.current) return;
       if (state.status !== 'success' || durationSeconds <= 0 || positionSeconds <= 1) return;
       const progressPct = Math.min(1, Math.max(0, positionSeconds / durationSeconds));
       submitCompletion({
@@ -214,7 +222,7 @@ export default function PracticeDetailScreen() {
             initialReflection={practice.reflection}
             onSubmit={submitReflection}
           />
-        ) : isReturnPath || mediaKind === 'audio' || mediaKind === 'video' ? null : (
+        ) : isReturnPath ? null : (
           <MarkCompleteButton submitting={submitting} onPress={handleMarkComplete} />
         )}
       </View>
