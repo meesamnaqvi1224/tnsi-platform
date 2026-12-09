@@ -72,7 +72,9 @@ export default function SignUpScreen() {
       >
         <View style={styles.header}>
           <Image source={logoMark} style={styles.logo} resizeMode="contain" />
-          <ThemedText variant="display">Create your account</ThemedText>
+          <ThemedText variant="display" style={styles.title}>
+            Create your account
+          </ThemedText>
           <ThemedText variant="body" color={colors.charcoal} style={styles.subtitle}>
             {pendingVerification
               ? `Enter the code we sent to ${email}.`
@@ -142,8 +144,13 @@ export default function SignUpScreen() {
 }
 
 const styles = StyleSheet.create({
+  // Fills the screen and centres the form in it, so the logo, text and fields sit in the middle.
   flex: {
-    flex: 1,
+    flexGrow: 1,
+    justifyContent: 'center',
+  },
+  title: {
+    textAlign: 'center',
   },
   header: {
     marginBottom: spacing.xl,

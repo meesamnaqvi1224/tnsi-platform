@@ -28,13 +28,11 @@ export default function PracticesLayout() {
 
   useEffect(() => {
     registerPracticesLeave(() => {
+      // Step back through the tab bar's own history, so Practices drops out of it: going back again from
+      // the section the member returns to then goes on to the one before, not into Practices again.
       const tabs = navigation.getState() as unknown as TabsState;
-      const here = tabs.routes[tabs.index]?.key;
-      const previous = [...(tabs.history ?? [])]
-        .reverse()
-        .find((entry) => entry.type === 'route' && entry.key !== here);
-      const name = tabs.routes.find((route) => route.key === previous?.key)?.name ?? 'index';
-      navigation.navigate(name as never);
+      if ((tabs.history?.length ?? 0) > 1) navigation.goBack();
+      else navigation.navigate('index' as never);
     });
     const unsubscribeBlur = navigation.addListener('blur', markPracticesAway);
     // Coming back to a stack that did not change (no new screen) still starts a visit, on the screen
