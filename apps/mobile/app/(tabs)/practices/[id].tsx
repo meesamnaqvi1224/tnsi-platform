@@ -31,6 +31,8 @@ export default function PracticeDetailScreen() {
   // "Try Again" after a playback error.
   const [mediaAttempt, setMediaAttempt] = useState(0);
   const completedThisVisit = useRef(false);
+  // Set once the member completes the practice on this screen (not when they re-open one already done).
+  const [justCompleted, setJustCompleted] = useState(false);
 
   const handleMarkComplete = useCallback(async () => {
     if (submitting) return;
@@ -38,6 +40,7 @@ export default function PracticeDetailScreen() {
     try {
       await submitCompletion({ completed: true, progressPct: 1 });
       completedThisVisit.current = true;
+      setJustCompleted(true);
     } catch {
       // The completion request failed; the practice stays in its current
       // state and the button remains available to try again. No separate
@@ -52,6 +55,7 @@ export default function PracticeDetailScreen() {
     // Already recorded (the member tapped "Mark as Complete" before the end): don't count it twice.
     if (completedThisVisit.current) return;
     completedThisVisit.current = true;
+    setJustCompleted(true);
     submitCompletion({ completed: true, progressPct: 1 }).catch(() => {
       // Best-effort: playback already finished for the user regardless of
       // whether this save succeeds; a failed save just means the
@@ -208,7 +212,10 @@ export default function PracticeDetailScreen() {
       ) : null}
       {!locked && isReturnPath ? (
         <ReturnPathSection
-          onComplete={() => submitCompletion({ completed: true, progressPct: 1 })}
+          onComplete={() => {
+            setJustCompleted(true);
+            return submitCompletion({ completed: true, progressPct: 1 });
+          }}
         />
       ) : null}
       {!locked && !isReturnPath && mediaKind === 'none' && expectsMedia ? (
@@ -216,7 +223,12 @@ export default function PracticeDetailScreen() {
       ) : null}
 
       <View style={styles.completionArea}>
-        {locked ? null : completed && practice.progress?.id ? (
+        {locked ? null : completed && practice.progress?.id && !justCompleted ? (
+          // Re-opened a practice already done: no prompt, just a quiet note.
+          <ThemedText variant="caption" color={home.ink}>
+            You have completed this practice.
+          </ThemedText>
+        ) : completed && practice.progress?.id ? (
           <PostPracticeReflection
             completionId={practice.progress.id}
             initialReflection={practice.reflection}

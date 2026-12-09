@@ -27,7 +27,7 @@ interface PostPracticeReflectionProps {
  * Shown once a practice is marked complete (see [id].tsx) - never before,
  * and never blocking. Both the response pill and the reflection text are
  * optional and independent: a member can pick one, write the other, both,
- * or neither and just use "Back to Home" - "Save Reflection" is only ever
+ * or neither ("Not now" folds it away, "Back to Home" leaves) - "Save Reflection" is only ever
  * something to opt into, matching the product principle that this is
  * space to notice, not a form to finish.
  *
@@ -47,6 +47,8 @@ export function PostPracticeReflection({
   );
   const [text, setText] = useState(initialReflection?.reflection ?? '');
   const [status, setStatus] = useState<'idle' | 'saving' | 'saved' | 'error'>('idle');
+  // "Not now": the member skipped it. Nothing is saved; the card folds down to a quiet line.
+  const [skipped, setSkipped] = useState(false);
 
   async function handleSave() {
     setStatus('saving');
@@ -63,6 +65,14 @@ export function PostPracticeReflection({
       // screen so the member can try again, not a broken practice.
       setStatus('error');
     }
+  }
+
+  if (skipped) {
+    return (
+      <ThemedText variant="body" color={home.ink} style={styles.skippedNote}>
+        Practice complete.
+      </ThemedText>
+    );
   }
 
   return (
@@ -127,6 +137,16 @@ export function PostPracticeReflection({
           style={styles.saveButton}
         />
         <Pressable
+          onPress={() => setSkipped(true)}
+          disabled={status === 'saving'}
+          accessibilityRole="button"
+          accessibilityLabel="Not now"
+        >
+          <ThemedText variant="label" color={home.bronze}>
+            Not now
+          </ThemedText>
+        </Pressable>
+        <Pressable
           onPress={() => router.replace('/')}
           accessibilityRole="link"
           accessibilityLabel="Back to Home"
@@ -142,6 +162,9 @@ export function PostPracticeReflection({
 
 const styles = StyleSheet.create({
   card: {
+    marginTop: spacing.lg,
+  },
+  skippedNote: {
     marginTop: spacing.lg,
   },
   subtitle: {
