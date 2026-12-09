@@ -16,3 +16,4 @@ export * from './somatic-series';
 export * from './somatic-cards';
 export * from './crm-outbox';
 export * from './app-waitlist';
+export * from './somatic-card-completions';

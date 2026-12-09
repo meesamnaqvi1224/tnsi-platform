@@ -79,9 +79,6 @@ export function CheckInCard({
 }: CheckInCardProps) {
   const api = useApiClient();
   const router = useRouter();
-  // The question and the "Check in now" button come first; the answer list opens on tap, so Home
-  // stays calm. Opening it changes nothing about the saved state or the submit flow.
-  const [open, setOpen] = useState(false);
   const [phase, setPhase] = useState<Phase>(() =>
     initialCheckIn
       ? { kind: 'recorded', checkIn: initialCheckIn }
@@ -349,7 +346,7 @@ export function CheckInCard({
         A quick check-in helps us offer practices that meet you where you are.
       </ThemedText>
 
-      {open && phase.followUpStep && phase.capacity !== null ? (
+      {phase.followUpStep && phase.capacity !== null ? (
         <FollowUpQuestion
           capacity={phase.capacity}
           disabled={phase.submitting}
@@ -358,7 +355,7 @@ export function CheckInCard({
           onSkip={() => void handleSubmit(null)}
           onExit={() => setPhase({ ...phase, followUpStep: false, error: null })}
         />
-      ) : open ? (
+      ) : (
         <>
           <CapacityOptionList
             value={phase.capacity}
@@ -393,25 +390,6 @@ export function CheckInCard({
             </Pressable>
           </View>
         </>
-      ) : (
-        <View style={styles.actionsRow}>
-          <PrimaryButton
-            label="Check in now"
-            onPress={() => setOpen(true)}
-            style={styles.saveButton}
-          />
-          <Pressable
-            onPress={() => router.push('/profile/progress')}
-            accessibilityRole="link"
-            hitSlop={linkHitSlop}
-            style={linkTouchTarget}
-            accessibilityLabel="View check-in history"
-          >
-            <ThemedText variant="label" color={home.bronze}>
-              View History
-            </ThemedText>
-          </Pressable>
-        </View>
       )}
     </Surface>
   );

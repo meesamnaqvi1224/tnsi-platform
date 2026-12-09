@@ -120,6 +120,13 @@
       "when": 1796388256998,
       "tag": "0016_add_app_waitlist",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796736208266,
+      "tag": "0017_add_somatic_card_completions",
+      "breakpoints": true
     }
   ]
 }

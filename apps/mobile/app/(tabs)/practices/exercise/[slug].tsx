@@ -5,6 +5,7 @@ import { isExerciseSlug } from '@tnsi/core';
 import { ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { ExerciseRunner } from '@/components/exercise/ExerciseRunner';
 import { useExercise } from '@/hooks/useExercise';
+import { stepBack } from '@/lib/practices-back';
 import { colors, spacing } from '@/theme';
 
 /**
@@ -22,11 +23,7 @@ export default function ExerciseScreen() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
           <ThemedText variant="heading">This exercise isn&apos;t available.</ThemedText>
-          <PrimaryButton
-            label="Back to Practices"
-            onPress={() => router.dismissTo('/practices')}
-            style={styles.button}
-          />
+          <PrimaryButton label="Go back" onPress={() => stepBack(router)} style={styles.button} />
         </View>
       </SafeAreaView>
     );
@@ -48,9 +45,9 @@ export default function ExerciseScreen() {
         <View style={styles.centered}>
           <ErrorNotice message={state.message} onRetry={reload} />
           <PrimaryButton
-            label="Back to Practices"
+            label="Go back"
             variant="secondary"
-            onPress={() => router.dismissTo('/practices')}
+            onPress={() => stepBack(router)}
             style={styles.button}
           />
         </View>
