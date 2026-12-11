@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, View, useWindowDimensions } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -15,7 +15,7 @@ import {
   type Point,
 } from '@tnsi/core';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 import type { ReturnPathContent } from '@/api/types';
 import { touchToViewBox } from '@/lib/return-path/touch';
 import { BreathOrb } from './BreathOrb';
@@ -118,7 +118,7 @@ export function PracticeLayer({
           hitSlop={8}
           style={[styles.guideButton, guide && styles.guideButtonOn]}
         >
-          <ThemedText variant="body" color={guide ? colors.cream : colors.charcoal}>
+          <ThemedText variant="body" color={guide ? colors.onFill : colors.charcoal}>
             Guide me
           </ThemedText>
         </Pressable>
@@ -191,7 +191,7 @@ export function PracticeLayer({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   root: {
     flex: 1,
     backgroundColor: colors.cream,
@@ -289,4 +289,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     paddingHorizontal: spacing.sm,
   },
-});
+}));

@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { sortByOrder } from '@/lib/somatic-card-order';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { SomaticPracticeStep } from '@/api/types';
 import { home } from '@/components/home/homeTheme';
 
@@ -41,7 +41,7 @@ export function PracticeStepsList({ steps }: PracticeStepsListProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   row: {
     flexDirection: 'row',
     marginBottom: spacing.sm,
@@ -55,4 +55,4 @@ const styles = StyleSheet.create({
   label: {
     fontWeight: '600',
   },
-});
+}));

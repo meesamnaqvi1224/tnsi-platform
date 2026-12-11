@@ -1,11 +1,11 @@
 import { useMemo } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
 import { useCheckInHistory } from '@/hooks/useCheckInHistory';
-import { colors, spacing, linkHitSlop } from '@/theme';
+import { colors, spacing, linkHitSlop, createStyles } from '@/theme';
 import { homeCardStyle } from './homeTheme';
 
 const DAY_LABELS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -102,7 +102,7 @@ export function WeekAtAGlance() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -144,4 +144,4 @@ const styles = StyleSheet.create({
     marginTop: spacing.sm,
     fontStyle: 'italic',
   },
-});
+}));

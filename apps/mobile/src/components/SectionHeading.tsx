@@ -1,7 +1,6 @@
-import { StyleSheet } from 'react-native';
 import { ThemedText } from './ThemedText';
 import { home } from './home/homeTheme';
-import { fontFamily, spacing } from '@/theme';
+import { fontFamily, spacing, createStyles } from '@/theme';
 
 /** A section heading in the redesigned screens: serif navy, the same size as Home's section titles. */
 export function SectionHeading({ children }: { children: string }) {
@@ -17,11 +16,11 @@ export function SectionHeading({ children }: { children: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   heading: {
     fontFamily: fontFamily.serif,
     fontSize: 24,
     lineHeight: 30,
     marginBottom: spacing.md,
   },
-});
+}));

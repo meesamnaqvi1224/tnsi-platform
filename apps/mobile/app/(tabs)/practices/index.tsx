@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { ScreenContainer, ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
@@ -27,7 +27,7 @@ import {
   resultSummary,
   type LibraryFilters,
 } from '@/lib/practice-library';
-import { spacing, linkHitSlop } from '@/theme';
+import { spacing, linkHitSlop, createStyles } from '@/theme';
 import type { PracticeContentType } from '@/api/types';
 
 const GUIDED_PRACTICES = [NINETY_SECOND_RESET, THE_EMPTY_CHAIR];
@@ -261,7 +261,7 @@ function HintLink({ label, onPress }: { label: string; onPress: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   linkRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -294,4 +294,4 @@ const styles = StyleSheet.create({
     minHeight: 48,
     justifyContent: 'center',
   },
-});
+}));

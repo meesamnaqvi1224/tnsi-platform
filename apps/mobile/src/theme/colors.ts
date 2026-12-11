@@ -1,23 +1,37 @@
-/**
- * App palette, aligned with the white editorial theme (see
- * components/home/homeTheme.ts). The `cream` names are kept for the many
- * call sites that use them, but `cream` is now the white page colour and
- * `charcoal` the secondary-text grey. Plain hex - not derived from `packages/ui`'s OKLCH tokens, which are CSS
- * custom properties and don't carry over to React Native as-is. Revisit
- * once a shared JS/TS token module exists (see PHASE1_REPORT.md).
- */
-export const colors = {
-  navy: '#14253D',
-  navyDark: '#0B1526',
-  cream: '#FFFFFF',
-  creamMuted: '#F7F9FB',
-  charcoal: '#4B5563',
-  bronze: '#A87942',
-  bronzeMuted: '#C9A76B',
-  white: '#FFFFFF',
-  error: '#B3432B',
-  success: '#3E5C3A',
-  border: '#DDE1E5',
-} as const;
+import { getPalette } from './active';
+import type { Palette } from './palettes';
 
-export type ColorToken = keyof typeof colors;
+/**
+ * App palette. Each token resolves against the active theme (see ./palettes
+ * for what each name means now). Read tokens at render time or inside a
+ * `createStyles` factory - never copy one into a module-level constant, or it
+ * stays on the theme that was active at start-up.
+ */
+type ColorKey = Exclude<keyof Palette, 'home' | 'isDark'>;
+
+const keys: ColorKey[] = [
+  'navy',
+  'navyDark',
+  'cream',
+  'creamMuted',
+  'charcoal',
+  'bronze',
+  'bronzeMuted',
+  'white',
+  'error',
+  'success',
+  'border',
+  'onFill',
+  'seasonal',
+  'artwork',
+  'artworkText',
+  'onDark',
+  'onDarkMuted',
+];
+
+export const colors = {} as { readonly [K in ColorKey]: string };
+for (const key of keys) {
+  Object.defineProperty(colors, key, { get: () => getPalette()[key], enumerable: true });
+}
+
+export type ColorToken = ColorKey;

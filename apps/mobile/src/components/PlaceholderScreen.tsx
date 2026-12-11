@@ -1,5 +1,5 @@
-import { StyleSheet, View } from 'react-native';
-import { colors, spacing } from '@/theme';
+import { View } from 'react-native';
+import { colors, spacing, createStyles } from '@/theme';
 import { ScreenContainer } from './ScreenContainer';
 import { ThemedText } from './ThemedText';
 
@@ -22,8 +22,8 @@ export function PlaceholderScreen({ title, message }: PlaceholderScreenProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   body: {
     marginTop: spacing.lg,
   },
-});
+}));

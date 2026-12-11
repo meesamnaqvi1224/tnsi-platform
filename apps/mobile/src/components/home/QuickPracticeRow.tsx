@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, imageOverlayGradient, radius, spacing } from '@/theme';
+import { colors, imageOverlayGradient, radius, spacing, createStyles } from '@/theme';
 
 const breatheImage = require('../../../assets/images/quick-breathe.jpg');
 const regulateImage = require('../../../assets/images/quick-regulate.jpg');
@@ -84,10 +84,10 @@ export function QuickPracticeRow() {
             <Image source={tile.image} style={styles.tileImage} />
             <LinearGradient colors={imageOverlayGradient} style={StyleSheet.absoluteFill} />
             <View style={styles.tileOverlay}>
-              <ThemedText variant="body" color={colors.cream} style={styles.tileLabel}>
+              <ThemedText variant="body" color={colors.onDark} style={styles.tileLabel}>
                 {tile.label}
               </ThemedText>
-              <ThemedText variant="caption" color={colors.creamMuted}>
+              <ThemedText variant="caption" color={colors.onDarkMuted}>
                 {tile.caption}
               </ThemedText>
             </View>
@@ -98,7 +98,7 @@ export function QuickPracticeRow() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -135,4 +135,4 @@ const styles = StyleSheet.create({
   tileLabel: {
     marginBottom: 1,
   },
-});
+}));

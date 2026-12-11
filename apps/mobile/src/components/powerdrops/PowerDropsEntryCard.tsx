@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 interface PowerDropsEntryCardProps {
   /** Overrides the default one-liner - e.g. to name a real featured PowerDrop's title. Never a randomly chosen one. */
@@ -30,11 +30,11 @@ export function PowerDropsEntryCard({ subtitle }: PowerDropsEntryCardProps) {
             <ThemedText variant="label" color={colors.bronzeMuted} style={styles.eyebrow}>
               POWERDROPS™
             </ThemedText>
-            <ThemedText variant="body" color={colors.cream}>
+            <ThemedText variant="body" color={colors.onFill}>
               {subtitle ?? 'A small practice for the moment you’re in.'}
             </ThemedText>
           </View>
-          <ThemedText variant="label" color={colors.cream}>
+          <ThemedText variant="label" color={colors.onFill}>
             Explore →
           </ThemedText>
         </View>
@@ -43,7 +43,7 @@ export function PowerDropsEntryCard({ subtitle }: PowerDropsEntryCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   pressed: {
     opacity: 0.85,
   },
@@ -63,4 +63,4 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
-});
+}));

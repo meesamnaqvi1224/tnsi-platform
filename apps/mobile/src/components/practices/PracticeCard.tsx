@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
@@ -8,7 +8,7 @@ import { capitalize, formatDuration } from '@/lib/format';
 import { inProgressPractices, percentLabel } from '@/lib/my-learning';
 import { categoryLabel } from '@/lib/practice-library';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { Practice } from '@/api/types';
 
 interface PracticeCardProps {
@@ -117,7 +117,7 @@ export function PracticeCard({ practice, onSavedChange }: PracticeCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   wrapper: {
     position: 'relative',
   },
@@ -157,4 +157,4 @@ const styles = StyleSheet.create({
     top: spacing.lg + spacing.sm,
     right: spacing.lg + spacing.sm,
   },
-});
+}));

@@ -1,6 +1,6 @@
 import { Image, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 import { env } from '@/lib/env';
 
 /** Cropped from the same photo already sourced and licensed for the web
@@ -41,7 +41,7 @@ export function LifeBeyondTraumaCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   pressed: {
     opacity: 0.7,
   },
@@ -68,4 +68,4 @@ const styles = StyleSheet.create({
   text: {
     flex: 1,
   },
-});
+}));

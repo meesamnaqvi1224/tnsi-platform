@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /**
  * Static placeholder blocks shown while GET /api/v1/today loads - no
@@ -14,7 +14,7 @@ export function HomeSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   block: {
     backgroundColor: colors.creamMuted,
     borderRadius: radius.md,
@@ -25,4 +25,4 @@ const styles = StyleSheet.create({
     height: 160,
     marginBottom: spacing.lg,
   },
-});
+}));

@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 
 interface AudioPlayerProps {
@@ -124,11 +124,11 @@ export function AudioPlayer({
           style={({ pressed }) => [styles.playButton, pressed && styles.pressed]}
         >
           {!status.isLoaded ? (
-            <ThemedText variant="label" color="#FFFFFF">
+            <ThemedText variant="label" color={colors.onFill}>
               ···
             </ThemedText>
           ) : (
-            <Ionicons name={status.playing ? 'pause' : 'play'} size={24} color="#FFFFFF" />
+            <Ionicons name={status.playing ? 'pause' : 'play'} size={24} color={colors.onFill} />
           )}
         </Pressable>
 
@@ -169,7 +169,7 @@ export function AudioPlayer({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   container: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -205,7 +205,7 @@ const styles = StyleSheet.create({
   trackBackground: {
     height: 4,
     borderRadius: 2,
-    backgroundColor: '#E6E9ED',
+    backgroundColor: colors.border,
   },
   trackFill: {
     height: 4,
@@ -222,4 +222,4 @@ const styles = StyleSheet.create({
   errorText: {
     marginBottom: spacing.md,
   },
-});
+}));

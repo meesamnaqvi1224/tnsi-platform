@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** Static placeholder blocks while a Somatic Card screen loads - no animation, matches PowerDropsSkeleton/PracticesSkeleton. */
 export function SomaticCardsSkeleton() {
@@ -12,7 +12,7 @@ export function SomaticCardsSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   block: {
     height: 180,
     borderRadius: radius.md,
@@ -21,4 +21,4 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     marginBottom: spacing.lg,
   },
-});
+}));

@@ -1,12 +1,11 @@
 import { useCallback, useState } from 'react';
-import { StyleSheet } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { ScreenContainer, ErrorNotice, ThemedText, PrimaryButton } from '@/components';
 import { MembershipLockedNotice } from '@/components/membership/MembershipLockedNotice';
 import { PowerDropDetailContent } from '@/components/powerdrops/PowerDropDetailContent';
 import { PowerDropsSkeleton } from '@/components/powerdrops/PowerDropsSkeleton';
 import { usePowerDropDetail } from '@/hooks/usePowerDropDetail';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import { home } from '@/components/home/homeTheme';
 
 /**
@@ -107,7 +106,7 @@ export default function PowerDropDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   notFoundBody: {
     marginTop: spacing.sm,
   },
@@ -117,4 +116,4 @@ const styles = StyleSheet.create({
   cta: {
     marginBottom: spacing.xl,
   },
-});
+}));

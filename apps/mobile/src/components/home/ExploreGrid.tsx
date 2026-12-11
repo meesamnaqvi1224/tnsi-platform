@@ -1,8 +1,8 @@
-import { Image, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Image, Pressable, View, useWindowDimensions } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
-import { fontFamily, spacing } from '@/theme';
+import { fontFamily, spacing, createStyles } from '@/theme';
 import { home } from './homeTheme';
 
 interface Destination {
@@ -127,7 +127,7 @@ export function ExploreGrid() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -182,4 +182,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

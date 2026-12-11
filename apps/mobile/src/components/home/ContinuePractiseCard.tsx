@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { ThemedText } from '@/components/ThemedText';
 import { capitalize, formatDuration } from '@/lib/format';
-import { colors, imageHeight, imageOverlayGradient, spacing } from '@/theme';
+import { colors, imageHeight, imageOverlayGradient, spacing, createStyles } from '@/theme';
 import { homeCardStyle } from './homeTheme';
 import type { Practice } from '@/api/types';
 
@@ -60,10 +60,10 @@ export function ContinuePractiseCard({ practice }: ContinuePractiseCardProps) {
         <LinearGradient colors={imageOverlayGradient} style={StyleSheet.absoluteFill} />
         <View style={styles.overlay}>
           <View style={styles.textColumn}>
-            <ThemedText variant="heading" color={colors.cream} style={styles.title}>
+            <ThemedText variant="heading" color={colors.onDark} style={styles.title}>
               {title}
             </ThemedText>
-            <ThemedText variant="caption" color={colors.creamMuted} style={styles.meta}>
+            <ThemedText variant="caption" color={colors.onDarkMuted} style={styles.meta}>
               {meta.join(' · ')}
             </ThemedText>
             <View style={styles.barTrack}>
@@ -79,7 +79,7 @@ export function ContinuePractiseCard({ practice }: ContinuePractiseCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -139,4 +139,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

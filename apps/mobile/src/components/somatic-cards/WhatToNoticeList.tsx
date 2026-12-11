@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { sortByOrder } from '@/lib/somatic-card-order';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { SomaticWhatToNoticeItem } from '@/api/types';
 import { home } from '@/components/home/homeTheme';
 
@@ -30,7 +30,7 @@ export function WhatToNoticeList({ items }: WhatToNoticeListProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   row: {
     flexDirection: 'row',
     marginBottom: spacing.xs,
@@ -41,4 +41,4 @@ const styles = StyleSheet.create({
   text: {
     flex: 1,
   },
-});
+}));

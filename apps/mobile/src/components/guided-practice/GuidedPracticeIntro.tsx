@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -8,7 +8,7 @@ import {
   guidedPracticeRoutes,
   type GuidedPractice,
 } from '@/lib/guided-practices';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 /** Screen 1: a spacious introduction. One decision on it: begin. */
 export function GuidedPracticeIntro({ practice }: { practice: GuidedPractice }) {
@@ -57,7 +57,7 @@ export function GuidedPracticeIntro({ practice }: { practice: GuidedPractice }) 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   headerButton: {
@@ -79,4 +79,4 @@ const styles = StyleSheet.create({
   description: { marginBottom: spacing.lg, maxWidth: 420 },
   durationRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.md },
-});
+}));

@@ -1,7 +1,6 @@
-import { StyleSheet } from 'react-native';
 import { Link } from 'expo-router';
 import { ScreenContainer, ThemedText } from '@/components';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 export default function NotFoundScreen() {
   return (
@@ -16,8 +15,8 @@ export default function NotFoundScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   link: {
     marginTop: spacing.lg,
   },
-});
+}));

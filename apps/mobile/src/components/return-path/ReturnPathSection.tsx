@@ -1,7 +1,7 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { ErrorNotice } from '@/components/ErrorNotice';
 import { useReturnPath } from '@/hooks/useReturnPath';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import { ReturnPathPractice } from './ReturnPathPractice';
 
 /**
@@ -31,9 +31,9 @@ export function ReturnPathSection({ onComplete }: { onComplete: () => Promise<un
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   loading: {
     paddingVertical: spacing.xl,
     alignItems: 'center',
   },
-});
+}));

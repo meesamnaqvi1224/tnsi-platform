@@ -7,7 +7,7 @@ export default function TheoryLayout() {
   return (
     <Stack
       screenOptions={{
-        headerStyle: { backgroundColor: '#FFFFFF' },
+        headerStyle: { backgroundColor: colors.cream },
         headerTintColor: colors.navy,
         headerTitleStyle: { fontFamily: typography.heading.fontFamily },
         headerShadowVisible: false,

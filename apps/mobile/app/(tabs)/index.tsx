@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet } from 'react-native';
+import { KeyboardAvoidingView, Platform } from 'react-native';
 import { useUser } from '@clerk/clerk-expo';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
@@ -24,7 +24,7 @@ import { useFeatures } from '@/hooks/useFeatures';
 import { practiceForToday } from '@/lib/check-in-day';
 import { suggestionsViewForToday } from '@/lib/home-suggestions';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import type { CheckIn } from '@/api/types';
 
 /**
@@ -158,7 +158,7 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   checkInSection: {
     marginBottom: spacing.xl,
   },
@@ -173,4 +173,4 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     marginBottom: spacing.md,
   },
-});
+}));

@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** Static placeholder blocks while GET /api/v1/me/entitlements loads - no animation, matches the other screen skeletons. */
 export function MembershipSkeleton() {
@@ -12,7 +12,7 @@ export function MembershipSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   titleLine: {
     height: 24,
     width: '60%',
@@ -34,4 +34,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.sm,
     backgroundColor: colors.creamMuted,
   },
-});
+}));

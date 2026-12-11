@@ -11,7 +11,7 @@ import {
 } from '@/components';
 import { extractClerkErrorMessage } from '@/lib/clerk-errors';
 import { useWarmUpBrowser } from '@/hooks/useWarmUpBrowser';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 const logoMark = require('../../assets/images/logo-mark.png');
 
@@ -143,7 +143,7 @@ export default function SignUpScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   // Fills the screen and centres the form in it, so the logo, text and fields sit in the middle.
   flex: {
     flexGrow: 1,
@@ -183,4 +183,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginTop: spacing.xl,
   },
-});
+}));

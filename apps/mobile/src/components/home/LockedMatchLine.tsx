@@ -1,6 +1,5 @@
-import { StyleSheet } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { lockedMatchLine } from '@/lib/locked-match';
 import type { TodayResponse } from '@/api/types';
 import { home } from './homeTheme';
@@ -23,6 +22,6 @@ export function LockedMatchLine({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   line: { marginTop: spacing.md, marginBottom: spacing.sm },
-});
+}));

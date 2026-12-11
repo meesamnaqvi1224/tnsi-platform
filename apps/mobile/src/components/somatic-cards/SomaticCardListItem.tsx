@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
 import { SomaticImageBlock } from './SomaticImageBlock';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { SomaticCardSummary } from '@/api/types';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 
@@ -52,7 +52,7 @@ export function SomaticCardListItem({ card }: SomaticCardListItemProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   pressed: {
     opacity: 0.85,
   },
@@ -69,4 +69,4 @@ const styles = StyleSheet.create({
   title: {
     marginBottom: 0,
   },
-});
+}));

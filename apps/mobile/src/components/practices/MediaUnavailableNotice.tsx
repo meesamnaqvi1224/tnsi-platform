@@ -1,7 +1,6 @@
-import { StyleSheet } from 'react-native';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 
 /**
@@ -22,8 +21,8 @@ export function MediaUnavailableNotice() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     marginTop: spacing.md,
   },
-});
+}));

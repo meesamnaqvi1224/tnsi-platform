@@ -1,6 +1,5 @@
-import { StyleSheet } from 'react-native';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 interface MarkCompleteButtonProps {
   submitting: boolean;
@@ -25,8 +24,8 @@ export function MarkCompleteButton({ submitting, onPress }: MarkCompleteButtonPr
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   button: {
     marginTop: spacing.lg,
   },
-});
+}));

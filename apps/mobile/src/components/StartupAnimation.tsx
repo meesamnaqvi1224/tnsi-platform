@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { AccessibilityInfo, Image, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, Image, Pressable, Text, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -10,12 +10,13 @@ import Animated, {
 } from 'react-native-reanimated';
 import Svg, { Circle, Defs, RadialGradient, Stop } from 'react-native-svg';
 import * as SplashScreen from 'expo-splash-screen';
-import { colors, fontFamily } from '@/theme';
+import { colors, fontFamily, createStyles } from '@/theme';
 import { STARTUP, STARTUP_FADE_START_MS, STARTUP_TOTAL_MS } from '@/lib/startup-timing';
 
 /** The splash colour set in app.config.ts, so the hand-off from the native splash has no flash. */
 const NAVY = '#0D141C';
-const GOLD = colors.bronzeMuted;
+// The fixed brand gold, so the start-up animation looks the same in every theme.
+const GOLD = colors.artworkText;
 const LOTUS_SIZE = 168;
 
 const ease = Easing.inOut(Easing.ease);
@@ -193,7 +194,7 @@ export function StartupAnimation({ onDone }: { onDone: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   root: {
     position: 'absolute',
     top: 0,
@@ -246,4 +247,4 @@ const styles = StyleSheet.create({
     opacity: 0.85,
     textAlign: 'center',
   },
-});
+}));

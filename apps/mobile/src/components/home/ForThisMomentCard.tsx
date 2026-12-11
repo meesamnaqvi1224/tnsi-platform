@@ -1,11 +1,11 @@
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
 import { stockImageFor } from '@/components/practices/PracticeThumbnail';
 import { formatDuration } from '@/lib/format';
 import { categoryLabel } from '@/lib/practice-library';
-import { fontFamily, spacing } from '@/theme';
+import { fontFamily, spacing, createStyles, colors } from '@/theme';
 import { home } from './homeTheme';
 import type { Practice } from '@/api/types';
 
@@ -118,14 +118,14 @@ export function ForThisMomentCard({ practice, hasCheckedInToday }: ForThisMoment
           ) : null}
         </View>
         <View style={styles.play} accessibilityElementsHidden importantForAccessibility="no">
-          <Ionicons name={locked ? 'lock-closed' : 'play'} size={18} color="#FFFFFF" />
+          <Ionicons name={locked ? 'lock-closed' : 'play'} size={18} color={colors.onFill} />
         </View>
       </Pressable>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -198,4 +198,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: spacing.md,
   },
-});
+}));

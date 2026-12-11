@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { colors, radius } from '@/theme';
+import { colors, radius, createStyles } from '@/theme';
 
 interface VideoPlayerProps {
   uri: string;
@@ -122,7 +122,7 @@ export function VideoPlayer({
       />
       {status === 'loading' ? (
         <View style={[StyleSheet.absoluteFill, styles.loadingOverlay]} pointerEvents="none">
-          <ThemedText variant="label" color={colors.cream}>
+          <ThemedText variant="label" color={colors.onDark}>
             Loading...
           </ThemedText>
         </View>
@@ -131,7 +131,7 @@ export function VideoPlayer({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   wrapper: {
     width: '100%',
     aspectRatio: 16 / 9,
@@ -160,4 +160,4 @@ const styles = StyleSheet.create({
     marginBottom: 16,
     textAlign: 'center',
   },
-});
+}));

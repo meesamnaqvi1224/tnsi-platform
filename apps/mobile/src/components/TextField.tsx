@@ -1,5 +1,5 @@
-import { StyleSheet, TextInput, View, type TextInputProps } from 'react-native';
-import { colors, radius, spacing, typography } from '@/theme';
+import { TextInput, View, type TextInputProps } from 'react-native';
+import { colors, radius, spacing, typography, createStyles } from '@/theme';
 import { ThemedText } from './ThemedText';
 
 interface TextFieldProps extends TextInputProps {
@@ -29,7 +29,7 @@ export function TextField({ label, errorMessage, style, ...inputProps }: TextFie
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   container: {
     marginBottom: spacing.md,
   },
@@ -50,4 +50,4 @@ const styles = StyleSheet.create({
   error: {
     marginTop: spacing.xs,
   },
-});
+}));

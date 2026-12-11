@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ThemedText } from '@/components/ThemedText';
 import { practiceForToday } from '@/lib/check-in-day';
 import { suggestedNextStep } from '@/lib/suggested-next-step';
-import { linkHitSlop, linkTouchTarget, spacing } from '@/theme';
+import { linkHitSlop, linkTouchTarget, spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import type { TodayResponse } from '@/api/types';
 
@@ -57,7 +57,7 @@ export function ProgressOverview({ data }: { data: TodayResponse }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -76,4 +76,4 @@ const styles = StyleSheet.create({
   label: { flexShrink: 0, maxWidth: '45%' },
   link: { flex: 1, alignItems: 'flex-end' },
   value: { textAlign: 'right' },
-});
+}));

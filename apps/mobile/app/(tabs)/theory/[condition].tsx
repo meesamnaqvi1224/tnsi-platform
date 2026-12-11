@@ -1,5 +1,4 @@
 import { useMemo } from 'react';
-import { StyleSheet } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { ErrorNotice, ScreenContainer, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
@@ -10,7 +9,7 @@ import { home } from '@/components/home/homeTheme';
 import { conditionDescription } from '@/content/human-expansion-theory';
 import { parseCondition, practicesForCondition } from '@/lib/conditions';
 import { usePractices } from '@/hooks/usePractices';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 /**
  * One Developmental Condition: Caroline's approved description, then the practices tagged with that
@@ -64,6 +63,6 @@ export default function ConditionScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   block: { marginBottom: spacing.lg },
-});
+}));

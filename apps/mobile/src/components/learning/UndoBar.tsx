@@ -1,6 +1,6 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 interface UndoBarProps {
   message: string;
@@ -13,7 +13,7 @@ export function UndoBar({ message, pending, onUndo }: UndoBarProps) {
   return (
     <View style={styles.wrap} pointerEvents="box-none">
       <View style={styles.bar} accessibilityLiveRegion="polite">
-        <ThemedText variant="body" color={colors.cream} style={styles.message}>
+        <ThemedText variant="body" color={colors.onFill} style={styles.message}>
           {message}
         </ThemedText>
         <Pressable
@@ -32,7 +32,7 @@ export function UndoBar({ message, pending, onUndo }: UndoBarProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   wrap: {
     position: 'absolute',
     left: spacing.lg,
@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
   dim: {
     opacity: 0.5,
   },
-});
+}));

@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton, ThemedText } from '@/components';
 import { formatDurationLabel, type GuidedPractice } from '@/lib/guided-practices';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 /**
  * Screen 3: a quiet close. No score, no rating, no celebration. The optional
@@ -47,7 +47,7 @@ export function GuidedPracticeComplete({ practice }: { practice: GuidedPractice 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   content: {
     flex: 1,
@@ -69,4 +69,4 @@ const styles = StyleSheet.create({
   promptLabel: { textTransform: 'uppercase', marginBottom: spacing.sm },
   promptText: { textAlign: 'center' },
   footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.md },
-});
+}));

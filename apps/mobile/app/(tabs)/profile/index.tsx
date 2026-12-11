@@ -7,6 +7,7 @@ import { Card, PrimaryButton, ScreenContainer, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
 import { SectionHeading } from '@/components/SectionHeading';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
+import { AppearancePicker } from '@/components/profile/AppearancePicker';
 import { EditableAvatar } from '@/components/profile/EditableAvatar';
 import { useAccountDeletionStatus } from '@/hooks/useAccountDeletionStatus';
 import { useApiClient } from '@/hooks/useApiClient';
@@ -23,7 +24,7 @@ import { describeWhen } from '@/lib/my-learning';
 import { openTnsiPage } from '@/lib/open-web';
 import { hasActivity, profileActivity } from '@/lib/profile-activity';
 import type { TnsiPage } from '@/lib/web-links';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import type { Entitlements } from '@/api/types';
 
 function initialsFor(
@@ -233,6 +234,11 @@ export default function ProfileScreen() {
         <NavRow label="Capacity Assessment" onPress={() => router.push('/profile/assessment')} />
       </Card>
 
+      <SectionHeading>Appearance</SectionHeading>
+      <Card style={{ ...styles.card, ...homeCardStyle }}>
+        <AppearancePicker />
+      </Card>
+
       <SectionHeading>Support</SectionHeading>
       <Card style={{ ...styles.card, ...homeCardStyle }}>
         <WebRow label="Articles and Resources" page="resources" />
@@ -427,7 +433,7 @@ function ActivitySummary({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   identityRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -474,4 +480,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing.xl,
   },
-});
+}));

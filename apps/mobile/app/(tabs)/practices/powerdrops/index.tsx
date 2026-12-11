@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { ScreenContainer, ErrorNotice, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
@@ -8,7 +8,7 @@ import { PowerDropCard } from '@/components/powerdrops/PowerDropCard';
 import { PowerDropCategoryBar } from '@/components/powerdrops/PowerDropCategoryBar';
 import { PowerDropsSkeleton } from '@/components/powerdrops/PowerDropsSkeleton';
 import { usePowerDrops } from '@/hooks/usePowerDrops';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home } from '@/components/home/homeTheme';
 
 /**
@@ -82,7 +82,7 @@ export default function PowerDropsLibraryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   eyebrow: {
     textTransform: 'uppercase',
     marginBottom: spacing.sm,
@@ -96,4 +96,4 @@ const styles = StyleSheet.create({
   sectionTitle: {
     marginBottom: spacing.md,
   },
-});
+}));

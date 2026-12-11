@@ -1,16 +1,8 @@
 import { useState } from 'react';
-import {
-  Image,
-  StyleSheet,
-  View,
-  type ImageStyle,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
+import { Image, View, type ImageStyle, type StyleProp, type ViewStyle } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, radius } from '@/theme';
+import { colors, radius, createStyles } from '@/theme';
 import type { SomaticImage as SomaticImageType } from '@/api/types';
-import { home } from '@/components/home/homeTheme';
 
 interface SomaticImageBlockProps {
   image: SomaticImageType | null;
@@ -60,7 +52,7 @@ export function SomaticImageBlock({
     >
       <ThemedText
         variant="label"
-        color={colors.bronzeMuted}
+        color={colors.artworkText}
         style={styles.surfaceLabel}
         numberOfLines={2}
       >
@@ -70,7 +62,7 @@ export function SomaticImageBlock({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   image: {
     width: '100%',
     borderRadius: radius.md,
@@ -79,7 +71,7 @@ const styles = StyleSheet.create({
   surface: {
     width: '100%',
     borderRadius: radius.md,
-    backgroundColor: home.navy,
+    backgroundColor: colors.artwork,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
@@ -89,4 +81,4 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textAlign: 'center',
   },
-});
+}));

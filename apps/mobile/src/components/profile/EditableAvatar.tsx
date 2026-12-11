@@ -1,10 +1,10 @@
 import { useState } from 'react';
-import { ActivityIndicator, Alert, Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 import * as ImagePicker from 'expo-image-picker';
 import { useUser } from '@clerk/clerk-expo';
 import { Avatar } from './Avatar';
 import { ThemedText } from '@/components/ThemedText';
-import { colors } from '@/theme';
+import { colors, createStyles } from '@/theme';
 
 interface EditableAvatarProps {
   imageUrl: string | null;
@@ -64,9 +64,9 @@ export function EditableAvatar({ imageUrl, hasImage, initials, size = 72 }: Edit
         <Avatar imageUrl={imageUrl} hasImage={hasImage} initials={initials} size={size} />
         <View style={styles.badge}>
           {uploading ? (
-            <ActivityIndicator size="small" color={colors.cream} />
+            <ActivityIndicator size="small" color={colors.onFill} />
           ) : (
-            <ThemedText variant="caption" color={colors.cream}>
+            <ThemedText variant="caption" color={colors.onFill}>
               Edit
             </ThemedText>
           )}
@@ -76,7 +76,7 @@ export function EditableAvatar({ imageUrl, hasImage, initials, size = 72 }: Edit
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   badge: {
     position: 'absolute',
     bottom: -8,
@@ -88,4 +88,4 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderColor: colors.cream,
   },
-});
+}));

@@ -1,5 +1,5 @@
-import { ActivityIndicator, Pressable, StyleSheet, type ViewStyle } from 'react-native';
-import { colors, radius, spacing, typography } from '@/theme';
+import { ActivityIndicator, Pressable, type ViewStyle } from 'react-native';
+import { colors, radius, spacing, typography, createStyles } from '@/theme';
 import { ThemedText } from './ThemedText';
 
 interface PrimaryButtonProps {
@@ -37,11 +37,11 @@ export function PrimaryButton({
       ]}
     >
       {loading ? (
-        <ActivityIndicator color={isSecondary ? colors.navy : colors.cream} />
+        <ActivityIndicator color={isSecondary ? colors.navy : colors.onFill} />
       ) : (
         <ThemedText
           variant="label"
-          color={isSecondary ? colors.navy : colors.cream}
+          color={isSecondary ? colors.navy : colors.onFill}
           style={styles.label}
         >
           {label}
@@ -51,7 +51,7 @@ export function PrimaryButton({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   base: {
     minHeight: 52,
     borderRadius: radius.md,
@@ -78,4 +78,4 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     fontSize: typography.label.fontSize,
   },
-});
+}));

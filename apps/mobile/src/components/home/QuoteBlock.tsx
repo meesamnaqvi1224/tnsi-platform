@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 /** A quiet editorial quote, drawn directly from Caroline's own reference
  * mockup - not invented copy. */
@@ -19,7 +19,7 @@ export function QuoteBlock() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   container: {
     marginBottom: spacing.xl,
     alignItems: 'flex-start',
@@ -38,4 +38,4 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
-});
+}));

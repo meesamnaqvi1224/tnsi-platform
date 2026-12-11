@@ -14,7 +14,7 @@ import { openTnsiPage } from '@/lib/open-web';
 import { PageTitle } from '@/components/PageTitle';
 import { SectionHeading } from '@/components/SectionHeading';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { Entitlements } from '@/api/types';
 
 export default function MembershipScreen() {
@@ -165,7 +165,7 @@ function AccessDetail({ entitlements }: { entitlements: Entitlements }) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     marginBottom: spacing.xl,
   },
@@ -195,4 +195,4 @@ const styles = StyleSheet.create({
   refreshButton: {
     marginBottom: 0,
   },
-});
+}));

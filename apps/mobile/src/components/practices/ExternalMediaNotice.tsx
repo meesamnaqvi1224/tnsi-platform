@@ -1,8 +1,8 @@
-import { Linking, StyleSheet } from 'react-native';
+import { Linking } from 'react-native';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 
 interface ExternalMediaNoticeProps {
@@ -33,11 +33,11 @@ export function ExternalMediaNotice({ mediaUrl }: ExternalMediaNoticeProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     marginTop: spacing.md,
   },
   text: {
     marginBottom: spacing.md,
   },
-});
+}));

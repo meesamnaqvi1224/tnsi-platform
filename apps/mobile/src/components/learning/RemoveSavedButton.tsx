@@ -1,6 +1,6 @@
-import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
+import { ActivityIndicator, Pressable } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 interface RemoveSavedButtonProps {
   title: string;
@@ -31,9 +31,9 @@ export function RemoveSavedButton({ title, pending, disabled, onPress }: RemoveS
       ]}
     >
       {pending ? (
-        <ActivityIndicator size="small" color={colors.cream} />
+        <ActivityIndicator size="small" color={colors.onFill} />
       ) : (
-        <ThemedText variant="label" color={colors.cream}>
+        <ThemedText variant="label" color={colors.onFill}>
           Saved
         </ThemedText>
       )}
@@ -41,7 +41,7 @@ export function RemoveSavedButton({ title, pending, disabled, onPress }: RemoveS
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   pill: {
     minHeight: 32,
     minWidth: 72,
@@ -59,4 +59,4 @@ const styles = StyleSheet.create({
   dim: {
     opacity: 0.7,
   },
-});
+}));

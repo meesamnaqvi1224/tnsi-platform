@@ -1,6 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 import { ThemedText } from './ThemedText';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 interface SectionLabelProps {
   children: string;
@@ -21,7 +21,7 @@ export function SectionLabel({ children, style }: SectionLabelProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   container: {
     marginBottom: spacing.lg,
   },
@@ -33,4 +33,4 @@ const styles = StyleSheet.create({
     height: StyleSheet.hairlineWidth,
     backgroundColor: colors.border,
   },
-});
+}));

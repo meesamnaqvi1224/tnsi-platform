@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { Pressable, Switch, View } from 'react-native';
 import { LEVELS, LEVEL_IDS, type LevelId } from '@tnsi/core';
 import { Card } from '@/components/Card';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 import type { ReturnPathContent } from '@/api/types';
 import type { ReturnPathSettings } from '@/lib/return-path/settings';
 import { LabyrinthThumb } from './LabyrinthThumb';
@@ -247,7 +247,7 @@ export function EndScreen({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   stack: {
     gap: spacing.lg,
   },
@@ -337,4 +337,4 @@ const styles = StyleSheet.create({
   actions: {
     gap: spacing.sm,
   },
-});
+}));

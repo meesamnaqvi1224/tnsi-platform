@@ -19,17 +19,17 @@ export default function ProfileLayout() {
           title: 'Profile',
           // The page title is drawn in the screen itself; the title text stays for back labels.
           headerTitle: '',
-          headerStyle: { backgroundColor: '#FFFFFF' },
+          headerStyle: { backgroundColor: colors.cream },
           headerLeft: () => <BackButton />,
         }}
       />
       <Stack.Screen
         name="progress"
-        options={{ title: '', headerStyle: { backgroundColor: '#FFFFFF' } }}
+        options={{ title: '', headerStyle: { backgroundColor: colors.cream } }}
       />
       <Stack.Screen
         name="reflections"
-        options={{ title: '', headerStyle: { backgroundColor: '#FFFFFF' } }}
+        options={{ title: '', headerStyle: { backgroundColor: colors.cream } }}
       />
       {/*
        * The editor confirms before discarding unsaved writing (see reflection.tsx's `beforeRemove`
@@ -40,13 +40,13 @@ export default function ProfileLayout() {
         name="reflection"
         options={{
           title: '',
-          headerStyle: { backgroundColor: '#FFFFFF' },
+          headerStyle: { backgroundColor: colors.cream },
           headerBackButtonMenuEnabled: false,
         }}
       />
       <Stack.Screen
         name="membership"
-        options={{ title: '', headerStyle: { backgroundColor: '#FFFFFF' } }}
+        options={{ title: '', headerStyle: { backgroundColor: colors.cream } }}
       />
       {/*
        * `headerBackButtonMenuEnabled: false` disables iOS's long-press-back-

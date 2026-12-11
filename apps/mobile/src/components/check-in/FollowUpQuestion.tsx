@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import {
   FOLLOW_UP_ROUTING,
   backInFollowUp,
@@ -14,7 +14,7 @@ import {
 } from '@tnsi/core';
 import { ThemedText } from '@/components/ThemedText';
 import { home } from '@/components/home/homeTheme';
-import { colors, fontFamily, spacing, linkHitSlop, linkTouchTarget } from '@/theme';
+import { colors, fontFamily, spacing, linkHitSlop, linkTouchTarget, createStyles } from '@/theme';
 
 interface FollowUpQuestionProps {
   /** The first check-in answer (1 to 5) this follow-up belongs to. */
@@ -162,7 +162,7 @@ function OptionRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   heading: {
     fontFamily: fontFamily.serif,
     fontSize: 21,
@@ -206,4 +206,4 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     marginTop: spacing.sm,
   },
-});
+}));

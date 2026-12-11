@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
-import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
-import { colors, radius, spacing } from '@/theme';
+import { Platform, View, type ViewStyle } from 'react-native';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 interface CardProps extends PropsWithChildren {
   style?: ViewStyle;
@@ -34,7 +34,7 @@ export function Card({ children, style, variant = 'default' }: CardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     backgroundColor: colors.white,
     borderRadius: radius.xl,
@@ -67,4 +67,4 @@ const styles = StyleSheet.create({
       android: { elevation: 0 },
     }),
   },
-});
+}));

@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { PracticeThumbnail } from '@/components/practices/PracticeThumbnail';
 import { capitalize, formatDuration } from '@/lib/format';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 import type { PracticeContentType } from '@/api/types';
 
 const THUMB = 84;
@@ -83,7 +83,7 @@ export function LearningRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   item: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
     height: 3,
     marginTop: spacing.sm,
     borderRadius: 2,
-    backgroundColor: '#E6E9ED',
+    backgroundColor: colors.border,
     overflow: 'hidden',
   },
   fill: {
@@ -142,4 +142,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: spacing.md,
   },
-});
+}));
