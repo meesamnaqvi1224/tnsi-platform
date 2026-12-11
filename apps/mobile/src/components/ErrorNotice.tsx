@@ -1,5 +1,4 @@
-import { StyleSheet } from 'react-native';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import { Card } from './Card';
 import { ThemedText } from './ThemedText';
 import { PrimaryButton } from './PrimaryButton';
@@ -37,8 +36,8 @@ export function ErrorNotice({ message, onRetry, onSignInAgain }: ErrorNoticeProp
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   retryButton: {
     marginTop: spacing.md,
   },
-});
+}));

@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** Static placeholder blocks while GET /api/v1/powerdrops loads - no animation, matches PracticesSkeleton. */
 export function PowerDropsSkeleton() {
@@ -12,7 +12,7 @@ export function PowerDropsSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   block: {
     height: 220,
     borderRadius: radius.md,
@@ -21,4 +21,4 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     marginBottom: spacing.lg,
   },
-});
+}));

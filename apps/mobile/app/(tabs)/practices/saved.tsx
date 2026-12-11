@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer, ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
@@ -6,7 +6,7 @@ import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { PracticeCard } from '@/components/practices/PracticeCard';
 import { PracticesSkeleton } from '@/components/practices/PracticesSkeleton';
 import { useSavedPractices } from '@/hooks/useSavedPractices';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { Practice } from '@/api/types';
 
 /**
@@ -69,7 +69,7 @@ export default function SavedPracticesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   emptyState: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -85,4 +85,4 @@ const styles = StyleSheet.create({
   emptyButton: {
     alignSelf: 'flex-start',
   },
-});
+}));

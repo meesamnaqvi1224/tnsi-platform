@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { formatReflectionDate } from '@/lib/reflections';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { ReflectionListItem } from '@/api/types';
 
 /**
@@ -50,7 +50,7 @@ export function ReflectionRow({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   row: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
   },
   tag: { textTransform: 'uppercase', letterSpacing: 1 },
   title: { marginBottom: spacing.xs },
-});
+}));

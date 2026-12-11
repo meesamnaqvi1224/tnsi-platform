@@ -5,7 +5,6 @@ import {
   BackHandler,
   Keyboard,
   Pressable,
-  StyleSheet,
   TextInput,
   View,
   type TextStyle,
@@ -45,7 +44,7 @@ import {
   REFLECTION_EDITOR,
   REFLECTION_STATES,
 } from '@/lib/reflections-copy';
-import { radius, spacing, typography } from '@/theme';
+import { radius, spacing, typography, createStyles } from '@/theme';
 import type { ReflectionEntry } from '@/api/types';
 
 type Phase = 'loading' | 'ready' | 'error' | 'gone' | 'locked';
@@ -550,17 +549,18 @@ function ReflectionEditorBody() {
   );
 }
 
-const inputText: TextStyle = {
+// A function, not a constant, so the text colour follows the theme that is active when styles are built.
+const inputText = (): TextStyle => ({
   fontSize: typography.body.fontSize,
   lineHeight: typography.body.lineHeight,
   color: home.navy,
-};
+});
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   privacy: { marginBottom: spacing.sm },
   gap: { marginBottom: spacing.md },
   input: {
-    ...inputText,
+    ...inputText(),
     borderWidth: 1,
     borderColor: home.border,
     borderRadius: radius.md,
@@ -587,7 +587,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: home.border,
   },
-});
+}));
 
 /**
  * A NEW reflection needs the first-use acknowledgement (decision Q1, 16 Nov 2026): until the member has

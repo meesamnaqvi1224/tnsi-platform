@@ -1,11 +1,11 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer, ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { PracticeHistoryRow } from '@/components/practices/PracticeHistoryRow';
 import { usePracticeHistory } from '@/hooks/usePracticeHistory';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 /**
  * Practice History: every completed session, newest first - a real
@@ -72,7 +72,7 @@ export default function PracticeHistoryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   emptyState: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -88,4 +88,4 @@ const styles = StyleSheet.create({
   emptyButton: {
     alignSelf: 'flex-start',
   },
-});
+}));

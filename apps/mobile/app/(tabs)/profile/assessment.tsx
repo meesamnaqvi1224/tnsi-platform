@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Platform, Pressable, View } from 'react-native';
 import { useNavigation, useRouter } from 'expo-router';
 import { ErrorNotice, PrimaryButton, ScreenContainer, TextField, ThemedText } from '@/components';
 import { AssessmentSkeleton } from '@/components/profile/AssessmentSkeleton';
@@ -7,7 +7,7 @@ import { useAssessment } from '@/hooks/useAssessment';
 import { useAssessmentSubmission } from '@/hooks/useAssessmentSubmission';
 import { PageTitle } from '@/components/PageTitle';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import type { AssessmentQuestion } from '@/api/types';
 
 /**
@@ -302,7 +302,7 @@ function AssessmentResultView({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   validationBanner: {
     marginBottom: spacing.lg,
   },
@@ -392,4 +392,4 @@ const styles = StyleSheet.create({
   resultSecondaryButton: {
     marginBottom: spacing.xl,
   },
-});
+}));

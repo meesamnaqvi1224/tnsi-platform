@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ClerkProvider, useAuth } from '@clerk/clerk-expo';
 import { Slot, useRouter, useSegments } from 'expo-router';
@@ -8,7 +8,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StartupAnimation } from '@/components/StartupAnimation';
 import { env } from '@/lib/env';
 import { tokenCache } from '@/lib/token-cache';
-import { colors } from '@/theme';
+import { colors, createStyles, getPalette, useThemeId } from '@/theme';
 
 // Keep the native splash up until the start-up animation has taken over (see StartupAnimation).
 SplashScreen.preventAutoHideAsync().catch(() => undefined);
@@ -49,24 +49,26 @@ function AuthGate() {
 export default function RootLayout() {
   const [introDone, setIntroDone] = useState(false);
   const finishIntro = useCallback(() => setIntroDone(true), []);
+  // Changing theme (Profile → Appearance) remounts the signed-in app so every screen redraws in it.
+  const themeId = useThemeId();
 
   return (
     <ClerkProvider publishableKey={env.clerkPublishableKey} tokenCache={tokenCache}>
       <SafeAreaProvider>
         {/* Light status-bar icons over the dark start-up screen, dark over the app. */}
-        <StatusBar style={introDone ? 'dark' : 'light'} />
-        <AuthGate />
+        <StatusBar style={introDone && !getPalette().isDark ? 'dark' : 'light'} />
+        <AuthGate key={themeId} />
         {introDone ? null : <StartupAnimation onDone={finishIntro} />}
       </SafeAreaProvider>
     </ClerkProvider>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   loading: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: colors.cream,
   },
-});
+}));

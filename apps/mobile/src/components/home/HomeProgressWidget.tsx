@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { relativeDay } from '@/lib/relative-day';
 import { suggestedNextStep } from '@/lib/suggested-next-step';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from './homeTheme';
 import type { TodayResponse } from '@/api/types';
 
@@ -70,7 +70,7 @@ export function HomeProgressWidget({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -89,4 +89,4 @@ const styles = StyleSheet.create({
   label: { flexShrink: 0, maxWidth: '45%' },
   value: { flex: 1, textAlign: 'right' },
   button: { marginTop: spacing.md },
-});
+}));

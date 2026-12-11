@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 /**
  * A way into the Capacity Assessment from Home. The assessment itself lives under Profile (it is a
@@ -37,7 +37,7 @@ export function AssessmentEntryCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -59,4 +59,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

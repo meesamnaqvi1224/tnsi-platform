@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   Image,
-  StyleSheet,
   useWindowDimensions,
   View,
   type LayoutChangeEvent,
@@ -10,7 +9,7 @@ import {
 } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { artworkAspectRatio, artworkMaxHeight, fitArtwork } from '@/lib/artwork-fit';
-import { colors, radius } from '@/theme';
+import { colors, radius, createStyles } from '@/theme';
 import type { PowerDropImage } from '@/api/types';
 
 interface PowerDropArtworkProps {
@@ -96,7 +95,7 @@ export function PowerDropArtwork({
       >
         <ThemedText
           variant="label"
-          color={colors.bronzeMuted}
+          color={colors.artworkText}
           style={styles.fallbackLabel}
           numberOfLines={2}
         >
@@ -131,7 +130,7 @@ export function PowerDropArtwork({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   column: {
     width: '100%',
     alignItems: 'center',
@@ -143,7 +142,7 @@ const styles = StyleSheet.create({
   },
   fallback: {
     borderRadius: radius.md,
-    backgroundColor: colors.navy,
+    backgroundColor: colors.artwork,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 12,
@@ -153,4 +152,4 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textAlign: 'center',
   },
-});
+}));

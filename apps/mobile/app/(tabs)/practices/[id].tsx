@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Redirect, useLocalSearchParams } from 'expo-router';
 import { guidedExerciseSlug, RETURN_PATH_KEY, standaloneGuidedKey } from '@tnsi/core';
 import { ScreenContainer, ErrorNotice, ThemedText } from '@/components';
@@ -18,7 +18,7 @@ import { usePracticeDetail } from '@/hooks/usePracticeDetail';
 import { resolveMediaKind } from '@/lib/media';
 import { capitalize, formatDuration } from '@/lib/format';
 import { categoryLabel } from '@/lib/practice-library';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home } from '@/components/home/homeTheme';
 
 export default function PracticeDetailScreen() {
@@ -242,7 +242,7 @@ export default function PracticeDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   hero: {
     marginBottom: spacing.lg,
   },
@@ -273,4 +273,4 @@ const styles = StyleSheet.create({
   notFoundBody: {
     marginTop: spacing.sm,
   },
-});
+}));

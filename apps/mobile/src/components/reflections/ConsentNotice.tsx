@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { JOURNAL_CONSENT_COPY } from '@tnsi/core';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 interface ConsentNoticeProps {
   /** Records the acknowledgement; resolves whether it worked. */
@@ -87,9 +87,9 @@ export function ConsentNotice({ onAgree, onNotNow, busy }: ConsentNoticeProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: { ...homeCardStyle, gap: spacing.md },
   text: { lineHeight: 22 },
   checkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: spacing.sm, minHeight: 48 },
   checkLabel: { flex: 1, lineHeight: 22 },
-});
+}));

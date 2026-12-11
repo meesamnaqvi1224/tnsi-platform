@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { ThemedText } from './ThemedText';
 import { home } from './home/homeTheme';
-import { fontFamily, spacing } from '@/theme';
+import { fontFamily, seasonalImages, spacing, createStyles } from '@/theme';
 
 interface PageTitleProps {
   title: string;
@@ -18,6 +18,14 @@ interface PageTitleProps {
 export function PageTitle({ title, subtitle, eyebrow }: PageTitleProps) {
   return (
     <View style={styles.wrap}>
+      {/* The theme's seasonal branch in the top-right corner. Decorative only. */}
+      <Image
+        source={seasonalImages().corner}
+        style={styles.corner}
+        resizeMode="contain"
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
+      />
       {eyebrow ? (
         <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
           {eyebrow}
@@ -41,9 +49,18 @@ export function PageTitle({ title, subtitle, eyebrow }: PageTitleProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   wrap: {
     marginBottom: spacing.lg,
+  },
+  corner: {
+    position: 'absolute',
+    pointerEvents: 'none',
+    top: -58,
+    right: -spacing.lg,
+    width: 126,
+    height: 84,
+    opacity: 0.95,
   },
   eyebrow: {
     textTransform: 'uppercase',
@@ -66,4 +83,4 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 20,
   },
-});
+}));

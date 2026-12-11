@@ -1,7 +1,7 @@
-import { Pressable, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, TextInput, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { home } from '@/components/home/homeTheme';
-import { colors, radius, spacing, typography } from '@/theme';
+import { colors, radius, spacing, typography, createStyles } from '@/theme';
 
 interface PracticeSearchFieldProps {
   value: string;
@@ -50,7 +50,7 @@ export function PracticeSearchField({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   container: {
     justifyContent: 'center',
     marginBottom: spacing.lg,
@@ -80,4 +80,4 @@ const styles = StyleSheet.create({
   pressed: {
     opacity: 0.6,
   },
-});
+}));

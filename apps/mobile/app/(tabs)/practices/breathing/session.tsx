@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Alert, BackHandler, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Alert, BackHandler, Pressable, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -12,7 +12,7 @@ import {
   formatMMSS,
   type BreathingDurationSeconds,
 } from '@/lib/breathing';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 function parseDuration(raw: string | undefined): BreathingDurationSeconds {
   const n = Number(raw);
@@ -110,9 +110,9 @@ export default function BreathingSessionScreen() {
           hitSlop={12}
           style={styles.closeButton}
         >
-          <Ionicons name="close" size={26} color={colors.cream} />
+          <Ionicons name="close" size={26} color={colors.onDark} />
         </Pressable>
-        <ThemedText variant="label" color={colors.cream} style={styles.headerTitle}>
+        <ThemedText variant="label" color={colors.onDark} style={styles.headerTitle}>
           Breathing Exercise
         </ThemedText>
         <View style={styles.headerSpacer} />
@@ -121,13 +121,13 @@ export default function BreathingSessionScreen() {
       <View style={styles.center}>
         <ThemedText
           variant="display"
-          color={colors.cream}
+          color={colors.onDark}
           style={styles.phase}
           accessibilityLiveRegion="polite"
         >
           {phaseLabel}
         </ThemedText>
-        <ThemedText variant="body" color={colors.creamMuted} style={styles.phaseHint}>
+        <ThemedText variant="body" color={colors.onDarkMuted} style={styles.phaseHint}>
           {phaseHint}
         </ThemedText>
 
@@ -135,11 +135,11 @@ export default function BreathingSessionScreen() {
           <BreathingCircle cycle={cycle} reduceMotion={reduceMotion} />
         </View>
 
-        <ThemedText variant="heading" color={colors.cream} style={styles.timer}>
+        <ThemedText variant="heading" color={colors.onDark} style={styles.timer}>
           {formatMMSS(remaining)}{' '}
-          <ThemedText color={colors.creamMuted}>/ {formatMMSS(totalSeconds)}</ThemedText>
+          <ThemedText color={colors.onDarkMuted}>/ {formatMMSS(totalSeconds)}</ThemedText>
         </ThemedText>
-        <ThemedText variant="caption" color={colors.creamMuted} style={styles.caption}>
+        <ThemedText variant="caption" color={colors.onDarkMuted} style={styles.caption}>
           Follow the pace. Nothing to force.
         </ThemedText>
       </View>
@@ -157,10 +157,10 @@ export default function BreathingSessionScreen() {
             <Ionicons
               name={runState === 'paused' ? 'play' : 'pause'}
               size={22}
-              color={colors.cream}
+              color={colors.onDark}
             />
           </View>
-          <ThemedText variant="caption" color={colors.creamMuted}>
+          <ThemedText variant="caption" color={colors.onDarkMuted}>
             {runState === 'paused' ? 'Resume' : 'Pause'}
           </ThemedText>
         </Pressable>
@@ -172,9 +172,9 @@ export default function BreathingSessionScreen() {
           style={styles.controlButton}
         >
           <View style={styles.controlCircle}>
-            <Ionicons name="square" size={18} color={colors.cream} />
+            <Ionicons name="square" size={18} color={colors.onDark} />
           </View>
-          <ThemedText variant="caption" color={colors.creamMuted}>
+          <ThemedText variant="caption" color={colors.onDarkMuted}>
             End
           </ThemedText>
         </Pressable>
@@ -183,7 +183,7 @@ export default function BreathingSessionScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.navyDark,
@@ -246,8 +246,8 @@ const styles = StyleSheet.create({
     height: 56,
     borderRadius: 28,
     borderWidth: 1,
-    borderColor: colors.cream + '4D',
+    borderColor: colors.onDark + '4D',
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet } from 'react-native';
+import { ActivityIndicator, Pressable } from 'react-native';
 import { useSSO } from '@clerk/clerk-expo';
 import { useRouter } from 'expo-router';
 import * as AuthSession from 'expo-auth-session';
@@ -7,7 +7,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from './ThemedText';
 import { extractClerkErrorMessage } from '@/lib/clerk-errors';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 // Completes an in-flight auth session if the app was reopened by the OAuth redirect.
 WebBrowser.maybeCompleteAuthSession();
@@ -81,7 +81,7 @@ export function GoogleSignInButton({ onError }: GoogleSignInButtonProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   button: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -99,4 +99,4 @@ const styles = StyleSheet.create({
   icon: {
     marginRight: spacing.sm,
   },
-});
+}));

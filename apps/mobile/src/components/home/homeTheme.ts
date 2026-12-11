@@ -1,26 +1,30 @@
+import { getPalette } from '@/theme';
+
 /**
- * The Home screen's own colours, from the approved Home redesign reference: a clean white page, deep
- * navy type, one restrained bronze accent and a visible but quiet grey border. Kept local to Home so
- * the rest of the app keeps its existing palette until those screens are redesigned and approved.
+ * The Home screen's own colour names, now resolved against the active theme
+ * (see theme/palettes). Read at render time or inside a `createStyles` factory.
  */
-export const home = {
-  page: '#FFFFFF',
-  navy: '#14253D',
-  ink: '#4B5563',
-  bronze: '#A87942',
-  bronzeTint: '#F4EBDD',
-  border: '#DDE1E5',
-  cool: '#F7F9FB',
-} as const;
+type HomeKey = 'page' | 'navy' | 'ink' | 'bronze' | 'bronzeTint' | 'border' | 'cool';
+
+export const home = {} as { readonly [K in HomeKey]: string };
+for (const key of ['page', 'navy', 'ink', 'bronze', 'bronzeTint', 'border', 'cool'] as HomeKey[]) {
+  Object.defineProperty(home, key, { get: () => getPalette().home[key], enumerable: true });
+}
 
 /** The surface every Home card shares: a visible 1 px border, a 14 px corner and only a hint of shadow. */
 export const homeCardStyle = {
   borderWidth: 1,
-  borderColor: home.border,
+  get borderColor() {
+    return home.border;
+  },
   borderRadius: 14,
-  shadowColor: home.navy,
+  get shadowColor() {
+    return getPalette().isDark ? '#000000' : home.navy;
+  },
   shadowOffset: { width: 0, height: 4 },
-  shadowOpacity: 0.05,
+  get shadowOpacity() {
+    return getPalette().isDark ? 0.25 : 0.05;
+  },
   shadowRadius: 10,
   elevation: 1,
-} as const;
+};

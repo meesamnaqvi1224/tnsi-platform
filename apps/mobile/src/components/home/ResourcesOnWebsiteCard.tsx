@@ -2,7 +2,7 @@ import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { openTnsiPage } from '@/lib/open-web';
 import { home } from '@/components/home/homeTheme';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** An existing approved photograph (the library), already used elsewhere on Home. */
 const thumbnail = require('../../../assets/images/explore-resources.jpg');
@@ -33,7 +33,7 @@ export function ResourcesOnWebsiteCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   pressed: { opacity: 0.7 },
   row: {
     flexDirection: 'row',
@@ -47,4 +47,4 @@ const styles = StyleSheet.create({
   thumbnail: { width: 56, height: 56, borderRadius: radius.md },
   arrow: { width: 20, alignItems: 'flex-end' },
   text: { flex: 1 },
-});
+}));

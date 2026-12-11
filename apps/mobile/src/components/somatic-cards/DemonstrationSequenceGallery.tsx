@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { SomaticImageBlock } from './SomaticImageBlock';
 import { sortByOrder } from '@/lib/somatic-card-order';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { SomaticDemonstrationFrame } from '@/api/types';
 import { home } from '@/components/home/homeTheme';
 
@@ -54,7 +54,7 @@ export function DemonstrationSequenceGallery({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   frame: {
     marginBottom: spacing.lg,
   },
@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginBottom: spacing.xs,
   },
-});
+}));

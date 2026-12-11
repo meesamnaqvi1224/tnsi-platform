@@ -1,11 +1,11 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { conditionsOf } from '@/lib/conditions';
 import { formatDuration } from '@/lib/format';
-import { linkHitSlop, linkTouchTarget, spacing } from '@/theme';
+import { linkHitSlop, linkTouchTarget, spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from './homeTheme';
 import type { Practice } from '@/api/types';
 
@@ -76,7 +76,7 @@ export function RecommendationExtras({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   wrap: { marginTop: -spacing.md, marginBottom: spacing.xl },
   why: { marginBottom: spacing.md },
   link: { ...linkTouchTarget, marginTop: spacing.md, alignSelf: 'flex-start' },
@@ -92,4 +92,4 @@ const styles = StyleSheet.create({
   altText: { flex: 1 },
   altEyebrow: { fontSize: 10, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 2 },
   pressed: { opacity: 0.85 },
-});
+}));

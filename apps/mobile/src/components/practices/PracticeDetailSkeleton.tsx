@@ -1,5 +1,5 @@
-import { StyleSheet, View } from 'react-native';
-import { colors, radius, spacing } from '@/theme';
+import { View } from 'react-native';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** Static placeholder blocks while GET /api/v1/practices/[id] loads - no animation. */
 export function PracticeDetailSkeleton() {
@@ -12,7 +12,7 @@ export function PracticeDetailSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   hero: {
     height: 220,
     borderRadius: radius.md,
@@ -28,4 +28,4 @@ const styles = StyleSheet.create({
   lineShort: {
     width: '60%',
   },
-});
+}));

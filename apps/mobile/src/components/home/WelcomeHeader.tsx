@@ -1,9 +1,9 @@
-import { Image, ImageBackground, StyleSheet, View } from 'react-native';
+import { Image, ImageBackground, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { spacing } from '@/theme';
+import { seasonalImages, spacing, createStyles } from '@/theme';
 import { home } from './homeTheme';
+import { SnowOverlay } from './SnowOverlay';
 
-const heroImage = require('../../../assets/images/home-hero-reference.jpg');
 const logoMark = require('../../../assets/images/logo-mark.png');
 
 interface WelcomeHeaderProps {
@@ -12,20 +12,22 @@ interface WelcomeHeaderProps {
 
 /**
  * Home's masthead: the TNSI name centred above a short bronze rule, (the profile lives in the Profile tab, not here),
- * then a welcome line and the Institute's own statement beside a photograph. The photograph is an
- * existing approved asset (it is swapped for real brand photography later); the greeting still uses
- * the member's first name.
+ * then a welcome line and the Institute's own statement beside a photograph. The photograph follows
+ * the member's theme (theme/seasonal); its left side is calm so the text reads on it. The greeting
+ * still uses the member's first name.
  */
 export function WelcomeHeader({ firstName }: WelcomeHeaderProps) {
   const name = firstName?.trim();
 
   return (
     <ImageBackground
-      source={heroImage}
+      source={seasonalImages().hero}
       resizeMode="cover"
       style={styles.masthead}
       accessibilityIgnoresInvertColors
     >
+      {/* Drawn first so it falls behind the logo and the welcome text. */}
+      <SnowOverlay />
       <View style={styles.brandRow}>
         <View style={styles.side} />
         <View
@@ -57,10 +59,11 @@ export function WelcomeHeader({ firstName }: WelcomeHeaderProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   // One composition: the logo, the welcome text and the photograph share a single image whose left, top
   // and bottom edges fade into the white page, so there is no visible frame.
   masthead: {
+    overflow: 'hidden',
     marginHorizontal: -spacing.lg,
     paddingHorizontal: spacing.lg,
     marginBottom: spacing.md,
@@ -117,4 +120,4 @@ const styles = StyleSheet.create({
     backgroundColor: home.bronze,
     marginTop: spacing.md,
   },
-});
+}));

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { FOLLOW_UP_ROUTING, type FollowUp } from '@tnsi/core';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,7 +12,7 @@ import { humanizeApiError } from '@/lib/api-errors';
 import { buildCheckInPayload, deviceTimeZone } from '@/lib/check-in-payload';
 import { canCheckInAgain, savedCheckInKind } from '@/lib/additional-check-in';
 import { home } from '@/components/home/homeTheme';
-import { colors, fontFamily, spacing, linkHitSlop, linkTouchTarget } from '@/theme';
+import { colors, fontFamily, spacing, linkHitSlop, linkTouchTarget, createStyles } from '@/theme';
 import { ApiRequestError, type CheckIn } from '@/api/types';
 
 type Phase =
@@ -403,7 +403,7 @@ function Eyebrow() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   surface: {
     backgroundColor: home.page,
     borderWidth: 1,
@@ -482,4 +482,4 @@ const styles = StyleSheet.create({
   saveButton: {
     flex: 1,
   },
-});
+}));

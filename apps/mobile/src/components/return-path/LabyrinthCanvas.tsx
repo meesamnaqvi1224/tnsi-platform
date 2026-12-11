@@ -18,6 +18,7 @@ import {
   type LabyrinthGeometry,
 } from '@tnsi/core';
 import { rp } from './palette';
+import { createStyles } from '@/theme';
 
 interface LabyrinthCanvasProps {
   geometry: LabyrinthGeometry;
@@ -205,7 +206,7 @@ export function LabyrinthCanvas({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   svg: {
     position: 'absolute',
   },
@@ -213,4 +214,4 @@ const styles = StyleSheet.create({
     position: 'absolute',
     backgroundColor: rp.glow,
   },
-});
+}));

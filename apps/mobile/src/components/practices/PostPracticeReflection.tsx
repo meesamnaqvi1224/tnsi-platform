@@ -1,11 +1,11 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { TextField } from '@/components/TextField';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 import type { PostPracticeResponse, PracticeReflectionState } from '@/api/types';
 import type { PracticeReflectionInput } from '@/hooks/usePracticeDetail';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
@@ -102,7 +102,7 @@ export function PostPracticeReflection({
                 pressed && styles.optionPressed,
               ]}
             >
-              <ThemedText variant="label" color={selected ? colors.cream : home.ink}>
+              <ThemedText variant="label" color={selected ? colors.onFill : home.ink}>
                 {option.label}
               </ThemedText>
             </Pressable>
@@ -160,7 +160,7 @@ export function PostPracticeReflection({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     marginTop: spacing.lg,
   },
@@ -219,4 +219,4 @@ const styles = StyleSheet.create({
   saveButton: {
     flex: 1,
   },
-});
+}));

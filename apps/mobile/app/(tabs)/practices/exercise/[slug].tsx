@@ -1,4 +1,4 @@
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { isExerciseSlug } from '@tnsi/core';
@@ -6,7 +6,7 @@ import { ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { ExerciseRunner } from '@/components/exercise/ExerciseRunner';
 import { useExercise } from '@/hooks/useExercise';
 import { stepBack } from '@/lib/practices-back';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 /**
  * A guided exercise: the reusable exercise screen, drawn from the exercise's CMS content. It draws
@@ -58,8 +58,8 @@ export default function ExerciseScreen() {
   return <ExerciseRunner exercise={state.data.exercise} />;
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   centered: { flex: 1, justifyContent: 'center', padding: spacing.lg },
   button: { marginTop: spacing.lg },
-});
+}));

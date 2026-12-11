@@ -1,5 +1,5 @@
 import { StyleSheet, View } from 'react-native';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** Static placeholder blocks while GET /api/v1/assessments/[slug] loads - no animation, matches the other screen skeletons. */
 export function AssessmentSkeleton() {
@@ -13,7 +13,7 @@ export function AssessmentSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   titleLine: {
     height: 30,
     width: '70%',
@@ -29,4 +29,4 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
     marginBottom: spacing.lg,
   },
-});
+}));

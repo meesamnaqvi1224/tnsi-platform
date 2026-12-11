@@ -1,7 +1,7 @@
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { Pressable, ScrollView, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { home } from '@/components/home/homeTheme';
-import { radius, spacing } from '@/theme';
+import { radius, spacing, createStyles, colors } from '@/theme';
 
 export interface FilterOption {
   /** The value the screen filters by. */
@@ -73,14 +73,14 @@ function Chip({
         pressed && styles.chipPressed,
       ]}
     >
-      <ThemedText variant="label" color={active ? '#FFFFFF' : home.navy}>
+      <ThemedText variant="label" color={active ? colors.onFill : home.navy}>
         {label}
       </ThemedText>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   group: {
     marginBottom: spacing.md,
   },
@@ -111,4 +111,4 @@ const styles = StyleSheet.create({
   chipPressed: {
     opacity: 0.85,
   },
-});
+}));

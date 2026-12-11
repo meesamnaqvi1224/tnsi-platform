@@ -1,6 +1,6 @@
-import { Pressable, ScrollView, StyleSheet } from 'react-native';
+import { Pressable, ScrollView } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 import { home } from '@/components/home/homeTheme';
 
 interface PowerDropCategoryBarProps {
@@ -52,14 +52,14 @@ function Chip({ label, active, onPress }: { label: string; active: boolean; onPr
         pressed && styles.chipPressed,
       ]}
     >
-      <ThemedText variant="label" color={active ? colors.cream : home.ink}>
+      <ThemedText variant="label" color={active ? colors.onFill : home.ink}>
         {label}
       </ThemedText>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   scroller: {
     flexGrow: 0,
   },
@@ -86,4 +86,4 @@ const styles = StyleSheet.create({
   chipPressed: {
     opacity: 0.85,
   },
-});
+}));

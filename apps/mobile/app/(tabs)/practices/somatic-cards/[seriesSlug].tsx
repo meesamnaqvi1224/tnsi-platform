@@ -5,7 +5,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { SomaticCardListItem } from '@/components/somatic-cards/SomaticCardListItem';
 import { SomaticCardsSkeleton } from '@/components/somatic-cards/SomaticCardsSkeleton';
 import { useSomaticSeriesDetail } from '@/hooks/useSomaticSeriesDetail';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home } from '@/components/home/homeTheme';
 
 /**
@@ -76,7 +76,7 @@ export default function SomaticSeriesDetailScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   notFoundBody: {
     marginTop: spacing.sm,
   },
@@ -90,4 +90,4 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     padding: spacing.lg,
   },
-});
+}));

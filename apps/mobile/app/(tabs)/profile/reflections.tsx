@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Alert, BackHandler, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, BackHandler, Pressable, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { ErrorNotice, PrimaryButton, ScreenContainer, ThemedText } from '@/components';
@@ -12,7 +12,7 @@ import { useJournalConsent } from '@/hooks/useJournalConsent';
 import { useReflectionList } from '@/hooks/useReflectionList';
 import { takeReflectionNotice } from '@/lib/reflection-notice';
 import { PRIVACY_LINE, REFLECTIONS_LIST } from '@/lib/reflections-copy';
-import { radius, spacing } from '@/theme';
+import { radius, spacing, createStyles } from '@/theme';
 
 const NOTICE_MS = 4000;
 
@@ -250,7 +250,7 @@ export default function ReflectionsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   consentButton: { marginTop: spacing.xl },
   privacy: { marginBottom: spacing.lg },
   notice: {
@@ -273,4 +273,4 @@ const styles = StyleSheet.create({
     borderColor: home.border,
     marginBottom: spacing.xl,
   },
-});
+}));

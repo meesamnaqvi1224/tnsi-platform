@@ -1,10 +1,10 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { HOME_INVITATION } from '@/lib/reflections-copy';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 /**
  * Home's quiet invitation into My Reflections. It does not depend on today's check-in or on any
@@ -29,7 +29,7 @@ export function ReflectionsEntryCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -38,4 +38,4 @@ const styles = StyleSheet.create({
   },
   eyebrow: { textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: spacing.sm },
   body: { marginBottom: spacing.md },
-});
+}));

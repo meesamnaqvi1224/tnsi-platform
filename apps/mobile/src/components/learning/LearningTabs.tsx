@@ -2,7 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { LEARNING_VIEWS, type LearningView } from '@/lib/my-learning';
 import { home } from '@/components/home/homeTheme';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 const LABELS: Record<LearningView, string> = {
   'in-progress': 'In Progress',
@@ -61,7 +61,7 @@ export function LearningTabs({ selected, onSelect, counts = {} }: LearningTabsPr
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   bar: {
     flexDirection: 'row',
     borderBottomWidth: StyleSheet.hairlineWidth,
@@ -93,4 +93,4 @@ const styles = StyleSheet.create({
   count: {
     minWidth: 12,
   },
-});
+}));

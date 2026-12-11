@@ -1,6 +1,6 @@
 import type { PropsWithChildren } from 'react';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { ScreenContainer, ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { useApiClient } from '@/hooks/useApiClient';
@@ -11,7 +11,7 @@ import { WhatToNoticeList } from '@/components/somatic-cards/WhatToNoticeList';
 import { SupportingImagesGallery } from '@/components/somatic-cards/SupportingImagesGallery';
 import { DemonstrationSequenceGallery } from '@/components/somatic-cards/DemonstrationSequenceGallery';
 import { useSomaticCardDetail } from '@/hooks/useSomaticCardDetail';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { SomaticCardDetail } from '@/api/types';
 import { home } from '@/components/home/homeTheme';
 
@@ -247,7 +247,7 @@ function hasPracticeContent(card: SomaticCardDetail): boolean {
   return card.practiceSteps.length > 0 || card.demonstrationSequence.length > 0;
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   notFoundBody: {
     marginTop: spacing.sm,
   },
@@ -287,4 +287,4 @@ const styles = StyleSheet.create({
   doneNote: {
     marginBottom: spacing.sm,
   },
-});
+}));

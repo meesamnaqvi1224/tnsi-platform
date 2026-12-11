@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { Image, StyleSheet, View } from 'react-native';
+import { Image, View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
-import { colors } from '@/theme';
+import { colors, createStyles } from '@/theme';
 
 interface AvatarProps {
   imageUrl: string | null;
@@ -31,14 +31,14 @@ export function Avatar({ imageUrl, hasImage, initials, size = 72 }: AvatarProps)
 
   return (
     <View style={[styles.surface, dimension]} accessible={false}>
-      <ThemedText variant="heading" color={colors.cream}>
+      <ThemedText variant="heading" color={colors.onFill}>
         {initials}
       </ThemedText>
     </View>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   image: {
     backgroundColor: colors.creamMuted,
   },
@@ -47,4 +47,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

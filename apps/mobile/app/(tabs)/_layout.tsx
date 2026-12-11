@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { useUser } from '@clerk/clerk-expo';
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs, usePathname } from 'expo-router';
-import { Image, StyleSheet } from 'react-native';
+import { Image } from 'react-native';
 import type { ColorValue } from 'react-native';
 import { BackButton } from '@/components';
-import { colors, typography } from '@/theme';
+import { colors, typography, createStyles } from '@/theme';
 
 /** The one route that should feel like a dedicated full-screen experience
  * rather than a tab of the app - everywhere else (including breathing's
@@ -69,10 +69,10 @@ function ProfileTabIcon({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   profilePhoto: { borderWidth: 1.5, borderColor: 'transparent' },
-  profilePhotoActive: { borderColor: '#A87942' },
-});
+  profilePhotoActive: { borderColor: colors.bronze },
+}));
 
 export default function TabsLayout() {
   const pathname = usePathname();
@@ -84,8 +84,8 @@ export default function TabsLayout() {
       backBehavior="history"
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#A87942',
-        tabBarInactiveTintColor: '#4B5563',
+        tabBarActiveTintColor: colors.bronze,
+        tabBarInactiveTintColor: colors.charcoal,
         // `display: 'none'` rather than unmounting anything - the tab bar
         // is still the same persistent React Navigation component, just
         // not drawn while the session route is active, so nothing about
@@ -94,7 +94,7 @@ export default function TabsLayout() {
         // again (leaving the session, e.g. via End or natural completion).
         tabBarStyle: hideTabBar
           ? { display: 'none' }
-          : { backgroundColor: '#FFFFFF', borderTopColor: '#DDE1E5' },
+          : { backgroundColor: colors.cream, borderTopColor: colors.border },
         tabBarLabelStyle: { fontFamily: typography.caption.fontFamily, fontSize: 11 },
       }}
     >
@@ -121,7 +121,7 @@ export default function TabsLayout() {
           headerShown: true,
           // The page title is drawn in the screen itself, so the bar carries only the Home button.
           headerTitle: '',
-          headerStyle: { backgroundColor: '#FFFFFF' },
+          headerStyle: { backgroundColor: colors.cream },
           headerTintColor: colors.navy,
           headerTitleStyle: { fontFamily: typography.heading.fontFamily },
           headerShadowVisible: false,

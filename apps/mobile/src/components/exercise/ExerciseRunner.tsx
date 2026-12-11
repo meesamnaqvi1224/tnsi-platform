@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import {
@@ -23,7 +23,7 @@ import { useFeatures } from '@/hooks/useFeatures';
 import { useJournalConsent } from '@/hooks/useJournalConsent';
 import { ConsentNotice } from '@/components/reflections/ConsentNotice';
 import { stepBack } from '@/lib/practices-back';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** The words the screen itself uses. Everything else comes from the exercise. */
 const UI = {
@@ -586,7 +586,7 @@ function SummaryBody({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   topBar: {
     flexDirection: 'row',
@@ -636,7 +636,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.lg,
     backgroundColor: colors.white,
   },
-  optionSelected: { borderColor: colors.bronze, backgroundColor: '#F6EEE3' },
+  optionSelected: { borderColor: colors.bronze, backgroundColor: colors.creamMuted },
   scaleRow: { flexDirection: 'row', gap: spacing.sm },
   scaleItem: {
     flex: 1,
@@ -674,4 +674,4 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
   },
   footer: { padding: spacing.lg, paddingTop: spacing.sm },
-});
+}));

@@ -1,9 +1,8 @@
-import { StyleSheet } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ThemedText } from '@/components/ThemedText';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 
 /**
@@ -36,11 +35,11 @@ export function MembershipLockedNotice({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     marginTop: spacing.md,
   },
   body: {
     marginBottom: spacing.md,
   },
-});
+}));

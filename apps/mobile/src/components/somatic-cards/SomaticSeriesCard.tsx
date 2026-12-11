@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { SomaticSeriesListItem } from '@/api/types';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 
@@ -60,7 +60,7 @@ export function SomaticSeriesCard({ series }: SomaticSeriesCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   pressed: {
     opacity: 0.85,
   },
@@ -80,4 +80,4 @@ const styles = StyleSheet.create({
   coreQuestion: {
     fontStyle: 'italic',
   },
-});
+}));

@@ -4,7 +4,7 @@ import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
 import { PracticeThumbnail } from '@/components/practices/PracticeThumbnail';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import type { Practice } from '@/api/types';
 
 interface RecentlyPractisedCardProps {
@@ -87,7 +87,7 @@ export function RecentlyPractisedCard({ practices }: RecentlyPractisedCardProps)
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -122,4 +122,4 @@ const styles = StyleSheet.create({
   textColumn: {
     flex: 1,
   },
-});
+}));

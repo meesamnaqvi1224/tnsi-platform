@@ -1,4 +1,4 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer, ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
@@ -6,7 +6,7 @@ import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { JourneyEntryRow } from '@/components/journey/JourneyEntryRow';
 import { useJourney } from '@/hooks/useJourney';
 import { groupJourneyEntriesByDate } from '@/lib/journeyGrouping';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 /**
  * My Journey: this member's own recorded activity - completed practices
@@ -81,7 +81,7 @@ export default function JourneyScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   emptyState: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -103,4 +103,4 @@ const styles = StyleSheet.create({
   groupLabel: {
     marginBottom: spacing.sm,
   },
-});
+}));

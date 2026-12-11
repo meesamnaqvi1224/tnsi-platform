@@ -1,8 +1,8 @@
 import type { PropsWithChildren } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { PowerDropArtwork } from './PowerDropArtwork';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import type { PowerDrop } from '@/api/types';
 import { home } from '@/components/home/homeTheme';
 
@@ -101,7 +101,7 @@ export function PowerDropDetailContent({ powerDrop }: { powerDrop: PowerDrop }) 
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   // A comfortable reading measure on wide screens; full width on a phone.
   column: {
     width: '100%',
@@ -147,4 +147,4 @@ const styles = StyleSheet.create({
   anchorText: {
     fontStyle: 'italic',
   },
-});
+}));

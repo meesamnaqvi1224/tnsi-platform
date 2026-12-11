@@ -72,7 +72,7 @@ export default function PracticesLayout() {
       }}
       screenOptions={{
         headerLeft: () => <StepBackButton />,
-        headerStyle: { backgroundColor: '#FFFFFF' },
+        headerStyle: { backgroundColor: colors.cream },
         headerTintColor: colors.navy,
         headerTitleStyle: { fontFamily: typography.heading.fontFamily },
         headerShadowVisible: false,
@@ -84,7 +84,7 @@ export default function PracticesLayout() {
           title: 'Practices',
           // The page title is drawn in the screen itself; the title text stays for back labels.
           headerTitle: '',
-          headerStyle: { backgroundColor: '#FFFFFF' },
+          headerStyle: { backgroundColor: colors.cream },
         }}
       />
       <Stack.Screen name="[id]" options={{ title: '' }} />

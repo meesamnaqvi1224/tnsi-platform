@@ -3,7 +3,7 @@ import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
 import { capitalize, formatDuration } from '@/lib/format';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import type { PostPracticeResponse, PracticeHistoryEntry } from '@/api/types';
 
@@ -69,7 +69,7 @@ export function PracticeHistoryRow({ entry }: PracticeHistoryRowProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     marginBottom: spacing.md,
   },
@@ -88,4 +88,4 @@ const styles = StyleSheet.create({
   reflectionText: {
     fontStyle: 'italic',
   },
-});
+}));

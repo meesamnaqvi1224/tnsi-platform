@@ -10,7 +10,7 @@ import {
   formatDurationLabel,
   type BreathingDurationSeconds,
 } from '@/lib/breathing';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** One line of supporting context per duration - written copy, not derived
  * from any data source, matching the reference mockup's tone. */
@@ -125,7 +125,7 @@ export default function BreathingSetupScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.cream,
@@ -192,4 +192,4 @@ const styles = StyleSheet.create({
     paddingTop: spacing.md,
     paddingBottom: spacing.md,
   },
-});
+}));

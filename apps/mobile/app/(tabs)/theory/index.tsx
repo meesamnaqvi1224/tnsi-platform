@@ -1,4 +1,4 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ScreenContainer, ThemedText } from '@/components';
@@ -6,7 +6,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { SectionHeading } from '@/components/SectionHeading';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { humanExpansionTheory } from '@/content/human-expansion-theory';
-import { spacing } from '@/theme';
+import { spacing, createStyles, colors, seasonalImages } from '@/theme';
 
 /**
  * Human Expansion Theory: the framework in Caroline's approved words, then the five Developmental
@@ -27,7 +27,22 @@ export default function TheoryScreen() {
         </ThemedText>
       ))}
 
+      <View
+        style={styles.banner}
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
+      >
+        <Image source={seasonalImages().banner} style={styles.bannerImage} resizeMode="cover" />
+      </View>
+
       <View style={styles.proposition}>
+        <Image
+          source={seasonalImages().cluster}
+          style={styles.cluster}
+          resizeMode="contain"
+          accessible={false}
+          importantForAccessibility="no-hide-descendants"
+        />
         <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
           {centralProposition.heading}
         </ThemedText>
@@ -65,7 +80,7 @@ export default function TheoryScreen() {
             </ThemedText>
           </View>
           <View style={styles.chevron}>
-            <Ionicons name="chevron-forward" size={18} color="#FFFFFF" />
+            <Ionicons name="chevron-forward" size={18} color={colors.onFill} />
           </View>
         </Pressable>
       ))}
@@ -73,13 +88,31 @@ export default function TheoryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   paragraph: { marginBottom: spacing.md },
   proposition: {
     ...homeCardStyle,
     backgroundColor: home.bronzeTint,
     padding: spacing.lg,
+    paddingBottom: spacing.xl * 2,
     marginVertical: spacing.lg,
+    overflow: 'hidden',
+  },
+  banner: {
+    width: '100%',
+    aspectRatio: 16 / 9,
+    borderRadius: 14,
+    overflow: 'hidden',
+    marginTop: spacing.sm,
+  },
+  bannerImage: { width: '100%', height: '100%' },
+  cluster: {
+    position: 'absolute',
+    pointerEvents: 'none',
+    right: -10,
+    bottom: -14,
+    width: 150,
+    height: 100,
   },
   eyebrow: { textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: spacing.sm },
   statement: { marginBottom: spacing.md },
@@ -103,4 +136,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-});
+}));

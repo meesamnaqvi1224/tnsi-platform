@@ -1,9 +1,9 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
 import { home } from '@/components/home/homeTheme';
-import { radius, spacing } from '@/theme';
+import { radius, spacing, createStyles, colors } from '@/theme';
 
 /**
  * The five capacity-oriented options a check-in can report, in low-to-high
@@ -109,7 +109,7 @@ function CapacityOption({ option, selected, disabled, onPress }: CapacityOptionP
         ]}
       >
         <View style={[styles.iconBadge, selected && styles.iconBadgeSelected]}>
-          <Ionicons name={option.icon} size={20} color={selected ? '#FFFFFF' : home.bronze} />
+          <Ionicons name={option.icon} size={20} color={selected ? colors.onFill : home.bronze} />
         </View>
         <ThemedText
           variant="body"
@@ -131,7 +131,7 @@ function CapacityOption({ option, selected, disabled, onPress }: CapacityOptionP
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   container: {
     gap: spacing.sm,
   },
@@ -175,4 +175,4 @@ const styles = StyleSheet.create({
   checkmark: {
     marginLeft: 'auto',
   },
-});
+}));

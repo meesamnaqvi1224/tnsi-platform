@@ -1,7 +1,7 @@
 import { useEffect, useState, type PropsWithChildren } from 'react';
-import { Keyboard, Platform, ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
+import { Keyboard, Platform, ScrollView, View, type ViewStyle } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 interface ScreenContainerProps extends PropsWithChildren {
   scroll?: boolean;
@@ -88,7 +88,7 @@ export function ScreenContainer({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: {
     flex: 1,
     backgroundColor: colors.cream,
@@ -103,4 +103,4 @@ const styles = StyleSheet.create({
     // the edge, not just flush against it.
     paddingBottom: spacing.lg,
   },
-});
+}));

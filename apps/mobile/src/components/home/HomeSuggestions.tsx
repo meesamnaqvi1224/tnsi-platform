@@ -1,10 +1,10 @@
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { KIND_LABEL, startLabel, whyLine, type HomeSuggestionsView } from '@/lib/home-suggestions';
-import { fontFamily, linkHitSlop, linkTouchTarget, spacing } from '@/theme';
+import { fontFamily, linkHitSlop, linkTouchTarget, spacing, createStyles } from '@/theme';
 import { ForThisMomentCard } from './ForThisMomentCard';
 import { home, homeCardStyle } from './homeTheme';
 import type { HomeSuggestion, HomeSuggestionKind, Practice } from '@/api/types';
@@ -142,7 +142,7 @@ export function HomeSuggestions({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   wrap: { marginBottom: spacing.xl },
   section: { marginBottom: spacing.xl },
   sectionTitle: {
@@ -187,4 +187,4 @@ const styles = StyleSheet.create({
   },
   rowText: { flex: 1 },
   rowKind: { fontSize: 10.5, letterSpacing: 0.8 },
-});
+}));

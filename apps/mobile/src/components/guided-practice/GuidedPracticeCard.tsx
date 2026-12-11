@@ -1,4 +1,4 @@
-import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ThemedText } from '@/components/ThemedText';
@@ -8,7 +8,7 @@ import {
   guidedPracticeRoutes,
   type GuidedPractice,
 } from '@/lib/guided-practices';
-import { spacing } from '@/theme';
+import { spacing, createStyles, colors } from '@/theme';
 
 /** Existing approved photographs, one per guided practice. */
 const PHOTOS: Record<string, number> = {
@@ -51,13 +51,13 @@ export function GuidedPracticeCard({ practice }: { practice: GuidedPractice }) {
         </ThemedText>
       </View>
       <View style={styles.play} accessibilityElementsHidden importantForAccessibility="no">
-        <Ionicons name="play" size={16} color="#FFFFFF" />
+        <Ionicons name="play" size={16} color={colors.onFill} />
       </View>
     </Pressable>
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   pressed: { opacity: 0.9 },
   card: {
     ...homeCardStyle,
@@ -81,4 +81,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginRight: spacing.md,
   },
-});
+}));

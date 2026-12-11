@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ScreenContainer, ErrorNotice, ThemedText, PrimaryButton } from '@/components';
 import { CheckInEntry } from '@/components/progress/CheckInEntry';
@@ -9,7 +9,7 @@ import { PageTitle } from '@/components/PageTitle';
 import { home } from '@/components/home/homeTheme';
 import { REFLECTION_STATES } from '@/lib/reflections-copy';
 import { useFeatures } from '@/hooks/useFeatures';
-import { radius, spacing } from '@/theme';
+import { radius, spacing, createStyles } from '@/theme';
 
 /**
  * Progress: a chronological record of two genuinely separate activity
@@ -209,7 +209,7 @@ function ProgressSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -235,4 +235,4 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: home.border,
   },
-});
+}));

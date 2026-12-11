@@ -1,7 +1,7 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { Card } from './Card';
 import { ThemedText } from './ThemedText';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 
 interface PageHeaderProps {
   eyebrow: string;
@@ -49,7 +49,7 @@ export function PageHeader({ eyebrow, title, description, variant = 'card' }: Pa
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   plain: {
     marginBottom: spacing.lg,
   },
@@ -66,4 +66,4 @@ const styles = StyleSheet.create({
   description: {
     marginTop: spacing.sm,
   },
-});
+}));

@@ -1,8 +1,8 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { SomaticImageBlock } from './SomaticImageBlock';
 import { sortByOrder } from '@/lib/somatic-card-order';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { SomaticSupportingImage } from '@/api/types';
 import { home } from '@/components/home/homeTheme';
 
@@ -36,7 +36,7 @@ export function SupportingImagesGallery({ images, cardTitle }: SupportingImagesG
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   row: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -48,4 +48,4 @@ const styles = StyleSheet.create({
   caption: {
     marginTop: spacing.xs,
   },
-});
+}));

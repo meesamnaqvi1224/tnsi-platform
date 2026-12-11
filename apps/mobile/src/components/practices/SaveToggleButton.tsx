@@ -1,8 +1,8 @@
 import { useState } from 'react';
-import { ActivityIndicator, Pressable, StyleSheet, type ViewStyle } from 'react-native';
+import { ActivityIndicator, Pressable, type ViewStyle } from 'react-native';
 import { ThemedText } from '@/components/ThemedText';
 import { useApiClient } from '@/hooks/useApiClient';
-import { colors, radius, spacing } from '@/theme';
+import { colors, radius, spacing, createStyles } from '@/theme';
 import type { SavePracticeResult } from '@/api/types';
 
 interface SaveToggleButtonProps {
@@ -70,9 +70,9 @@ export function SaveToggleButton({
       ]}
     >
       {pending ? (
-        <ActivityIndicator size="small" color={saved ? colors.cream : colors.navy} />
+        <ActivityIndicator size="small" color={saved ? colors.onFill : colors.navy} />
       ) : (
-        <ThemedText variant="label" color={saved ? colors.cream : colors.navy}>
+        <ThemedText variant="label" color={saved ? colors.onFill : colors.navy}>
           {saved ? 'Saved' : 'Save'}
         </ThemedText>
       )}
@@ -80,7 +80,7 @@ export function SaveToggleButton({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   base: {
     minHeight: 32,
     minWidth: 64,
@@ -91,7 +91,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   notSaved: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: colors.white,
     borderColor: colors.navy,
   },
   saved: {
@@ -104,4 +104,4 @@ const styles = StyleSheet.create({
   disabled: {
     opacity: 0.7,
   },
-});
+}));

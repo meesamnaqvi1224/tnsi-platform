@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { AccessibilityInfo, Animated, AppState, Pressable, StyleSheet, View } from 'react-native';
+import { AccessibilityInfo, Animated, AppState, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
@@ -15,7 +15,7 @@ import {
   type GuidedPractice,
 } from '@/lib/guided-practices';
 import { useApiClient } from '@/hooks/useApiClient';
-import { colors, spacing } from '@/theme';
+import { colors, spacing, createStyles } from '@/theme';
 import { GUIDED_PRACTICE_AUDIO } from './audio';
 
 const RING = { size: 224, radius: 100, stroke: 5 } as const;
@@ -223,7 +223,7 @@ export function GuidedPracticeSession({ practice }: { practice: GuidedPractice }
           <Ionicons
             name={status.playing ? 'pause' : 'play'}
             size={32}
-            color={colors.cream}
+            color={colors.onFill}
             style={status.playing ? undefined : styles.playIcon}
           />
         </Pressable>
@@ -261,7 +261,7 @@ export function GuidedPracticeSession({ practice }: { practice: GuidedPractice }
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   exit: {
@@ -311,4 +311,4 @@ const styles = StyleSheet.create({
   stageBarReached: { backgroundColor: colors.bronze },
   notice: { alignItems: 'center', gap: spacing.sm, marginTop: spacing.sm },
   noticeText: { textAlign: 'center', maxWidth: 280 },
-});
+}));

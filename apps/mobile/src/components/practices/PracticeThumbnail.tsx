@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   Image,
-  StyleSheet,
   View,
   type ImageSourcePropType,
   type ImageStyle,
@@ -12,7 +11,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { ThemedText } from '@/components/ThemedText';
 import { capitalize } from '@/lib/format';
 import { LabyrinthThumb } from '@/components/return-path/LabyrinthThumb';
-import { colors, radius } from '@/theme';
+import { colors, radius, createStyles } from '@/theme';
 import type { PracticeContentType } from '@/api/types';
 
 interface PracticeThumbnailProps {
@@ -103,7 +102,7 @@ export function PracticeThumbnail({
       />
       <LinearGradient colors={['transparent', 'rgba(11,21,38,0.75)']} style={styles.gradient}>
         {showLabel ? (
-          <ThemedText variant="label" color={colors.cream} style={styles.surfaceLabel}>
+          <ThemedText variant="label" color="#FFFFFF" style={styles.surfaceLabel}>
             {capitalize(contentType)}
           </ThemedText>
         ) : null}
@@ -112,7 +111,7 @@ export function PracticeThumbnail({
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   image: {
     width: '100%',
     borderRadius: radius.lg,
@@ -121,7 +120,7 @@ const styles = StyleSheet.create({
   surface: {
     width: '100%',
     borderRadius: radius.lg,
-    backgroundColor: colors.navy,
+    backgroundColor: colors.artwork,
     overflow: 'hidden',
   },
   interactiveSurface: {
@@ -155,4 +154,4 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
-});
+}));

@@ -1,6 +1,6 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { home } from '@/components/home/homeTheme';
-import { radius, spacing } from '@/theme';
+import { radius, spacing, createStyles } from '@/theme';
 
 /** Static placeholder blocks while GET /api/v1/practices loads - no animation. */
 export function PracticesSkeleton() {
@@ -13,7 +13,7 @@ export function PracticesSkeleton() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   block: {
     height: 220,
     borderRadius: radius.md,
@@ -22,4 +22,4 @@ const styles = StyleSheet.create({
     borderColor: home.border,
     marginBottom: spacing.lg,
   },
-});
+}));

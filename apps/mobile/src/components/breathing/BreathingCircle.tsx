@@ -1,12 +1,12 @@
 import { useEffect } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
-import { colors } from '@/theme';
+import { colors, createStyles } from '@/theme';
 import type { BreathingCycleState } from '@/lib/breathing';
 
 const MIN_SCALE = 0.72;
@@ -90,7 +90,7 @@ export function BreathingCircle({ cycle, size = 220, reduceMotion = false }: Bre
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   container: {
     alignItems: 'center',
     justifyContent: 'center',
@@ -99,12 +99,12 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
   outer: {
-    backgroundColor: colors.cream + '1A',
+    backgroundColor: colors.onDark + '1A',
   },
   mid: {
-    backgroundColor: colors.cream + '33',
+    backgroundColor: colors.onDark + '33',
   },
   core: {
-    backgroundColor: colors.cream + '80',
+    backgroundColor: colors.onDark + '80',
   },
-});
+}));

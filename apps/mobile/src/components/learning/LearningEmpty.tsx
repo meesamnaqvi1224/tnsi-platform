@@ -1,9 +1,9 @@
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ThemedText } from '@/components/ThemedText';
 import { home } from '@/components/home/homeTheme';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 
 interface LearningEmptyProps {
   title: string;
@@ -30,7 +30,7 @@ export function LearningEmpty({ title, description }: LearningEmptyProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   wrap: {
     paddingVertical: spacing.md,
   },
@@ -40,4 +40,4 @@ const styles = StyleSheet.create({
   description: {
     marginBottom: spacing.lg,
   },
-});
+}));

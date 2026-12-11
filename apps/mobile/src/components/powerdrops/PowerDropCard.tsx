@@ -1,8 +1,8 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { ThemedText } from '@/components/ThemedText';
 import { PowerDropArtwork } from './PowerDropArtwork';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import type { PowerDropSummary } from '@/api/types';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 
@@ -63,7 +63,7 @@ export function PowerDropCard({ powerDrop }: PowerDropCardProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   item: {
     ...homeCardStyle,
     backgroundColor: home.page,
@@ -87,4 +87,4 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
-});
+}));

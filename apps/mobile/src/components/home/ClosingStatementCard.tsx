@@ -2,7 +2,7 @@ import { Image, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { ThemedText } from '@/components/ThemedText';
-import { colors, imageHeight, imageOverlayGradient, radius, spacing } from '@/theme';
+import { colors, imageHeight, imageOverlayGradient, radius, spacing, createStyles } from '@/theme';
 import { env } from '@/lib/env';
 
 const closingImage = require('../../../assets/images/closing-hills.jpg');
@@ -32,14 +32,14 @@ export function ClosingStatementCard() {
         <Image source={closingImage} style={styles.image} />
         <LinearGradient colors={imageOverlayGradient} style={StyleSheet.absoluteFill} />
         <View style={styles.content}>
-          <ThemedText variant="heading" color={colors.cream} style={styles.statement}>
+          <ThemedText variant="heading" color={colors.onDark} style={styles.statement}>
             You&apos;re not just managing.{'\n'}You&apos;re learning a new way to be.
           </ThemedText>
           <View style={styles.footerRow}>
             <ThemedText variant="caption" color={colors.bronzeMuted} style={styles.brand}>
               THE NERVOUS SYSTEM INSTITUTE
             </ThemedText>
-            <ThemedText variant="label" color={colors.cream}>
+            <ThemedText variant="label" color={colors.onDark}>
               →
             </ThemedText>
           </View>
@@ -49,7 +49,7 @@ export function ClosingStatementCard() {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   section: {
     marginBottom: spacing.xl,
   },
@@ -83,4 +83,4 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     letterSpacing: 1,
   },
-});
+}));

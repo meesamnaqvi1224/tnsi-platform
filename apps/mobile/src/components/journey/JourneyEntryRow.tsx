@@ -4,7 +4,7 @@ import { Card } from '@/components/Card';
 import { ThemedText } from '@/components/ThemedText';
 import { capacityOptionLabel } from '@/components/check-in/CapacityOptionList';
 import { capitalize, formatDuration } from '@/lib/format';
-import { spacing } from '@/theme';
+import { spacing, createStyles } from '@/theme';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import type { JourneyEntry, PostPracticeResponse } from '@/api/types';
 
@@ -92,7 +92,7 @@ export function JourneyEntryRow({ entry }: JourneyEntryRowProps) {
   );
 }
 
-const styles = StyleSheet.create({
+const styles = createStyles(() => ({
   card: {
     marginBottom: spacing.md,
   },
@@ -108,4 +108,4 @@ const styles = StyleSheet.create({
   reflectionText: {
     fontStyle: 'italic',
   },
-});
+}));
