@@ -1,17 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useApiClient } from './useApiClient';
-import { humanizeApiError } from '@/lib/api-errors';
+import { humanizeApiError, isMembershipRequiredError } from '@/lib/api-errors';
 import type { ExerciseResponse } from '@/api/types';
 
 export type ExerciseState =
   | { status: 'loading' }
   | { status: 'success'; data: ExerciseResponse }
-  | { status: 'error'; message: string };
+  | { status: 'error'; message: string }
+  // The practice is in the paid library and this member is on Free (403 MEMBERSHIP_REQUIRED):
+  // an expected state, shown as the membership notice rather than an error to retry.
+  | { status: 'locked' };
 
 /**
  * Fetches GET /api/v1/exercises/[slug] once per visit: the exercise's content (steps, summary and
  * closing) from the CMS via the server, and the practice it is recorded against. A member who cannot
- * open the practice, or an exercise that is not published, comes back as an error and no content.
+ * open the practice comes back as `locked`; an exercise that is not published, as an error. Neither
+ * carries any content.
  */
 export function useExercise(slug: string) {
   const api = useApiClient();
@@ -23,7 +27,11 @@ export function useExercise(slug: string) {
       const data = await api.get<ExerciseResponse>(`/api/v1/exercises/${encodeURIComponent(slug)}`);
       setState({ status: 'success', data });
     } catch (err) {
-      setState({ status: 'error', message: humanizeApiError(err) });
+      setState(
+        isMembershipRequiredError(err)
+          ? { status: 'locked' }
+          : { status: 'error', message: humanizeApiError(err) },
+      );
     }
   }, [api, slug]);
 
