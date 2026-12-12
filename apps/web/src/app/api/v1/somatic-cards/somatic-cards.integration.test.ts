@@ -62,8 +62,13 @@ vi.mock('@/lib/auth-api', async () => {
 const { GET: seriesListGET } = await import('./series/route');
 const { GET: seriesDetailGET } = await import('./series/[seriesSlug]/route');
 const { GET: cardDetailGET } = await import('./[cardSlug]/route');
+const { POST: cardCompletePOST } = await import('./[cardSlug]/complete/route');
 
-const FAKE_USER = { id: 'test-user', entitlements: null } as never;
+// A signed-in member on the Free tier: what `requireMemberAccess` returns for most members.
+const FAKE_USER = {
+  id: '00000000-0000-4000-8000-000000000001', // a valid uuid that belongs to no one
+  entitlements: { status: 'active', tier: 'free', programs: [], certifications: [], features: [] },
+} as never;
 
 const TEST_RUN_ID = `read-api-${Date.now()}`;
 const COLLECTION = `test-collection-${TEST_RUN_ID}`;
@@ -153,6 +158,11 @@ function seriesReq(query = '') {
 function seriesDetailReq(seriesSlug: string) {
   return seriesDetailGET(new Request('http://localhost'), {
     params: Promise.resolve({ seriesSlug }),
+  });
+}
+function cardCompleteReq(cardSlug: string) {
+  return cardCompletePOST(new Request('http://localhost', { method: 'POST' }), {
+    params: Promise.resolve({ cardSlug }),
   });
 }
 function cardDetailReq(cardSlug: string) {
@@ -409,5 +419,64 @@ describe('GET /api/v1/somatic-cards/[cardSlug]', () => {
     for (const key of ['focus', 'anchorStatement', 'cardImage', 'contentType', 'difficulty']) {
       expect(body.data).not.toHaveProperty(key);
     }
+  });
+});
+
+describe('free/paid Cards once membership is open (free member)', () => {
+  beforeAll(() => {
+    // The switch the production site uses; dummy Stripe values only make `isMembershipOpen()` true.
+    vi.stubEnv('REGULATION_SUITE_MEMBERSHIP_OPEN', 'true');
+    vi.stubEnv('STRIPE_SECRET_KEY', 'sk_test_dummy');
+    vi.stubEnv('STRIPE_WEBHOOK_SECRET', 'whsec_dummy');
+    vi.stubEnv('STRIPE_PRICE_ID_MONTHLY', 'price_dummy_monthly');
+    vi.stubEnv('STRIPE_PRICE_ID_ANNUAL', 'price_dummy_annual');
+  });
+  afterAll(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it('the Series lists every Card, marking the paid ones locked', async () => {
+    const series = await insertSeries({ status: 'published' });
+    await insertCard(series.id, { status: 'published', isFree: true });
+    await insertCard(series.id, { status: 'published', isFree: false });
+    const res = await seriesDetailReq(series.slug);
+    const body = await res.json();
+    expect(res.status).toBe(200);
+    expect(
+      body.data.cards.map((c: { isFree: boolean; locked: boolean }) => [c.isFree, c.locked]),
+    ).toEqual([
+      [true, false],
+      [false, true],
+    ]);
+  });
+
+  it('a free Card opens in full', async () => {
+    const series = await insertSeries({ status: 'published' });
+    const card = await insertCard(series.id, { status: 'published', isFree: true });
+    const body = await (await cardDetailReq(card.slug)).json();
+    expect(body.data.locked).toBe(false);
+    expect(body.data.practiceSteps).toHaveLength(2);
+  });
+
+  it('a paid Card comes back locked, without its practice', async () => {
+    const series = await insertSeries({ status: 'published' });
+    const card = await insertCard(series.id, { status: 'published', isFree: false });
+    const res = await cardDetailReq(card.slug);
+    const body = await res.json();
+    expect(res.status).toBe(200);
+    expect(body.data.locked).toBe(true);
+    expect(body.data.title).toBe(card.title);
+    expect(body.data.practiceSteps).toEqual([]);
+    expect(body.data.whatToNotice).toEqual([]);
+    expect(body.data.description).toBeNull();
+    expect(JSON.stringify(body)).not.toContain('Do the first thing.');
+  });
+
+  it('a paid Card cannot be marked done by a free member', async () => {
+    const series = await insertSeries({ status: 'published' });
+    const card = await insertCard(series.id, { status: 'published', isFree: false });
+    const res = await cardCompleteReq(card.slug);
+    expect(res.status).toBe(403);
+    expect((await res.json()).error.code).toBe('MEMBERSHIP_REQUIRED');
   });
 });

@@ -16,6 +16,8 @@ function cardDetail(overrides: Partial<ApiSomaticCardDetail> = {}): ApiSomaticCa
     title: 'Ground and Press',
     slug: 'ground-and-press',
     sortOrder: 0,
+    isFree: true,
+    locked: false,
     series: {
       id: 's1',
       seriesNumber: 1,
@@ -261,5 +263,22 @@ describe('DemonstrationSequenceGallery', () => {
 
   it('never merges with supportingImages into one gallery (kept as a separate component)', () => {
     expect(SupportingImagesGallery).not.toBe(DemonstrationSequenceGallery);
+  });
+});
+
+describe('CardReadingView locked', () => {
+  it('shows the membership prompt for a locked Card', () => {
+    const html = renderToStaticMarkup(
+      <CardReadingView
+        card={cardDetail({ locked: true, isFree: false, practiceSteps: [], whatToNotice: [] })}
+      />,
+    );
+    expect(html).toContain('This card is part of the full Regulation Suite™ library');
+    expect(html).toContain('/dashboard/billing');
+  });
+
+  it('shows no membership prompt for an open Card', () => {
+    const html = renderToStaticMarkup(<CardReadingView card={cardDetail()} />);
+    expect(html).not.toContain('Regulation Suite™ library');
   });
 });

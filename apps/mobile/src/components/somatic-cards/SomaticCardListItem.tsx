@@ -13,14 +13,16 @@ interface SomaticCardListItemProps {
 
 /**
  * One Card entry inside a Series detail's card list - number, title,
- * artwork thumbnail. Deliberately no completion/progress/lock indicator
- * and no "next card" framing: every Card is an equal entry point, the
+ * artwork thumbnail, and "Members" when the server says this member cannot
+ * open it (still tappable: the Card screen explains). No completion/progress
+ * indicator and no "next card" framing: every Card is an equal entry point, the
  * Core Series is editorially ordered but progression is never mandatory
  * (per this milestone's explicit instruction).
  */
 export function SomaticCardListItem({ card }: SomaticCardListItemProps) {
   const router = useRouter();
   const title = card.title.trim();
+  const locked = card.locked === true;
 
   return (
     <Pressable
@@ -31,7 +33,7 @@ export function SomaticCardListItem({ card }: SomaticCardListItemProps) {
         })
       }
       accessibilityRole="button"
-      accessibilityLabel={`Card ${card.cardNumber}, ${title}`}
+      accessibilityLabel={`Card ${card.cardNumber}, ${title}${locked ? ', members only' : ''}`}
       style={({ pressed }) => pressed && styles.pressed}
     >
       <Card style={{ ...styles.card, ...homeCardStyle }}>
@@ -42,7 +44,7 @@ export function SomaticCardListItem({ card }: SomaticCardListItemProps) {
           style={styles.artwork}
         />
         <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
-          CARD {card.cardNumber}
+          {locked ? `CARD ${card.cardNumber} · MEMBERS` : `CARD ${card.cardNumber}`}
         </ThemedText>
         <ThemedText variant="heading" color={home.navy} style={styles.title}>
           {title}

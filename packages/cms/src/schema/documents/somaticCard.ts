@@ -68,6 +68,15 @@ export const somaticCard = defineType({
       initialValue: 'draft',
     }),
     defineField({
+      name: 'freeAccess',
+      title: 'Free for all members',
+      type: 'boolean',
+      initialValue: false,
+      description:
+        'Regulation Suite membership: switch on to make this Card free for every member; leave off and it is part of the paid library. Every Card must be set one way or the other. The approved model (12 Dec 2026) is one free Card per Series - the first Card.',
+      validation: (r) => r.required(),
+    }),
+    defineField({
       name: 'hetConditions',
       title: 'Developmental Conditions (Human Expansion Theory)',
       type: 'array',

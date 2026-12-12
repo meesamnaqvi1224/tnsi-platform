@@ -238,6 +238,9 @@ export async function syncSomaticCard(
     demonstrationSequence: c.demonstrationSequence,
     sanityData: c.sanityData,
     updatedAt: new Date(),
+    // The free/paid tag is written only when the payload carried it, so a webhook projection that does
+    // not send it never resets a Card to paid. A brand-new row without it gets the column default (paid).
+    ...(c.isFree === null ? {} : { isFree: c.isFree }),
   };
 
   try {

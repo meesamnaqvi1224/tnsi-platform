@@ -43,7 +43,10 @@ export function SeriesDetailView({ series }: { series: ApiSomaticSeriesDetail })
                   </div>
                 ) : null}
                 <CardHeader>
-                  <Badge variant="outline">Card {card.cardNumber}</Badge>
+                  <div className="flex flex-wrap items-center gap-(--space-2xs)">
+                    <Badge variant="outline">Card {card.cardNumber}</Badge>
+                    {card.locked ? <Badge variant="secondary">Members</Badge> : null}
+                  </div>
                   <Heading
                     as="h3"
                     size="xs"

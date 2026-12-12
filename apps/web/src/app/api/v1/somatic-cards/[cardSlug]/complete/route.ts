@@ -13,7 +13,8 @@ import { db, somaticCards, somaticSeries, somaticCardCompletions } from '@tnsi/d
 import { and, desc, eq, sql } from 'drizzle-orm';
 import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { somaticCardSlugParamSchema } from '@/lib/validation';
-import { success, badRequest, notFound } from '@/lib/api-response';
+import { success, badRequest, notFound, membershipRequired } from '@/lib/api-response';
+import { somaticCardAccessFor } from '@/lib/somatic-card-access';
 
 export const runtime = 'nodejs';
 
@@ -24,9 +25,11 @@ interface RouteParams {
   params: Promise<{ cardSlug: string }>;
 }
 
-async function findPublishedCardId(cardSlug: string): Promise<string | null> {
+async function findPublishedCard(
+  cardSlug: string,
+): Promise<{ id: string; isFree: boolean; sanityId: string } | null> {
   const rows = await db
-    .select({ id: somaticCards.id })
+    .select({ id: somaticCards.id, isFree: somaticCards.isFree, sanityId: somaticCards.sanityId })
     .from(somaticCards)
     .innerJoin(somaticSeries, eq(somaticCards.seriesId, somaticSeries.id))
     .where(
@@ -37,7 +40,7 @@ async function findPublishedCardId(cardSlug: string): Promise<string | null> {
       ),
     )
     .limit(1);
-  return rows[0]?.id ?? null;
+  return rows[0] ?? null;
 }
 
 async function summary(userId: string, cardId: string) {
@@ -65,9 +68,9 @@ export async function GET(_request: Request, { params }: RouteParams) {
   }
   const parsed = somaticCardSlugParamSchema.safeParse(await params);
   if (!parsed.success) return badRequest('Invalid card slug');
-  const cardId = await findPublishedCardId(parsed.data.cardSlug);
-  if (!cardId) return notFound('Card not found');
-  return success(await summary(user.id, cardId));
+  const card = await findPublishedCard(parsed.data.cardSlug);
+  if (!card) return notFound('Card not found');
+  return success(await summary(user.id, card.id));
 }
 
 export async function POST(_request: Request, { params }: RouteParams) {
@@ -79,8 +82,11 @@ export async function POST(_request: Request, { params }: RouteParams) {
   }
   const parsed = somaticCardSlugParamSchema.safeParse(await params);
   if (!parsed.success) return badRequest('Invalid card slug');
-  const cardId = await findPublishedCardId(parsed.data.cardSlug);
-  if (!cardId) return notFound('Card not found');
+  const card = await findPublishedCard(parsed.data.cardSlug);
+  if (!card) return notFound('Card not found');
+  // A Card this member cannot open cannot be recorded as done either (same rule as its detail route).
+  if (!(await somaticCardAccessFor(user)).canOpen(card)) return membershipRequired();
+  const cardId = card.id;
 
   const [latest] = await db
     .select({ completedAt: somaticCardCompletions.completedAt })

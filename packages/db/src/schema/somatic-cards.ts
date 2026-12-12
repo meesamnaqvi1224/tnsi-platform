@@ -1,4 +1,14 @@
-import { pgTable, uuid, text, integer, timestamp, jsonb, unique, index } from 'drizzle-orm/pg-core';
+import {
+  pgTable,
+  uuid,
+  text,
+  integer,
+  boolean,
+  timestamp,
+  jsonb,
+  unique,
+  index,
+} from 'drizzle-orm/pg-core';
 import { sql } from 'drizzle-orm';
 import { somaticPublicationStatusEnum } from './enums';
 import { somaticSeries } from './somatic-series';
@@ -79,6 +89,10 @@ export const somaticCards = pgTable(
     status: somaticPublicationStatusEnum('status').notNull().default('draft'),
 
     sortOrder: integer('sort_order').notNull().default(0),
+
+    // Free/paid tag, synced from Sanity `freeAccess`. Defaults to false (paid): nothing is free until editorial
+    // marks it. Approved model (12 Dec 2026): the first Card of each Series is free.
+    isFree: boolean('is_free').notNull().default(false),
 
     invitation: text('invitation'),
 

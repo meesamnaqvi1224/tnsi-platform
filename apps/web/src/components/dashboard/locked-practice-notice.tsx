@@ -7,12 +7,12 @@ import { buttonVariants, Stack, Text } from '@tnsi/ui';
  * server has already withheld the media (see `withPracticeAccess` /
  * the practice page's own `canOpen` check) — this is purely the prompt.
  */
-export function LockedPracticeNotice() {
+export function LockedPracticeNotice({ kind = 'practice' }: { kind?: 'practice' | 'card' } = {}) {
   return (
     <div className="border-border/80 bg-background rounded-sm border p-(--space-lg)">
       <Stack gap="md">
         <Text tone="muted">
-          This practice is part of the full Regulation Suite™ library, available with a membership.
+          This {kind} is part of the full Regulation Suite™ library, available with a membership.
         </Text>
         <div>
           <NextLink

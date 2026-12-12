@@ -172,6 +172,21 @@ export async function getShownEarlierToday(
   return new Set(earlier.flatMap((row) => suggestedIdsOf(row.metadata)));
 }
 
+/**
+ * Everything recorded as suggested (see `recordSuggestedIds`) across the member's check-ins on the day
+ * of their latest check-in. Empty when nothing was recorded (recording is on only while every check-in
+ * drives).
+ */
+export async function getSuggestedOnLatestDay(userId: string): Promise<Set<string>> {
+  const latest = await getLatestCheckIn(userId);
+  if (!latest) return new Set();
+  const rows = await db
+    .select({ metadata: checkIns.metadata })
+    .from(checkIns)
+    .where(and(eq(checkIns.userId, userId), eq(checkIns.completedDate, latest.completedDate)));
+  return new Set(rows.flatMap((row) => suggestedIdsOf(row.metadata)));
+}
+
 /** Stores what a check-in's suggestions showed, merged into its metadata (no schema change). */
 export async function recordSuggestedIds(checkInId: string, ids: Iterable<string>): Promise<void> {
   const fragment = JSON.stringify(suggestedMetadata(ids));

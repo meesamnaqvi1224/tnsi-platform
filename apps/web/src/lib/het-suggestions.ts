@@ -62,7 +62,9 @@ const NONE: HetSuggestions = { condition: null, items: [] };
  * Card (see `@tnsi/core`'s `pickHetSuggestions`). PowerDrops and Somatic
  * Cards are matched on the `hetConditions` set in Sanity; an item without
  * them is never suggested. A free-tier member (`freeOnly`) is only offered
- * free PowerDrops. Never throws: if the CMS is unreachable this is simply
+ * free PowerDrops (an untagged item counts as paid). Somatic Cards are suggested to
+ * everyone alike: a free member may open any Card the engine suggests to them, paid or
+ * not (owner decision, 12 Dec 2026; enforced by `somaticCardAccessFor`). Never throws: if the CMS is unreachable this is simply
  * empty, and the guided-practice recommendation is unaffected.
  */
 export async function getHetSuggestions(
@@ -93,7 +95,7 @@ export async function getHetSuggestions(
         title: raw.title,
         description: raw.description ?? null,
       } satisfies HetSuggestionItem,
-      isFree: raw.isFree ?? true,
+      isFree: raw.isFree ?? false,
     });
 
     const pools: Record<HetContentKind, Candidate[]> = {
@@ -116,7 +118,8 @@ export async function getHetSuggestions(
       powerDrop: (drops ?? [])
         .map((d) => toItem('powerDrop', d))
         .filter((d) => !options.freeOnly || d.isFree),
-      somaticCard: (cards ?? []).map((c) => toItem('somaticCard', c)),
+      // Not filtered for free members: a suggested Card opens for them (see the comment above).
+      somaticCard: (cards ?? []).map((c) => ({ ...toItem('somaticCard', c), isFree: true })),
     };
 
     // The check-in follow-up (when the feature is on and the member answered it). A grow choice reorders
@@ -157,7 +160,8 @@ export async function getHetSuggestions(
         slug: r.slug,
         patterns: r.patterns ?? [],
         patternConfidence: patternConfidenceOf(r.kind, r.slug),
-        isFree: r.isFree ?? true,
+        // A suggested Card opens for every member, so it never counts as locked here.
+        isFree: r.kind === 'somaticCard' || (r.isFree ?? false),
         out: {
           kind: r.kind,
           id: r.id,
@@ -173,7 +177,7 @@ export async function getHetSuggestions(
           kind: s.kind as 'somaticCard' | 'powerDrop',
           slug: s.item.out.slug ?? s.item.id,
           patterns: [],
-          isFree: true,
+          isFree: s.kind === 'somaticCard' || s.item.isFree,
           out: s.item.out,
         }));
       const settle = pickSettleItems({
