@@ -1,5 +1,5 @@
 import { contentAccessFor } from './membership';
-import { getSuggestedOnLatestDay } from './check-ins';
+import { getSuggestedOnLatestDay, getTodayCheckIn } from './check-ins';
 import { getHetSuggestions } from './het-suggestions';
 import { getRecommendedPractices } from './practices';
 import type { SomaticCardAccess } from './somatic-card-api';
@@ -25,11 +25,15 @@ export async function somaticCardAccessFor(user: {
 }
 
 /**
- * The Sanity ids of the Cards the engine suggests to a free member now: what their check-ins on their
- * latest check-in day recorded as shown, plus what it suggests at this moment on the app and the
- * website (the same calls Home makes). Never throws: on failure only the recorded ids count.
+ * The Sanity ids of the Cards the engine suggests to a free member today: what their check-ins today
+ * recorded as shown, plus what it suggests at this moment on the app and the website (the same calls
+ * Home makes). Only today's: Home shows suggestions only after today's check-in, so a card suggested
+ * by an older check-in is locked again until the engine suggests it anew. Never throws: on failure
+ * only the recorded ids count, and without a check-in today nothing extra opens.
  */
 async function getEngineSuggestedCardIds(userId: string): Promise<Set<string>> {
+  const today = await getTodayCheckIn(userId).catch(() => null);
+  if (!today) return new Set();
   const ids = await getSuggestedOnLatestDay(userId).catch(() => new Set<string>());
   try {
     const { primary } = await getRecommendedPractices(userId, { freeOnly: true });
