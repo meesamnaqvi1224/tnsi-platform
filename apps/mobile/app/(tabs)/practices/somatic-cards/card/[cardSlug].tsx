@@ -11,6 +11,7 @@ import { WhatToNoticeList } from '@/components/somatic-cards/WhatToNoticeList';
 import { SupportingImagesGallery } from '@/components/somatic-cards/SupportingImagesGallery';
 import { DemonstrationSequenceGallery } from '@/components/somatic-cards/DemonstrationSequenceGallery';
 import { useSomaticCardDetail } from '@/hooks/useSomaticCardDetail';
+import { MembershipLockedNotice } from '@/components/membership/MembershipLockedNotice';
 import { spacing, createStyles } from '@/theme';
 import type { SomaticCardDetail } from '@/api/types';
 import { home } from '@/components/home/homeTheme';
@@ -112,6 +113,8 @@ export default function SomaticCardDetailScreen() {
 
   const { card } = state;
   const title = card.title.trim();
+  // Decided by the server, which has also withheld the practice itself for a locked Card.
+  const locked = card.locked === true;
 
   return (
     <ScreenContainer scroll underHeader inTabs background={home.page}>
@@ -132,7 +135,7 @@ export default function SomaticCardDetailScreen() {
       </Pressable>
 
       <ThemedText variant="label" color={home.bronze} style={styles.cardNumber}>
-        CARD {card.cardNumber}
+        {locked ? `CARD ${card.cardNumber} · MEMBERS` : `CARD ${card.cardNumber}`}
       </ThemedText>
       <ThemedText variant="display" style={styles.title}>
         {title}
@@ -166,6 +169,10 @@ export default function SomaticCardDetailScreen() {
         <Section heading="Purpose">
           <ThemedText variant="body">{card.purpose}</ThemedText>
         </Section>
+      ) : null}
+
+      {locked ? (
+        <MembershipLockedNotice message="This card is part of the full Regulation Suite™ library, available with a membership." />
       ) : null}
 
       {card.description ? (
@@ -219,26 +226,28 @@ export default function SomaticCardDetailScreen() {
         </Section>
       ) : null}
 
-      <View style={styles.doneArea}>
-        {doneCount !== null && doneCount > 0 ? (
-          <ThemedText variant="body" color={home.bronze} style={styles.doneNote}>
-            {doneCount === 1
-              ? 'You have done this card.'
-              : `You have done this card ${doneCount} times.`}
-          </ThemedText>
-        ) : null}
-        {saveFailed ? (
-          <ThemedText variant="body" style={styles.doneNote}>
-            We could not save that just now. Please try again.
-          </ThemedText>
-        ) : null}
-        <PrimaryButton
-          label={doneCount ? 'I’ve done this again' : 'I’ve done this'}
-          variant={doneCount ? 'secondary' : 'primary'}
-          onPress={markDone}
-          loading={saving}
-        />
-      </View>
+      {locked ? null : (
+        <View style={styles.doneArea}>
+          {doneCount !== null && doneCount > 0 ? (
+            <ThemedText variant="body" color={home.bronze} style={styles.doneNote}>
+              {doneCount === 1
+                ? 'You have done this card.'
+                : `You have done this card ${doneCount} times.`}
+            </ThemedText>
+          ) : null}
+          {saveFailed ? (
+            <ThemedText variant="body" style={styles.doneNote}>
+              We could not save that just now. Please try again.
+            </ThemedText>
+          ) : null}
+          <PrimaryButton
+            label={doneCount ? 'I’ve done this again' : 'I’ve done this'}
+            variant={doneCount ? 'secondary' : 'primary'}
+            onPress={markDone}
+            loading={saving}
+          />
+        </View>
+      )}
     </ScreenContainer>
   );
 }

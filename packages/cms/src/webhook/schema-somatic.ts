@@ -78,6 +78,8 @@ export const sanitySomaticCardDocumentSchema = z.object({
   seriesId: z.string().min(1),
   seriesCollection: somaticCollectionSchema,
   status: somaticPublicationStatusSchema.nullable().optional(),
+  /** Free/paid tag. Optional in the payload: absent means "not sent", and the sync then leaves the stored value alone. */
+  freeAccess: z.boolean().nullable().optional(),
   sortOrder: somaticSortOrderSchema.nullable().optional(),
   invitation: z.string().nullable().optional(),
   purpose: z.string().nullable().optional(),

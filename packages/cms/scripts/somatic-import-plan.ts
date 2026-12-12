@@ -21,7 +21,24 @@ import {
 } from './somatic-import-lib';
 
 /** Fields the importer must never change on a document that already exists. */
-export const PROTECTED_FIELDS = ['status', 'hetConditions', 'protectionPatterns'] as const;
+export const PROTECTED_FIELDS = [
+  'status',
+  'hetConditions',
+  'protectionPatterns',
+  'freeAccess',
+] as const;
+
+/**
+ * Every Card must be tagged free or paid (owner rule, 12 Dec 2026). A NEW Card is created with the tag
+ * set: free when it is the first Card of its Series, paid otherwise. An existing Card's tag is editorial
+ * and never changed by the importer (see PROTECTED_FIELDS).
+ */
+export function isFirstCardOfSeries(manifest: Manifest, c: ManifestCard): boolean {
+  const first = Math.min(
+    ...manifest.cards.filter((x) => x.seriesNumber === c.seriesNumber).map((x) => x.cardNumber),
+  );
+  return c.cardNumber === first;
+}
 
 /** The only card fields a patch may set. Artwork is handled separately. */
 export const CARD_OWNED_FIELDS = [
@@ -178,7 +195,13 @@ export function buildPlan(
         id,
         type: 'somaticCard',
         label,
-        doc: { _id: id, _type: 'somaticCard', ...desired, status: 'draft' },
+        doc: {
+          _id: id,
+          _type: 'somaticCard',
+          ...desired,
+          freeAccess: isFirstCardOfSeries(manifest, c),
+          status: 'draft',
+        },
         ...(fileExists ? { artwork: 'upload' as const } : {}),
       });
       if (c.artworkSource !== null && !fileExists) {
@@ -240,9 +263,12 @@ export function findViolations(
       if (item.doc.status !== 'draft')
         out.push(`${item.id}: a new document must be created as a draft.`);
       for (const f of PROTECTED_FIELDS) {
-        if (f !== 'status' && f in item.doc)
+        if (f !== 'status' && f !== 'freeAccess' && f in item.doc)
           out.push(`${item.id}: a new document must not set ${f}.`);
       }
+      // Owner rule (12 Dec 2026): every Card is tagged free or paid from the moment it exists.
+      if (item.type === 'somaticCard' && typeof item.doc.freeAccess !== 'boolean')
+        out.push(`${item.id}: a new Card must be tagged free or paid (freeAccess).`);
     }
     if (item.kind === 'patch') {
       if (!existing.has(item.id)) out.push(`${item.id}: patched although it does not exist.`);

@@ -29,6 +29,8 @@ function card(overrides: Partial<ApiSomaticSeriesDetail['cards'][number]> = {}) 
     sortOrder: 0,
     visualTreatment: 'singleHero',
     cardArtwork: null,
+    isFree: false,
+    locked: false,
     ...overrides,
   };
 }
@@ -101,5 +103,21 @@ describe('SeriesDetailView', () => {
     );
     expect(html.toLowerCase()).not.toContain('completed');
     expect(html.toLowerCase()).not.toContain('progress');
+  });
+
+  it('marks a Card this member cannot open as Members only', () => {
+    const html = renderToStaticMarkup(
+      <SeriesDetailView
+        series={seriesDetail({
+          cards: [
+            card({ id: 'c1', title: 'Free Card', isFree: true, locked: false }),
+            card({ id: 'c2', title: 'Paid Card', isFree: false, locked: true }),
+          ],
+        })}
+      />,
+    );
+    expect(html.match(/Members/g)).toHaveLength(1);
+    // The badge sits in the paid Card's tile, after the free Card's title.
+    expect(html.indexOf('Members')).toBeGreaterThan(html.indexOf('Free Card'));
   });
 });

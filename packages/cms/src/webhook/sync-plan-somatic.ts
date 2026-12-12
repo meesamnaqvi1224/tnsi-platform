@@ -98,6 +98,8 @@ export interface SomaticCardCandidateValues {
   slug: string;
   status: 'draft' | 'published' | 'archived';
   sortOrder: number;
+  /** The free/paid tag, or `null` when the webhook payload did not include it (the stored value is then kept). */
+  isFree: boolean | null;
   invitation: string | null;
   purpose: string | null;
   description: string | null;
@@ -162,6 +164,7 @@ export function prepareSomaticCardSync(
       slug: doc.slug,
       status: doc.status ?? 'draft',
       sortOrder: doc.sortOrder ?? 0,
+      isFree: typeof doc.freeAccess === 'boolean' ? doc.freeAccess : null,
       invitation: doc.invitation ?? null,
       purpose: doc.purpose ?? null,
       description: doc.description ?? null,

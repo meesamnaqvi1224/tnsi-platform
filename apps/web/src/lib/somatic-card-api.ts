@@ -49,6 +49,10 @@ export interface ApiSomaticCardSummary {
   sortOrder: number;
   visualTreatment: string | null;
   cardArtwork: ApiSomaticImage | null;
+  /** Free/paid tag: `true` for the free Card of a Series. */
+  isFree: boolean;
+  /** Decided by the server: `true` when this member cannot open the Card (a free member, paid Card). */
+  locked: boolean;
 }
 
 export interface ApiSomaticSeriesDetail extends ApiSomaticSeriesListItem {
@@ -69,6 +73,14 @@ export interface ApiSomaticCardDetail {
   title: string;
   slug: string;
   sortOrder: number;
+  isFree: boolean;
+  /**
+   * `true` when this member cannot open the Card. The server then withholds the practice itself
+   * (description, orientation, gentle note, anchor, steps, what to notice, images) and keeps only what
+   * shows what the Card is (title, invitation, purpose, artwork), so the client can show a membership
+   * prompt - the same model as a locked Practice.
+   */
+  locked: boolean;
   series: ApiSomaticCardSeriesRef;
   invitation: string | null;
   purpose: string | null;
@@ -105,7 +117,15 @@ export function mapSomaticSeriesListItem(row: SomaticSeries): ApiSomaticSeriesLi
   };
 }
 
-export function mapSomaticCardSummary(row: SomaticCard): ApiSomaticCardSummary {
+/** What a member may open; see `contentAccessFor` in `@/lib/membership`. */
+export type SomaticCardAccess = {
+  canOpen(card: { isFree: boolean; sanityId?: string }): boolean;
+};
+
+export function mapSomaticCardSummary(
+  row: SomaticCard,
+  access: SomaticCardAccess,
+): ApiSomaticCardSummary {
   return {
     id: row.id,
     cardNumber: row.cardNumber,
@@ -114,16 +134,19 @@ export function mapSomaticCardSummary(row: SomaticCard): ApiSomaticCardSummary {
     sortOrder: row.sortOrder,
     visualTreatment: row.visualTreatment,
     cardArtwork: mapImage(row.cardArtworkUrl, row.cardArtworkAlt),
+    isFree: row.isFree,
+    locked: !access.canOpen(row),
   };
 }
 
 export function mapSomaticSeriesDetail(
   series: SomaticSeries,
   cards: SomaticCard[],
+  access: SomaticCardAccess,
 ): ApiSomaticSeriesDetail {
   return {
     ...mapSomaticSeriesListItem(series),
-    cards: cards.map(mapSomaticCardSummary),
+    cards: cards.map((card) => mapSomaticCardSummary(card, access)),
   };
 }
 
@@ -171,13 +194,17 @@ export function mapSomaticCardDetail(
   card: SomaticCard,
   series: SomaticSeries,
   jsonbFields: NonNullable<ReturnType<typeof parseSomaticCardJsonbFields>>,
+  access: SomaticCardAccess,
 ): ApiSomaticCardDetail {
-  return {
+  const locked = !access.canOpen(card);
+  const detail: ApiSomaticCardDetail = {
     id: card.id,
     cardNumber: card.cardNumber,
     title: card.title,
     slug: card.slug,
     sortOrder: card.sortOrder,
+    isFree: card.isFree,
+    locked,
     series: {
       id: series.id,
       seriesNumber: series.seriesNumber,
@@ -195,5 +222,18 @@ export function mapSomaticCardDetail(
     cardArtwork: mapImage(card.cardArtworkUrl, card.cardArtworkAlt),
     heroImage: mapImage(card.heroImageUrl, card.heroImageAlt),
     ...jsonbFields,
+  };
+  if (!locked) return detail;
+  // A locked Card keeps only what shows what it is; the practice itself never leaves the server.
+  return {
+    ...detail,
+    description: null,
+    orientation: null,
+    gentleNote: null,
+    anchor: null,
+    practiceSteps: [],
+    whatToNotice: [],
+    supportingImages: [],
+    demonstrationSequence: [],
   };
 }

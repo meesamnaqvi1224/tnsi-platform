@@ -10,6 +10,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { Card, CardContent, Divider, Eyebrow, Heading, PageQuote, Text } from '@tnsi/ui';
+import { LockedPracticeNotice } from '@/components/dashboard/locked-practice-notice';
 import { ResponsiveImage } from '@/components/utility/responsive-image';
 import type { ApiSomaticCardDetail } from '@/lib/somatic-card-api';
 
@@ -267,6 +268,9 @@ export function CardReadingView({ card }: { card: ApiSomaticCardDetail }) {
               <Text className="text-foreground text-base leading-[1.85]">{card.purpose}</Text>
             </ContentSection>
           ) : null}
+
+          {/* A locked Card arrives without its practice (withheld by the server); show the prompt instead. */}
+          {card.locked ? <LockedPracticeNotice kind="card" /> : null}
 
           {card.description ? (
             <ContentSection heading="Description" icon={BookOpen}>

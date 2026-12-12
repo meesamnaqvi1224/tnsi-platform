@@ -11,6 +11,7 @@ import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { somaticCardSlugParamSchema } from '@/lib/validation';
 import { mapSomaticCardDetail, parseSomaticCardJsonbFields } from '@/lib/somatic-card-api';
 import { success, badRequest, notFound, internalError } from '@/lib/api-response';
+import { somaticCardAccessFor } from '@/lib/somatic-card-access';
 
 export const runtime = 'nodejs';
 
@@ -19,8 +20,9 @@ interface RouteParams {
 }
 
 export async function GET(_request: Request, { params }: RouteParams) {
+  let user: Awaited<ReturnType<typeof requireMemberAccess>>;
   try {
-    await requireMemberAccess();
+    user = await requireMemberAccess();
   } catch (err) {
     return memberAccessErrorResponse(err);
   }
@@ -65,5 +67,8 @@ export async function GET(_request: Request, { params }: RouteParams) {
     return internalError('Card content is invalid');
   }
 
-  return success(mapSomaticCardDetail(row.card, row.series, jsonbFields));
+  // A Card this member cannot open comes back `locked`, without the practice itself.
+  return success(
+    mapSomaticCardDetail(row.card, row.series, jsonbFields, await somaticCardAccessFor(user)),
+  );
 }

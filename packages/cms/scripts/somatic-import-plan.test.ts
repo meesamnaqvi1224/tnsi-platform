@@ -362,4 +362,15 @@ describe('against the real manifest and a copy of how the cards are live today',
     expect(creates.length).toBe(real.series.length + real.cards.length);
     for (const c of creates) expect(c.doc.status).toBe('draft');
   });
+
+  it('tags every new Card free or paid: exactly one free Card per Series, the first', () => {
+    const plan = buildPlan(real, new Map(), noFiles);
+    const cards = plan.items.filter(
+      (i) => i.kind === 'create' && i.type === 'somaticCard',
+    ) as Extract<PlanItem, { kind: 'create' }>[];
+    for (const c of cards) expect(typeof c.doc.freeAccess).toBe('boolean');
+    const free = cards.filter((c) => c.doc.freeAccess === true).map((c) => c.id);
+    expect(free).toHaveLength(real.series.length);
+    for (const id of free) expect(id).toMatch(/card-(01|11|21|31|41|51|61|71|81|91)$/);
+  });
 });

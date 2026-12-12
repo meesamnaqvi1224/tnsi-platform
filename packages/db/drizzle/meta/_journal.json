@@ -127,6 +127,13 @@
       "when": 1796736208266,
       "tag": "0017_add_somatic_card_completions",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797079592493,
+      "tag": "0018_add_somatic_card_is_free",
+      "breakpoints": true
     }
   ]
 }

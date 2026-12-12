@@ -543,6 +543,10 @@ export interface SomaticCardSummary {
   sortOrder: number;
   visualTreatment: string | null;
   cardArtwork: SomaticImage | null;
+  /** Free/paid tag (the first Card of each Series is free). */
+  isFree?: boolean;
+  /** Decided by the server: this member cannot open the Card. Still tappable - the Card screen explains. */
+  locked?: boolean;
 }
 
 /** Response shape of GET /api/v1/somatic-cards/series/[seriesSlug]. Mirrors ApiSomaticSeriesDetail. */
@@ -600,6 +604,13 @@ export interface SomaticCardDetail {
   title: string;
   slug: string;
   sortOrder: number;
+  isFree?: boolean;
+  /**
+   * `true` when this member cannot open the Card: the server then withholds the practice itself
+   * (description, orientation, gentle note, anchor, steps, images) and the screen shows the membership
+   * notice instead.
+   */
+  locked?: boolean;
   series: SomaticCardSeriesRef;
   invitation: string | null;
   purpose: string | null;

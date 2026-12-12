@@ -136,6 +136,21 @@ describe('prepareSomaticCardSync', () => {
     expect(prepared.candidateValues.status).toBe('published');
   });
 
+  it('carries the free/paid tag when sent, and null (keep the stored value) when not', () => {
+    const free = prepareSomaticCardSync(cardEvent({ freeAccess: true }));
+    const paid = prepareSomaticCardSync(cardEvent({ freeAccess: false }));
+    const absent = prepareSomaticCardSync(cardEvent());
+    if (
+      free.action !== 'needs-series-resolution' ||
+      paid.action !== 'needs-series-resolution' ||
+      absent.action !== 'needs-series-resolution'
+    )
+      throw new Error('expected needs-series-resolution');
+    expect(free.candidateValues.isFree).toBe(true);
+    expect(paid.candidateValues.isFree).toBe(false);
+    expect(absent.candidateValues.isFree).toBeNull();
+  });
+
   it('normalizes a drafts.-prefixed series reference the same way as a top-level id', () => {
     const prepared = prepareSomaticCardSync(cardEvent({ seriesId: 'drafts.somaticSeries.01' }));
     if (prepared.action !== 'needs-series-resolution')

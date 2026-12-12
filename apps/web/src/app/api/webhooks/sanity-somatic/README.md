@@ -64,6 +64,7 @@ dashboard.
     "seriesId": series->_id,
     "seriesCollection": series->collection,
     status,
+    freeAccess,
     sortOrder,
     invitation,
     purpose,

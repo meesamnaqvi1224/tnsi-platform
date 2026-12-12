@@ -101,7 +101,8 @@ export const powerDrop = defineType({
       type: 'boolean',
       initialValue: false,
       description:
-        'Regulation Suite membership: switch on to make this PowerDrop part of the free introductory selection that every member can open. Leave off and it is part of the paid library. Has no effect until Regulation Suite membership is open. The approved model offers exactly three free PowerDrops; free Practices are a selected set.',
+        'Regulation Suite membership: switch on to make this PowerDrop part of the free introductory selection that every member can open. Leave off and it is part of the paid library. Has no effect until Regulation Suite membership is open. The approved model offers exactly three free PowerDrops; free Practices are a selected set. Every item must be set one way or the other (rule from 12 Dec 2026).',
+      validation: (r) => r.required(),
     }),
 
     defineField({
