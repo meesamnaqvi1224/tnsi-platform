@@ -43,6 +43,12 @@ function Section({ heading, children }: PropsWithChildren<{ heading: string }>) 
 export default function SomaticCardDetailScreen() {
   const params = useLocalSearchParams<{ cardSlug: string }>();
   const cardSlug = Array.isArray(params.cardSlug) ? params.cardSlug[0] : params.cardSlug;
+  // The route is reused when the member moves from one card to another. Keying by the card starts
+  // each card fresh, so nothing from the previous one (a failed save, its done count) carries over.
+  return <CardScreen key={cardSlug ?? ''} cardSlug={cardSlug} />;
+}
+
+function CardScreen({ cardSlug }: { cardSlug: string | undefined }) {
   const { state, reload } = useSomaticCardDetail(cardSlug ?? '');
   const router = useRouter();
   const api = useApiClient();

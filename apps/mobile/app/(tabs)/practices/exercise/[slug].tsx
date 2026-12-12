@@ -5,6 +5,7 @@ import { isExerciseSlug } from '@tnsi/core';
 import { ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { ExerciseRunner } from '@/components/exercise/ExerciseRunner';
 import { useExercise } from '@/hooks/useExercise';
+import { MembershipLockedNotice } from '@/components/membership/MembershipLockedNotice';
 import { stepBack } from '@/lib/practices-back';
 import { colors, spacing, createStyles } from '@/theme';
 
@@ -34,6 +35,22 @@ export default function ExerciseScreen() {
       <SafeAreaView style={styles.safeArea}>
         <View style={styles.centered}>
           <ActivityIndicator color={colors.bronze} />
+        </View>
+      </SafeAreaView>
+    );
+  }
+
+  if (state.status === 'locked') {
+    return (
+      <SafeAreaView style={styles.safeArea}>
+        <View style={styles.centered}>
+          <MembershipLockedNotice message="This exercise is part of the full Regulation Suite™ library, available with a membership." />
+          <PrimaryButton
+            label="Go back"
+            variant="secondary"
+            onPress={() => stepBack(router)}
+            style={styles.button}
+          />
         </View>
       </SafeAreaView>
     );
