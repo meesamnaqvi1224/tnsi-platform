@@ -10,6 +10,154 @@ import { defineArrayMember, defineField, defineType } from 'sanity';
  * "Exercise: ..." option, which carries its tags, access and publish status. Nothing a member
  * types or rates is stored: answers exist only during the session.
  */
+/** The blocks a reflection-tool screen is built from (see packages/core/src/exercises/screens.ts). */
+const REFLECTION_BLOCKS = [
+  defineArrayMember({
+    name: 'reflectionCue',
+    title: 'Cue (Move. / breath)',
+    type: 'object',
+    fields: [
+      defineField({
+        name: 'icon',
+        type: 'string',
+        options: { list: ['move', 'breath'], layout: 'radio' },
+        initialValue: 'move',
+      }),
+      defineField({ name: 'lead', type: 'string', description: 'Bold first word, e.g. "Move."' }),
+      defineField({ name: 'text', type: 'text', rows: 3 }),
+    ],
+    preview: { select: { title: 'text', subtitle: 'lead' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionChoice',
+    title: 'Choice',
+    type: 'object',
+    fields: [
+      defineField({ name: 'id', type: 'string', description: 'Answer id, unique in the tool.' }),
+      defineField({
+        name: 'label',
+        type: 'string',
+        description: 'Small heading above the choices.',
+      }),
+      defineField({
+        name: 'layout',
+        type: 'string',
+        options: { list: ['row', 'grid', 'list'], layout: 'radio' },
+        initialValue: 'grid',
+      }),
+      defineField({ name: 'multiple', type: 'boolean', initialValue: false }),
+      defineField({
+        name: 'options',
+        type: 'array',
+        of: [
+          defineArrayMember({
+            name: 'reflectionOption',
+            type: 'object',
+            fields: [
+              defineField({ name: 'id', type: 'string' }),
+              defineField({ name: 'label', type: 'string' }),
+              defineField({
+                name: 'short',
+                type: 'string',
+                description: 'Word used in sentences, e.g. "bracing".',
+              }),
+              defineField({
+                name: 'goto',
+                type: 'string',
+                description: 'Screen id Next goes to when chosen.',
+              }),
+            ],
+            preview: { select: { title: 'label', subtitle: 'id' } },
+          }),
+        ],
+      }),
+    ],
+    preview: { select: { title: 'label', subtitle: 'id' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionText',
+    title: 'Written answer',
+    type: 'object',
+    fields: [
+      defineField({ name: 'id', type: 'string', description: 'Answer id, unique in the tool.' }),
+      defineField({ name: 'label', type: 'string' }),
+      defineField({ name: 'placeholder', type: 'string' }),
+      defineField({ name: 'multiline', type: 'boolean', initialValue: false }),
+    ],
+    preview: { select: { title: 'label', subtitle: 'id' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionNote',
+    title: 'Small note',
+    type: 'object',
+    fields: [defineField({ name: 'text', type: 'text', rows: 2 })],
+    preview: { select: { title: 'text' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionCard',
+    title: 'Card',
+    type: 'object',
+    fields: [
+      defineField({ name: 'title', type: 'string', description: 'May use {answer id}.' }),
+      defineField({
+        name: 'fallback',
+        type: 'string',
+        description: "Shown when the title's answer is missing.",
+      }),
+      defineField({ name: 'body', type: 'text', rows: 2 }),
+    ],
+    preview: { select: { title: 'title', subtitle: 'body' } },
+  }),
+];
+
+/** One reflection-tool screen. */
+export const reflectionScreen = defineType({
+  name: 'reflectionScreen',
+  title: 'Reflection screen',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'id',
+      type: 'string',
+      description: 'Unique in the tool, e.g. "check-in".',
+    }),
+    defineField({
+      name: 'counted',
+      type: 'boolean',
+      initialValue: true,
+      description: 'A numbered step ("Step 2 of 6"). Untick for side screens.',
+    }),
+    defineField({
+      name: 'headerLabel',
+      type: 'string',
+      description: 'Side screens: shown instead of "Step n of N".',
+    }),
+    defineField({
+      name: 'outlineTitle',
+      type: 'string',
+      description: 'Its line on the start screen.',
+    }),
+    defineField({ name: 'outlineHint', type: 'string' }),
+    defineField({ name: 'eyebrow', type: 'string' }),
+    defineField({ name: 'heading', type: 'string' }),
+    defineField({ name: 'blocks', type: 'array', of: REFLECTION_BLOCKS }),
+    defineField({
+      name: 'next',
+      type: 'string',
+      description: 'Side screens: the screen id Next goes to.',
+    }),
+    defineField({
+      name: 'secondary',
+      type: 'object',
+      fields: [
+        defineField({ name: 'label', type: 'string' }),
+        defineField({ name: 'goto', type: 'string' }),
+      ],
+    }),
+  ],
+  preview: { select: { title: 'heading', subtitle: 'id' } },
+});
+
 export const guidedExercise = defineType({
   name: 'guidedExercise',
   title: 'Guided Exercise',
@@ -281,6 +429,137 @@ export const guidedExercise = defineType({
           type: 'text',
           rows: 3,
           validation: (r) => r.required().max(1200),
+        }),
+      ],
+    }),
+    defineField({
+      name: 'screensDesign',
+      title: 'Screen design (reflection tools)',
+      type: 'object',
+      description:
+        'Optional. Caroline\'s screen-by-screen design from her mock-ups: a start screen listing the steps, step screens built from blocks, an optional shorter and quick version, the summary card and a "Last time" follow-up. Shown in the app when it is complete and valid; otherwise the simple steps above are shown. The website still shows the simple steps.',
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        defineField({
+          name: 'start',
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'eyebrow',
+              type: 'string',
+              description: 'e.g. "Safety · Reflection tool".',
+            }),
+            defineField({
+              name: 'meta',
+              type: 'string',
+              description: 'e.g. "About 5 minutes · Quick version: 30 seconds".',
+            }),
+            defineField({
+              name: 'tagline',
+              type: 'text',
+              rows: 2,
+              description: 'The italic line in the box.',
+            }),
+            defineField({ name: 'whenToUse', type: 'text', rows: 2 }),
+            defineField({
+              name: 'quickLink',
+              type: 'string',
+              description: 'e.g. "Quick version · 30 seconds". Needs a quick version below.',
+            }),
+          ],
+        }),
+        defineField({
+          name: 'opener',
+          type: 'text',
+          rows: 2,
+          description: 'The breath card at the top of step 1.',
+        }),
+        defineField({
+          name: 'screens',
+          type: 'array',
+          description:
+            'The numbered steps in order, plus any side screens (untick "Counted", e.g. the shorter version).',
+          of: [defineArrayMember({ type: 'reflectionScreen' })],
+        }),
+        defineField({
+          name: 'quick',
+          title: 'Quick version',
+          type: 'object',
+          fields: [
+            defineField({ name: 'headerLabel', type: 'string' }),
+            defineField({ name: 'eyebrow', type: 'string' }),
+            defineField({ name: 'heading', type: 'string' }),
+            defineField({
+              name: 'items',
+              type: 'array',
+              of: [defineArrayMember({ type: 'string' })],
+            }),
+            defineField({ name: 'blocks', type: 'array', of: REFLECTION_BLOCKS }),
+          ],
+        }),
+        defineField({
+          name: 'card',
+          title: 'Summary card',
+          type: 'object',
+          description:
+            'Answers go into text with {answer id}, e.g. "{notice}". Add |label, |lower, |lowerfirst or |upperfirst, e.g. "{after|lower}".',
+          fields: [
+            defineField({ name: 'eyebrow', type: 'string', description: 'e.g. "My alarm check".' }),
+            defineField({ name: 'quote', type: 'string' }),
+            defineField({
+              name: 'quoteFallback',
+              type: 'string',
+              description: "Shown when the quote's answers are missing.",
+            }),
+            defineField({
+              name: 'rows',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  name: 'reflectionCardRow',
+                  fields: [
+                    defineField({ name: 'label', type: 'string' }),
+                    defineField({ name: 'value', type: 'string' }),
+                  ],
+                }),
+              ],
+            }),
+            defineField({ name: 'closingLine', type: 'string' }),
+            defineField({
+              name: 'buttonLabel',
+              type: 'string',
+              description: 'The last step\'s button, e.g. "See my alarm check".',
+            }),
+            defineField({
+              name: 'nextStep',
+              type: 'object',
+              fields: [
+                defineField({ name: 'label', type: 'string' }),
+                defineField({
+                  name: 'slug',
+                  type: 'string',
+                  description: "The next tool's exercise slug.",
+                }),
+              ],
+            }),
+          ],
+        }),
+        defineField({
+          name: 'followUp',
+          title: 'Follow-up ("Last time")',
+          type: 'object',
+          fields: [
+            defineField({ name: 'eyebrow', type: 'string' }),
+            defineField({ name: 'heading', type: 'string' }),
+            defineField({
+              name: 'requires',
+              type: 'array',
+              description: 'Answer ids that must have been saved for this to show, e.g. "moment".',
+              of: [defineArrayMember({ type: 'string' })],
+            }),
+            defineField({ name: 'blocks', type: 'array', of: REFLECTION_BLOCKS }),
+          ],
         }),
       ],
     }),

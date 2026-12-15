@@ -48,6 +48,8 @@ export const REFLECTION_JOURNAL_TEXT = {
     'Your answers stay on this device. They are only kept if you choose to save them to your journal at the end. Otherwise only the fact that you finished is recorded.',
 } as const;
 
+import { parseReflectionDesign, type ReflectionDesign } from './screens';
+
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export function isExerciseSlug(value: unknown): value is string {
@@ -138,6 +140,8 @@ export type GuidedExercise = {
   steps: ExerciseStep[];
   summary: ExerciseSummaryConfig | null;
   closing: { heading: string; message: string };
+  /** Caroline's screen-by-screen design (see ./screens). `null`: the simple step-by-step screen. */
+  design: ReflectionDesign | null;
 };
 
 /* ------------------------------------------------------------------ parsing */
@@ -304,6 +308,7 @@ export function parseGuidedExercise(raw: unknown): GuidedExercise | null {
     steps,
     summary,
     closing: { heading: closingHeading, message: closingMessage },
+    design: e.kind === 'reflection' ? parseReflectionDesign(e.design) : null,
   };
 }
 

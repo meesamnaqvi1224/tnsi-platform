@@ -12,7 +12,7 @@ import { assessment } from './documents/assessment';
 import { powerDrop } from './documents/powerDrop';
 import { returnPathContent } from './documents/returnPathContent';
 import { appSalesPage } from './documents/appSalesPage';
-import { guidedExercise } from './documents/guidedExercise';
+import { guidedExercise, reflectionScreen } from './documents/guidedExercise';
 import { somaticSeries } from './documents/somaticSeries';
 import { somaticCard } from './documents/somaticCard';
 
@@ -28,6 +28,7 @@ export const schemaTypes: SchemaTypeDefinition[] = [
   returnPathContent,
   appSalesPage,
   guidedExercise,
+  reflectionScreen,
   somaticSeries,
   somaticCard,
   author,

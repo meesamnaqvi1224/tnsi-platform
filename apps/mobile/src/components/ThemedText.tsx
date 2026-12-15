@@ -1,5 +1,5 @@
 import type { PropsWithChildren } from 'react';
-import { PixelRatio, Text, type TextStyle } from 'react-native';
+import { PixelRatio, Text, type StyleProp, type TextStyle } from 'react-native';
 import { colors, typography } from '@/theme';
 
 type Variant = keyof typeof typography;
@@ -7,7 +7,7 @@ type Variant = keyof typeof typography;
 interface ThemedTextProps extends PropsWithChildren {
   variant?: Variant;
   color?: string;
-  style?: TextStyle;
+  style?: StyleProp<TextStyle>;
   numberOfLines?: number;
   /** Passed straight through to the underlying `Text` - lets a screen
    * announce content changes (e.g. a breathing phase flipping from

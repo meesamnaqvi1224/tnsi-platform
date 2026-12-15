@@ -4,6 +4,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { isExerciseSlug } from '@tnsi/core';
 import { ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { ExerciseRunner } from '@/components/exercise/ExerciseRunner';
+import { ReflectionScreens } from '@/components/exercise/ReflectionScreens';
 import { useExercise } from '@/hooks/useExercise';
 import { MembershipLockedNotice } from '@/components/membership/MembershipLockedNotice';
 import { stepBack } from '@/lib/practices-back';
@@ -72,7 +73,13 @@ export default function ExerciseScreen() {
     );
   }
 
-  return <ExerciseRunner exercise={state.data.exercise} />;
+  const { exercise } = state.data;
+  // Caroline's screen design when the tool has a valid one; otherwise the simple step-by-step screen.
+  return exercise.design ? (
+    <ReflectionScreens exercise={exercise} design={exercise.design} />
+  ) : (
+    <ExerciseRunner exercise={exercise} />
+  );
 }
 
 const styles = createStyles(() => ({

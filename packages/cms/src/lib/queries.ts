@@ -263,7 +263,8 @@ export const GUIDED_EXERCISE_BY_SLUG_QUERY = groq`*[_type == "guidedExercise" &&
     heading, intro, showAnswers,
     "compare": compare[]{ label, beforeStepId, afterStepId }
   },
-  closing{ heading, message }
+  closing{ heading, message },
+  "design": screensDesign
 }`;
 
 /**
