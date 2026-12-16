@@ -14,3 +14,4 @@ export * from './reflections';
 export * from './check-in/follow-up-routing';
 export * from './check-in/follow-up';
 export * from './check-in/follow-up-flow';
+export * from './practices/guidance-simulation';

@@ -13,10 +13,19 @@ import { colors, spacing, createStyles } from '@/theme';
 /**
  * A guided exercise: the reusable exercise screen, drawn from the exercise's CMS content. It draws
  * its own chrome (the stack header is off for this route).
+ *
+ * A link from outside the app (or a notification) can open a different exercise while this screen is
+ * already showing one: the router then keeps this screen and only changes its `slug`. Keying the body
+ * by slug makes every exercise start fresh - its own fetch, first screen and empty answers - instead
+ * of keeping the previous exercise's content, step and answers on screen.
  */
 export default function ExerciseScreen() {
   const { slug: rawSlug } = useLocalSearchParams<{ slug: string }>();
   const slug = isExerciseSlug(rawSlug) ? rawSlug : '';
+  return <ExerciseBody key={slug} slug={slug} />;
+}
+
+function ExerciseBody({ slug }: { slug: string }) {
   const router = useRouter();
   const { state, reload } = useExercise(slug);
 

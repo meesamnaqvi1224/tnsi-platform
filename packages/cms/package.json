@@ -14,7 +14,8 @@
     "type-check": "tsc --noEmit",
     "test": "vitest run",
     "import:somatic-core-series": "tsx scripts/import-somatic-core-series.ts",
-    "import:guided-exercises": "tsx scripts/import-guided-exercises.ts"
+    "import:guided-exercises": "tsx scripts/import-guided-exercises.ts",
+    "guidance:report": "tsx scripts/guidance-report.ts"
   },
   "dependencies": {
     "@sanity/client": "^7.26.2",
