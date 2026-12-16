@@ -1,4 +1,7 @@
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { HET_CONDITIONS } from './het-recommendation';
 import {
   GUIDANCE_SCENARIOS,
   describeScenario,
@@ -81,5 +84,19 @@ describe('simulateGuidance', () => {
     const r = simulateGuidance([], OPTIONS);
     expect(r.flags.filter((f) => f.code === 'no-suggestion')).toHaveLength(22);
     expect(r.flags.filter((f) => f.code === 'few-choices')).toHaveLength(0);
+  });
+});
+
+describe('Developmental Conditions offered in the CMS', () => {
+  it('are exactly the ones the recommendation ranks by, in the same order', () => {
+    const source = readFileSync(
+      path.resolve(__dirname, '../../../cms/src/lib/practice-rules.ts'),
+      'utf8',
+    );
+    const block = source.slice(
+      source.indexOf('PRACTICE_CONDITIONS = ['),
+      source.indexOf('] as const'),
+    );
+    expect([...block.matchAll(/'([A-Za-z]+)'/g)].map((m) => m[1])).toEqual([...HET_CONDITIONS]);
   });
 });

@@ -15,7 +15,7 @@
  * Always exits 0 when the report was made: the flags are for review (content decisions for Caroline),
  * not failures.
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
@@ -49,10 +49,14 @@ type SanityPractice = {
   durationSeconds: number | null;
   tags: string[] | null;
   freeAccess: boolean | null;
+  /** The linked exercise's `kind` ("reflection" for a reflection tool), for exercise practices. */
+  exerciseKind: string | null;
 };
 
 const PUBLISHED_PRACTICES = `*[_type == "practice" && !(_id in path("drafts.**")) && status == "published"]{
-  _id, title, contentType, interactiveKey, durationSeconds, tags, freeAccess
+  _id, title, contentType, interactiveKey, durationSeconds, tags, freeAccess,
+  "exerciseKind": *[_type == "guidedExercise" && !(_id in path("drafts.**"))
+    && slug.current == string::split(^.interactiveKey, ":")[1]][0].kind
 } | order(title asc)`;
 
 async function fetchPractices(): Promise<SanityPractice[]> {
@@ -70,33 +74,16 @@ async function fetchPractices(): Promise<SanityPractice[]> {
   return body.result;
 }
 
-/**
- * Which exercise slugs are reflection tools and which are guided exercises. Sanity does not record
- * this; the content manifests that created them do (`exercises-*` = guided exercises,
- * `reflection-tools-*` = reflection tools).
- */
-function exerciseFormats(): Map<string, GuidanceFormat> {
-  const dir = path.join(REPO_ROOT, 'content/exercises');
-  const out = new Map<string, GuidanceFormat>();
-  for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
-    const format: GuidanceFormat = file.startsWith('reflection-tools')
-      ? 'reflection-tool'
-      : 'guided-exercise';
-    const manifest = JSON.parse(readFileSync(path.join(dir, file), 'utf8')) as {
-      practices?: { slug: string }[];
-    };
-    for (const p of manifest.practices ?? []) out.set(p.slug, format);
-  }
-  return out;
-}
-
-function toSimPractice(p: SanityPractice, formats: Map<string, GuidanceFormat>): SimPractice {
-  const exerciseSlug = p.interactiveKey?.startsWith('exercise:') ? p.interactiveKey.slice(9) : null;
+/** Audio, a reflection tool or guided exercise (by its exercise's own `kind`), or another interactive. */
+function toSimPractice(p: SanityPractice): SimPractice {
+  const isExercise = p.interactiveKey?.startsWith('exercise:') ?? false;
   const format: GuidanceFormat =
     p.contentType !== 'interactive'
       ? 'audio'
-      : exerciseSlug
-        ? (formats.get(exerciseSlug) ?? 'guided-exercise')
+      : isExercise
+        ? p.exerciseKind === 'reflection'
+          ? 'reflection-tool'
+          : 'guided-exercise'
         : 'interactive';
   return {
     id: p._id,
@@ -168,8 +155,7 @@ function toMarkdown(r: GuidanceReport, today: string): string {
 async function main() {
   const outIndex = process.argv.indexOf('--out');
   const outFile = outIndex > -1 ? process.argv[outIndex + 1] : undefined;
-  const formats = exerciseFormats();
-  const catalogue = (await fetchPractices()).map((p) => toSimPractice(p, formats));
+  const catalogue = (await fetchPractices()).map(toSimPractice);
   const report = simulateGuidance(catalogue);
   const markdown = toMarkdown(report, new Date().toISOString().slice(0, 10));
   if (outFile) {
