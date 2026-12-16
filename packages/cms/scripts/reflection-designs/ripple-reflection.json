@@ -1,0 +1,166 @@
+{
+  "slug": "ripple-reflection",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 145-147, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "The impact of participation is often invisible. Naming it helps you feel that your life matters.",
+      "whenToUse": "When you feel your life doesn’t really touch anyone, or that what you do goes unnoticed, especially when you feel flat or far away from people."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "who",
+        "outlineTitle": "Who is different?",
+        "outlineHint": "Because you were in their life.",
+        "eyebrow": "Who is different?",
+        "heading": "Who is different because you were in their life?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "who-kind",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "child", "label": "A child" },
+              { "id": "friend", "label": "A friend" },
+              { "id": "client", "label": "A client" },
+              { "id": "colleague", "label": "A colleague" },
+              { "id": "neighbour", "label": "A neighbour" },
+              { "id": "someone-else", "label": "Someone else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "names",
+            "label": "One or two names",
+            "placeholder": "For example: Sam, my old team.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Freeze can make your impact feel far away. Real names bring it close."
+          }
+        ]
+      },
+      {
+        "id": "continued",
+        "outlineTitle": "What has continued?",
+        "outlineHint": "Because you showed up.",
+        "eyebrow": "What has continued?",
+        "heading": "What has continued because you showed up?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "continued-kind",
+            "layout": "grid",
+            "options": [
+              { "id": "tradition", "label": "A tradition" },
+              { "id": "group", "label": "A group" },
+              { "id": "habit", "label": "A habit someone kept" },
+              { "id": "project", "label": "A project" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "still-going",
+            "label": "What is it?",
+            "placeholder": "For example: The Friday walking group.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "act",
+        "outlineTitle": "A small act still travelling",
+        "outlineHint": "Choose one.",
+        "eyebrow": "A small act still travelling",
+        "heading": "What small act of yours might still be travelling?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "act-kind",
+            "layout": "list",
+            "options": [
+              { "id": "kind-word", "label": "A kind word" },
+              { "id": "meal", "label": "A meal" },
+              { "id": "advice", "label": "Some advice" },
+              { "id": "listened", "label": "A moment I really listened" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "act",
+            "label": "Choose one",
+            "placeholder": "For example: Listening to Sam the night his dad was ill.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "land",
+        "outlineTitle": "Let it land",
+        "outlineHint": "Let your body feel it.",
+        "eyebrow": "Let it land",
+        "heading": "Hand on your chest. Bring that person or act to mind.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Sway slowly from side to side, or press your palms gently together, and let it land."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "landed",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "warmth", "label": "Warmth" },
+              { "id": "softness", "label": "Softness" },
+              { "id": "tears", "label": "Tears" },
+              { "id": "nothing-yet", "label": "Nothing yet" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Nothing yet is OK.",
+            "body": "Freeze can mute feeling for a while. Just notice."
+          }
+        ]
+      },
+      {
+        "id": "name",
+        "outlineTitle": "Name it",
+        "outlineHint": "“Because I was there…”",
+        "eyebrow": "Name it",
+        "heading": "Finish the sentence.",
+        "nextLabel": "See my ripple",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "because",
+            "label": "Because I was there…",
+            "placeholder": "For example: Because I was there, Sam had someone to talk to that year.",
+            "multiline": true
+          },
+          { "_type": "reflectionCue", "icon": "breath", "text": "Read it out loud, slowly." }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My ripple",
+      "quote": "“{because|upperfirst}”",
+      "quoteFallback": "“My life reaches further than I can see.”",
+      "rows": [
+        { "label": "Still going", "value": "{still-going|upperfirst}" },
+        { "label": "When it landed", "value": "{landed|label}" }
+      ],
+      "closingLine": "Your life reaches further than you can see.",
+      "buttonLabel": "See my ripple",
+      "nextStep": { "label": "The Letter Forward", "slug": "letter-forward" }
+    }
+  }
+}

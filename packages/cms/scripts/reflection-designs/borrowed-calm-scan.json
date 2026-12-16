@@ -1,0 +1,333 @@
+{
+  "slug": "borrowed-calm-scan",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 22-25, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "Your system is skilled at finding danger. This scan teaches it to find calm, too.",
+      "whenToUse": "When you feel on edge and keep scanning for what might go wrong, even when nothing is happening.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your calm gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge", "goto": "shorter" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version that starts with your body."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your calm gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "chest", "label": "Hand on my chest", "short": "press my hand to my chest" },
+              {
+                "id": "thumb",
+                "label": "Thumb and finger",
+                "short": "press my thumb and finger together"
+              },
+              { "id": "belly", "label": "Hand on my belly", "short": "rest my hand on my belly" },
+              { "id": "arms", "label": "Arms round myself", "short": "put my arms round myself" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Breathe out slowly, longer than you breathe in, and make your gesture. You’ll use it with each calm cue, so later the gesture alone can bring the calm back."
+          }
+        ]
+      },
+      {
+        "id": "here",
+        "outlineTitle": "Right here",
+        "outlineHint": "One sign of safety around you.",
+        "eyebrow": "Right here",
+        "heading": "Find one sign you’re safe right now.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look, listen or feel for one thing that tells you you’re safe now: a door, a window, a familiar sound, the chair holding you. Make your gesture and stay with it for three slow breaths."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "sign",
+            "label": "What did you find?",
+            "placeholder": "For example: The chair holding me."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "here-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Scanning made sense.",
+            "body": "Watching for danger once kept you safe. Noticing what’s safe is a skill too, and it grows with practice."
+          }
+        ]
+      },
+      {
+        "id": "person",
+        "outlineTitle": "A person",
+        "outlineHint": "Someone who helps you breathe differently.",
+        "eyebrow": "A person",
+        "heading": "Who helps you breathe differently?",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Bring them to mind: their face, their voice, the way they say your name. Make your gesture and stay with them for three slow breaths."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "who",
+            "label": "Who is it?",
+            "placeholder": "For example: Sam, my oldest friend."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "person-body",
+            "label": "What changes in your body?",
+            "layout": "grid",
+            "options": [
+              { "id": "breath", "label": "Breath slows" },
+              { "id": "shoulders", "label": "Shoulders drop" },
+              { "id": "jaw", "label": "Jaw softens" },
+              { "id": "nothing-yet", "label": "Nothing yet" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "A pet, a faith figure or someone from the past counts. If thinking of them brings sadness or longing, that’s OK too. You can choose a place instead."
+          }
+        ]
+      },
+      {
+        "id": "place",
+        "outlineTitle": "A place or a moment",
+        "outlineHint": "Where you don’t need to watch.",
+        "eyebrow": "A place or a moment",
+        "heading": "Where, or when, can you stop watching?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "place",
+            "layout": "grid",
+            "options": [
+              { "id": "love", "label": "Somewhere I love" },
+              { "id": "outdoors", "label": "Being outdoors" },
+              { "id": "moving", "label": "Moving my body" },
+              { "id": "music", "label": "Music" },
+              { "id": "animals", "label": "Animals" },
+              { "id": "company", "label": "Easy company" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Picture it, or do it now if you can: step outside, play the music, stroke the cat. Make your gesture and stay with it for three slow breaths."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "place-words",
+            "label": "In your own words",
+            "placeholder": "For example: Walking by the sea."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "place-body",
+            "label": "What changes in your body?",
+            "layout": "grid",
+            "options": [
+              { "id": "breath", "label": "Breath slows" },
+              { "id": "shoulders", "label": "Shoulders drop" },
+              { "id": "jaw", "label": "Jaw softens" },
+              { "id": "nothing-yet", "label": "Nothing yet" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "Your gesture, and one real-life step.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "nextLabel": "See my calm",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice I’m scanning for danger, I’ll…",
+            "placeholder": "For example: breathe out slowly and press my hand to my chest.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "step",
+            "label": "One real-life step this week",
+            "placeholder": "For example: Message Sam. Walk by the sea on Saturday.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how your real-life step went."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Start with your body",
+        "heading": "Let your body settle first.",
+        "next": "plan",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Breathe out slowly, longer than you breathe in, three times. Press your feet into the floor."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and name three things you can see. Then make your gesture and keep it there for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          { "_type": "reflectionNote", "text": "That’s enough for today." }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Borrow calm in 30 seconds.",
+      "items": [
+        "1. Breathe out slowly.",
+        "2. Make your gesture.",
+        "3. Bring one of your calm cues to mind, and stay with it for three breaths."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How on edge do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "very", "label": "Very on edge" },
+            { "id": "on-edge", "label": "On edge" },
+            { "id": "little", "label": "A little on edge" },
+            { "id": "settled", "label": "Settled" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My borrowed calm",
+      "quote": "“When I notice I’m scanning for danger, I’ll {plan|lowerfirst}”",
+      "quoteFallback": "“Calm is already part of my life. My gesture can bring it back.”",
+      "rows": [
+        { "label": "My calm", "value": "{sign} · {who} · {place-words}" },
+        { "label": "This week", "value": "{step|upperfirst}" },
+        {
+          "label": "How on edge I felt",
+          "value": "{before|label} at the start. {after|label} at the end."
+        }
+      ],
+      "closingLine": "Calm is already part of your life. Your gesture can bring it back.",
+      "buttonLabel": "See my calm"
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your real-life step: {step|lowerfirst}",
+      "requires": ["step"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you take it?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: I messaged Sam, and my shoulders dropped.",
+          "multiline": true
+        },
+        { "_type": "reflectionNote", "text": "Not yet is fine: small steps count." }
+      ]
+    }
+  }
+}

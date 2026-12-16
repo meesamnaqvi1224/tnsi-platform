@@ -10,6 +10,7 @@ import {
   mainScreens,
   nextScreenId,
   parseReflectionDesign,
+  START,
   stepPosition,
   toggleBlockChoice,
   type ReflectionDesign,
@@ -143,5 +144,75 @@ describe('sentences and the card', () => {
     expect(fillTemplate(design, design.followUp!.heading, { moment: answers.moment! })).toBe(
       'You planned to try it: before the team meeting on Monday.',
     );
+  });
+});
+
+const load = (slug: string) =>
+  parseReflectionDesign(
+    (
+      JSON.parse(
+        readFileSync(
+          join(__dirname, `../../../cms/scripts/reflection-designs/${slug}.json`),
+          'utf8',
+        ),
+      ) as { design: unknown }
+    ).design,
+  ) as ReflectionDesign;
+
+describe('features the other Safety and Capacity tools need', () => {
+  const thank = load('thank-the-protector');
+  const soften = load('softening-question');
+
+  it('lets "Finish for today" return to the start screen', () => {
+    expect(nextScreenId(thank, 'shorter', {})).toBe(START);
+    expect(thank.screens.find((s) => s.id === 'shorter')?.nextLabel).toBe('Finish for today');
+  });
+
+  it('never lets a screen be called "start", since that word means the start screen', () => {
+    const broken = structuredClone(fixture.design) as { screens: { id: string }[] };
+    broken.screens[0]!.id = START;
+    expect(parseReflectionDesign(broken)).toBeNull();
+  });
+
+  it('puts their protector’s name in a heading, with a plain heading until it is given', () => {
+    const screen = thank.screens.find((s) => s.id === 'thank')!;
+    expect(fillTemplate(thank, screen.heading, { protector: write('The Planner') })).toBe(
+      'What has The Planner done for you?',
+    );
+    expect(fillTemplate(thank, screen.heading, {})).toBeNull();
+    expect(screen.headingFallback).toBe('What has your protector done for you?');
+  });
+
+  it('drops a design with a personal heading and no plain fallback', () => {
+    const raw = JSON.parse(
+      readFileSync(
+        join(__dirname, '../../../cms/scripts/reflection-designs/thank-the-protector.json'),
+        'utf8',
+      ),
+    ) as { design: { screens: { id: string; headingFallback?: string }[] } };
+    delete raw.design.screens.find((s) => s.id === 'thank')!.headingFallback;
+    expect(parseReflectionDesign(raw.design)).toBeNull();
+  });
+
+  it('keeps a 1-to-10 scale and its earlier number (“Before, you said 7.”)', () => {
+    const measure = soften.screens.find((s) => s.id === 'measure')!;
+    const scale = measure.blocks.find((b) => b.type === 'choice');
+    expect(scale?.type === 'choice' && scale.layout).toBe('scale');
+    expect(scale?.type === 'choice' && scale.options).toHaveLength(10);
+    expect(
+      fillTemplate(soften, 'Before, you said {strength-before}.', {
+        'strength-before': choose('7'),
+      }),
+    ).toBe('Before, you said 7.');
+  });
+
+  it('keeps the smaller second line under an option', () => {
+    const scan = load('capacity-signal-scan');
+    const read = scan.screens.find((s) => s.id === 'read')!;
+    const choice = read.blocks.find((b) => b.type === 'choice');
+    expect(choice?.type === 'choice' && choice.options[2]).toMatchObject({
+      label: 'Near my limit',
+      hint: 'Something needs to give soon',
+    });
   });
 });

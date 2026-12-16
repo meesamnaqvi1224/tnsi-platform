@@ -1,0 +1,194 @@
+{
+  "slug": "step-forward-map",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 122-123, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 6 minutes · Any time of day",
+      "tagline": "Readiness often comes after the first step, not before it.",
+      "whenToUse": "When you’ve been waiting to feel ready before doing something that matters to you, and the waiting has gone on a long time."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "area",
+        "outlineTitle": "Choose the area",
+        "outlineHint": "Where you’ve been waiting.",
+        "eyebrow": "Choose the area",
+        "heading": "Where have you been waiting until you feel ready?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "area",
+            "layout": "grid",
+            "options": [
+              { "id": "work", "label": "Work or study" },
+              { "id": "relationship", "label": "A relationship" },
+              { "id": "creative", "label": "Something creative" },
+              { "id": "health", "label": "My health" },
+              { "id": "home", "label": "My home" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "waiting-to-do",
+            "label": "What have you been waiting to do?",
+            "placeholder": "For example: Apply for the course I keep looking at.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "waiting",
+        "outlineTitle": "What you’re waiting for",
+        "outlineHint": "The feeling you hope will come.",
+        "eyebrow": "What you’re waiting for",
+        "heading": "What are you waiting to feel, or to happen?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "waiting",
+            "layout": "list",
+            "multiple": true,
+            "options": [
+              { "id": "ready", "label": "To feel ready" },
+              { "id": "confident", "label": "To feel confident" },
+              { "id": "moment", "label": "The right moment" },
+              { "id": "ok", "label": "Someone to say it’s OK" },
+              { "id": "work", "label": "To know it will work" },
+              { "id": "not-sure", "label": "I’m not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Waiting made sense.",
+            "body": "When moving felt risky, holding still kept you safe. But readiness often comes after the first step, not before it."
+          }
+        ]
+      },
+      {
+        "id": "freeze",
+        "outlineTitle": "Feel the freeze",
+        "outlineHint": "And let your body move a little.",
+        "eyebrow": "Feel the freeze",
+        "heading": "Picture yourself taking the step. Where does your body hold still?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "freeze",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "chest", "label": "Chest" },
+              { "id": "breath", "label": "Breath" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "legs", "label": "Legs" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Gently wiggle your fingers and toes. Then rock your weight slowly from one foot to the other, or side to side in your chair. Small movement tells a frozen system it’s allowed to move."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "This is your brake, not a verdict.",
+            "body": "Freeze slows you down when something feels risky. It isn’t telling you that you can’t, only that you need to go gently."
+          }
+        ]
+      },
+      {
+        "id": "smaller",
+        "outlineTitle": "Make it smaller",
+        "outlineHint": "The smallest visible step.",
+        "eyebrow": "Make it smaller",
+        "heading": "What’s the smallest visible step you could take?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "step",
+            "label": "Your step",
+            "placeholder": "For example: Email the course leader to ask one question.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Make it small enough that it feels almost too easy. Visible means something changes, even a little: a message sent, a form opened, a call booked."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "feel",
+            "label": "How does it feel now?",
+            "layout": "row",
+            "options": [
+              { "id": "doable", "label": "Doable" },
+              { "id": "stretch", "label": "A stretch" },
+              { "id": "too-much", "label": "Still too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If it still feels like too much, make it smaller again."
+          }
+        ]
+      },
+      {
+        "id": "day",
+        "outlineTitle": "Give it a day",
+        "outlineHint": "When, this week.",
+        "eyebrow": "Give it a day",
+        "heading": "When, this week, will you take it?",
+        "nextLabel": "See my step forward",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "day",
+            "layout": "row",
+            "options": [
+              { "id": "mon", "label": "Mon", "short": "Monday" },
+              { "id": "tue", "label": "Tue", "short": "Tuesday" },
+              { "id": "wed", "label": "Wed", "short": "Wednesday" },
+              { "id": "thu", "label": "Thu", "short": "Thursday" },
+              { "id": "fri", "label": "Fri", "short": "Friday" },
+              { "id": "sat", "label": "Sat", "short": "Saturday" },
+              { "id": "sun", "label": "Sun", "short": "Sunday" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "time",
+            "label": "What time of day?",
+            "layout": "row",
+            "options": [
+              { "id": "morning", "label": "Morning", "short": "morning" },
+              { "id": "afternoon", "label": "Afternoon", "short": "afternoon" },
+              { "id": "evening", "label": "Evening", "short": "evening" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Say it out loud, slowly: “On Wednesday morning, I will…” Hearing your own voice makes it real."
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My step forward",
+      "quote": "“{step|upperfirst}”",
+      "quoteFallback": "“Readiness follows the first step.”",
+      "rows": [
+        { "label": "When", "value": "{day} {time}" },
+        { "label": "I’d been waiting", "value": "{waiting|label}" },
+        { "label": "Where I felt the freeze", "value": "{freeze|label}" }
+      ],
+      "closingLine": "Readiness follows the first step.",
+      "buttonLabel": "See my step forward",
+      "nextStep": { "label": "Taking the Seat", "slug": "taking-the-seat" }
+    }
+  }
+}

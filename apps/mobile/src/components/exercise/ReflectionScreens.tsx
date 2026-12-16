@@ -15,6 +15,7 @@ import {
   REFLECTION_JOURNAL_TEXT,
   REFLECTION_SCREEN_TEXT as T,
   REFLECTION_TEXT,
+  START,
   stepPosition,
   toggleBlockChoice,
   type ExerciseAnswer,
@@ -182,7 +183,9 @@ export function ReflectionScreens({
         ) : null}
         {screen.eyebrow ? <Eyebrow text={screen.eyebrow} /> : null}
         <ThemedText variant="heading" style={styles.screenHeading} accessibilityRole="header">
-          {screen.heading}
+          {fillTemplate(design, screen.heading, answers) ??
+            screen.headingFallback ??
+            screen.heading}
         </ThemedText>
         <Blocks blocks={screen.blocks} design={design} answers={answers} onAnswer={setAnswer} />
         <LinkText label={T.tooMuch} onPress={() => setPaused(true)} />
@@ -194,6 +197,12 @@ export function ReflectionScreens({
           label={screen.nextLabel ?? (isLast ? design.card.buttonLabel : T.next)}
           onPress={() => {
             const to = nextScreenId(design, screen.id, answers);
+            if (to === START) {
+              // "Finish for today": back to the start screen, as if newly opened.
+              setHistory([]);
+              setPhase({ kind: 'start' });
+              return;
+            }
             go(to === 'card' ? { kind: 'card' } : { kind: 'screen', id: to });
           }}
         />
@@ -502,12 +511,17 @@ function Blocks({
         switch (b.type) {
           case 'cue':
             return <Cue key={i} icon={b.icon} lead={b.lead} text={b.text} />;
-          case 'note':
+          case 'note': {
+            // A note may use answers ("Before, you said {strength-before}."); it is left out until
+            // they are given, rather than shown with a gap.
+            const text = hasTokens(b.text) ? fillTemplate(design, b.text, answers) : b.text;
+            if (!text) return null;
             return (
               <ThemedText key={i} variant="caption" style={styles.gapSm}>
-                {b.text}
+                {text}
               </ThemedText>
             );
+          }
           case 'card': {
             const title = hasTokens(b.title)
               ? (fillTemplate(design, b.title, answers) ?? b.fallback ?? null)
@@ -574,14 +588,18 @@ function Chips({
   onPick,
   multiple = false,
 }: {
-  layout: 'row' | 'grid' | 'list';
-  options: { id: string; label: string }[];
+  layout: 'row' | 'grid' | 'list' | 'scale';
+  options: { id: string; label: string; hint?: string | null }[];
   selected: string[];
   onPick: (id: string) => void;
   multiple?: boolean;
 }) {
   return (
-    <View style={layout === 'list' ? undefined : styles.chipWrap}>
+    <View
+      style={
+        layout === 'list' ? undefined : layout === 'scale' ? styles.chipScaleWrap : styles.chipWrap
+      }
+    >
       {options.map((o) => {
         const on = selected.includes(o.id);
         return (
@@ -596,6 +614,7 @@ function Chips({
               layout === 'row' && styles.chipRow,
               layout === 'grid' && styles.chipGrid,
               layout === 'list' && styles.chipList,
+              layout === 'scale' && styles.chipScale,
               on && styles.chipOn,
             ]}
           >
@@ -606,6 +625,15 @@ function Chips({
             >
               {o.label}
             </ThemedText>
+            {o.hint ? (
+              <ThemedText
+                variant="caption"
+                color={colors.navy}
+                style={[layout === 'list' ? undefined : styles.center, styles.optionHint]}
+              >
+                {o.hint}
+              </ThemedText>
+            ) : null}
           </Pressable>
         );
       })}
@@ -862,6 +890,7 @@ const styles = createStyles(() => ({
     marginTop: spacing.sm + 2,
   },
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
+  chipScaleWrap: { flexDirection: 'row', gap: 4 },
   chip: {
     borderWidth: 1,
     borderColor: colors.border,
@@ -873,7 +902,9 @@ const styles = createStyles(() => ({
   },
   chipRow: { flexGrow: 1, flexBasis: '20%' },
   chipGrid: { flexBasis: '47%', flexGrow: 1 },
+  chipScale: { flexBasis: 0, flexGrow: 1, paddingHorizontal: 0, minWidth: 0 },
   chipList: { marginTop: spacing.sm, paddingHorizontal: spacing.md },
+  optionHint: { fontSize: 12, marginTop: 2, opacity: 0.75 },
   chipOn: { borderColor: colors.bronze, borderWidth: 1.5, backgroundColor: tint() },
   input: {
     backgroundColor: surface(),

@@ -1,0 +1,179 @@
+{
+  "slug": "showing-up-rhythm",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 137-139, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 6 minutes · Any time of day",
+      "tagline": "Sustained participation depends on rhythm rather than intensity.",
+      "whenToUse": "When you notice you go all-in on something and then disappear, or keep starting over with something that matters to you."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "bursts",
+        "outlineTitle": "Notice the bursts",
+        "outlineHint": "Where you go all-in, then vanish.",
+        "eyebrow": "Notice the bursts",
+        "heading": "Where do you show up in bursts, then disappear?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "bursts",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "exercise", "label": "Exercise" },
+              { "id": "friendship", "label": "A friendship" },
+              { "id": "creative", "label": "A creative project" },
+              { "id": "study", "label": "Study" },
+              { "id": "group", "label": "A group I belong to" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Bursts made sense.",
+            "body": "Moving fast kept you ahead of feeling stuck, behind or not enough."
+          }
+        ]
+      },
+      {
+        "id": "pace",
+        "outlineTitle": "Find a steady pace",
+        "outlineHint": "Let your body feel rhythm.",
+        "eyebrow": "Find a steady pace",
+        "heading": "How does a burst feel in your body?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "burst-feel",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "fast-breath", "label": "Fast breath" },
+              { "id": "tight-shoulders", "label": "Tight shoulders" },
+              { "id": "buzz", "label": "A buzz" },
+              { "id": "restless", "label": "Restless" },
+              { "id": "hot", "label": "Hot" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Walk slowly on the spot, or tap your feet gently, left, right, left, right, at a slow, even pace. Breathe in through your nose for four steps, and out through your mouth for six."
+          },
+          { "_type": "reflectionCue", "icon": "breath", "text": "This is what rhythm feels like." }
+        ]
+      },
+      {
+        "id": "keep",
+        "outlineTitle": "Choose one thing to keep",
+        "outlineHint": "For a year, not a week.",
+        "eyebrow": "Choose one thing to keep",
+        "heading": "What do you want to keep showing up for, for a year, not just a week?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "keep",
+            "label": "One thing",
+            "placeholder": "For example: My painting.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Choose just one. You can come back for others another time."
+          }
+        ]
+      },
+      {
+        "id": "minimum",
+        "outlineTitle": "Set the minimum",
+        "outlineHint": "The version you can keep.",
+        "eyebrow": "Set the minimum",
+        "heading": "What’s the smallest version you could keep doing, even on hard weeks?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "minimum",
+            "label": "My minimum",
+            "placeholder": "For example: Ten minutes, twice a week.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "worst-week",
+            "label": "Could you do this on your worst week?",
+            "layout": "row",
+            "options": [
+              { "id": "yes", "label": "Yes" },
+              { "id": "maybe", "label": "Maybe" },
+              { "id": "not-yet", "label": "Not yet" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "The minimum isn’t the limit.",
+            "body": "On good weeks you can do more. The minimum is what you keep."
+          }
+        ]
+      },
+      {
+        "id": "rhythm",
+        "outlineTitle": "Choose your rhythm",
+        "outlineHint": "And your burst warning sign.",
+        "eyebrow": "Choose your rhythm",
+        "heading": "Which days?",
+        "nextLabel": "See my rhythm",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "days",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "mon", "label": "Mon", "short": "Monday" },
+              { "id": "tue", "label": "Tue", "short": "Tuesday" },
+              { "id": "wed", "label": "Wed", "short": "Wednesday" },
+              { "id": "thu", "label": "Thu", "short": "Thursday" },
+              { "id": "fri", "label": "Fri", "short": "Friday" },
+              { "id": "sat", "label": "Sat", "short": "Saturday" },
+              { "id": "sun", "label": "Sun", "short": "Sunday" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "warning",
+            "label": "My sign I’m slipping into burst mode",
+            "layout": "list",
+            "options": [
+              { "id": "hours", "label": "Doing hours at once" },
+              { "id": "sleep", "label": "Skipping sleep for it" },
+              { "id": "lost-time", "label": "Feeling I have to make up for lost time" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "When you notice it, come back to your minimum."
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My showing-up rhythm",
+      "quote": "“{keep|upperfirst}: {minimum|lowerfirst}”",
+      "quoteFallback": "“Steady lasts longer than intense.”",
+      "rows": [
+        { "label": "My days", "value": "{days}" },
+        { "label": "My burst warning sign", "value": "{warning|label}" },
+        { "label": "When I notice it", "value": "Come back to my minimum" }
+      ],
+      "closingLine": "Steady lasts longer than intense.",
+      "buttonLabel": "See my rhythm",
+      "nextStep": { "label": "Giving From Fullness", "slug": "giving-from-fullness" }
+    }
+  }
+}

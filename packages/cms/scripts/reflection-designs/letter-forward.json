@@ -1,0 +1,168 @@
+{
+  "slug": "letter-forward",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 147-149, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Legacy asks you to give something forward and trust it. You don’t need to control what it becomes.",
+      "whenToUse": "When you notice yourself trying to control how things turn out after you step back, such as how a project carries on, how your children turn out or how people remember you, or when you want to put into words what you hope to pass on."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "who",
+        "outlineTitle": "Choose who it’s for",
+        "outlineHint": "One person, group or future you.",
+        "eyebrow": "Choose who it’s for",
+        "heading": "Who would you like to write to?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "for",
+            "layout": "row",
+            "options": [
+              { "id": "child", "label": "A child" },
+              { "id": "client", "label": "A client" },
+              { "id": "team", "label": "My team" },
+              { "id": "community", "label": "A community" },
+              { "id": "future-me", "label": "Future me" },
+              { "id": "someone-else", "label": "Someone else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "name",
+            "label": "Their name",
+            "placeholder": "For example: Mia, my daughter.",
+            "multiline": true
+          },
+          { "_type": "reflectionNote", "text": "Writing to one person makes it real." }
+        ]
+      },
+      {
+        "id": "hope",
+        "outlineTitle": "What you hope continues",
+        "outlineHint": "Because you were here.",
+        "eyebrow": "What you hope continues",
+        "heading": "What do you hope continues because you were here?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "hope-kind",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "value", "label": "A value" },
+              { "id": "kindness", "label": "A kindness" },
+              { "id": "skill", "label": "A skill" },
+              { "id": "humour", "label": "A sense of humour" },
+              { "id": "belief", "label": "A belief in them" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "hope",
+            "label": "In your own words",
+            "placeholder": "For example: The way she makes people laugh when things are hard.",
+            "multiline": true
+          },
+          { "_type": "reflectionNote", "text": "One or two things is enough." }
+        ]
+      },
+      {
+        "id": "letter",
+        "outlineTitle": "Write your letter",
+        "outlineHint": "Three to five sentences.",
+        "eyebrow": "Write your letter",
+        "heading": "Write three to five short sentences.",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "letter",
+            "label": "Dear…",
+            "placeholder": "Dear Mia, what I hope continues is the way you make people laugh when things are hard…",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It doesn’t need to be perfect.",
+            "body": "Start with “Dear…” and include the words “What I hope continues is…”."
+          }
+        ]
+      },
+      {
+        "id": "grip",
+        "outlineTitle": "Loosen your grip",
+        "outlineHint": "Let your hands open.",
+        "eyebrow": "Loosen your grip",
+        "heading": "Notice where you hold on. Then let your hands open.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make two fists and squeeze gently as you breathe in through your nose. Open your hands wide, palms up, as you breathe out through your mouth. Three times, sitting or standing."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "hold",
+            "label": "Where do you hold on?",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "hands", "label": "Hands" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "stomach", "label": "Stomach" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Holding on once kept things safe.",
+            "body": "Your hands can open now."
+          }
+        ]
+      },
+      {
+        "id": "let-go",
+        "outlineTitle": "Let it go",
+        "outlineHint": "Read it once, out loud.",
+        "eyebrow": "Let it go",
+        "heading": "Read your letter once, out loud, slowly.",
+        "nextLabel": "See my letter",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Then say: “I don’t need to know how this will be received.”"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "do-with",
+            "label": "What would you like to do with it?",
+            "layout": "list",
+            "options": [
+              { "id": "keep", "label": "Keep it" },
+              { "id": "send", "label": "Send it" },
+              { "id": "let-go", "label": "Let it go" }
+            ]
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My letter forward",
+      "quote": "“{letter|upperfirst}”",
+      "quoteFallback": "“What I give forward travels in its own way.”",
+      "rows": [
+        { "label": "Written to", "value": "{name|upperfirst}" },
+        { "label": "What I do with it", "value": "{do-with|label}" }
+      ],
+      "closingLine": "What you give forward travels in its own way.",
+      "buttonLabel": "See my letter",
+      "nextStep": { "label": "The Ripple Reflection", "slug": "ripple-reflection" }
+    }
+  }
+}

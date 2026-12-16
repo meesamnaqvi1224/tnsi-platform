@@ -1,0 +1,179 @@
+{
+  "slug": "daily-choice-check-in",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 133-135, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · End of the day",
+      "tagline": "Participation is sustained by choice, not obligation.",
+      "whenToUse": "At the end of the day, especially when you feel drained or resentful, can’t tell where your day went, or notice you’ve been saying yes to everyone."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "day",
+        "outlineTitle": "Look back at your day",
+        "outlineHint": "A few things you did.",
+        "eyebrow": "Look back at your day",
+        "heading": "What did you do today?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "day",
+            "label": "A few things, big or small",
+            "placeholder": "For example: Walk at lunch, call with Mum, extra report for Sam, cooked dinner, said yes to Saturday, late emails.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "A call, a task, a favour, a walk, a meal. Anything counts."
+          }
+        ]
+      },
+      {
+        "id": "sort",
+        "outlineTitle": "Sort what you chose",
+        "outlineHint": "Chosen, or only had to.",
+        "eyebrow": "Sort what you chose",
+        "heading": "Did you truly choose it, or only feel you had to?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "chose",
+            "label": "What I truly chose",
+            "placeholder": "For example: Walk at lunch, call with Mum, cooked dinner.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "had-to",
+            "label": "What I did only because I had to",
+            "placeholder": "For example: Extra report for Sam, said yes to Saturday, late emails.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Some things are both, and some things you have to do still matter to you. The point is to see clearly, not to judge."
+          }
+        ]
+      },
+      {
+        "id": "feel",
+        "outlineTitle": "Feel the difference",
+        "outlineHint": "And shake off the “had to”.",
+        "eyebrow": "Feel the difference",
+        "heading": "Bring to mind one thing you chose. How does your body feel?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "chose-feel",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "open", "label": "More open" },
+              { "id": "warmer", "label": "Warmer" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "had-to-feel",
+            "label": "Now one thing you only had to do",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "heavier", "label": "Heavier" },
+              { "id": "tighter", "label": "Tighter" },
+              { "id": "tired", "label": "Tired" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Gently shake out your hands and arms for a few seconds, or lift your shoulders up and let them drop, three times. Let your body shake off the “had to”."
+          }
+        ]
+      },
+      {
+        "id": "yes",
+        "outlineTitle": "Find the yes you gave away",
+        "outlineHint": "And a truer answer.",
+        "eyebrow": "Find the yes you gave away",
+        "heading": "Where did you say yes when you meant no, or not now?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "yes",
+            "label": "The yes",
+            "placeholder": "For example: Helping Sam with his report.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "truer",
+            "label": "What might a truer answer have been?",
+            "layout": "list",
+            "options": [
+              { "id": "not-this-week", "label": "“Not this week.”" },
+              { "id": "part", "label": "“I can do part of it.”" },
+              { "id": "no", "label": "“No, thank you.”" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "You don’t have to say it yet.",
+            "body": "Knowing your truer answer is the first step."
+          }
+        ]
+      },
+      {
+        "id": "tomorrow",
+        "outlineTitle": "Choose for tomorrow",
+        "outlineHint": "What you’d choose again.",
+        "eyebrow": "Choose for tomorrow",
+        "heading": "What would you choose again tomorrow?",
+        "nextLabel": "See my daily choice",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "again",
+            "label": "I’d choose again",
+            "placeholder": "For example: A walk at lunch."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "could",
+            "label": "One “had to” I could…",
+            "layout": "row",
+            "options": [
+              { "id": "smaller", "label": "Make smaller" },
+              { "id": "share", "label": "Share" },
+              { "id": "no", "label": "Say no to" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "which",
+            "label": "Which one?",
+            "placeholder": "For example: Late emails."
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My daily choice",
+      "quote": "“Tomorrow I’d choose again: {again|lowerfirst}”",
+      "quoteFallback": "“More of my day can feel like mine.”",
+      "rows": [
+        { "label": "I truly chose", "value": "{chose|upperfirst}" },
+        { "label": "A truer answer", "value": "{truer|label}" },
+        { "label": "One “had to” I’ll change", "value": "{could|label}: {which}" }
+      ],
+      "closingLine": "More of your day can feel like yours.",
+      "buttonLabel": "See my daily choice",
+      "nextStep": { "label": "The Showing-Up Rhythm", "slug": "showing-up-rhythm" }
+    }
+  }
+}

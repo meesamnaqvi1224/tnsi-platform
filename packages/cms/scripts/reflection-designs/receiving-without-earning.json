@@ -1,0 +1,325 @@
+{
+  "slug": "receiving-without-earning",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 26-29, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "You don’t have to earn what’s offered to you. This helps you let it in.",
+      "whenToUse": "When someone offers help, praise or kindness and you rush to play it down, pay it back or do more.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "Something you’ve been offered.",
+        "eyebrow": "Check in",
+        "heading": "What has someone offered you recently?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "offered",
+            "layout": "grid",
+            "options": [
+              { "id": "compliment", "label": "A compliment" },
+              { "id": "help", "label": "Help" },
+              { "id": "encouragement", "label": "Encouragement" },
+              { "id": "kindness", "label": "Kindness" },
+              { "id": "understanding", "label": "Understanding" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "what",
+            "label": "What was it?",
+            "placeholder": "For example: My friend said I’d handled the meeting brilliantly.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "label": "How uneasy does receiving it feel?",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very uneasy", "goto": "shorter" },
+              { "id": "uneasy", "label": "Uneasy" },
+              { "id": "little", "label": "A little uneasy" },
+              { "id": "ease", "label": "At ease" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very uneasy? You’ll get a shorter, gentler version."
+          }
+        ]
+      },
+      {
+        "id": "usual",
+        "outlineTitle": "Your usual response",
+        "outlineHint": "What you do instead of receiving.",
+        "eyebrow": "Your usual response",
+        "heading": "What do you usually do instead of receiving?",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "usual",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "pay-back", "label": "Pay it back straight away" },
+              { "id": "play-down", "label": "Play it down" },
+              { "id": "try-harder", "label": "Try harder" },
+              { "id": "change-subject", "label": "Change the subject" },
+              { "id": "give-back", "label": "Give something back" },
+              { "id": "owe", "label": "Feel I owe them" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Giving back made sense.",
+            "body": "Staying useful once kept you safe and wanted. Your body learned it well."
+          }
+        ]
+      },
+      {
+        "id": "land",
+        "outlineTitle": "Let it land",
+        "outlineHint": "Receive it, and do nothing back.",
+        "eyebrow": "Let it land",
+        "heading": "This time, let it reach you.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your receiving gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "palms", "label": "Palms open in my lap" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "shoulders", "label": "Shoulders soft" },
+              { "id": "warm", "label": "Hands round something warm" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture. Picture them offering it again. This time, don’t do anything back. Just breathe and let it reach you for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "land-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "warmth", "label": "Warmth" },
+              { "id": "discomfort", "label": "Discomfort" },
+              { "id": "urge", "label": "Urge to give back" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "where",
+        "outlineTitle": "Where it lands",
+        "outlineHint": "Where you feel it in your body.",
+        "eyebrow": "Where it lands",
+        "heading": "Where do you feel it in your body?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "where",
+            "layout": "grid",
+            "options": [
+              { "id": "chest", "label": "Chest" },
+              { "id": "throat", "label": "Throat" },
+              { "id": "eyes", "label": "Eyes" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "nowhere", "label": "Nowhere yet" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Stay with that place for three slow breaths, with your gesture. Say quietly: “I can receive this. I don’t have to earn it.”"
+          },
+          {
+            "_type": "reflectionText",
+            "id": "mean",
+            "label": "If you don’t pay it back, what might it mean?",
+            "placeholder": "For example: That I’m still safe, and they still like me.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "How you’ll receive, and one real-life step.",
+        "eyebrow": "Your plan",
+        "heading": "How uneasy does receiving feel now?",
+        "nextLabel": "See my receiving",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very uneasy" },
+              { "id": "uneasy", "label": "Uneasy" },
+              { "id": "little", "label": "A little uneasy" },
+              { "id": "ease", "label": "At ease" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "Next time someone offers me something, I’ll…",
+            "placeholder": "For example: say thank you and stop there.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "step",
+            "label": "One real-life step this week",
+            "placeholder": "For example: Let my sister cook for me without offering to help.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Just a little at a time",
+        "heading": "Just two words for today.",
+        "next": "plan",
+        "secondary": { "label": "I feel steadier: do the full version", "goto": "usual" },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Turn your palms up in your lap and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Picture them offering it again, and say only: “Thank you.” Then stop, and breathe."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "“Thank you” is enough.",
+            "body": "You don’t have to do anything else. You can try the full version another day."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "warmth", "label": "Warmth" },
+              { "id": "discomfort", "label": "Discomfort" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Receive it in 30 seconds.",
+      "items": [
+        "1. Turn your palms up and breathe out slowly.",
+        "2. Say “Thank you”, and stop there.",
+        "3. Let it land for three breaths before you do anything else."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How uneasy does it feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "very", "label": "Very uneasy" },
+            { "id": "uneasy", "label": "Uneasy" },
+            { "id": "little", "label": "A little uneasy" },
+            { "id": "ease", "label": "At ease" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My receiving",
+      "quote": "“Next time someone offers me something, I’ll {plan|lowerfirst}”",
+      "quoteFallback": "“I don’t have to earn what’s given to me. I can let it in.”",
+      "rows": [
+        { "label": "What I received", "value": "{what|upperfirst}" },
+        { "label": "My old response", "value": "{usual|label}" },
+        { "label": "How uneasy I felt", "value": "{before|label}, then {after|lower}." }
+      ],
+      "closingLine": "You don’t have to earn what’s given to you. You can let it in.",
+      "buttonLabel": "See my receiving",
+      "nextStep": { "label": "The Five Percent Lean", "slug": "five-percent-lean" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to: {step|lowerfirst}",
+      "requires": ["step"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "warmth", "label": "Warmth" },
+            { "id": "awkward", "label": "Awkward, then OK" },
+            { "id": "guilty", "label": "Guilty" },
+            { "id": "nothing-yet", "label": "Nothing yet" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-respond",
+          "label": "How did they respond?",
+          "placeholder": "For example: She seemed pleased I let her.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Small steps count, and you can try again this week."
+        }
+      ]
+    }
+  }
+}

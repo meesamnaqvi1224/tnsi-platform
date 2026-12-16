@@ -1,0 +1,370 @@
+{
+  "slug": "protective-pattern-mapping",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 9-12, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "See your protection, without blame.",
+      "whenToUse": "When an unwanted habit keeps coming back.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge", "goto": "shorter" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version. Mapping can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "shoulders", "label": "Shoulders down" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "feet", "label": "Feet pressing down" },
+              { "id": "thighs", "label": "Hands on my thighs" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pattern",
+        "outlineTitle": "Choose a pattern",
+        "outlineHint": "One habit that keeps coming back.",
+        "eyebrow": "Choose a pattern",
+        "heading": "Which habit would you like to look at?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "pattern",
+            "layout": "list",
+            "options": [
+              { "id": "over-preparing", "label": "Over-preparing" },
+              { "id": "yes-mean-no", "label": "Saying yes when I mean no" },
+              { "id": "pulling-away", "label": "Pulling away from people" },
+              { "id": "staying-busy", "label": "Staying busy so I don’t have to feel" },
+              { "id": "checking", "label": "Checking and re-checking" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Pick one that feels manageable today, not the hardest one."
+          }
+        ]
+      },
+      {
+        "id": "switches",
+        "outlineTitle": "What switches it on",
+        "outlineHint": "What sets it off, and where you feel it.",
+        "eyebrow": "What switches it on",
+        "heading": "What usually sets it off?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "trigger",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "deadline", "label": "A deadline" },
+              { "id": "tone", "label": "Someone’s tone" },
+              { "id": "watched", "label": "Being watched" },
+              { "id": "tired", "label": "Feeling tired" },
+              { "id": "not-knowing", "label": "Not knowing" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "where",
+            "label": "Where do you feel it first?",
+            "layout": "grid",
+            "options": [
+              { "id": "jaw", "label": "Jaw", "short": "jaw" },
+              { "id": "shoulders", "label": "Shoulders", "short": "shoulders" },
+              { "id": "chest", "label": "Chest", "short": "chest" },
+              { "id": "stomach", "label": "Stomach", "short": "stomach" },
+              { "id": "hands", "label": "Hands", "short": "hands" },
+              { "id": "elsewhere", "label": "Elsewhere" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and breathe out slowly into that place for three breaths. Your body often notices before your mind does."
+          }
+        ]
+      },
+      {
+        "id": "protects",
+        "outlineTitle": "What it protects",
+        "outlineHint": "What it keeps you safe from.",
+        "eyebrow": "What it protects",
+        "heading": "What does this protect you from?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "protects-words",
+            "label": "In your own words",
+            "placeholder": "For example: Looking like I don’t know what I’m doing.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "protects",
+            "label": "Or choose the one that feels most true",
+            "layout": "grid",
+            "options": [
+              { "id": "judged", "label": "Being judged" },
+              { "id": "let-down", "label": "Being let down" },
+              { "id": "falling-apart", "label": "Things falling apart" },
+              { "id": "rejected", "label": "Being rejected" },
+              { "id": "painful", "label": "Feeling something painful" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Notice your body as you answer. If something tightens, breathe out slowly with your gesture before you go on."
+          }
+        ]
+      },
+      {
+        "id": "began",
+        "outlineTitle": "When it began",
+        "outlineHint": "When it started, and what you needed.",
+        "eyebrow": "When it began",
+        "heading": "When did you first need it?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "began",
+            "label": "In a few words",
+            "placeholder": "For example: At school, when mistakes got me into trouble.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "needed",
+            "label": "What did you need back then that you didn’t get? (optional)",
+            "placeholder": "For example: To know mistakes were allowed.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It made sense then.",
+            "body": "This pattern was a clever answer to something hard. Looking at where it came from isn’t about blame."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "This feels like too much today? It’s fine to skip this step."
+          }
+        ]
+      },
+      {
+        "id": "costs",
+        "outlineTitle": "What it costs now",
+        "outlineHint": "What it takes from your life today.",
+        "eyebrow": "What it costs now",
+        "heading": "What does it cost you today?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "costs",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "rest", "label": "Rest" },
+              { "id": "closeness", "label": "Closeness" },
+              { "id": "joy", "label": "Joy" },
+              { "id": "spontaneity", "label": "Spontaneity" },
+              { "id": "health", "label": "Health" },
+              { "id": "time", "label": "Time" },
+              { "id": "trust", "label": "Trust in myself" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          { "_type": "reflectionNote", "text": "Choose as many as fit." }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "Name it, and choose a new response.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "character",
+            "label": "If this pattern were a character, what would you call it?",
+            "placeholder": "For example: The Planner."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I feel it in my body, I’ll…",
+            "placeholder": "For example: let my shoulders drop.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to catch it",
+            "placeholder": "For example: Before Thursday’s deadline.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Mapping can wait",
+        "heading": "Let your body settle first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": { "label": "I feel steadier: map a pattern", "goto": "pattern" },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and find three things you can see. Then make your gesture and keep it there for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can map your pattern when you feel steadier."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Catch the pattern in 30 seconds.",
+      "items": [
+        "1. Notice where you feel your pattern, for example The Planner in your shoulders.",
+        "2. Make your gesture and breathe out slowly.",
+        "3. Say its name, for example: “That’s The Planner. It’s trying to keep me safe.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How on edge do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "very", "label": "Very on edge" },
+            { "id": "on-edge", "label": "On edge" },
+            { "id": "little", "label": "A little on edge" },
+            { "id": "settled", "label": "Settled" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My protection map",
+      "quote": "“When I feel {character} in my {where}, I’ll {plan|lowerfirst}.”",
+      "quoteFallback": "“This pattern kept me safe. I can respect it and still choose differently.”",
+      "rows": [
+        { "label": "What it does", "value": "{pattern|label}" },
+        { "label": "It protects me from", "value": "{protects|label}" },
+        { "label": "In my words", "value": "{protects-words|upperfirst}" },
+        { "label": "What it costs me now", "value": "{costs|label}" }
+      ],
+      "closingLine": "This pattern kept you safe. You can respect it and still choose differently.",
+      "buttonLabel": "See my map",
+      "nextStep": { "label": "Thank the Protector", "slug": "thank-the-protector" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to catch {character}: {moment|lowerfirst}.",
+      "requires": ["character", "moment"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: I noticed it early and stopped after one draft.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Catching it after the fact counts too."
+        }
+      ]
+    }
+  }
+}

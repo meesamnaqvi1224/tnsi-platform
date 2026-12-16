@@ -42,7 +42,7 @@ const REFLECTION_BLOCKS = [
       defineField({
         name: 'layout',
         type: 'string',
-        options: { list: ['row', 'grid', 'list'], layout: 'radio' },
+        options: { list: ['row', 'grid', 'list', 'scale'], layout: 'radio' },
         initialValue: 'grid',
       }),
       defineField({ name: 'multiple', type: 'boolean', initialValue: false }),
@@ -60,6 +60,11 @@ const REFLECTION_BLOCKS = [
                 name: 'short',
                 type: 'string',
                 description: 'Word used in sentences, e.g. "bracing".',
+              }),
+              defineField({
+                name: 'hint',
+                type: 'string',
+                description: 'Optional smaller second line under the label.',
               }),
               defineField({
                 name: 'goto',
@@ -139,12 +144,26 @@ export const reflectionScreen = defineType({
     }),
     defineField({ name: 'outlineHint', type: 'string' }),
     defineField({ name: 'eyebrow', type: 'string' }),
-    defineField({ name: 'heading', type: 'string' }),
+    defineField({
+      name: 'heading',
+      type: 'string',
+      description: 'May use {answer id}, e.g. "What has {protector} done for you?".',
+    }),
+    defineField({
+      name: 'headingFallback',
+      type: 'string',
+      description: 'Needed when the heading uses an answer: shown when that answer is not given.',
+    }),
     defineField({ name: 'blocks', type: 'array', of: REFLECTION_BLOCKS }),
     defineField({
       name: 'next',
       type: 'string',
-      description: 'Side screens: the screen id Next goes to.',
+      description: 'Side screens: the screen id Next goes to, or "start" for the start screen.',
+    }),
+    defineField({
+      name: 'nextLabel',
+      type: 'string',
+      description: 'Optional: the Next button\'s words, e.g. "Finish for today".',
     }),
     defineField({
       name: 'secondary',

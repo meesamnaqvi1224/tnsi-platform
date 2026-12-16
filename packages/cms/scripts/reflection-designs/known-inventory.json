@@ -1,0 +1,166 @@
+{
+  "slug": "known-inventory",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 129-131, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Participation includes being known, not only being there. What stays hidden shows where your voice is ready to grow.",
+      "whenToUse": "When people seem to know only part of you, or you notice you keep your real thoughts and feelings to yourself, even with people you trust."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "who",
+        "outlineTitle": "Who knows what you think?",
+        "outlineHint": "One or two people, or no one yet.",
+        "eyebrow": "Who knows what you think?",
+        "heading": "Who knows what you really think?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "who-kind",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "partner", "label": "A partner" },
+              { "id": "friend", "label": "A friend" },
+              { "id": "family", "label": "Family" },
+              { "id": "colleague", "label": "A colleague" },
+              { "id": "practitioner", "label": "My practitioner" },
+              { "id": "no-one", "label": "No one yet" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "who",
+            "label": "Their names",
+            "placeholder": "For example: Jo, my sister.",
+            "multiline": true
+          },
+          { "_type": "reflectionNote", "text": "No one yet is a useful answer too." }
+        ]
+      },
+      {
+        "id": "rarely",
+        "outlineTitle": "What people rarely see",
+        "outlineHint": "Choose one or two.",
+        "eyebrow": "What people rarely see",
+        "heading": "Which parts of you do people rarely see?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "rarely",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "opinions", "label": "My opinions" },
+              { "id": "worries", "label": "My worries" },
+              { "id": "humour", "label": "My humour" },
+              { "id": "needs", "label": "My needs" },
+              { "id": "hopes", "label": "My hopes" },
+              { "id": "softer", "label": "My softer side" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "rarely-own",
+            "label": "In your own words",
+            "placeholder": "For example: How worried I’ve been about work.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "held",
+        "outlineTitle": "Find where it’s held",
+        "outlineHint": "Notice your body.",
+        "eyebrow": "Find where it’s held",
+        "heading": "Bring that part to mind. Where does your body hold it back?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "held",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "throat", "label": "Throat" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "chest", "label": "Chest" },
+              { "id": "stomach", "label": "Stomach" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It made sense.",
+            "body": "Keeping parts of you hidden once kept you safe and liked."
+          }
+        ]
+      },
+      {
+        "id": "open",
+        "outlineTitle": "Open a little",
+        "outlineHint": "Let your body soften.",
+        "eyebrow": "Open a little",
+        "heading": "Hand on your chest. Let your body open a little.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Breathe in through your nose. As you breathe out through your mouth, let your shoulders drop and turn your other palm slowly upwards. Three times, sitting or standing."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "softer", "label": "Softer" },
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "shaky", "label": "A little shaky" },
+              { "id": "nothing-yet", "label": "Nothing yet" }
+            ]
+          },
+          { "_type": "reflectionCard", "title": "Nothing yet is OK.", "body": "Just notice." }
+        ]
+      },
+      {
+        "id": "more",
+        "outlineTitle": "Five per cent more",
+        "outlineHint": "One person, one small thing.",
+        "eyebrow": "Five per cent more",
+        "heading": "Who could you let know you 5% more?",
+        "nextLabel": "See my inventory",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "person",
+            "label": "Who?",
+            "placeholder": "For example: Jo."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "share",
+            "label": "One sentence you could share",
+            "placeholder": "For example: I’ve been worried about work.",
+            "multiline": true
+          },
+          { "_type": "reflectionNote", "text": "Small and true is enough." }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My known inventory",
+      "quote": "“I could tell {person} that {share}”",
+      "quoteFallback": "“I’m allowed to be known, a little at a time.”",
+      "rows": [
+        { "label": "Who knows what I think", "value": "{who|upperfirst}" },
+        { "label": "What people rarely see", "value": "{rarely|label}" }
+      ],
+      "closingLine": "You’re allowed to be known, a little at a time.",
+      "buttonLabel": "See my inventory",
+      "nextStep": { "label": "One True Sentence", "slug": "one-true-sentence" }
+    }
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "slug": "thank-the-protector",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 12-16, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "Thank it before you ask it to change.",
+      "whenToUse": "When a protective habit kicks in and you feel frustrated with it.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge", "goto": "shorter" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version. Thanks can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "heart", "label": "Hand on my heart" },
+              { "id": "stomach", "label": "Hand on my stomach" },
+              { "id": "arm", "label": "Hand on my arm" },
+              { "id": "shoulders", "label": "Shoulders down" }
+            ]
+          },
+          { "_type": "reflectionNote", "text": "A warm hand tells your body it isn’t alone." }
+        ]
+      },
+      {
+        "id": "find",
+        "outlineTitle": "Find it",
+        "outlineHint": "Bring one protector to mind.",
+        "eyebrow": "Find it",
+        "heading": "Which protector would you like to thank?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "protector",
+            "label": "Its name",
+            "placeholder": "For example: The Planner."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the name from your map in Protective Pattern Mapping, or give a new one a name."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "where",
+            "label": "Where do you feel it right now?",
+            "layout": "grid",
+            "options": [
+              { "id": "jaw", "label": "Jaw", "short": "jaw" },
+              { "id": "throat", "label": "Throat", "short": "throat" },
+              { "id": "shoulders", "label": "Shoulders", "short": "shoulders" },
+              { "id": "chest", "label": "Chest", "short": "chest" },
+              { "id": "stomach", "label": "Stomach", "short": "stomach" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and breathe out slowly. Just notice it. You don’t need to change it."
+          }
+        ]
+      },
+      {
+        "id": "thank",
+        "outlineTitle": "Thank it",
+        "outlineHint": "Name what it has done for you.",
+        "eyebrow": "Thank it",
+        "heading": "What has {protector} done for you?",
+        "headingFallback": "What has your protector done for you?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "thanks",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              {
+                "id": "judged",
+                "label": "Kept me from being judged",
+                "short": "keeping me from being judged"
+              },
+              {
+                "id": "school",
+                "label": "Got me through school",
+                "short": "getting me through school"
+              },
+              {
+                "id": "ready",
+                "label": "Made sure I was ready",
+                "short": "making sure I was ready"
+              },
+              {
+                "id": "predictable",
+                "label": "Kept things predictable",
+                "short": "keeping things predictable"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "“Thank you, {protector}, for {thanks}.”",
+            "fallback": "“I see you, and I know you were trying to help.”",
+            "body": "With your gesture, say it silently, or out loud if you can. Then notice how it lands in your body."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If thanks doesn’t feel true today, simply say: “I see you, and I know you were trying to help.”"
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "outlineTitle": "Listen",
+        "outlineHint": "Hear what it is afraid of.",
+        "eyebrow": "Listen",
+        "heading": "If {protector} stopped, what is it afraid would happen?",
+        "headingFallback": "If it stopped, what is it afraid would happen?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "fear",
+            "layout": "list",
+            "options": [
+              { "id": "judged", "label": "I’d be judged" },
+              { "id": "fall-apart", "label": "Everything would fall apart" },
+              { "id": "trouble", "label": "I’d be in trouble" },
+              { "id": "on-my-own", "label": "I’d be left on my own" },
+              { "id": "dont-know", "label": "I don’t know yet, and that’s okay" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Its fear made sense once.",
+            "body": "You’re not arguing with it. You’re listening, the way you needed someone to listen to you."
+          }
+        ]
+      },
+      {
+        "id": "reassure",
+        "outlineTitle": "Reassure it",
+        "outlineHint": "Offer what it needs to hear.",
+        "eyebrow": "Reassure it",
+        "heading": "What does {protector} need to hear from you now?",
+        "headingFallback": "What does it need to hear from you now?",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Start with what you needed back then, from your map, for example: “Mistakes are allowed now.”"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "reassure",
+            "layout": "list",
+            "multiple": true,
+            "options": [
+              { "id": "mistakes", "label": "Mistakes are allowed now." },
+              { "id": "older", "label": "I’m older now. I can handle this." },
+              { "id": "work-hard", "label": "You don’t have to work so hard." },
+              { "id": "not-alone", "label": "You’re not on your own any more." },
+              { "id": "listen", "label": "I’ll still listen to you." }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "With your gesture, say it slowly, twice. Let your voice be kind."
+          }
+        ]
+      },
+      {
+        "id": "notice",
+        "outlineTitle": "Notice",
+        "outlineHint": "Feel what changes in your body.",
+        "eyebrow": "Notice",
+        "heading": "How does it feel in your {where} now?",
+        "headingFallback": "How does that place feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "softer",
+            "layout": "list",
+            "options": [
+              { "id": "softer", "label": "A little softer" },
+              { "id": "same", "label": "About the same" },
+              { "id": "tighter", "label": "Tighter" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Stay with whatever is there. Breathe in through your nose, and out slowly through your mouth, three times. Let your body remember this."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Any answer is welcome. Protectors take time to trust. Tighter is useful to know, not a failure."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "What you’ll do when it shows up.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I feel my protector, I’ll…",
+            "placeholder": "For example: put my hand on my heart.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "say",
+            "label": "And I’ll say…",
+            "placeholder": "For example: Mistakes are allowed now.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Before Thursday’s deadline.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Thanks can wait",
+        "heading": "Let your body settle first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": { "label": "I feel steadier: find my protector", "goto": "find" },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Rest your hand where it feels right. Breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Let your eyes find one thing in the room that feels pleasant or neutral. Rest them there for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can thank your protector when you feel steadier."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Thank your protector in 30 seconds.",
+      "items": [
+        "1. Notice your protector, for example The Planner in your shoulders.",
+        "2. Make your gesture and breathe out slowly.",
+        "3. Say, for example: “Thank you, Planner. Mistakes are allowed now.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How on edge do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "very", "label": "Very on edge" },
+            { "id": "on-edge", "label": "On edge" },
+            { "id": "little", "label": "A little on edge" },
+            { "id": "settled", "label": "Settled" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My letter to my protector",
+      "quote": "“Thank you, {protector}. {say|upperfirst}”",
+      "quoteFallback": "“I see you, and I know you were trying to help.”",
+      "rows": [
+        { "label": "It kept me from", "value": "{thanks|label}" },
+        { "label": "It’s afraid that", "value": "{fear|label}" },
+        { "label": "When I feel it, I’ll", "value": "{plan|upperfirst}" }
+      ],
+      "closingLine": "Protectors take time to trust. Each time you thank it, it can soften a little more.",
+      "buttonLabel": "See my letter",
+      "nextStep": { "label": "The Cost and Gift Inventory", "slug": "cost-and-gift-inventory" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to thank {protector}: {moment|lowerfirst}.",
+      "requires": ["protector", "moment"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: My shoulders dropped a little when I said it.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Thanking it afterwards counts too."
+        }
+      ]
+    }
+  }
+}

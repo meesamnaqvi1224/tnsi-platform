@@ -1,0 +1,170 @@
+{
+  "slug": "small-moments-of-connection",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), 'Micro-Connection Moments', pages 120-121, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "When connection has felt unsafe, the good moments slip past. Noticing them helps them land.",
+      "whenToUse": "When your days feel busy and you’re with people but not really with them, or when you notice yourself pulling away from the people you love."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "moment",
+        "outlineTitle": "Find the moment",
+        "outlineHint": "One small moment of connection.",
+        "eyebrow": "Find the moment",
+        "heading": "What was one small moment of real connection today?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "who",
+            "layout": "row",
+            "options": [
+              { "id": "child", "label": "My child" },
+              { "id": "partner", "label": "My partner" },
+              { "id": "friend", "label": "A friend" },
+              { "id": "family", "label": "Family" },
+              { "id": "colleague", "label": "A colleague" },
+              { "id": "someone-else", "label": "Someone else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "The moment",
+            "placeholder": "For example: Laughing with Leo in the car.",
+            "multiline": true
+          },
+          { "_type": "reflectionNote", "text": "Small counts. A look or a laugh is enough." }
+        ]
+      },
+      {
+        "id": "body",
+        "outlineTitle": "Notice your body",
+        "outlineHint": "What happened as it happened.",
+        "eyebrow": "Notice your body",
+        "heading": "What did your body do while it was happening?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "body",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "warmth", "label": "Warmth" },
+              { "id": "softness", "label": "Softness" },
+              { "id": "breath", "label": "A fuller breath" },
+              { "id": "move-on", "label": "An urge to move on" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It made sense.",
+            "body": "Pulling away once kept you safe."
+          }
+        ]
+      },
+      {
+        "id": "land",
+        "outlineTitle": "Let it land",
+        "outlineHint": "Let it stay a little longer.",
+        "eyebrow": "Let it land",
+        "heading": "Bring the moment back. Let it stay a little longer.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Place a hand on your chest and rock gently forward and back for three slow breaths. If you’re sitting, rock gently in your chair."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "warm", "label": "Warm" },
+              { "id": "calm", "label": "Calm" },
+              { "id": "tender", "label": "Tender" },
+              { "id": "nothing-yet", "label": "Nothing yet" }
+            ]
+          },
+          { "_type": "reflectionCard", "title": "Nothing yet is OK.", "body": "Just notice." }
+        ]
+      },
+      {
+        "id": "possible",
+        "outlineTitle": "What made it possible",
+        "outlineHint": "What helped you be present.",
+        "eyebrow": "What made it possible",
+        "heading": "What made it possible to be present?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "helped",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "no-phone", "label": "No phone" },
+              { "id": "slower", "label": "A slower pace" },
+              { "id": "rested", "label": "Feeling rested" },
+              { "id": "outdoors", "label": "Being outdoors" },
+              { "id": "warmth", "label": "Their warmth" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "helped-else",
+            "label": "Anything else?",
+            "placeholder": "For example: We weren’t rushing anywhere.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "tomorrow",
+        "outlineTitle": "Make room for tomorrow",
+        "outlineHint": "One small moment.",
+        "eyebrow": "Make room for tomorrow",
+        "heading": "What small moment could you make room for tomorrow?",
+        "nextLabel": "See my moment",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "how",
+            "layout": "list",
+            "options": [
+              { "id": "time", "label": "Make a little time" },
+              { "id": "phone", "label": "Put my phone away" },
+              { "id": "slow", "label": "Slow down" },
+              { "id": "own", "label": "My own idea" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "tomorrow",
+            "label": "Tomorrow, I’ll make room for…",
+            "placeholder": "For example: a walk with Leo after school.",
+            "multiline": true
+          },
+          { "_type": "reflectionCue", "icon": "breath", "text": "Say it out loud, slowly." }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My moment",
+      "quote": "“Tomorrow, I’ll make room for {tomorrow|lowerfirst}”",
+      "quoteFallback": "“Small moments add up.”",
+      "rows": [
+        { "label": "The moment", "value": "{moment|upperfirst}" },
+        { "label": "What helped", "value": "{helped|label}" }
+      ],
+      "closingLine": "Closeness can be safe enough to stay in.",
+      "buttonLabel": "See my moment",
+      "nextStep": { "label": "The Step Forward Map", "slug": "step-forward-map" }
+    }
+  }
+}

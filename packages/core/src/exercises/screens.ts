@@ -59,6 +59,8 @@ export type ScreenOption = {
   label: string;
   /** The word used when the answer is put into a sentence, e.g. "bracing" for "Bracing: tight shoulders…". */
   short: string | null;
+  /** A smaller second line under the label, e.g. "I can take on what’s being asked". */
+  hint: string | null;
   /** Choosing this option sends Next to another screen (e.g. "Very on edge" to the shorter version). */
   goto: string | null;
 };
@@ -71,8 +73,8 @@ export type ScreenBlock =
       label: string | null;
       options: ScreenOption[];
       multiple: boolean;
-      /** row: one line of small chips; grid: two columns; list: full-width rows. */
-      layout: 'row' | 'grid' | 'list';
+      /** row: one line of small chips; grid: two columns; list: full-width rows; scale: a 1-to-10 rating on one line. */
+      layout: 'row' | 'grid' | 'list' | 'scale';
     }
   | {
       type: 'text';
@@ -97,9 +99,17 @@ export type ReflectionScreen = {
   counted: boolean;
   /** Shown in the header instead of "Step n of N" on a side screen, e.g. "Shorter version". */
   headerLabel: string | null;
-  /** Where Next goes from a side screen (a main screen just goes to the following one). */
+  /**
+   * Where Next goes from a side screen (a main screen just goes to the following one).
+   * `'start'` goes back to the start screen, for a "Finish for today" button.
+   */
   next: string | null;
   nextLabel: string | null;
+  /**
+   * Shown instead of `heading` when the heading uses an answer that is not given, e.g. heading
+   * "What has {protector} done for you?" with fallback "What has your protector done for you?".
+   */
+  headingFallback: string | null;
   secondary: { label: string; goto: string } | null;
 };
 
@@ -189,10 +199,17 @@ function parseBlock(raw: unknown): ScreenBlock | null {
         const optionId = o ? id(o.id) : null;
         const label = o ? str(o.label, 160) : null;
         if (!optionId || !label || options.some((x) => x.id === optionId)) return null;
-        options.push({ id: optionId, label, short: str(o?.short, 80), goto: id(o?.goto) });
+        options.push({
+          id: optionId,
+          label,
+          short: str(o?.short, 80),
+          hint: str(o?.hint, 120),
+          goto: id(o?.goto),
+        });
       }
       if (options.length < 2 || options.length > 12) return null;
-      const layout = b.layout === 'row' || b.layout === 'list' ? b.layout : 'grid';
+      const layout =
+        b.layout === 'row' || b.layout === 'list' || b.layout === 'scale' ? b.layout : 'grid';
       return {
         type,
         id: blockId,
@@ -248,6 +265,9 @@ function inputIds(blocks: ScreenBlock[]): string[] {
  * The design of a reflection tool, or `null` when it is missing or anything in it is malformed: the
  * app then shows the simple screen, never a half-built one.
  */
+/** A screen's `next` that returns to the start screen instead of another screen. */
+export const START = 'start';
+
 export function parseReflectionDesign(raw: unknown): ReflectionDesign | null {
   const d = rec(raw);
   if (!d) return null;
@@ -266,6 +286,9 @@ export function parseReflectionDesign(raw: unknown): ReflectionDesign | null {
     const blocks = r ? parseBlocks(r.blocks) : null;
     if (!r || !screenId || !heading || !blocks || screens.some((x) => x.id === screenId))
       return null;
+    const headingFallback = r ? str(r.headingFallback, 300) : null;
+    if (heading && hasTokens(heading) && (!headingFallback || hasTokens(headingFallback)))
+      return null;
     const sec = rec(r.secondary);
     const secLabel = sec ? str(sec.label, 60) : null;
     const secGoto = sec ? id(sec.goto) : null;
@@ -280,6 +303,7 @@ export function parseReflectionDesign(raw: unknown): ReflectionDesign | null {
       headerLabel: str(r.headerLabel, 40),
       next: id(r.next),
       nextLabel: str(r.nextLabel, 40),
+      headingFallback,
       secondary: secLabel && secGoto ? { label: secLabel, goto: secGoto } : null,
     });
   }
@@ -288,9 +312,10 @@ export function parseReflectionDesign(raw: unknown): ReflectionDesign | null {
   // Every answer id is used once across the whole tool, and every jump lands on a real screen.
   const allIds = screens.flatMap((x) => inputIds(x.blocks));
   if (new Set(allIds).size !== allIds.length) return null;
+  if (screens.some((x) => x.id === START)) return null;
   const known = new Set(screens.map((x) => x.id));
   for (const screen of screens) {
-    if (screen.next && !known.has(screen.next)) return null;
+    if (screen.next && screen.next !== START && !known.has(screen.next)) return null;
     if (screen.secondary && !known.has(screen.secondary.goto)) return null;
     if (!screen.counted && !screen.next) return null;
     for (const b of screen.blocks) {
@@ -392,7 +417,8 @@ export function stepPosition(
 
 /**
  * Where Next goes from a screen: a chosen option that jumps elsewhere wins, then a side screen's own
- * `next`, then the following numbered screen. `'card'` means the summary card.
+ * `next`, then the following numbered screen. `'card'` means the summary card, and `'start'` (only
+ * from a side screen's `next`) the start screen.
  */
 export function nextScreenId(
   design: ReflectionDesign,
