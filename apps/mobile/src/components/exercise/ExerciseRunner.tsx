@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ComponentType } from 'react';
 import { Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -14,6 +14,7 @@ import {
   toggleChoice,
   type ExerciseAnswer,
   type ExerciseAnswers,
+  type ExerciseJournalEntry,
   type ExerciseStep,
   type GuidedExercise,
 } from '@tnsi/core';
@@ -207,7 +208,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
             </ThemedText>
             {exercise.whyThisWorks ? <WhyThisWorks text={exercise.whyThisWorks} /> : null}
             {exercise.kind === 'reflection' ? (
-              <JournalSave exercise={exercise} answers={answers} />
+              <JournalSave entry={buildJournalEntry(exercise, answers)} />
             ) : null}
             {exercise.kind === 'reflection' ? (
               <ThemedText variant="caption" style={styles.centerGap}>
@@ -284,12 +285,26 @@ function uuidV4(): string {
  * there is something answered to save. The member chooses; nothing is saved otherwise. The journal
  * itself still checks the notice and the switch on every write, so this only decides what to show.
  */
-function JournalSave({
-  exercise,
-  answers,
+export function JournalSave({
+  entry,
+  labels = REFLECTION_JOURNAL_TEXT,
+  onSaved,
+  SaveButton,
 }: {
-  exercise: GuidedExercise;
-  answers: ExerciseAnswers;
+  entry: ExerciseJournalEntry | null;
+  /** The words on the button and messages; the new reflection screens call it "My patterns". */
+  labels?: {
+    save: string;
+    saving: string;
+    saved: string;
+    failed: string;
+    note?: string;
+    open?: string;
+  };
+  /** Called once the entry is saved. */
+  onSaved?: () => void;
+  /** Draws the save button in the caller's own style. */
+  SaveButton?: ComponentType<{ label: string; onPress: () => void; disabled: boolean }>;
 }) {
   const router = useRouter();
   const api = useApiClient();
@@ -298,7 +313,6 @@ function JournalSave({
   const [state, setState] = useState<'idle' | 'consent' | 'saving' | 'saved' | 'failed'>('idle');
   // One id per run, so a retry or double tap can never create two entries.
   const entryId = useRef<string | null>(null);
-  const entry = buildJournalEntry(exercise, answers);
 
   if (!features.reflections || !entry) return null;
 
@@ -317,6 +331,7 @@ function JournalSave({
         promptText: entry.promptText,
       });
       setState('saved');
+      onSaved?.();
     } catch {
       setState('failed');
     }
@@ -328,10 +343,10 @@ function JournalSave({
     return (
       <View style={styles.centerGap}>
         <ThemedText variant="body" style={styles.centerText}>
-          {REFLECTION_JOURNAL_TEXT.saved}
+          {labels.saved}
         </ThemedText>
         <PrimaryButton
-          label={REFLECTION_JOURNAL_TEXT.open}
+          label={labels.open ?? REFLECTION_JOURNAL_TEXT.open}
           variant="secondary"
           onPress={() => router.push('/profile/reflections')}
           style={styles.gapSm}
@@ -359,17 +374,27 @@ function JournalSave({
 
   return (
     <View style={styles.centerGap}>
-      <PrimaryButton
-        label={state === 'saving' ? REFLECTION_JOURNAL_TEXT.saving : REFLECTION_JOURNAL_TEXT.save}
-        onPress={() => (needsNotice ? setState('consent') : save())}
-        disabled={state === 'saving'}
-      />
-      <ThemedText variant="caption" style={styles.centerSm}>
-        {REFLECTION_JOURNAL_TEXT.note}
-      </ThemedText>
+      {SaveButton ? (
+        <SaveButton
+          label={state === 'saving' ? labels.saving : labels.save}
+          onPress={() => (needsNotice ? setState('consent') : void save())}
+          disabled={state === 'saving'}
+        />
+      ) : (
+        <PrimaryButton
+          label={state === 'saving' ? labels.saving : labels.save}
+          onPress={() => (needsNotice ? setState('consent') : save())}
+          disabled={state === 'saving'}
+        />
+      )}
+      {labels.note ? (
+        <ThemedText variant="caption" style={styles.centerSm}>
+          {labels.note}
+        </ThemedText>
+      ) : null}
       {state === 'failed' ? (
         <ThemedText variant="caption" style={styles.centerSm}>
-          {REFLECTION_JOURNAL_TEXT.failed}
+          {labels.failed}
         </ThemedText>
       ) : null}
     </View>

@@ -1,0 +1,337 @@
+{
+  "slug": "cost-and-gift-inventory",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 16-19, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "The gift and the cost are both true.",
+      "whenToUse": "When a pattern both helps and costs you, and you feel torn about changing it.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge", "goto": "shorter" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version. The inventory can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "heart", "label": "Hand on my heart" },
+              { "id": "stomach", "label": "Hand on my stomach" },
+              { "id": "arm", "label": "Hand on my arm" },
+              { "id": "shoulders", "label": "Shoulders down" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "choose",
+        "outlineTitle": "Choose it",
+        "outlineHint": "One protection to look at.",
+        "eyebrow": "Choose it",
+        "heading": "Which protection would you like to look at?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "protection",
+            "label": "Its name, or a few words for it",
+            "placeholder": "For example: The Planner, or needing to be in control."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use a name from your map in Protective Pattern Mapping, or a pattern such as pulling away from people."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture, and notice where you feel this protection in your body."
+          }
+        ]
+      },
+      {
+        "id": "gifts",
+        "outlineTitle": "The gifts",
+        "outlineHint": "What it has given you.",
+        "eyebrow": "The gifts",
+        "heading": "What has {protection} given you?",
+        "headingFallback": "What has it given you?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "gifts",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "predictability", "label": "Predictability", "short": "predictability" },
+              { "id": "ready", "label": "Being ready", "short": "being ready" },
+              { "id": "approval", "label": "Approval", "short": "approval" },
+              { "id": "respect", "label": "Respect at work", "short": "respect at work" },
+              { "id": "safe", "label": "Feeling safe", "short": "feeling safe" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "“{protection} gave me {gifts}.”",
+            "fallback": "These gifts were real.",
+            "body": "These gifts were real. At one time, you needed them. Say it with your gesture, and notice your body as you do."
+          }
+        ]
+      },
+      {
+        "id": "costs",
+        "outlineTitle": "The costs",
+        "outlineHint": "What it has taken.",
+        "eyebrow": "The costs",
+        "heading": "What has {protection} cost you?",
+        "headingFallback": "What has it cost you?",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "If you’ve mapped this pattern, start with the costs from your map. Add any others that feel true."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "costs",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "rest", "label": "Rest", "short": "rest" },
+              { "id": "joy", "label": "Joy", "short": "joy" },
+              { "id": "closeness", "label": "Closeness", "short": "closeness" },
+              { "id": "play", "label": "Play", "short": "play" },
+              { "id": "new-things", "label": "Trying new things", "short": "trying new things" },
+              { "id": "health", "label": "Health", "short": "health" },
+              { "id": "myself", "label": "Being myself", "short": "being myself" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Go gently.",
+            "body": "Some costs carry grief, for time, rest or closeness you missed. If sadness comes, that’s okay. It means you care about what was lost."
+          }
+        ]
+      },
+      {
+        "id": "both",
+        "outlineTitle": "Hold both",
+        "outlineHint": "Let both be true at once.",
+        "eyebrow": "Hold both",
+        "heading": "Let both be true at once.",
+        "blocks": [
+          {
+            "_type": "reflectionCard",
+            "title": "“{protection} gave me {gifts}. It also cost me {costs}. Both are true.”",
+            "fallback": "“It kept me safe. It also cost me something. Both are true.”",
+            "body": "Read it slowly, with your gesture."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "felt",
+            "label": "What do you notice in your body?",
+            "layout": "grid",
+            "options": [
+              { "id": "heaviness", "label": "Heaviness" },
+              { "id": "sadness", "label": "Sadness" },
+              { "id": "relief", "label": "Relief" },
+              { "id": "tenderness", "label": "Tenderness" },
+              { "id": "calm", "label": "Calm" },
+              { "id": "nothing-much", "label": "Nothing much yet" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "If sadness comes, let it. Rest a hand where you feel it. You’re honouring what you had to give up to stay safe."
+          }
+        ]
+      },
+      {
+        "id": "shift",
+        "outlineTitle": "Your small shift",
+        "outlineHint": "Keep the gift, and pay a little less.",
+        "eyebrow": "Your small shift",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shift",
+            "label": "How could you keep the gift, and pay a little less?",
+            "layout": "list",
+            "options": [
+              { "id": "twenty", "label": "Plan for 20 minutes, then stop" },
+              { "id": "unplanned", "label": "Leave one small thing unplanned" },
+              { "id": "help", "label": "Ask someone to help me prepare" },
+              { "id": "rest", "label": "Rest before everything is finished" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Before Thursday’s deadline.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Small is enough. A five per cent shift is a real change, and your body learns from it."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The inventory can wait",
+        "heading": "Let your body settle first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": { "label": "I feel steadier: choose a protection", "goto": "choose" },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Rest your hand where it feels right. Breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor. Look around and find three things you can see."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can come back to your inventory when you feel steadier."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Hold both in 30 seconds.",
+      "items": [
+        "1. Notice your protection, for example The Planner, and where you feel it.",
+        "2. Make your gesture and breathe out slowly.",
+        "3. Say: “You kept me ready. You also cost me rest. Both are true.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How on edge do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "very", "label": "Very on edge" },
+            { "id": "on-edge", "label": "On edge" },
+            { "id": "little", "label": "A little on edge" },
+            { "id": "settled", "label": "Settled" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My cost and gift inventory",
+      "quote": "“{protection} gave me {gifts}. It also cost me {costs}. Both are true.”",
+      "quoteFallback": "“It kept me safe. It also cost me something. Both are true.”",
+      "rows": [
+        { "label": "It gave me", "value": "{gifts|label}" },
+        { "label": "It cost me", "value": "{costs|label}" },
+        { "label": "My small shift", "value": "{shift|label}" }
+      ],
+      "closingLine": "You don’t have to give up what kept you safe. You can choose how much it costs.",
+      "buttonLabel": "See my inventory",
+      "nextStep": { "label": "The Softening Question", "slug": "softening-question" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your small shift: {shift|lowerfirst}.",
+      "requires": ["shift"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you try it?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: I stopped after 30 minutes and went for a walk.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Noticing the cost in the moment counts too."
+        }
+      ]
+    }
+  }
+}

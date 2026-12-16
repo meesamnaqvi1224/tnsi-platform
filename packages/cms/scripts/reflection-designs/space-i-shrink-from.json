@@ -1,0 +1,175 @@
+{
+  "slug": "space-i-shrink-from",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 125-127, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Shrinking is often an old way of staying safe and accepted. Seeing it clearly helps you choose differently.",
+      "whenToUse": "When you notice yourself hanging back, apologising for being there or letting others go first."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "where",
+        "outlineTitle": "Where you shrink",
+        "outlineHint": "Choose one place.",
+        "eyebrow": "Where you shrink",
+        "heading": "Where do you take less space than is available to you?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "area",
+            "layout": "row",
+            "options": [
+              { "id": "work", "label": "Work" },
+              { "id": "family", "label": "Family" },
+              { "id": "friends", "label": "Friends" },
+              { "id": "groups", "label": "Groups" },
+              { "id": "online", "label": "Online" },
+              { "id": "somewhere-else", "label": "Somewhere else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "where",
+            "label": "Where exactly?",
+            "placeholder": "For example: Team meetings on Mondays.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Shrinking can feel so normal that you hardly notice it. Naming the place helps you see it."
+          }
+        ]
+      },
+      {
+        "id": "how",
+        "outlineTitle": "How you shrink",
+        "outlineHint": "What you do there.",
+        "eyebrow": "How you shrink",
+        "heading": "What do you do there?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "how",
+            "layout": "list",
+            "multiple": true,
+            "options": [
+              { "id": "edge", "label": "Sitting at the edge" },
+              { "id": "last", "label": "Speaking last, or not at all" },
+              { "id": "apologising", "label": "Apologising for being there" },
+              { "id": "roles", "label": "Turning down roles I could take" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "how-else",
+            "label": "Anything else?",
+            "placeholder": "For example: Letting others take the credit.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "feel",
+        "outlineTitle": "Feel the shrink",
+        "outlineHint": "What your body does.",
+        "eyebrow": "Feel the shrink",
+        "heading": "Picture yourself there. Notice what your body does.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "body",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "shoulders", "label": "Shoulders round" },
+              { "id": "chest", "label": "Chest drops" },
+              { "id": "voice", "label": "Voice goes quiet" },
+              { "id": "look-down", "label": "I look down" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It made sense.",
+            "body": "Making yourself smaller once kept you safe and accepted."
+          }
+        ]
+      },
+      {
+        "id": "space",
+        "outlineTitle": "Take up a little more space",
+        "outlineHint": "Let your body widen.",
+        "eyebrow": "Take up a little more space",
+        "heading": "Sit or stand tall. Let yourself take up a little more room.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Stretch your arms out wide to the sides and hold for one slow breath. Then rest your hands on your thighs or the arms of your chair, a little wider than usual. Sitting or standing is fine."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "space-feel",
+            "label": "How does it feel?",
+            "layout": "grid",
+            "options": [
+              { "id": "steadier", "label": "Steadier" },
+              { "id": "strange", "label": "Strange" },
+              { "id": "exposed", "label": "Exposed" },
+              { "id": "good", "label": "Good" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Exposed is OK.",
+            "body": "It’s your system noticing something new, not a sign of danger."
+          }
+        ]
+      },
+      {
+        "id": "fear",
+        "outlineTitle": "What you fear",
+        "outlineHint": "“If I took a little more space…”",
+        "eyebrow": "What you fear",
+        "heading": "What do you fear would happen if you took your full place?",
+        "nextLabel": "See my space",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "fear",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "too-much", "label": "Being too much" },
+              { "id": "judged", "label": "Being judged" },
+              { "id": "let-down", "label": "Letting someone down" },
+              { "id": "left-out", "label": "Being left out" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "would",
+            "label": "If I took a little more space, I would…",
+            "placeholder": "For example: speak first in the Monday meeting.",
+            "multiline": true
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My space",
+      "quote": "“If I took a little more space, I would {would|lowerfirst}”",
+      "quoteFallback": "“There’s more room for me than I’ve been taking.”",
+      "rows": [
+        { "label": "Where I shrink", "value": "{where|upperfirst}" },
+        { "label": "What I fear", "value": "{fear|label}" }
+      ],
+      "closingLine": "There’s more room for you than you’ve been taking.",
+      "buttonLabel": "See my space",
+      "nextStep": { "label": "Taking the Seat", "slug": "taking-the-seat" }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "slug": "giving-from-fullness",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 143-145, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Giving from fullness lets contribution become part of a sustainable, meaningful life.",
+      "whenToUse": "Before you say yes to helping, especially when you already feel stretched, or when you notice you’re giving to be needed rather than because you want to."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "ask",
+        "outlineTitle": "Name the ask",
+        "outlineHint": "What you’re about to give.",
+        "eyebrow": "Name the ask",
+        "heading": "What are you about to give?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "give-kind",
+            "layout": "row",
+            "options": [
+              { "id": "time", "label": "Time" },
+              { "id": "help", "label": "Help" },
+              { "id": "listening", "label": "Listening" },
+              { "id": "money", "label": "Money" },
+              { "id": "favour", "label": "A favour" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "ask",
+            "label": "In a few words",
+            "placeholder": "For example: Helping my sister move house on Saturday.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "mine",
+        "outlineTitle": "Is it mine to give?",
+        "outlineHint": "Or someone else’s to carry.",
+        "eyebrow": "Is it mine to give?",
+        "heading": "Is this yours to give, or someone else’s to carry?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "mine",
+            "layout": "grid",
+            "options": [
+              { "id": "mine", "label": "Mine" },
+              { "id": "partly", "label": "Partly mine" },
+              { "id": "not-mine", "label": "Not mine" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Carrying it once kept you safe.",
+            "body": "Taking on what belongs to others helped you feel needed. But carrying it for them can take away their chance to carry it themselves."
+          }
+        ]
+      },
+      {
+        "id": "tank",
+        "outlineTitle": "Check your tank",
+        "outlineHint": "Fill up, then ask.",
+        "eyebrow": "Check your tank",
+        "heading": "First, let your body fill up.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Breathe in through your nose and let your belly and ribs widen. Stretch your arms out wide, then let them float slowly back down as you breathe out through your mouth."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "tank",
+            "label": "Do you have this to give right now?",
+            "layout": "grid",
+            "options": [
+              { "id": "full", "label": "Full" },
+              { "id": "some", "label": "Some in it" },
+              { "id": "low", "label": "Running low" },
+              { "id": "empty", "label": "Empty" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "freely",
+        "outlineTitle": "Freely, or to secure my place?",
+        "outlineHint": "Notice the pull.",
+        "eyebrow": "Freely, or to secure my place?",
+        "heading": "Are you giving freely, or to make sure you’re needed, liked or safe?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "pull",
+            "layout": "list",
+            "multiple": true,
+            "options": [
+              { "id": "freely", "label": "Freely, because I want to" },
+              { "id": "needed", "label": "To be needed" },
+              { "id": "guilty", "label": "To avoid feeling guilty" },
+              { "id": "peace", "label": "To keep the peace" },
+              { "id": "not-sure", "label": "I’m not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "There’s no wrong answer. Noticing the pull is what matters."
+          }
+        ]
+      },
+      {
+        "id": "how",
+        "outlineTitle": "Choose how to give",
+        "outlineHint": "Fully, partly, later or not now.",
+        "eyebrow": "Choose how to give",
+        "heading": "What would giving from fullness look like here?",
+        "nextLabel": "See my giving",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "how",
+            "layout": "list",
+            "options": [
+              { "id": "fully", "label": "Give it fully", "short": "Fully" },
+              {
+                "id": "part",
+                "label": "Give a smaller part: “I can do this part”",
+                "short": "A smaller part"
+              },
+              { "id": "later", "label": "Give it later: “I can on Friday”", "short": "Later" },
+              {
+                "id": "not-this-time",
+                "label": "Not this time: “I can’t this time”",
+                "short": "Not this time"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "say",
+            "label": "What you’ll say",
+            "placeholder": "For example: I can help with the packing on Friday evening.",
+            "multiline": true
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My giving",
+      "quote": "“{say|upperfirst}”",
+      "quoteFallback": "“Give from full, not from empty.”",
+      "rows": [
+        { "label": "The ask", "value": "{ask|upperfirst}" },
+        { "label": "My tank", "value": "{tank|label}" },
+        { "label": "How I’ll give", "value": "{how}" }
+      ],
+      "closingLine": "Give from full, not from empty.",
+      "buttonLabel": "See my giving",
+      "nextStep": { "label": "The Ripple Reflection", "slug": "ripple-reflection" }
+    }
+  }
+}

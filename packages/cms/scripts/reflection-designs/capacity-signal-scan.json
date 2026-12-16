@@ -1,0 +1,202 @@
+{
+  "slug": "capacity-signal-scan",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 48-51, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 4 minutes · Before it all gets too much",
+      "tagline": "Your system has been sending you signals. This is a chance to listen before it has to shout.",
+      "whenToUse": "When you sense you’re running low but aren’t sure how full you are."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "body",
+        "outlineTitle": "Your body",
+        "outlineHint": "What it’s telling you right now.",
+        "eyebrow": "Your body",
+        "heading": "What is your body telling you right now?",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Choose any that fit. Your body often knows first."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "body",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "tired", "label": "Tired" },
+              { "id": "tense", "label": "Tense" },
+              { "id": "aching", "label": "Aching or sore" },
+              { "id": "heavy", "label": "Heavy" },
+              { "id": "restless", "label": "Restless or agitated" },
+              { "id": "nothing", "label": "Nothing I notice" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Just notice. You don’t need to fix anything yet."
+          }
+        ]
+      },
+      {
+        "id": "mind",
+        "outlineTitle": "Mind and feelings",
+        "outlineHint": "Fog, looping, irritability, numbness.",
+        "eyebrow": "Mind and feelings",
+        "heading": "What about your mind and your feelings?",
+        "blocks": [
+          { "_type": "reflectionNote", "text": "Choose any that fit." },
+          {
+            "_type": "reflectionChoice",
+            "id": "mind",
+            "label": "Your mind",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "foggy", "label": "Foggy" },
+              { "id": "cant-decide", "label": "Can’t decide" },
+              { "id": "circles", "label": "Going round in circles" },
+              { "id": "focus", "label": "Hard to focus" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "feelings",
+            "label": "Your feelings",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "irritable", "label": "Irritable" },
+              { "id": "resentful", "label": "Resentful" },
+              { "id": "numb", "label": "Numb" },
+              { "id": "overwhelmed", "label": "Overwhelmed" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "people",
+        "outlineTitle": "People and doing",
+        "outlineHint": "How you’re relating and coping.",
+        "eyebrow": "People and doing",
+        "heading": "How are you with people, and how are you coping?",
+        "blocks": [
+          { "_type": "reflectionNote", "text": "Choose any that fit." },
+          {
+            "_type": "reflectionChoice",
+            "id": "people",
+            "label": "With people",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "pulling-away", "label": "Pulling away" },
+              { "id": "impatient", "label": "Impatient" },
+              { "id": "yes-too-much", "label": "Saying yes too much" },
+              { "id": "no-change", "label": "No change" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "doing",
+            "label": "What you’re doing",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "putting-off", "label": "Putting things off" },
+              { "id": "rushing", "label": "Rushing" },
+              { "id": "working", "label": "Working too much" },
+              { "id": "avoiding", "label": "Avoiding things" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "read",
+        "outlineTitle": "Read the signal",
+        "outlineHint": "How full you are today.",
+        "eyebrow": "Read the signal",
+        "heading": "How full is your capacity today?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "capacity",
+            "layout": "list",
+            "options": [
+              {
+                "id": "plenty",
+                "label": "Plenty of room",
+                "hint": "I can take on what’s being asked"
+              },
+              {
+                "id": "getting-full",
+                "label": "Getting full",
+                "hint": "I’m coping, but it’s building"
+              },
+              { "id": "near", "label": "Near my limit", "hint": "Something needs to give soon" },
+              { "id": "over", "label": "Over my limit", "hint": "It’s already too much" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "These signals aren’t failings.",
+            "body": "They’re your system telling you it’s carrying a lot. It has been working hard to keep you going."
+          }
+        ]
+      },
+      {
+        "id": "small",
+        "outlineTitle": "One small thing",
+        "outlineHint": "A little more room, today.",
+        "eyebrow": "One small thing",
+        "heading": "What would give you a little more room today?",
+        "nextLabel": "See your scan",
+        "blocks": [
+          { "_type": "reflectionNote", "text": "Pick one. Small is enough." },
+          {
+            "_type": "reflectionChoice",
+            "id": "small",
+            "layout": "list",
+            "options": [
+              { "id": "pause", "label": "Take a 5-minute pause" },
+              { "id": "say-no", "label": "Say no to one thing" },
+              { "id": "help", "label": "Ask for help with one thing" },
+              { "id": "eat", "label": "Eat something and drink some water" },
+              { "id": "bed", "label": "Go to bed a little earlier" },
+              { "id": "own", "label": "Write my own" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "small-own",
+            "label": "In your own words (optional)",
+            "placeholder": "For example: Leave my phone in another room tonight."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Before you go, breathe out slowly through your mouth and let your shoulders drop. You’ve already started."
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "Your signals today",
+      "quote": "{capacity|label}",
+      "quoteFallback": "Noticing early is a kindness to yourself.",
+      "rows": [
+        { "label": "Body", "value": "{body|label}" },
+        { "label": "Mind", "value": "{mind|label}" },
+        { "label": "Feelings", "value": "{feelings|label}" },
+        { "label": "People", "value": "{people|label}" },
+        { "label": "Doing", "value": "{doing|label}" },
+        { "label": "My one small thing", "value": "{small|label}" },
+        { "label": "In my words", "value": "{small-own|upperfirst}" }
+      ],
+      "closingLine": "Noticing early is a kindness to yourself. Over time, notice which signals show up first for you. When you notice them, come back here, before it gets too much.",
+      "buttonLabel": "See your scan"
+    }
+  }
+}

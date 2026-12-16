@@ -1,0 +1,376 @@
+{
+  "slug": "softening-question",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 19-22, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 4 minutes · Quick version: 30 seconds",
+      "tagline": "It only has to soften a little.",
+      "whenToUse": "When part of you is braced or holding on tight, and you’d like it to ease.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge", "goto": "shorter" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version. The question can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "shoulders", "label": "Shoulders down" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "feet", "label": "Feet pressing down" },
+              { "id": "thighs", "label": "Hands on my thighs" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "notice",
+        "outlineTitle": "Notice it",
+        "outlineHint": "Which protection is here, and where.",
+        "eyebrow": "Notice it",
+        "heading": "Which protection is with you right now?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "protection",
+            "label": "Its name, or a few words for it",
+            "placeholder": "For example: The Planner."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "where",
+            "label": "Where do you feel it?",
+            "layout": "grid",
+            "options": [
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "throat", "label": "Throat" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "chest", "label": "Chest" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and breathe out slowly. Just notice it. You don’t need to change it yet."
+          }
+        ]
+      },
+      {
+        "id": "measure",
+        "outlineTitle": "Measure it",
+        "outlineHint": "How strong it feels right now.",
+        "eyebrow": "Measure it",
+        "heading": "How strong does {protection} feel right now?",
+        "headingFallback": "How strong does it feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "strength-before",
+            "layout": "scale",
+            "options": [
+              { "id": "1", "label": "1" },
+              { "id": "2", "label": "2" },
+              { "id": "3", "label": "3" },
+              { "id": "4", "label": "4" },
+              { "id": "5", "label": "5" },
+              { "id": "6", "label": "6" },
+              { "id": "7", "label": "7" },
+              { "id": "8", "label": "8" },
+              { "id": "9", "label": "9" },
+              { "id": "10", "label": "10" }
+            ]
+          },
+          { "_type": "reflectionNote", "text": "1 is barely there. 10 is very strong." },
+          {
+            "_type": "reflectionCard",
+            "title": "There’s no wrong number.",
+            "body": "We’re not trying to get to zero. Your protection is allowed to be here. We’re only looking for a little more room."
+          }
+        ]
+      },
+      {
+        "id": "ask",
+        "outlineTitle": "Ask the question",
+        "outlineHint": "What would help it soften by 5%?",
+        "eyebrow": "Ask the question",
+        "heading": "What is {protection} protecting you from right now?",
+        "headingFallback": "What is it protecting you from right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "from",
+            "layout": "grid",
+            "options": [
+              { "id": "judged", "label": "Being judged" },
+              { "id": "wrong", "label": "Getting it wrong" },
+              { "id": "caught-out", "label": "Being caught out" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "helps",
+            "label": "If it didn’t have to disappear, what would help it soften by just 5%?",
+            "layout": "grid",
+            "options": [
+              { "id": "come-back", "label": "Knowing it can come back" },
+              { "id": "stop", "label": "Knowing I can stop" },
+              { "id": "my-side", "label": "Someone on my side" },
+              { "id": "time", "label": "A little more time" },
+              { "id": "rest", "label": "Permission to rest" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Ask it gently, then wait. Notice what your body says first."
+          }
+        ]
+      },
+      {
+        "id": "try",
+        "outlineTitle": "Try it",
+        "outlineHint": "A small softening, in your body.",
+        "eyebrow": "Try it",
+        "heading": "Let’s try a 5% softening now.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "five",
+            "layout": "list",
+            "options": [
+              { "id": "shoulders", "label": "Let my shoulders drop a little" },
+              { "id": "jaw", "label": "Unclench my jaw" },
+              { "id": "out-breath", "label": "Make my out-breath a little longer" },
+              { "id": "hand", "label": "Rest a hand on my chest" },
+              { "id": "eyes", "label": "Let my eyes rest on something soft" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Do it slowly, for three breaths. In through your nose, out through your mouth. Only 5%."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It can come back if it needs to.",
+            "body": "You’re not taking your protection away. You’re showing it there is another option."
+          }
+        ]
+      },
+      {
+        "id": "notice-again",
+        "outlineTitle": "Notice again",
+        "outlineHint": "What changed, even a little.",
+        "eyebrow": "Notice again",
+        "heading": "How strong does {protection} feel now?",
+        "headingFallback": "How strong does it feel now?",
+        "blocks": [
+          { "_type": "reflectionNote", "text": "Before, you said {strength-before}." },
+          {
+            "_type": "reflectionChoice",
+            "id": "strength-after",
+            "layout": "scale",
+            "options": [
+              { "id": "1", "label": "1" },
+              { "id": "2", "label": "2" },
+              { "id": "3", "label": "3" },
+              { "id": "4", "label": "4" },
+              { "id": "5", "label": "5" },
+              { "id": "6", "label": "6" },
+              { "id": "7", "label": "7" },
+              { "id": "8", "label": "8" },
+              { "id": "9", "label": "9" },
+              { "id": "10", "label": "10" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "If it dropped, even by one,",
+            "body": "that’s your system learning it can soften a little and still be safe. Stay with it, with your gesture, for one more breath."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If it’s the same, or stronger, that’s okay. Some protections need more time to trust."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "Your 5%, for when it rises again.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I feel it rise, I’ll…",
+            "placeholder": "For example: let my shoulders drop 5%.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Before Thursday’s deadline.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The question can wait",
+        "heading": "Let your body settle first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": { "label": "I feel steadier: notice it", "goto": "notice" },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and find three things you can see. Then make your gesture and keep it there for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can ask the question when you feel steadier."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Soften by 5% in 30 seconds.",
+      "items": [
+        "1. Notice your protection, and how strong it feels, from 1 to 10.",
+        "2. Ask: “What would help you soften by just 5%?”",
+        "3. Let your shoulders drop a little, for three breaths. It can come back if it needs to."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How on edge do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "very", "label": "Very on edge" },
+            { "id": "on-edge", "label": "On edge" },
+            { "id": "little", "label": "A little on edge" },
+            { "id": "settled", "label": "Settled" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "What helps it soften",
+      "quote": "“It doesn’t have to disappear. It can rest a little.”",
+      "rows": [
+        { "label": "How strong it felt", "value": "{strength-before}, then {strength-after}" },
+        { "label": "What helps it soften", "value": "{helps|label}" },
+        { "label": "My 5%", "value": "{five|label}" },
+        { "label": "When I feel it rise, I’ll", "value": "{plan|upperfirst}" }
+      ],
+      "closingLine": "Thank it for trying to keep you safe today.",
+      "buttonLabel": "See what helped",
+      "nextStep": { "label": "Borrowed Calm Scan", "slug": "borrowed-calm-scan" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to soften {protection}: {moment|lowerfirst}.",
+      "requires": ["protection", "moment"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: My shoulders dropped, and I stopped checking.",
+          "multiline": true
+        },
+        { "_type": "reflectionNote", "text": "Not yet is fine. Noticing it rise counts too." }
+      ]
+    }
+  }
+}

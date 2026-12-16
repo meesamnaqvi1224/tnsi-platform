@@ -1,0 +1,166 @@
+{
+  "slug": "action-before-certainty",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 123-125, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Protection looks for certainty before it moves. You can learn to act one step at a time, with steps you can undo.",
+      "whenToUse": "When you keep putting off a decision until you feel sure, going over it again and again while nothing moves."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "decision",
+        "outlineTitle": "Choose the decision",
+        "outlineHint": "The one you keep putting off.",
+        "eyebrow": "Choose the decision",
+        "heading": "What have you been putting off until you feel sure?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "area",
+            "layout": "row",
+            "options": [
+              { "id": "work", "label": "Work" },
+              { "id": "move", "label": "A move" },
+              { "id": "conversation", "label": "A conversation" },
+              { "id": "money", "label": "Money" },
+              { "id": "home", "label": "Home" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "decision",
+            "label": "In a few words",
+            "placeholder": "For example: Applying for the new role.",
+            "multiline": true
+          },
+          { "_type": "reflectionNote", "text": "Naming it brings it out of the loop." }
+        ]
+      },
+      {
+        "id": "know",
+        "outlineTitle": "What you already know",
+        "outlineHint": "More than you think.",
+        "eyebrow": "What you already know",
+        "heading": "What do you already know?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "know",
+            "label": "Two or three things",
+            "placeholder": "For example: I want more variety. My current role has stopped growing. I keep coming back to it.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "You often know more than freeze lets you feel.",
+            "body": "What matters to you, what hasn’t worked, what you keep coming back to."
+          }
+        ]
+      },
+      {
+        "id": "dont-know",
+        "outlineTitle": "What you don’t know yet",
+        "outlineHint": "And what acting would teach you.",
+        "eyebrow": "What you don’t know yet",
+        "heading": "What don’t you know yet?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "dont-know",
+            "label": "What I don’t know yet",
+            "placeholder": "For example: Whether the hours would work.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "learn",
+            "label": "What I’d learn by acting",
+            "placeholder": "For example: What the role really involves.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Waiting made sense. When a wrong move felt dangerous, holding still kept you safe. Some answers only come from trying."
+          }
+        ]
+      },
+      {
+        "id": "thaw",
+        "outlineTitle": "Thaw the freeze",
+        "outlineHint": "Let your body move.",
+        "eyebrow": "Thaw the freeze",
+        "heading": "Picture a small step. Notice where your body holds still.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "freeze",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "breath", "label": "Breath" },
+              { "id": "chest", "label": "Chest" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "legs", "label": "Legs" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Stand and shift your weight slowly from one foot to the other. If you’re sitting, press each foot into the floor in turn. Breathe out through your mouth as you go."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Freeze is a brake, not a verdict.",
+            "body": "Small movement tells your body it’s allowed to move."
+          }
+        ]
+      },
+      {
+        "id": "undo",
+        "outlineTitle": "One step you can undo",
+        "outlineHint": "Within 48 hours.",
+        "eyebrow": "One step you can undo",
+        "heading": "What’s one small step you could undo if you needed to?",
+        "nextLabel": "See my step",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "kind",
+            "layout": "list",
+            "options": [
+              { "id": "ask", "label": "Ask a question" },
+              { "id": "book", "label": "Book or try something" },
+              { "id": "draft", "label": "Draft it, don’t send it" },
+              { "id": "own", "label": "My own step" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "step",
+            "label": "By … I will…",
+            "placeholder": "For example: By Friday, I will ask Sam what the new role really involves.",
+            "multiline": true
+          },
+          { "_type": "reflectionCue", "icon": "breath", "text": "Say it out loud, slowly." }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My small step",
+      "quote": "“{step|upperfirst}”",
+      "quoteFallback": "“You don’t need to be sure to take a step you can undo.”",
+      "rows": [
+        { "label": "The decision", "value": "{decision|upperfirst}" },
+        { "label": "What I’ll learn", "value": "{learn|upperfirst}" }
+      ],
+      "closingLine": "Readiness can follow the step.",
+      "buttonLabel": "See my step",
+      "nextStep": { "label": "Taking the Seat", "slug": "taking-the-seat" }
+    }
+  }
+}

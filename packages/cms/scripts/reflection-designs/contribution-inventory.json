@@ -1,0 +1,163 @@
+{
+  "slug": "contribution-inventory",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 141-143, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Contribution is different from over-giving. It flows from what is truly yours to offer.",
+      "whenToUse": "When you’re not sure what you really have to offer, or you notice you give a lot but much of it feels like duty rather than something that’s truly yours."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "come-for",
+        "outlineTitle": "What people come to you for",
+        "outlineHint": "Choose two or three.",
+        "eyebrow": "What people come to you for",
+        "heading": "What do people come to you for?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "come-for",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "advice", "label": "Advice" },
+              { "id": "listening", "label": "Listening" },
+              { "id": "practical", "label": "Practical help" },
+              { "id": "ideas", "label": "Ideas" },
+              { "id": "calm", "label": "Calm" },
+              { "id": "laughter", "label": "Laughter" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "come-for-else",
+            "label": "Anything else?",
+            "placeholder": "For example: Knowing who to ask."
+          }
+        ]
+      },
+      {
+        "id": "alive",
+        "outlineTitle": "What leaves you more alive",
+        "outlineHint": "Giving that feels like you.",
+        "eyebrow": "What leaves you more alive",
+        "heading": "What do you give that leaves you feeling more alive?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "alive",
+            "label": "Think of one time",
+            "placeholder": "For example: Listening to a friend think something through.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "felt",
+            "label": "Afterwards I felt",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "warmer", "label": "Warmer" },
+              { "id": "myself", "label": "More myself" },
+              { "id": "energised", "label": "Energised" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "obligation",
+        "outlineTitle": "What you give from obligation",
+        "outlineHint": "Giving that feels like duty.",
+        "eyebrow": "What you give from obligation",
+        "heading": "What do you give only out of obligation or fear?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "obligation",
+            "layout": "list",
+            "multiple": true,
+            "options": [
+              { "id": "problems", "label": "Sorting out other people’s problems" },
+              { "id": "available", "label": "Always being available" },
+              { "id": "happy", "label": "Keeping everyone happy" },
+              { "id": "left-out", "label": "Saying yes so I’m not left out" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It made sense.",
+            "body": "Giving this way once helped you feel safe and needed."
+          }
+        ]
+      },
+      {
+        "id": "difference",
+        "outlineTitle": "Feel the difference",
+        "outlineHint": "Notice your body.",
+        "eyebrow": "Feel the difference",
+        "heading": "Bring each to mind in turn. Notice the difference in your body.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "difference",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "open", "label": "Open" },
+              { "id": "warm", "label": "Warm" },
+              { "id": "heavy", "label": "Heavy" },
+              { "id": "tight", "label": "Tight" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Place both hands on your chest. As you breathe out through your mouth, open your arms forward and out, palms up, as if offering something. Three times, sitting or standing."
+          },
+          { "_type": "reflectionNote", "text": "That difference is your guide." }
+        ]
+      },
+      {
+        "id": "yours",
+        "outlineTitle": "Name what’s yours to give",
+        "outlineHint": "“What I truly have to give is…”",
+        "eyebrow": "Name what’s yours to give",
+        "heading": "Finish the sentence.",
+        "nextLabel": "See my contribution",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "give",
+            "label": "What I truly have to give is…",
+            "placeholder": "For example: calm, and the way I listen.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "hand-back",
+            "label": "One obligation I could make smaller, share or hand back",
+            "placeholder": "For example: Organising every family get-together.",
+            "multiline": true
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My contribution",
+      "quote": "“What I truly have to give is {give|lowerfirst}”",
+      "quoteFallback": "“What’s truly mine to give is enough.”",
+      "rows": [
+        { "label": "Leaves me more alive", "value": "{alive|upperfirst}" },
+        { "label": "One thing to hand back", "value": "{hand-back|upperfirst}" }
+      ],
+      "closingLine": "What’s truly yours to give is enough.",
+      "buttonLabel": "See my contribution",
+      "nextStep": { "label": "Giving From Fullness", "slug": "giving-from-fullness" }
+    }
+  }
+}

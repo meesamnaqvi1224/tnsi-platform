@@ -1,0 +1,281 @@
+{
+  "slug": "mine-yours-ours",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 45-47, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 6 minutes · When you carry too much",
+      "tagline": "Not everything you’re carrying is yours to carry.",
+      "whenToUse": "When you feel weighed down by other people’s problems or moods."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "carrying",
+        "outlineTitle": "What you’re carrying",
+        "outlineHint": "Everything that’s on you right now.",
+        "eyebrow": "What you’re carrying",
+        "heading": "What are you carrying right now?",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Choose up to five. Big or small, they all count."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "carrying",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "friend", "label": "My friend’s worry" },
+              { "id": "partner", "label": "My partner’s mood" },
+              { "id": "deadline", "label": "The team deadline" },
+              { "id": "project", "label": "My own project" },
+              { "id": "family", "label": "Family plans" },
+              { "id": "housework", "label": "The housework" },
+              { "id": "health", "label": "My health" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "carrying-own",
+            "label": "Write your own (optional)",
+            "placeholder": "For example: My mum’s appointments."
+          }
+        ]
+      },
+      {
+        "id": "sort",
+        "outlineTitle": "Sort it",
+        "outlineHint": "Mine, yours, or ours.",
+        "eyebrow": "Sort it",
+        "heading": "Whose is it to carry?",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Go with your first answer. You can change it."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "mine",
+            "label": "Mine",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "friend", "label": "My friend’s worry" },
+              { "id": "partner", "label": "My partner’s mood" },
+              { "id": "deadline", "label": "The team deadline" },
+              { "id": "project", "label": "My own project" },
+              { "id": "family", "label": "Family plans" },
+              { "id": "housework", "label": "The housework" },
+              { "id": "health", "label": "My health" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "yours",
+            "label": "Yours",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "friend", "label": "My friend’s worry" },
+              { "id": "partner", "label": "My partner’s mood" },
+              { "id": "deadline", "label": "The team deadline" },
+              { "id": "project", "label": "My own project" },
+              { "id": "family", "label": "Family plans" },
+              { "id": "housework", "label": "The housework" },
+              { "id": "health", "label": "My health" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "ours",
+            "label": "Ours",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "friend", "label": "My friend’s worry" },
+              { "id": "partner", "label": "My partner’s mood" },
+              { "id": "deadline", "label": "The team deadline" },
+              { "id": "project", "label": "My own project" },
+              { "id": "family", "label": "Family plans" },
+              { "id": "housework", "label": "The housework" },
+              { "id": "health", "label": "My health" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Not sure?",
+            "body": "Ask: Did I cause it? Can I control it? Is it mine to fix? Three “no”s means it’s not yours."
+          }
+        ]
+      },
+      {
+        "id": "weight",
+        "outlineTitle": "Feel the weight",
+        "outlineHint": "Where you carry what isn’t yours.",
+        "eyebrow": "Feel the weight",
+        "heading": "Where do you carry what isn’t yours?",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Think of the “Yours” items. Notice where you feel them."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "where",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "chest", "label": "Chest" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "throat", "label": "Throat" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "I set down: {yours|label}",
+            "fallback": "I set down what isn’t mine.",
+            "body": "Now imagine setting them down beside you, gently. Breathe out slowly through your mouth."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "changes",
+            "label": "What changes?",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "same", "label": "The same" },
+              { "id": "guilty", "label": "Guilty" },
+              { "id": "sad", "label": "Sad" },
+              { "id": "relief", "label": "Relief" },
+              { "id": "other", "label": "Other" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hard",
+        "outlineTitle": "What makes letting go hard",
+        "outlineHint": "The fear behind holding on.",
+        "eyebrow": "What makes letting go hard",
+        "heading": "If I don’t carry it…",
+        "blocks": [
+          { "_type": "reflectionNote", "text": "Choose the one that feels most true." },
+          {
+            "_type": "reflectionChoice",
+            "id": "fear",
+            "layout": "list",
+            "options": [
+              { "id": "upset", "label": "…they’ll be upset with me" },
+              { "id": "bad", "label": "…something bad will happen" },
+              { "id": "selfish", "label": "…I’ll seem selfish" },
+              { "id": "job", "label": "…it’s my job to keep everyone okay" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "This makes sense.",
+            "body": "Somewhere along the way, you learned that keeping other people okay kept you safe, or kept you loved."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Caring is still yours. Carrying it all isn’t."
+          }
+        ]
+      },
+      {
+        "id": "hand-back",
+        "outlineTitle": "Hand it back",
+        "outlineHint": "Caring without carrying.",
+        "eyebrow": "Hand it back",
+        "heading": "How will you hand back what isn’t yours?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "for-yours",
+            "label": "For “Yours”",
+            "layout": "list",
+            "options": [
+              { "id": "trust", "label": "Trust them to handle it" },
+              { "id": "support", "label": "Offer support, not rescue" },
+              { "id": "notice", "label": "Just notice it isn’t mine" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "for-ours",
+            "label": "For “Ours”",
+            "layout": "list",
+            "options": [
+              { "id": "share", "label": "Talk about sharing it fairly" },
+              { "id": "ask", "label": "Ask for one thing to be taken on" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Cup your hands as if holding it. Breathe in. As you breathe out, open your palms and let it go. Then say: “I can care about you without carrying this for you.”"
+          }
+        ]
+      },
+      {
+        "id": "steady",
+        "outlineTitle": "Hold steady",
+        "outlineHint": "Their feelings, your limits, and you.",
+        "eyebrow": "Hold steady",
+        "heading": "They might be disappointed. That’s okay.",
+        "nextLabel": "See your sort",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Can you let them have that feeling, and still be kind? Choose a line to hold on to."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "line",
+            "layout": "list",
+            "options": [
+              { "id": "allowed", "label": "Their feelings are allowed. So are my limits." },
+              { "id": "kind", "label": "I can be kind and still say no." },
+              { "id": "emergency", "label": "Their disappointment isn’t my emergency." }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "pick-up",
+            "label": "While you’ve been carrying everyone else, what of yours has been left on the floor? Choose one to pick back up this week.",
+            "layout": "row",
+            "options": [
+              { "id": "rest", "label": "Rest" },
+              { "id": "feelings", "label": "My feelings" },
+              { "id": "creativity", "label": "Creativity" },
+              { "id": "health", "label": "My health" },
+              { "id": "friends", "label": "Friends" },
+              { "id": "other", "label": "Other" }
+            ]
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "Mine, yours, ours",
+      "quote": "“I can care about you without carrying this for you.”",
+      "rows": [
+        { "label": "Mine", "value": "{mine|label}" },
+        { "label": "Yours", "value": "{yours|label}" },
+        { "label": "Ours", "value": "{ours|label}" },
+        { "label": "My line to hold", "value": "{line|label}" },
+        { "label": "I’m picking back up", "value": "{pick-up|label}" }
+      ],
+      "closingLine": "You can care deeply and still put down what isn’t yours.",
+      "buttonLabel": "See your sort"
+    }
+  }
+}

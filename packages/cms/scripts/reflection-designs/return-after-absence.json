@@ -1,0 +1,160 @@
+{
+  "slug": "return-after-absence",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 139-141, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Time away often becomes a reason to stay away. You can come back without punishing yourself.",
+      "whenToUse": "When you’ve stepped away from something that matters to you, and the longer you’re away, the harder it feels to go back."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "away",
+        "outlineTitle": "What you stepped away from",
+        "outlineHint": "Choose one.",
+        "eyebrow": "What you stepped away from",
+        "heading": "What have you stepped away from that you’d like to return to?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "kind",
+            "layout": "row",
+            "options": [
+              { "id": "group", "label": "A group" },
+              { "id": "practice", "label": "A practice" },
+              { "id": "friendship", "label": "A friendship" },
+              { "id": "exercise", "label": "Exercise" },
+              { "id": "project", "label": "A project" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "returning-to",
+            "label": "In a few words",
+            "placeholder": "For example: The Sunday walking group.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "story",
+        "outlineTitle": "The story about being away",
+        "outlineHint": "Notice it.",
+        "eyebrow": "The story about being away",
+        "heading": "What do you tell yourself about having been away?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "story",
+            "layout": "list",
+            "multiple": true,
+            "options": [
+              { "id": "too-long", "label": "“It’s been too long.”" },
+              { "id": "annoyed", "label": "“They’ll be annoyed.”" },
+              { "id": "lost-place", "label": "“I’ve lost my place.”" },
+              { "id": "give-up", "label": "“I always give up.”" }
+            ]
+          },
+          { "_type": "reflectionNote", "text": "Notice the story, without believing it yet." }
+        ]
+      },
+      {
+        "id": "kindly",
+        "outlineTitle": "Answer it kindly",
+        "outlineHint": "As you would a good friend.",
+        "eyebrow": "Answer it kindly",
+        "heading": "Answer the story the way you’d answer a good friend.",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "kinder",
+            "label": "My kinder answer",
+            "placeholder": "For example: Life got full, and I can come back now.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Stepping away made sense at the time.",
+            "body": "Time away is not a reason to stay away."
+          }
+        ]
+      },
+      {
+        "id": "feel",
+        "outlineTitle": "Feel the way back",
+        "outlineHint": "Let your body practise.",
+        "eyebrow": "Feel the way back",
+        "heading": "Picture yourself returning. Notice where your body braces.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "braces",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "chest", "label": "Chest" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "legs", "label": "Legs" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Take three slow steps forward. If you’re sitting, march your feet gently on the spot. Breathe in through your nose and out through your mouth as you go."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Your body is practising the way back.",
+            "body": "Each step tells it returning is safe."
+          }
+        ]
+      },
+      {
+        "id": "way-back",
+        "outlineTitle": "One gentle way back",
+        "outlineHint": "One message, session or visit.",
+        "eyebrow": "One gentle way back",
+        "heading": "What’s one small, gentle way back?",
+        "nextLabel": "See my way back",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "way",
+            "layout": "list",
+            "options": [
+              { "id": "message", "label": "One message" },
+              { "id": "session", "label": "One session" },
+              { "id": "visit", "label": "One visit" },
+              { "id": "own", "label": "My own way" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "will",
+            "label": "On … I will…",
+            "placeholder": "For example: On Thursday, I will message Priya and ask about Sunday’s walk.",
+            "multiline": true
+          },
+          { "_type": "reflectionCue", "icon": "breath", "text": "Say it out loud, slowly." }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My way back",
+      "quote": "“{will|upperfirst}”",
+      "quoteFallback": "“Time away is not a reason to stay away.”",
+      "rows": [
+        { "label": "Returning to", "value": "{returning-to|upperfirst}" },
+        { "label": "My kinder answer", "value": "{kinder|upperfirst}" }
+      ],
+      "closingLine": "Time away is not a reason to stay away.",
+      "buttonLabel": "See my way back",
+      "nextStep": { "label": "The Showing-Up Rhythm", "slug": "showing-up-rhythm" }
+    }
+  }
+}

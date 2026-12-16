@@ -1,0 +1,193 @@
+{
+  "slug": "one-true-sentence",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 131-133, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Voice grows through small, repeated experiences of being honest and still connected.",
+      "whenToUse": "When you notice yourself agreeing, going quiet or saying “I don’t mind” when you do mind, or when you want to build the habit of being heard, one small sentence at a time."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "true",
+        "outlineTitle": "Choose what’s true",
+        "outlineHint": "What you usually keep to yourself.",
+        "eyebrow": "Choose what’s true",
+        "heading": "What do you usually keep to yourself?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "kind",
+            "layout": "grid",
+            "options": [
+              { "id": "preference", "label": "A preference" },
+              { "id": "opinion", "label": "An opinion" },
+              { "id": "feeling", "label": "A feeling" },
+              { "id": "need", "label": "A need" }
+            ]
+          },
+          { "_type": "reflectionNote", "text": "Choose one kind to practise today." }
+        ]
+      },
+      {
+        "id": "held",
+        "outlineTitle": "Find where it’s held",
+        "outlineHint": "And help your body soften.",
+        "eyebrow": "Find where it’s held",
+        "heading": "Where does your body hold back the words?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "held",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "throat", "label": "Throat" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "chest", "label": "Chest" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Place a hand on your throat and let out one long, gentle hum on your out-breath. Let your jaw soften, and roll your shoulders back slowly."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Your voice needs safety first.",
+            "body": "Humming and a soft jaw help your body feel safe enough to speak."
+          }
+        ]
+      },
+      {
+        "id": "sentence",
+        "outlineTitle": "Write your sentence",
+        "outlineHint": "Short, simple, starting with “I”.",
+        "eyebrow": "Write your sentence",
+        "heading": "One short sentence, starting with “I”.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "starter",
+            "layout": "grid",
+            "options": [
+              { "id": "prefer", "label": "I’d prefer…" },
+              { "id": "think", "label": "I think…" },
+              { "id": "feel", "label": "I feel…" },
+              { "id": "need", "label": "I need…" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "sentence",
+            "label": "Your sentence",
+            "placeholder": "For example: I’d prefer to eat somewhere quieter tonight.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "If it feels too big, choose something smaller. Small and true is enough."
+          }
+        ]
+      },
+      {
+        "id": "who",
+        "outlineTitle": "Choose who and when",
+        "outlineHint": "One fairly safe person, today.",
+        "eyebrow": "Choose who and when",
+        "heading": "Who feels fairly safe to say it to?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "to",
+            "layout": "grid",
+            "options": [
+              { "id": "partner", "label": "My partner" },
+              { "id": "friend", "label": "A friend" },
+              { "id": "family", "label": "Someone in my family" },
+              { "id": "work", "label": "Someone at work" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "when",
+            "label": "When, today?",
+            "layout": "row",
+            "options": [
+              { "id": "morning", "label": "Morning", "short": "this morning" },
+              { "id": "afternoon", "label": "Afternoon", "short": "this afternoon" },
+              { "id": "evening", "label": "Evening", "short": "this evening" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Now say it out loud to yourself, slowly. Your voice has already said it once."
+          }
+        ]
+      },
+      {
+        "id": "happened",
+        "outlineTitle": "Notice what happened",
+        "outlineHint": "In you, and in the conversation.",
+        "eyebrow": "Notice what happened",
+        "heading": "After you’ve said it, what happened in you?",
+        "nextLabel": "See my true sentence",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "in-me",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "proud", "label": "Proud" },
+              { "id": "calmer", "label": "Calmer" },
+              { "id": "shaky", "label": "Shaky" },
+              { "id": "exposed", "label": "Exposed" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "conversation",
+            "label": "And in the conversation?",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "listened", "label": "They listened" },
+              { "id": "agreed", "label": "They agreed" },
+              { "id": "shared", "label": "They shared too" },
+              { "id": "awkward", "label": "It felt awkward" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "You were honest, and you’re still here.",
+            "body": "If it went badly, that tells you about that moment, not that your voice is wrong."
+          }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My true sentence",
+      "quote": "“{sentence}”",
+      "quoteFallback": "“Honest, and still connected.”",
+      "rows": [
+        { "label": "Said to", "value": "{to|label}, {when}" },
+        { "label": "In me", "value": "{in-me|label}" },
+        { "label": "In the conversation", "value": "{conversation|label}" }
+      ],
+      "closingLine": "Honest, and still connected.",
+      "buttonLabel": "See my true sentence",
+      "nextStep": { "label": "The Daily Choice Check-In", "slug": "daily-choice-check-in" }
+    }
+  }
+}

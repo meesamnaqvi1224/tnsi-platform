@@ -1,0 +1,181 @@
+{
+  "slug": "taking-the-seat",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 127-129, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 6 minutes · Any time of day",
+      "tagline": "Space is often available long before it feels permitted.",
+      "whenToUse": "When there’s a place open to you, such as a seat at the table, a chance to speak or a role you’ve been offered, and part of you wants to hang back or let someone else take it."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "seat",
+        "outlineTitle": "Choose the seat",
+        "outlineHint": "A place already open to you.",
+        "eyebrow": "Choose the seat",
+        "heading": "Where is a place already open to you this week?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "kind",
+            "layout": "grid",
+            "options": [
+              { "id": "table", "label": "A seat at the table" },
+              { "id": "speaking", "label": "Speaking up" },
+              { "id": "name", "label": "Putting my name forward" },
+              { "id": "role", "label": "A role I was offered" },
+              { "id": "asking", "label": "Asking for what I need" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "seat",
+            "label": "Where, and when?",
+            "placeholder": "For example: Speaking first in Monday’s team meeting.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "outlineTitle": "Notice the pull to shrink",
+        "outlineHint": "What the hanging-back part says.",
+        "eyebrow": "Notice the pull to shrink",
+        "heading": "Picture yourself taking that place. What does the part of you that hangs back say?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "pull",
+            "layout": "list",
+            "multiple": true,
+            "options": [
+              { "id": "deserves", "label": "“Someone else deserves it more”" },
+              { "id": "too-much", "label": "“I’ll be too much”" },
+              { "id": "wait", "label": "“Wait until you’re asked”" },
+              { "id": "showing-off", "label": "“They’ll think I’m showing off”" },
+              { "id": "wrong", "label": "“What if I get it wrong?”" },
+              { "id": "not-sure", "label": "I’m not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Shrinking once kept you safe.",
+            "body": "Making yourself smaller helped you stay accepted. The place is still open to you."
+          }
+        ]
+      },
+      {
+        "id": "space",
+        "outlineTitle": "Take up your space",
+        "outlineHint": "Let your body practise it.",
+        "eyebrow": "Take up your space",
+        "heading": "Let your body practise taking its place.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Sit or stand tall, feet flat on the floor. Let your spine lengthen, your shoulders soften back and down, and your arms rest a little wider than usual. Stay for three slow breaths, in through your nose and out through your mouth."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "notice",
+            "label": "What do you notice?",
+            "layout": "row",
+            "multiple": true,
+            "options": [
+              { "id": "steadier", "label": "Steadier" },
+              { "id": "taller", "label": "Taller" },
+              { "id": "warmer", "label": "Warmer" },
+              { "id": "exposed", "label": "Exposed" },
+              { "id": "uneasy", "label": "Uneasy" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "If it feels exposing, that’s OK.",
+            "body": "Your system is noticing something new. That isn’t a sign of danger."
+          }
+        ]
+      },
+      {
+        "id": "anchor",
+        "outlineTitle": "Choose your anchor",
+        "outlineHint": "Something to hold on the day.",
+        "eyebrow": "Choose your anchor",
+        "heading": "What will you do in the moment?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "anchor",
+            "layout": "list",
+            "options": [
+              { "id": "feet", "label": "Feel my feet on the floor" },
+              { "id": "breath", "label": "Let one slow breath out" },
+              { "id": "hands", "label": "Rest my hands on the table" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "sentence",
+            "label": "A sentence to carry with you",
+            "layout": "list",
+            "options": [
+              { "id": "allowed", "label": "“I’m allowed to be here.”" },
+              { "id": "open", "label": "“This place is open to me.”" },
+              { "id": "kind", "label": "“I can take up space and stay kind.”" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Say it out loud, slowly. Hearing your own voice helps your body believe it."
+          }
+        ]
+      },
+      {
+        "id": "after",
+        "outlineTitle": "Notice before, during and after",
+        "outlineHint": "And come back to it.",
+        "eyebrow": "Notice before, during and after",
+        "heading": "When will you come back to notice?",
+        "nextLabel": "See my seat",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "when",
+            "layout": "list",
+            "options": [
+              { "id": "later", "label": "Later today" },
+              { "id": "tomorrow", "label": "Tomorrow" },
+              { "id": "after", "label": "After I’ve taken it" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "When you come back, notice:",
+            "body": "What your body did before, during and after. Perhaps your heart raced before, you felt steadier during, or relief came after."
+          },
+          { "_type": "reflectionNote", "text": "Whatever you notice, you took your place." }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My seat",
+      "quote": "“{seat|upperfirst}”",
+      "quoteFallback": "“I’m allowed to be here.”",
+      "rows": [
+        { "label": "My anchor", "value": "{anchor|label}" },
+        { "label": "My sentence", "value": "{sentence|label}" },
+        { "label": "The pull to shrink", "value": "{pull|label}" }
+      ],
+      "closingLine": "You’re allowed to be there.",
+      "buttonLabel": "See my seat",
+      "nextStep": { "label": "One True Sentence", "slug": "one-true-sentence" }
+    }
+  }
+}

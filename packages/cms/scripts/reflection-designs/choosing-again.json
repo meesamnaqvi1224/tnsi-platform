@@ -1,0 +1,169 @@
+{
+  "slug": "choosing-again",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 135-137, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Participation · Reflection tool",
+      "meta": "About 5 minutes · Any time of day",
+      "tagline": "Participation isn’t one decision. It’s chosen again and again, and a conscious choice either way keeps you the author of your life.",
+      "whenToUse": "When you notice you’re going through the motions, switching off or quietly withdrawing from something or someone that matters to you."
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "drift",
+        "outlineTitle": "Notice the drift",
+        "outlineHint": "Where you’re going through the motions.",
+        "eyebrow": "Notice the drift",
+        "heading": "Where are you going through the motions?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "area",
+            "layout": "row",
+            "options": [
+              { "id": "work", "label": "Work" },
+              { "id": "relationship", "label": "A relationship" },
+              { "id": "friends", "label": "Friends" },
+              { "id": "family", "label": "Family" },
+              { "id": "enjoyed", "label": "Something I enjoyed" },
+              { "id": "somewhere-else", "label": "Somewhere else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "drift",
+            "label": "In a few words",
+            "placeholder": "For example: Family evenings.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Noticing the drift is already a step back towards choice."
+          }
+        ]
+      },
+      {
+        "id": "signs",
+        "outlineTitle": "How it shows up",
+        "outlineHint": "The signs you’ve switched off.",
+        "eyebrow": "How it shows up",
+        "heading": "What are the signs you’ve switched off?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "signs",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "scrolling", "label": "Scrolling" },
+              { "id": "fine", "label": "Saying “I’m fine”" },
+              { "id": "busy", "label": "Staying busy" },
+              { "id": "far", "label": "Feeling far away" },
+              { "id": "yes", "label": "Yes, but not there" },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "It made sense.",
+            "body": "Switching off protected you when things felt like too much."
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "outlineTitle": "Come back to your body",
+        "outlineHint": "Warm hands, five things.",
+        "eyebrow": "Come back to your body",
+        "heading": "How present do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "present",
+            "layout": "row",
+            "options": [
+              { "id": "here", "label": "Here" },
+              { "id": "half", "label": "Half here" },
+              { "id": "far", "label": "Far away" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor. Rub your palms together until they feel warm, then rest them on your face or arms. Sitting or standing is fine."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "text": "Then name five things you can see."
+          }
+        ]
+      },
+      {
+        "id": "question",
+        "outlineTitle": "Ask the question",
+        "outlineHint": "“Am I choosing to be here?”",
+        "eyebrow": "Ask the question",
+        "heading": "Am I choosing to be here?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "choosing",
+            "layout": "list",
+            "options": [
+              { "id": "yes", "label": "Yes" },
+              { "id": "no", "label": "No" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Every answer is useful.",
+            "body": "Honesty is what matters here."
+          }
+        ]
+      },
+      {
+        "id": "choose",
+        "outlineTitle": "Choose again",
+        "outlineHint": "Either way is a choice.",
+        "eyebrow": "Choose again",
+        "heading": "What do you choose now?",
+        "nextLabel": "See my choice",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "choice",
+            "layout": "list",
+            "options": [
+              { "id": "present", "label": "Be more present" },
+              { "id": "step-back", "label": "Step back for now" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "choose",
+            "label": "I choose…",
+            "placeholder": "For example: to put my phone away at dinner and really listen.",
+            "multiline": true
+          },
+          { "_type": "reflectionCue", "icon": "breath", "text": "Say it out loud, slowly." }
+        ]
+      }
+    ],
+    "card": {
+      "eyebrow": "My choice",
+      "quote": "“I choose {choose|lowerfirst}”",
+      "quoteFallback": "“Either way, the choice is mine.”",
+      "rows": [
+        { "label": "Where I’d drifted", "value": "{drift|upperfirst}" },
+        { "label": "My choice", "value": "{choice|label}" }
+      ],
+      "closingLine": "Either way, the choice is yours.",
+      "buttonLabel": "See my choice",
+      "nextStep": { "label": "The Showing-Up Rhythm", "slug": "showing-up-rhythm" }
+    }
+  }
+}

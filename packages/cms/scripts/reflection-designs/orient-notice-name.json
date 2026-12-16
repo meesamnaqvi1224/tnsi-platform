@@ -1,0 +1,354 @@
+{
+  "slug": "orient-notice-name",
+  "source": "Reflection Tools - Full Detail (Caroline, Dec 2026), pages 6-8, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "Notice your system’s alarm without being swallowed by it.",
+      "whenToUse": "When you feel on edge and can’t say why. Short enough to use in the moment.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge", "goto": "shorter" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version that starts with your body."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "feet", "label": "Feet pressing down" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "thighs", "label": "Hands on my thighs" },
+              { "id": "shoulders", "label": "Shoulders down" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "orient",
+        "outlineTitle": "Orient",
+        "outlineHint": "Look around and land where you are.",
+        "eyebrow": "Orient",
+        "heading": "Look around the space you’re in.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture. Let your eyes move slowly. Find three things you can see, and name each one quietly to yourself."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "see-1",
+            "label": "Something I can see",
+            "placeholder": "For example: The window."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "see-2",
+            "label": "Something else",
+            "placeholder": "For example: A green mug."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "see-3",
+            "label": "One more",
+            "placeholder": "For example: The clock."
+          }
+        ]
+      },
+      {
+        "id": "notice",
+        "outlineTitle": "Notice",
+        "outlineHint": "Spot what your body is doing.",
+        "eyebrow": "Notice",
+        "heading": "What is your body doing right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "notice",
+            "layout": "list",
+            "options": [
+              { "id": "scanning", "label": "Scanning: my eyes keep checking", "short": "scanning" },
+              {
+                "id": "bracing",
+                "label": "Bracing: tight shoulders, jaw or stomach",
+                "short": "bracing"
+              },
+              {
+                "id": "activation",
+                "label": "Activation: racing heart, buzzing",
+                "short": "activation"
+              },
+              {
+                "id": "anticipation",
+                "label": "Anticipation: waiting for it to go wrong",
+                "short": "anticipation"
+              },
+              { "id": "something-else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "There’s no right answer. Choose what feels closest."
+          }
+        ]
+      },
+      {
+        "id": "settle",
+        "outlineTitle": "Settle",
+        "outlineHint": "Give your body one simple thing to do.",
+        "eyebrow": "Settle",
+        "heading": "Let your body go first.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "settle-action",
+            "layout": "grid",
+            "options": [
+              { "id": "longer-breath", "label": "A longer breath out" },
+              { "id": "press-feet", "label": "Press my feet down" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and do it for three slow rounds. Words can be hard to find on high alert, so your body goes first."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "settle-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "The alarm made sense.",
+            "body": "Scanning and bracing once kept you safe. Your system learned it well."
+          }
+        ]
+      },
+      {
+        "id": "name",
+        "outlineTitle": "Name",
+        "outlineHint": "Put a word to it.",
+        "eyebrow": "Name",
+        "heading": "Say it to yourself.",
+        "blocks": [
+          {
+            "_type": "reflectionCard",
+            "title": "“This is {notice}.”",
+            "fallback": "“This is bracing.”",
+            "body": "It’s something your system is doing. It isn’t who you are."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Say it quietly, or out loud if you can. Then take one slow breath out, with your gesture."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "named",
+            "label": "What changed when you named it?",
+            "layout": "grid",
+            "options": [
+              { "id": "calmer", "label": "A little calmer" },
+              { "id": "same", "label": "About the same" },
+              { "id": "aware", "label": "More aware" },
+              { "id": "still", "label": "Still on edge" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Words feel too hard right now? It’s fine to skip this step."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "Your gesture, and one moment to try it.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "very", "label": "Very on edge" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice I’m on edge, I’ll…",
+            "placeholder": "For example: press my feet down, then name it.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Before the team meeting on Monday.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Let’s keep it simple",
+        "heading": "Your body first. No words needed.",
+        "next": "plan",
+        "secondary": { "label": "I feel steadier: do the full version", "goto": "orient" },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and feel it push back. Breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and find three things you can see. Then make your gesture and keep it there for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can name it another time."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Notice the alarm in 30 seconds.",
+      "items": [
+        "1. Press your feet down and breathe out slowly.",
+        "2. Find three things you can see.",
+        "3. Name it: “This is bracing.” It’s something your system is doing."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How on edge do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "very", "label": "Very on edge" },
+            { "id": "on-edge", "label": "On edge" },
+            { "id": "little", "label": "A little on edge" },
+            { "id": "settled", "label": "Settled" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My alarm check",
+      "quote": "“This is {notice}. It’s something my system is doing, not who I am.”",
+      "quoteFallback": "“It’s something my system is doing, not who I am.”",
+      "rows": [
+        { "label": "What I noticed", "value": "{notice|label}" },
+        { "label": "My plan", "value": "{plan|upperfirst}" },
+        { "label": "How on edge I felt", "value": "{before}, then {after|lower}" }
+      ],
+      "closingLine": "You can notice the alarm without becoming it.",
+      "buttonLabel": "See my alarm check",
+      "nextStep": { "label": "Protective Pattern Mapping", "slug": "protective-pattern-mapping" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to try it: {moment|lowerfirst}.",
+      "requires": ["moment"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-named",
+          "label": "What did you name?",
+          "placeholder": "For example: Scanning. It eased a little once I said it.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Small steps count, and you can try again this week."
+        }
+      ]
+    }
+  }
+}
