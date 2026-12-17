@@ -1,5 +1,10 @@
 import { defineField, defineType } from 'sanity';
 import { protectionPatternsField } from '../protectionPatternOptions';
+import {
+  PRACTICE_CONDITIONS,
+  interactiveKeyProblem,
+  practiceTagProblems,
+} from '../../lib/practice-rules';
 
 /**
  * Editorial source for a practice (an audio/video/meditation/breathwork/
@@ -55,69 +60,17 @@ export const practice = defineType({
       title: 'Interactive practice',
       type: 'string',
       description:
-        'Which interactive component this practice opens. Leave Media URL empty and set Duration to 240 seconds. Its on-screen copy is edited in its own content document (e.g. "The Return Path — content"), not here.',
-      options: {
-        list: [
-          { title: 'The Return Path', value: 'the-return-path' },
-          { title: '90-Second Reset', value: '90-second-reset' },
-          { title: 'The Empty Chair', value: 'the-empty-chair' },
-          { title: 'Exercise: Early Warning Signs', value: 'exercise:early-warning-signs' },
-          { title: 'Exercise: State Before / State After', value: 'exercise:state-before-after' },
-          {
-            title: 'Exercise: Capacity Expansion Tracker',
-            value: 'exercise:capacity-expansion-tracker',
-          },
-          {
-            title: 'Exercise: Future Self Capacity Map',
-            value: 'exercise:future-self-capacity-map',
-          },
-          {
-            title: 'Exercise: Receiving and Support Map',
-            value: 'exercise:receiving-and-support-map',
-          },
-          {
-            title: 'Exercise: Nervous System Scorecard',
-            value: 'exercise:nervous-system-scorecard',
-          },
-          {
-            title: 'Exercise: The Smallest Meaningful Movement',
-            value: 'exercise:smallest-meaningful-movement',
-          },
-          { title: 'Exercise: Pause Before Responding', value: 'exercise:pause-before-responding' },
-          { title: 'Exercise: Delegation Tracker', value: 'exercise:delegation-tracker' },
-          { title: 'Exercise: Trigger Map', value: 'exercise:trigger-map' },
-          {
-            title: 'Exercise: Evening Regulation Reflection',
-            value: 'exercise:evening-regulation-reflection',
-          },
-          {
-            title: 'Exercise: Looking Back, Looking Forward',
-            value: 'exercise:looking-back-looking-forward',
-          },
-          { title: 'Exercise: Support Plan', value: 'exercise:support-plan' },
-          { title: 'Exercise: Participation Goals', value: 'exercise:participation-goals' },
-          {
-            title: 'Exercise: Participation Bridge Tracker',
-            value: 'exercise:participation-bridge-tracker',
-          },
-          {
-            title: 'Exercise: Capacity Protection Plan',
-            value: 'exercise:capacity-protection-plan',
-          },
-          { title: 'Exercise: My Participation Plan', value: 'exercise:my-participation-plan' },
-          {
-            title: 'Exercise: Participation Area Check-In',
-            value: 'exercise:participation-area-check-in',
-          },
-        ],
-      },
+        'Which interactive practice this opens: the-return-path, 90-second-reset or the-empty-chair, or exercise:<the exercise slug> for a guided exercise or reflection tool (for example exercise:one-true-sentence). Leave Media URL empty. Its on-screen copy is edited in its own document (the exercise, or e.g. "The Return Path — content"), not here.',
       hidden: ({ document }) => document?.contentType !== 'interactive',
+      // A free text field, not a dropdown: a fixed list fell behind every new exercise (45 reflection
+      // tools were missing on 16 Dec 2026, which stopped them being published from the Studio).
+      // `pnpm --filter @tnsi/cms content:check` confirms an exercise key points at a real exercise.
       validation: (r) =>
-        r.custom((value, context) =>
-          context.document?.contentType === 'interactive' && !value
-            ? 'Choose which interactive practice this is.'
-            : true,
-        ),
+        r.custom((value, context) => {
+          if (context.document?.contentType !== 'interactive') return true;
+          if (!value) return 'Choose which interactive practice this is.';
+          return interactiveKeyProblem(value) ?? true;
+        }),
     }),
     defineField({
       name: 'mediaUrl',
@@ -154,8 +107,27 @@ export const practice = defineType({
     }),
     defineField({
       name: 'tags',
+      title: 'Developmental Conditions (Human Expansion Theory)',
       type: 'array',
-      of: [{ type: 'string' }],
+      // One dropdown per condition rather than tick boxes, so the order is the editor's: tick boxes
+      // can reorder values, which would silently change the practice's main condition.
+      of: [
+        {
+          type: 'string',
+          options: { list: PRACTICE_CONDITIONS.map((c) => ({ title: c, value: c })) },
+        },
+      ],
+      description:
+        'Which of the five Developmental Conditions this practice supports. The FIRST is its main condition: the daily recommendation ranks it by that one. Add a second only where justified, and drag to reorder. A published practice with no condition is never recommended. Not a diagnosis or a stage.',
+      validation: (r) =>
+        r.custom((value, context) => {
+          const problems = practiceTagProblems(value);
+          if (context.document?.status === 'published' && (value ?? []).length === 0)
+            problems.push(
+              'A published practice needs at least one Developmental Condition; without one it is never recommended.',
+            );
+          return problems.length > 0 ? problems.join(' ') : true;
+        }),
     }),
     protectionPatternsField,
     defineField({
