@@ -1,0 +1,582 @@
+{
+  "slug": "limit-translation-practice",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 56-59, text and 'In the app' mock-ups",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "Your limits are information.",
+      "whenToUse": "When you’re running low and blaming yourself.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How present you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How present do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "far",
+                "label": "Far away",
+                "goto": "shorter"
+              },
+              {
+                "id": "foggy",
+                "label": "Foggy"
+              },
+              {
+                "id": "partly",
+                "label": "Partly present"
+              },
+              {
+                "id": "present",
+                "label": "Present"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Far away? You’ll get a shorter version that starts with your body."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your steadying gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "thighs",
+                "label": "Hands on my thighs"
+              },
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              },
+              {
+                "id": "warm",
+                "label": "Holding something warm"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "signal",
+        "outlineTitle": "One signal",
+        "outlineHint": "A sign of strain you’re noticing.",
+        "eyebrow": "One signal",
+        "heading": "What signal of strain are you noticing?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "signal",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "exhaustion",
+                "label": "Exhaustion"
+              },
+              {
+                "id": "fog",
+                "label": "Brain fog"
+              },
+              {
+                "id": "snapping",
+                "label": "Snapping at people"
+              },
+              {
+                "id": "stuck",
+                "label": "Can’t get started"
+              },
+              {
+                "id": "aches",
+                "label": "Aches or tension"
+              },
+              {
+                "id": "hide",
+                "label": "Wanting to hide"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "where",
+            "label": "Where do you feel it?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "head",
+                "label": "Head"
+              },
+              {
+                "id": "eyes",
+                "label": "Eyes"
+              },
+              {
+                "id": "chest",
+                "label": "Chest"
+              },
+              {
+                "id": "stomach",
+                "label": "Stomach"
+              },
+              {
+                "id": "shoulders",
+                "label": "Shoulders"
+              },
+              {
+                "id": "all-over",
+                "label": "All over"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "outlineTitle": "Listen to it",
+        "outlineHint": "Turn towards it, gently.",
+        "eyebrow": "Listen to it",
+        "heading": "Turn towards it, gently.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture. Rest your attention near the signal, not right inside it, for three slow breaths. You’re listening, not fixing."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Not a failure. Information.",
+            "body": "Your limit isn’t a flaw. It’s your body telling you something."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "listen-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "more-here",
+                "label": "More in the room"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "telling",
+        "outlineTitle": "What it’s telling you",
+        "outlineHint": "The message in the signal.",
+        "eyebrow": "What it’s telling you",
+        "heading": "What is this signal trying to tell you?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "message",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slow",
+                "label": "Slow down"
+              },
+              {
+                "id": "stop",
+                "label": "Stop"
+              },
+              {
+                "id": "care",
+                "label": "I need care"
+              },
+              {
+                "id": "not-right",
+                "label": "Something isn’t right"
+              },
+              {
+                "id": "alone",
+                "label": "I can’t do this alone"
+              },
+              {
+                "id": "unsure",
+                "label": "I’m not sure yet"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "message-own",
+            "label": "In your own words",
+            "placeholder": "For example: You’re running on empty."
+          }
+        ]
+      },
+      {
+        "id": "missing",
+        "outlineTitle": "What’s missing",
+        "outlineHint": "What’s missing or used up.",
+        "eyebrow": "What’s missing",
+        "heading": "What is missing, or used up?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "missing",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              {
+                "id": "sleep",
+                "label": "Sleep"
+              },
+              {
+                "id": "food",
+                "label": "Food or water"
+              },
+              {
+                "id": "quiet",
+                "label": "Quiet"
+              },
+              {
+                "id": "connection",
+                "label": "Connection"
+              },
+              {
+                "id": "outside",
+                "label": "Time outside"
+              },
+              {
+                "id": "help",
+                "label": "Help"
+              },
+              {
+                "id": "screens",
+                "label": "Rest from screens"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Some things are missing, like quiet. Some are used up, like sleep. Either counts."
+          }
+        ]
+      },
+      {
+        "id": "adjustment",
+        "outlineTitle": "The adjustment",
+        "outlineHint": "What it’s asking you to change.",
+        "eyebrow": "The adjustment",
+        "heading": "What small adjustment is it asking for?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "adjustment",
+            "layout": "list",
+            "options": [
+              {
+                "id": "rest",
+                "label": "Rest for ten minutes"
+              },
+              {
+                "id": "eat",
+                "label": "Eat or drink something"
+              },
+              {
+                "id": "help",
+                "label": "Ask for help"
+              },
+              {
+                "id": "move",
+                "label": "Cancel or move one thing"
+              },
+              {
+                "id": "outside",
+                "label": "Step outside"
+              },
+              {
+                "id": "noticing",
+                "label": "I can’t change anything today: noticing is my adjustment"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Can’t change anything today? Then simply noticing the signal is your adjustment. That counts."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When the signal comes back.",
+        "eyebrow": "Your plan",
+        "heading": "How present do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "far",
+                "label": "Far away"
+              },
+              {
+                "id": "foggy",
+                "label": "Foggy"
+              },
+              {
+                "id": "partly",
+                "label": "Partly present"
+              },
+              {
+                "id": "present",
+                "label": "Present"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice this signal, I’ll…",
+            "placeholder": "For example: ask what it’s telling me.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Wednesday afternoon.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Body first",
+        "heading": "Let’s come back into your body first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel more here: find the signal",
+          "goto": "signal"
+        },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and your hands onto your thighs. Feel the pressure for three slow breaths."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and name three things you can see, slowly. Then three things you can hear."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "more-here",
+                "label": "More in the room"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. Feeling far away is a signal too. It may be asking for rest."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Translate a limit in 30 seconds.",
+      "items": [
+        "1. Notice one signal, and where it sits in your body.",
+        "2. Make your gesture and ask: “What are you telling me?”",
+        "3. Choose one small adjustment, or simply say: “I hear you.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How present do you feel now?",
+          "layout": "row",
+          "options": [
+            {
+              "id": "far",
+              "label": "Far away"
+            },
+            {
+              "id": "foggy",
+              "label": "Foggy"
+            },
+            {
+              "id": "partly",
+              "label": "Partly present"
+            },
+            {
+              "id": "present",
+              "label": "Present"
+            }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My limit, translated",
+      "quote": "“My limits are information, not failure.”",
+      "rows": [
+        {
+          "label": "The signal",
+          "value": "{signal|label}"
+        },
+        {
+          "label": "Where I feel it",
+          "value": "{where|label}"
+        },
+        {
+          "label": "It’s telling me",
+          "value": "{message|label}"
+        },
+        {
+          "label": "In my words",
+          "value": "{message-own|upperfirst}"
+        },
+        {
+          "label": "What’s missing",
+          "value": "{missing|label}"
+        },
+        {
+          "label": "My adjustment",
+          "value": "{adjustment|label}"
+        },
+        {
+          "label": "My plan",
+          "value": "{plan|upperfirst}"
+        },
+        {
+          "label": "How present I felt",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "Your limits aren’t something to push through. They’re your body asking for what it needs.",
+      "buttonLabel": "See my translation",
+      "nextStep": {
+        "label": "The Responsibility Audit",
+        "slug": "responsibility-audit"
+      }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your signal said: {message|lowerfirst}. You planned to try it: {moment}.",
+      "requires": ["message", "moment"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "partly",
+              "label": "Partly"
+            },
+            {
+              "id": "not-yet",
+              "label": "Not yet"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "more-here",
+              "label": "More in the room"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: The fog lifted a little after a short walk.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Noticing the signal counts too."
+        }
+      ]
+    }
+  }
+}

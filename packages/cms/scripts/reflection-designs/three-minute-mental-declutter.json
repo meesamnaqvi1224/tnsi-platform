@@ -1,0 +1,449 @@
+{
+  "slug": "three-minute-mental-declutter",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 86-90, text and 'In the app' mock-ups. Minute 2 uses three written lists, because the app cannot yet build a list from what was written in Minute 1, and has no timer.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "3 minutes · Quick version: 30 seconds",
+      "tagline": "Put it on paper, and let go.",
+      "whenToUse": "When your head feels too full.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very on edge",
+                "goto": "shorter"
+              },
+              {
+                "id": "on-edge",
+                "label": "On edge"
+              },
+              {
+                "id": "little",
+                "label": "A little on edge"
+              },
+              {
+                "id": "settled",
+                "label": "Settled"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version. The list can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "shoulders",
+                "label": "Shoulders down"
+              },
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              },
+              {
+                "id": "thighs",
+                "label": "Hands on my thighs"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "empty",
+        "outlineTitle": "Minute 1: empty",
+        "outlineHint": "Everything in your head, on paper.",
+        "eyebrow": "Minute 1 · Empty",
+        "heading": "Write down everything in your head.",
+        "blocks": [
+          {
+            "_type": "reflectionCard",
+            "title": "About one minute.",
+            "body": "Tasks, worries, reminders, half-thoughts. No order, no editing. Keep going until it slows down."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "everything",
+            "label": "Everything in your head",
+            "placeholder": "For example: Reply to Sam. Book the dentist. Team rota. Mum’s party. Plan the weekend…",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Let your shoulders drop as you write. You don’t have to hold it any more."
+          }
+        ]
+      },
+      {
+        "id": "sort",
+        "outlineTitle": "Minute 2: sort",
+        "outlineHint": "Today, later, or not mine.",
+        "eyebrow": "Minute 2 · Sort",
+        "heading": "Mark each one: today, later, or not mine.",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Put each thing you wrote under one heading. A word or two is enough."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "today",
+            "label": "Today",
+            "placeholder": "For example: Reply to Sam."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "later",
+            "label": "Later",
+            "placeholder": "For example: Book the dentist. Plan the weekend."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "not-mine",
+            "label": "Not mine",
+            "placeholder": "For example: The team rota. Mum’s party plans."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Which items are you carrying for someone else? Those are “not mine”."
+          }
+        ]
+      },
+      {
+        "id": "choose",
+        "outlineTitle": "Minute 3: choose",
+        "outlineHint": "One thing to do next.",
+        "eyebrow": "Minute 3 · Choose",
+        "heading": "Choose one thing to do next.",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "next-thing",
+            "label": "One “today” item to do next",
+            "placeholder": "For example: Reply to Sam."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If nothing feels possible today, choose rest: rest comes first."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Not mine: {not-mine}",
+            "fallback": "Not mine: what you’re carrying for someone else",
+            "body": "Cross them out, or note who they belong to. You can put them down."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Close the notebook. Make your gesture and breathe out slowly, longer than you breathe in."
+          }
+        ]
+      },
+      {
+        "id": "notice",
+        "outlineTitle": "Notice",
+        "outlineHint": "How your body feels now.",
+        "eyebrow": "Notice",
+        "heading": "How does your body feel, now it’s on paper?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "body",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              {
+                "id": "lighter",
+                "label": "Lighter"
+              },
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "shoulders",
+                "label": "Shoulders dropped"
+              },
+              {
+                "id": "busy",
+                "label": "Still busy"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "can-wait",
+            "label": "What on this list can wait, without anything bad happening?",
+            "placeholder": "For example: Planning the weekend can wait until Saturday.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When your head feels too full.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very on edge"
+              },
+              {
+                "id": "on-edge",
+                "label": "On edge"
+              },
+              {
+                "id": "little",
+                "label": "A little on edge"
+              },
+              {
+                "id": "settled",
+                "label": "Settled"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When my head feels too full, I’ll…",
+            "placeholder": "For example: write it all down for 3 minutes.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Before work on Monday.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The list can wait",
+        "heading": "Let your body settle first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: empty my head",
+          "goto": "empty"
+        },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Write down just one thing that’s on your mind. Then put the pen down and make your gesture."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can empty the rest when you feel steadier."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Declutter in 30 seconds.",
+      "items": [
+        "1. Write down the three loudest things in your head.",
+        "2. Mark each one: today, later, or not mine.",
+        "3. Choose one to do next, make your gesture and breathe out slowly."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How on edge do you feel now?",
+          "layout": "row",
+          "options": [
+            {
+              "id": "very",
+              "label": "Very on edge"
+            },
+            {
+              "id": "on-edge",
+              "label": "On edge"
+            },
+            {
+              "id": "little",
+              "label": "A little on edge"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My cleared list",
+      "quote": "“When my head feels too full, I’ll {plan|lowerfirst}.”",
+      "quoteFallback": "“I don’t have to hold it all at once.”",
+      "rows": [
+        {
+          "label": "Today",
+          "value": "{today|upperfirst}"
+        },
+        {
+          "label": "Later",
+          "value": "{later|upperfirst}"
+        },
+        {
+          "label": "Not mine",
+          "value": "{not-mine|upperfirst}"
+        },
+        {
+          "label": "Can wait",
+          "value": "{can-wait|upperfirst}"
+        },
+        {
+          "label": "How on edge I felt",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "You don’t have to hold it all at once. It’s on paper now.",
+      "buttonLabel": "See my list"
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to declutter: {moment}.",
+      "requires": ["moment"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "partly",
+              "label": "Partly"
+            },
+            {
+              "id": "not-yet",
+              "label": "Not yet"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: I handed the rota back and felt lighter.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Noticing your head was full counts too."
+        }
+      ]
+    }
+  }
+}
