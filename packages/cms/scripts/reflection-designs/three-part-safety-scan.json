@@ -1,0 +1,371 @@
+{
+  "slug": "three-part-safety-scan",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 38-40, text, 'In the app' mock-ups and developer notes. 'A lot' of pressure goes to the shorter version (buy yourself time), which then goes to Your choice. The breath card sits on step 2, as in the mock-up. The quick check cannot work out the result or show the saved phrase (the app cannot yet), so it shows a fixed reminder instead. The scan is three rows on the card, because one combined row would not show if any part were skipped. No reminders or trend tracking.",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 5 minutes · Quick check: 30 seconds",
+      "tagline": "Your mind, feelings and body all have a say. This helps you hear them before you say yes.",
+      "whenToUse": "When you’re about to say yes to a meeting, call, request or decision, and part of you isn’t sure.",
+      "quickLink": "Quick check · 30 seconds"
+    },
+    "opener": null,
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "What it is, and how much pressure you feel.",
+        "eyebrow": "Check in",
+        "heading": "What are you being asked to say yes to?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "request",
+            "label": "What is it?",
+            "placeholder": "For example: Covering Jo’s shift on Saturday."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "label": "How much pressure do you feel to say yes?",
+            "layout": "row",
+            "options": [
+              { "id": "a-lot", "label": "A lot", "goto": "shorter" },
+              { "id": "some", "label": "Some" },
+              { "id": "little", "label": "A little" },
+              { "id": "none", "label": "None" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "A lot? You’ll get a shorter version that helps you buy time."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your check-in gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "belly", "label": "Hand on my belly" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "feet", "label": "Feet flat on the floor" },
+              { "id": "lap", "label": "Hands open in my lap" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mind",
+        "outlineTitle": "Your mind",
+        "outlineHint": "Clear or confusing?",
+        "eyebrow": "Your mind",
+        "heading": "Does it feel clear or confusing?",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "lead": null,
+            "text": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and picture yourself saying yes. Notice your thoughts for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "mind",
+            "layout": "row",
+            "options": [
+              { "id": "clear", "label": "Clear" },
+              { "id": "unsure", "label": "Unsure" },
+              { "id": "confusing", "label": "Confusing" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Rushing, overthinking or going blank are all useful signals."
+          }
+        ]
+      },
+      {
+        "id": "feelings",
+        "outlineTitle": "Your feelings",
+        "outlineHint": "Safe or draining?",
+        "eyebrow": "Your feelings",
+        "heading": "Does it feel safe or draining?",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and picture yourself doing it. Notice what you feel for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "feelings",
+            "layout": "row",
+            "options": [
+              { "id": "safe", "label": "Safe" },
+              { "id": "unsure", "label": "Unsure" },
+              { "id": "draining", "label": "Draining" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "feeling-name",
+            "label": "What are you feeling?",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "dread", "label": "Dread" },
+              { "id": "guilt", "label": "Guilt" },
+              { "id": "resentment", "label": "Resentment" },
+              { "id": "tiredness", "label": "Tiredness" },
+              { "id": "fine", "label": "Fine about it" },
+              { "id": "glad", "label": "Glad to help" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "outlineTitle": "Your body",
+        "outlineHint": "Relaxed or tense?",
+        "eyebrow": "Your body",
+        "heading": "Does your body relax or tense?",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and picture saying yes once more. Notice your body for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "body",
+            "layout": "row",
+            "options": [
+              { "id": "relaxes", "label": "Relaxes" },
+              { "id": "unsure", "label": "Unsure" },
+              { "id": "tenses", "label": "Tenses" }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "where",
+            "label": "Where do you feel it?",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "throat", "label": "Throat" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "chest", "label": "Chest" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "hands", "label": "Hands" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Going along made sense.",
+            "body": "Putting others first once kept you safe and connected. Your own signals matter too."
+          }
+        ]
+      },
+      {
+        "id": "choice",
+        "outlineTitle": "Your choice",
+        "outlineHint": "Yes, no, delay or renegotiate.",
+        "eyebrow": "Your choice",
+        "heading": "Two or more felt off? You can say no, delay or renegotiate.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "choice",
+            "layout": "grid",
+            "options": [
+              { "id": "yes", "label": "Say yes" },
+              { "id": "no", "label": "Say no" },
+              { "id": "delay", "label": "Delay" },
+              { "id": "renegotiate", "label": "Renegotiate" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "say",
+            "label": "What I’ll say",
+            "placeholder": "For example: Can I let you know tomorrow?"
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice I’m about to say yes too fast, I’ll…",
+            "placeholder": "For example: put my hand on my belly and ask for time.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "label": "How much pressure do you feel now?",
+            "layout": "row",
+            "options": [
+              { "id": "a-lot", "label": "A lot" },
+              { "id": "some", "label": "Some" },
+              { "id": "little", "label": "A little" },
+              { "id": "none", "label": "None" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Buy yourself time",
+        "heading": "You don’t have to answer now.",
+        "next": "choice",
+        "secondary": {
+          "label": "I feel steadier: do the full scan",
+          "goto": "mind"
+        },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Then say, out loud or in a message: “Let me check and get back to you.”"
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Buying time is always allowed.",
+            "body": "You can do the full scan once the pressure has eased."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "guilty", "label": "A bit guilty" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick check · 30 seconds",
+      "heading": "Check in before you say yes.",
+      "items": [
+        "1. Make your gesture: your hand on your belly. Breathe out slowly.",
+        "2. Ask: Is my mind clear? Do my feelings feel safe? Is my body relaxed?",
+        "3. If two or more are off, use your phrase, such as “Can I let you know tomorrow?”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-mind",
+          "label": "Mind: clear?",
+          "layout": "row",
+          "options": [
+            { "id": "fine", "label": "Fine" },
+            { "id": "off", "label": "Off" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-feelings",
+          "label": "Feelings: safe?",
+          "layout": "row",
+          "options": [
+            { "id": "fine", "label": "Fine" },
+            { "id": "off", "label": "Off" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-body",
+          "label": "Body: relaxed?",
+          "layout": "row",
+          "options": [
+            { "id": "fine", "label": "Fine" },
+            { "id": "off", "label": "Off" }
+          ]
+        },
+        {
+          "_type": "reflectionCard",
+          "title": "Two or more off?",
+          "body": "Use your phrase, such as “Can I let you know tomorrow?”"
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My safety scan",
+      "quote": "“{say|upperfirst}”",
+      "quoteFallback": "“My signals count.”",
+      "rows": [
+        { "label": "What it was", "value": "{request|upperfirst}" },
+        { "label": "My mind", "value": "{mind}" },
+        { "label": "My feelings", "value": "{feelings}" },
+        { "label": "My body", "value": "{body}" },
+        { "label": "My choice", "value": "{choice}" },
+        { "label": "When I’m about to say yes too fast, I’ll", "value": "{plan|upperfirst}" },
+        { "label": "How much pressure I felt", "value": "{before}, then {after|lower}" }
+      ],
+      "closingLine": "Your signals count. You’re allowed to pause before you say yes.",
+      "buttonLabel": "See my scan",
+      "nextStep": { "label": "Receiving Without Earning", "slug": "receiving-without-earning" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to say: “{say|upperfirst}”",
+      "requires": ["say"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "lighter", "label": "Lighter" },
+            { "id": "calmer", "label": "Anxious, then calmer" },
+            { "id": "guilty", "label": "Guilty" },
+            { "id": "nothing-yet", "label": "Nothing yet" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-respond",
+          "label": "How did they respond?",
+          "placeholder": "For example: Jo said that was fine. I was surprised.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Small steps count, and you can try again this week."
+        }
+      ]
+    }
+  }
+}

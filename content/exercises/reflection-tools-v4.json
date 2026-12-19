@@ -1,0 +1,3396 @@
+{
+  "_comment": "Reflection tools, fourth file: the 10 tools from Caroline’s ‘Reflection Tools - Full Detail’ PDF (17 Dec 2026) that have her full screen designs. Website steps are the simple version of each design; the app screens are in packages/cms/scripts/reflection-designs/<slug>.json and are applied separately. Built 19 Dec 2026 at the owner’s request. Imports as draft, paid practices; nothing is visible to members until published. Nothing a member enters is stored, except what they choose to save.",
+  "exercises": [
+    {
+      "slug": "real-talk-reflection",
+      "title": "Real Talk Reflection",
+      "subtitle": "For when you can’t stop, even when you’re tired",
+      "intro": "Keeping busy once kept you safe. This helps you pause the push, see the belief and the story behind it, and choose one thing you would do if you didn’t need to prove anything. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": true,
+      "safePlace": false,
+      "whyThisWorks": "Naming the belief behind the push, and whose story it is, can make it easier to see it as a story rather than a rule. Choosing one small thing to do differently lets you try that out in real life.",
+      "steps": [
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How driven do you feel right now?",
+          "help": "Can’t stop? You’ll get the 90-second pause on its own.",
+          "options": [
+            {
+              "id": "cant-stop",
+              "label": "Can’t stop"
+            },
+            {
+              "id": "driven",
+              "label": "Driven"
+            },
+            {
+              "id": "little",
+              "label": "A little driven"
+            },
+            {
+              "id": "ease",
+              "label": "At ease"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your pause gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "heart-belly",
+              "label": "Hands on heart and belly"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "lap",
+              "label": "Hands in my lap"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders down"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Stop for 90 seconds and make your gesture. Breathe in for 4, hold for 2, out for 6. Then say, aloud or silently: “In this moment, I am safe. I can pause. I am allowed to slow down.”"
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Make your gesture. Breathe in for 4, hold for 2, out for 6. Keep going for about 90 seconds. Aloud or silently: “In this moment, I am safe. I can pause. I am allowed to slow down.” Stopping, even for a moment, counts. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "push",
+          "type": "choice",
+          "question": "Where do you feel the push to keep going?",
+          "help": null,
+          "options": [
+            {
+              "id": "chest",
+              "label": "Chest"
+            },
+            {
+              "id": "jaw",
+              "label": "Jaw"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders"
+            },
+            {
+              "id": "stomach",
+              "label": "Stomach"
+            },
+            {
+              "id": "thoughts",
+              "label": "Racing thoughts"
+            },
+            {
+              "id": "legs",
+              "label": "Restless legs"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Make your gesture and stay with that feeling for three slow breaths. You don’t need to change it."
+        },
+        {
+          "id": "push-notice",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": null,
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Pushing made sense.",
+          "body": "Keeping busy once kept you safe or wanted."
+        },
+        {
+          "id": "earn",
+          "type": "choice",
+          "question": "What do you feel you have to earn by doing more?",
+          "help": null,
+          "options": [
+            {
+              "id": "rest",
+              "label": "Rest"
+            },
+            {
+              "id": "love",
+              "label": "Love"
+            },
+            {
+              "id": "success",
+              "label": "Success"
+            },
+            {
+              "id": "safe",
+              "label": "Being safe"
+            },
+            {
+              "id": "liked",
+              "label": "Being liked"
+            },
+            {
+              "id": "place",
+              "label": "My place"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "belief",
+          "type": "text",
+          "question": "Or say it in your own words",
+          "help": "There’s no wrong answer. Just notice what comes.",
+          "placeholder": "For example: I have to earn rest by getting everything done."
+        },
+        {
+          "id": "whose",
+          "type": "choice",
+          "question": "Whose voice or story is that?",
+          "help": null,
+          "options": [
+            {
+              "id": "parent",
+              "label": "A parent"
+            },
+            {
+              "id": "teacher",
+              "label": "A teacher"
+            },
+            {
+              "id": "boss",
+              "label": "A boss"
+            },
+            {
+              "id": "culture",
+              "label": "My culture"
+            },
+            {
+              "id": "old-part",
+              "label": "An old part of me"
+            },
+            {
+              "id": "not-sure",
+              "label": "I’m not sure"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "say-back",
+          "type": "text",
+          "question": "What would you say back to it now?",
+          "help": null,
+          "placeholder": "For example: I’m allowed to rest before everything is done."
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Say it out loud, slowly, with your gesture. Notice what happens in your body."
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How driven do you feel now?",
+          "help": null,
+          "options": [
+            {
+              "id": "cant-stop",
+              "label": "Can’t stop"
+            },
+            {
+              "id": "driven",
+              "label": "Driven"
+            },
+            {
+              "id": "little",
+              "label": "A little driven"
+            },
+            {
+              "id": "ease",
+              "label": "At ease"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "If I didn’t need to prove anything today, I would…",
+          "help": null,
+          "placeholder": "For example: take a proper lunch break."
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When I notice I’m pushing, I’ll…",
+          "help": "Use the 90-second pause any time. Next time you open this tool, you’ll be asked how it went.",
+          "placeholder": "For example: stop for 90 seconds, hands on heart and belly."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You don’t have to earn rest",
+        "message": "You can pause, and still be enough. Next time, notice whether you took your step and what happened in your body. Not yet is fine: small steps count."
+      }
+    },
+    {
+      "slug": "somatic-anchor-card",
+      "title": "Somatic Anchor Card",
+      "subtitle": "For when you feel numb, foggy or far away",
+      "intro": "Your senses can bring you back to the present, one at a time. Try each one now, link it to a gesture, and keep the anchors that work for you. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Starting with what you can see and hear, outside your body, is a gentle way back in. Using the same gesture with each anchor links them together, so with practice the gesture alone can help.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How present do you feel right now?",
+          "help": "Far away? You’ll get a shorter version that starts with your body.",
+          "options": [
+            {
+              "id": "far",
+              "label": "Far away"
+            },
+            {
+              "id": "foggy",
+              "label": "Foggy"
+            },
+            {
+              "id": "partly",
+              "label": "Partly present"
+            },
+            {
+              "id": "present",
+              "label": "Present"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your anchor gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "thighs",
+              "label": "Hands on my thighs"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "feet",
+              "label": "Feet pressing down"
+            },
+            {
+              "id": "warm",
+              "label": "Holding something warm"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Breathe out slowly and make your gesture. Feel the pressure and warmth. You’ll use it with each anchor, so later the gesture alone can help bring you back."
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Press your feet into the floor and your hands onto your thighs. Feel the pressure for three slow breaths. Look around and name three colours you can see, out loud if you can. Then make your gesture and keep it there for three slow breaths. That’s enough for today. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Let your eyes move slowly around the room. Rest them on one thing you like: light, a colour, a plant, the sky. Make your gesture and stay with it for three slow breaths."
+        },
+        {
+          "id": "look",
+          "type": "text",
+          "question": "What did you find?",
+          "help": null,
+          "placeholder": "For example: The light on the wall."
+        },
+        {
+          "id": "look-notice",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": null,
+          "options": [
+            {
+              "id": "more-here",
+              "label": "More in the room"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Turn your head slowly and listen for one sound around you: birds, traffic, the hum of a fridge, your own breath. Or play a sound you love. Make your gesture and listen for three slow breaths."
+        },
+        {
+          "id": "hear",
+          "type": "text",
+          "question": "What did you hear?",
+          "help": null,
+          "placeholder": "For example: The radio in the kitchen."
+        },
+        {
+          "id": "listen-notice",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": null,
+          "options": [
+            {
+              "id": "more-here",
+              "label": "More in the room"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p6",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Reach for tea, coffee, hand cream or a mint, or open a window. Make your gesture, then breathe it in, or taste it, slowly, three times."
+        },
+        {
+          "id": "smell",
+          "type": "text",
+          "question": "What did you find?",
+          "help": null,
+          "placeholder": "For example: Peppermint tea."
+        },
+        {
+          "id": "smell-notice",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": null,
+          "options": [
+            {
+              "id": "more-here",
+              "label": "More in the room"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p7",
+          "type": "prompt",
+          "title": "Move",
+          "body": "A warm mug, soft fabric, or your own thighs. Press down gently and feel the weight and warmth under your palms. Three slow breaths, sitting or standing."
+        },
+        {
+          "id": "touch",
+          "type": "text",
+          "question": "What did you touch?",
+          "help": null,
+          "placeholder": "For example: My warm mug."
+        },
+        {
+          "id": "touch-notice",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": null,
+          "options": [
+            {
+              "id": "more-here",
+              "label": "More in the room"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p8",
+          "type": "prompt",
+          "title": "Switching off made sense.",
+          "body": "Feeling less once protected you. You’re coming back gently, at your own pace."
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How present do you feel now?",
+          "help": null,
+          "options": [
+            {
+              "id": "far",
+              "label": "Far away"
+            },
+            {
+              "id": "foggy",
+              "label": "Foggy"
+            },
+            {
+              "id": "partly",
+              "label": "Partly present"
+            },
+            {
+              "id": "present",
+              "label": "Present"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When I notice I’m going far away, I’ll…",
+          "help": null,
+          "placeholder": "For example: press my hands onto my thighs and look at the light."
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "One real-life step this week",
+          "help": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how your real-life step went.",
+          "placeholder": "For example: Keep peppermint tea in my bag."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You went far away, and you came back",
+        "message": "Your gesture can help you do it again. Next time, notice whether you took your step and what happened in your body. Not yet is fine: small steps count."
+      }
+    },
+    {
+      "slug": "three-part-safety-scan",
+      "title": "The 3-Part Safety Scan",
+      "subtitle": "For when you’re about to say yes and part of you isn’t sure",
+      "intro": "Your mind, feelings and body all have a say. Check in with each before you say yes, so you can choose to say yes, say no, delay or renegotiate. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Going along with others can mean setting your own signals aside. Checking your mind, feelings and body in turn gives each of them a voice before you answer.",
+      "steps": [
+        {
+          "id": "request",
+          "type": "text",
+          "question": "What are you being asked to say yes to?",
+          "help": null,
+          "placeholder": "For example: Covering Jo’s shift on Saturday."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How much pressure do you feel to say yes?",
+          "help": "A lot? You’ll get a shorter version that helps you buy time.",
+          "options": [
+            {
+              "id": "a-lot",
+              "label": "A lot"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "none",
+              "label": "None"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your check-in gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "belly",
+              "label": "Hand on my belly"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "feet",
+              "label": "Feet flat on the floor"
+            },
+            {
+              "id": "lap",
+              "label": "Hands open in my lap"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Make your gesture and breathe out slowly, longer than you breathe in, three times. Then say, out loud or in a message: “Let me check and get back to you.” You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Make your gesture and picture yourself saying yes. Notice your thoughts for three slow breaths."
+        },
+        {
+          "id": "mind",
+          "type": "choice",
+          "question": "Does it feel clear or confusing?",
+          "help": "Rushing, overthinking or going blank are all useful signals.",
+          "options": [
+            {
+              "id": "clear",
+              "label": "Clear"
+            },
+            {
+              "id": "unsure",
+              "label": "Unsure"
+            },
+            {
+              "id": "confusing",
+              "label": "Confusing"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Make your gesture and picture yourself doing it. Notice what you feel for three slow breaths."
+        },
+        {
+          "id": "feelings",
+          "type": "choice",
+          "question": "Does it feel safe or draining?",
+          "help": null,
+          "options": [
+            {
+              "id": "safe",
+              "label": "Safe"
+            },
+            {
+              "id": "unsure",
+              "label": "Unsure"
+            },
+            {
+              "id": "draining",
+              "label": "Draining"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "feeling-name",
+          "type": "choice",
+          "question": "What are you feeling?",
+          "help": null,
+          "options": [
+            {
+              "id": "dread",
+              "label": "Dread"
+            },
+            {
+              "id": "guilt",
+              "label": "Guilt"
+            },
+            {
+              "id": "resentment",
+              "label": "Resentment"
+            },
+            {
+              "id": "tiredness",
+              "label": "Tiredness"
+            },
+            {
+              "id": "fine",
+              "label": "Fine about it"
+            },
+            {
+              "id": "glad",
+              "label": "Glad to help"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Make your gesture and picture saying yes once more. Notice your body for three slow breaths."
+        },
+        {
+          "id": "body",
+          "type": "choice",
+          "question": "Does your body relax or tense?",
+          "help": null,
+          "options": [
+            {
+              "id": "relaxes",
+              "label": "Relaxes"
+            },
+            {
+              "id": "unsure",
+              "label": "Unsure"
+            },
+            {
+              "id": "tenses",
+              "label": "Tenses"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "where",
+          "type": "choice",
+          "question": "Where do you feel it?",
+          "help": null,
+          "options": [
+            {
+              "id": "jaw",
+              "label": "Jaw"
+            },
+            {
+              "id": "throat",
+              "label": "Throat"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders"
+            },
+            {
+              "id": "chest",
+              "label": "Chest"
+            },
+            {
+              "id": "stomach",
+              "label": "Stomach"
+            },
+            {
+              "id": "hands",
+              "label": "Hands"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p6",
+          "type": "prompt",
+          "title": "Going along made sense.",
+          "body": "Putting others first once kept you safe and connected. Your own signals matter too."
+        },
+        {
+          "id": "choice",
+          "type": "choice",
+          "question": "Two or more felt off? You can say no, delay or renegotiate.",
+          "help": null,
+          "options": [
+            {
+              "id": "yes",
+              "label": "Say yes"
+            },
+            {
+              "id": "no",
+              "label": "Say no"
+            },
+            {
+              "id": "delay",
+              "label": "Delay"
+            },
+            {
+              "id": "renegotiate",
+              "label": "Renegotiate"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "say",
+          "type": "text",
+          "question": "What I’ll say",
+          "help": null,
+          "placeholder": "For example: Can I let you know tomorrow?"
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When I notice I’m about to say yes too fast, I’ll…",
+          "help": null,
+          "placeholder": "For example: put my hand on my belly and ask for time."
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How much pressure do you feel now?",
+          "help": null,
+          "options": [
+            {
+              "id": "a-lot",
+              "label": "A lot"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "none",
+              "label": "None"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Your signals count",
+        "message": "You’re allowed to pause before you say yes. Next time, notice whether you used your phrase, what happened in your body, and how the other person responded. If saying no feels very frightening, it’s worth exploring with your practitioner."
+      }
+    },
+    {
+      "slug": "release-the-rope",
+      "title": "Release the Rope",
+      "subtitle": "For when you keep carrying more than your share for others",
+      "intro": "Find one place where you keep pulling the rope for someone else, ease off a little, and watch what happens. The focus is noticing, not fixing. You can skip any step.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Easing off a little and watching what happens shows you what really depends on you, and what doesn’t.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How much does it feel like it all depends on you?",
+          "help": "All of it? You’ll get a shorter version. The rope can wait.",
+          "options": [
+            {
+              "id": "all",
+              "label": "All of it"
+            },
+            {
+              "id": "a-lot",
+              "label": "A lot"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "not-much",
+              "label": "Not much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your settling gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "hands-open",
+              "label": "Hands open on my lap"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders soft"
+            },
+            {
+              "id": "feet",
+              "label": "Feet pressing down"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Put a hand on your chest and breathe out slowly, longer than you breathe in, three times. Rest your hands open on your lap, palms up, for three breaths. You don’t have to hold anything right now. That’s enough for today. Noticing how much you’re holding is already a step. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "rope",
+          "type": "choice",
+          "question": "Where do you keep pulling the rope for someone else?",
+          "help": null,
+          "options": [
+            {
+              "id": "remembering",
+              "label": "Remembering for everyone"
+            },
+            {
+              "id": "moods",
+              "label": "Smoothing over moods"
+            },
+            {
+              "id": "share",
+              "label": "Doing someone’s share"
+            },
+            {
+              "id": "organising",
+              "label": "Organising everyone"
+            },
+            {
+              "id": "fixing",
+              "label": "Fixing their problems"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "who",
+          "type": "text",
+          "question": "Who is on the other end?",
+          "help": "If someone could be harmed without you, like a child or someone in your care, choose a different rope.",
+          "placeholder": "For example: My brother, Mum’s appointments."
+        },
+        {
+          "id": "grip",
+          "type": "choice",
+          "question": "Where do you feel the rope in your body?",
+          "help": null,
+          "options": [
+            {
+              "id": "hands",
+              "label": "Hands"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders"
+            },
+            {
+              "id": "jaw",
+              "label": "Jaw"
+            },
+            {
+              "id": "chest",
+              "label": "Chest"
+            },
+            {
+              "id": "stomach",
+              "label": "Stomach"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Gently close one hand, as if you’re holding a rope. Notice the grip. Then slowly open your hand a little, and breathe out."
+        },
+        {
+          "id": "loosen",
+          "type": "choice",
+          "question": "What do you notice as you loosen?",
+          "help": null,
+          "options": [
+            {
+              "id": "relief",
+              "label": "Relief"
+            },
+            {
+              "id": "guilt",
+              "label": "Guilt"
+            },
+            {
+              "id": "fear",
+              "label": "Fear"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "fear",
+          "type": "choice",
+          "question": "If you let go a little, what are you afraid would happen?",
+          "help": null,
+          "options": [
+            {
+              "id": "upset",
+              "label": "They’d be upset with me"
+            },
+            {
+              "id": "not-done",
+              "label": "It wouldn’t get done"
+            },
+            {
+              "id": "bad",
+              "label": "Something bad would happen"
+            },
+            {
+              "id": "dont-care",
+              "label": "They’d think I don’t care"
+            },
+            {
+              "id": "not-sure",
+              "label": "I’m not sure yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "This pull once kept you safe.",
+          "body": "Taking care of others may have been how you stayed close, or stayed out of trouble. It made sense."
+        },
+        {
+          "id": "ease",
+          "type": "choice",
+          "question": "Choose one small way to pull a little less this week.",
+          "help": null,
+          "options": [
+            {
+              "id": "remind",
+              "label": "Don’t remind them, just once"
+            },
+            {
+              "id": "sort",
+              "label": "Let them sort it themselves"
+            },
+            {
+              "id": "asked",
+              "label": "Wait to be asked"
+            },
+            {
+              "id": "my-part",
+              "label": "Do only my part"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "ease-own",
+          "type": "text",
+          "question": "Or say it in your own words",
+          "help": "Small is safer. You’re easing off, not dropping the rope.",
+          "placeholder": "For example: Let my brother book it."
+        },
+        {
+          "id": "watch",
+          "type": "choice",
+          "question": "What will you watch for?",
+          "help": null,
+          "options": [
+            {
+              "id": "happens",
+              "label": "What happens"
+            },
+            {
+              "id": "they-do",
+              "label": "What they do"
+            },
+            {
+              "id": "urge",
+              "label": "My urge to step in"
+            },
+            {
+              "id": "feel",
+              "label": "What I feel"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Imagine easing off. As the urge to step in rises, open your hand and breathe out slowly. Let the urge rise and pass."
+        },
+        {
+          "id": "p6",
+          "type": "prompt",
+          "title": "Some things will wobble. Some won’t.",
+          "body": "Both teach your nervous system what really depends on you, and what doesn’t."
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How much does it feel like it all depends on you now?",
+          "help": null,
+          "options": [
+            {
+              "id": "all",
+              "label": "All of it"
+            },
+            {
+              "id": "a-lot",
+              "label": "A lot"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "not-much",
+              "label": "Not much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When I feel the urge to step in, I’ll…",
+          "help": null,
+          "placeholder": "For example: open my hand, breathe out."
+        },
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "One moment this week to try it",
+          "help": null,
+          "placeholder": "For example: Sunday’s family call."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You can care without carrying their end",
+        "message": "Next time, notice what happened when you eased off: it got done, it wobbled, they asked for help, or you stepped in. Stepping in is fine. If letting go brings up strong fear or guilt, explore it with your practitioner."
+      }
+    },
+    {
+      "slug": "capacity-ledger",
+      "title": "Capacity Ledger",
+      "subtitle": "For when you’re busy all the time but can’t see where it goes",
+      "intro": "Look at where your energy, attention, time, emotional labour and decisions go in a typical week. A rough picture is enough. You can skip any step.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Most people know where their time goes. Far fewer know where their capacity goes. Seeing it written down is the first step to choosing.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How on edge do you feel right now?",
+          "help": "Very on edge? You’ll get a shorter version. The ledger can wait.",
+          "options": [
+            {
+              "id": "very",
+              "label": "Very on edge"
+            },
+            {
+              "id": "on-edge",
+              "label": "On edge"
+            },
+            {
+              "id": "little",
+              "label": "A little on edge"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your steadying gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "feet",
+              "label": "Feet pressing down"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "thighs",
+              "label": "Hands on my thighs"
+            },
+            {
+              "id": "long-out",
+              "label": "A long breath out"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Press your feet into the floor. Breathe out slowly, longer than you breathe in, three times. Look around and name three things you can see. That’s enough for today. Stopping to look, even for a moment, counts. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "week",
+          "type": "choice",
+          "question": "Think of a typical week. Where does your life go?",
+          "help": null,
+          "options": [
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "caring",
+              "label": "Caring for someone"
+            },
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "friends",
+              "label": "Friends"
+            },
+            {
+              "id": "admin",
+              "label": "Admin and money"
+            },
+            {
+              "id": "health",
+              "label": "Health"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "week-else",
+          "type": "text",
+          "question": "Anything else on your list?",
+          "help": "A rough picture is enough. This is a look, not a test.",
+          "placeholder": "For example: Volunteering at school."
+        },
+        {
+          "id": "energy",
+          "type": "choice",
+          "question": "Energy",
+          "help": null,
+          "options": [
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "caring",
+              "label": "Caring"
+            },
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "friends",
+              "label": "Friends"
+            },
+            {
+              "id": "admin",
+              "label": "Admin and money"
+            },
+            {
+              "id": "health",
+              "label": "Health"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "attention",
+          "type": "choice",
+          "question": "Attention",
+          "help": null,
+          "options": [
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "caring",
+              "label": "Caring"
+            },
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "friends",
+              "label": "Friends"
+            },
+            {
+              "id": "admin",
+              "label": "Admin and money"
+            },
+            {
+              "id": "health",
+              "label": "Health"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "time",
+          "type": "choice",
+          "question": "Time",
+          "help": "Attention can go somewhere your time doesn’t, like worrying about someone while you work.",
+          "options": [
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "caring",
+              "label": "Caring"
+            },
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "friends",
+              "label": "Friends"
+            },
+            {
+              "id": "admin",
+              "label": "Admin and money"
+            },
+            {
+              "id": "health",
+              "label": "Health"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Emotional labour",
+          "body": "Keeping the peace, remembering for everyone, managing other people’s moods."
+        },
+        {
+          "id": "labour",
+          "type": "choice",
+          "question": "Emotional labour",
+          "help": null,
+          "options": [
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "caring",
+              "label": "Caring"
+            },
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "friends",
+              "label": "Friends"
+            },
+            {
+              "id": "admin",
+              "label": "Admin and money"
+            },
+            {
+              "id": "health",
+              "label": "Health"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "decisions",
+          "type": "choice",
+          "question": "Decision-making",
+          "help": "These rarely show up in a diary, but they use up capacity all the same.",
+          "options": [
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "family",
+              "label": "Family"
+            },
+            {
+              "id": "caring",
+              "label": "Caring"
+            },
+            {
+              "id": "home",
+              "label": "Home"
+            },
+            {
+              "id": "friends",
+              "label": "Friends"
+            },
+            {
+              "id": "admin",
+              "label": "Admin and money"
+            },
+            {
+              "id": "health",
+              "label": "Health"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Make your gesture. Picture where most of your capacity went this week. Breathe out slowly, longer than you breathe in."
+        },
+        {
+          "id": "cost",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": "Wanting to skip this is common when you’re used to keeping busy. Staying for one breath is enough.",
+          "options": [
+            {
+              "id": "tight",
+              "label": "Tight chest"
+            },
+            {
+              "id": "move-on",
+              "label": "Wanting to move on"
+            },
+            {
+              "id": "heavier",
+              "label": "Heavier"
+            },
+            {
+              "id": "clearer",
+              "label": "Clearer"
+            },
+            {
+              "id": "sadness",
+              "label": "Sadness"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "shows",
+          "type": "choice",
+          "question": "What does your ledger show you?",
+          "help": "Seeing it is the practice. You don’t need to change anything yet.",
+          "options": [
+            {
+              "id": "others",
+              "label": "More goes to others than I thought"
+            },
+            {
+              "id": "worry",
+              "label": "A lot goes on worry, not doing"
+            },
+            {
+              "id": "decisions",
+              "label": "Decisions drain me more than tasks"
+            },
+            {
+              "id": "expected",
+              "label": "It’s about what I expected"
+            },
+            {
+              "id": "not-sure",
+              "label": "I’m not sure yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How on edge do you feel now?",
+          "help": null,
+          "options": [
+            {
+              "id": "very",
+              "label": "Very on edge"
+            },
+            {
+              "id": "on-edge",
+              "label": "On edge"
+            },
+            {
+              "id": "little",
+              "label": "A little on edge"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When I notice I’m spending capacity without choosing, I’ll…",
+          "help": null,
+          "placeholder": "For example: press my feet down."
+        },
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "One moment this week to try it",
+          "help": null,
+          "placeholder": "For example: Sunday evening."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Seeing it is the practice",
+        "message": "Next time, notice whether you caught yourself spending capacity without choosing. Noticing later still counts. If your ledger shows you’re carrying more than one person can, explore it with your practitioner or GP."
+      }
+    },
+    {
+      "slug": "self-honouring-plan",
+      "title": "The Self-Honouring Plan",
+      "subtitle": "For when your needs keep coming last",
+      "intro": "Find where your needs get lost, what you need in those moments, and one small boundary to practise. You can skip any step.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Small, safe boundaries and short daily check-ins give you regular chances to notice your needs and act on them.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How much room is there for your needs right now?",
+          "help": "None? You’ll get a shorter version. The plan can wait.",
+          "options": [
+            {
+              "id": "none",
+              "label": "None"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "plenty",
+              "label": "Plenty"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your settling gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "hands-open",
+              "label": "Hands open on my lap"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders soft"
+            },
+            {
+              "id": "feet",
+              "label": "Feet pressing down"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Put a hand on your chest and breathe out slowly, longer than you breathe in, three times. Ask yourself: what do I need in the next five minutes? A drink, a stretch, a moment alone? Meeting one small need is enough for today. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "lost",
+          "type": "choice",
+          "question": "Where are your needs most often overridden?",
+          "help": null,
+          "options": [
+            {
+              "id": "meetings",
+              "label": "In meetings"
+            },
+            {
+              "id": "caring",
+              "label": "Caring for others"
+            },
+            {
+              "id": "inbox",
+              "label": "My inbox"
+            },
+            {
+              "id": "perfect",
+              "label": "Getting it perfect"
+            },
+            {
+              "id": "family",
+              "label": "With family"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "happens",
+          "type": "text",
+          "question": "What usually happens?",
+          "help": null,
+          "placeholder": "For example: I say yes before I’ve checked with myself."
+        },
+        {
+          "id": "shrink",
+          "type": "choice",
+          "question": "Picture that moment. Where do you feel yourself shrink?",
+          "help": null,
+          "options": [
+            {
+              "id": "throat",
+              "label": "Throat"
+            },
+            {
+              "id": "chest",
+              "label": "Chest"
+            },
+            {
+              "id": "stomach",
+              "label": "Stomach"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders"
+            },
+            {
+              "id": "jaw",
+              "label": "Jaw"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Put a hand there. Breathe out slowly and say inwardly: “My needs count too.”"
+        },
+        {
+          "id": "feel-notice",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": "If it feels untrue, that’s common. You’re practising, not pretending.",
+          "options": [
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "sadness",
+              "label": "Sadness"
+            },
+            {
+              "id": "untrue",
+              "label": "It feels untrue"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "need",
+          "type": "choice",
+          "question": "What do you need in those moments?",
+          "help": null,
+          "options": [
+            {
+              "id": "pause",
+              "label": "A pause before I answer"
+            },
+            {
+              "id": "say",
+              "label": "To say what I think"
+            },
+            {
+              "id": "break",
+              "label": "A break"
+            },
+            {
+              "id": "help",
+              "label": "Help"
+            },
+            {
+              "id": "quiet",
+              "label": "Quiet"
+            },
+            {
+              "id": "stop",
+              "label": "To stop on time"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "need-own",
+          "type": "text",
+          "question": "Or say it in your own words",
+          "help": null,
+          "placeholder": "For example: To be asked, not told."
+        },
+        {
+          "id": "boundary",
+          "type": "choice",
+          "question": "Choose one small boundary to practise.",
+          "help": null,
+          "options": [
+            {
+              "id": "pause",
+              "label": "Pause and breathe before I say yes"
+            },
+            {
+              "id": "check",
+              "label": "“Let me check and come back to you.”"
+            },
+            {
+              "id": "break",
+              "label": "Take my break away from my desk"
+            },
+            {
+              "id": "stop",
+              "label": "Stop work at a set time"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Say it once out loud, with your gesture."
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": null,
+          "body": "Micro means small enough to feel safe. If saying no to someone feels unsafe, start with the pause."
+        },
+        {
+          "id": "p6",
+          "type": "prompt",
+          "title": null,
+          "body": "Morning: “What do I need today, not just what I must do?”"
+        },
+        {
+          "id": "p7",
+          "type": "prompt",
+          "title": null,
+          "body": "Midday: a PowerDrop, then “What do I need right now?”"
+        },
+        {
+          "id": "p8",
+          "type": "prompt",
+          "title": null,
+          "body": "Evening: “Did I abandon or stand up for myself today?”"
+        },
+        {
+          "id": "p9",
+          "type": "prompt",
+          "title": null,
+          "body": "Some days you’ll abandon yourself. That’s part of learning. Notice it kindly."
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How much room is there for your needs now?",
+          "help": null,
+          "options": [
+            {
+              "id": "none",
+              "label": "None"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "plenty",
+              "label": "Plenty"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When I feel myself shrinking, I’ll…",
+          "help": null,
+          "placeholder": "For example: pause and breathe out."
+        },
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "One moment this week to try it",
+          "help": null,
+          "placeholder": "For example: Tuesday’s team meeting."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Your needs count too",
+        "message": "Next time, notice whether you used your micro-boundary, and what happened in your body. Noticing that you shrank counts too. If standing up for your needs feels unsafe, explore it with your practitioner."
+      }
+    },
+    {
+      "slug": "energy-budget-check-in",
+      "title": "The Energy Budget Check-In",
+      "subtitle": "For before you say yes, or when you feel drained",
+      "intro": "Treat today’s energy like a budget of 10 coins. See what’s already spent, what the request would cost, and what you could say. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Checking how much energy you have before you agree to something gives you a moment to choose, rather than saying yes by default.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How present do you feel right now?",
+          "help": "Far away? You’ll get a shorter version that starts with your body.",
+          "options": [
+            {
+              "id": "far",
+              "label": "Far away"
+            },
+            {
+              "id": "foggy",
+              "label": "Foggy"
+            },
+            {
+              "id": "partly",
+              "label": "Partly present"
+            },
+            {
+              "id": "present",
+              "label": "Present"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your steadying gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "thighs",
+              "label": "Hands on my thighs"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "feet",
+              "label": "Feet pressing down"
+            },
+            {
+              "id": "warm",
+              "label": "Holding something warm"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Press your feet into the floor and your hands onto your thighs. Feel the pressure for three slow breaths. Look around and name three things you can see, slowly. Then three things you can hear. That’s enough for today. If someone needs an answer, you can say: “Can I come back to you tomorrow?” You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "coins",
+          "type": "scale",
+          "question": "If today’s energy were 10 coins, how many do you have?",
+          "help": "Let your body answer, not your to-do list. Can’t tell? That’s common when you feel foggy: skip this, and know your body may be telling you it’s low.",
+          "max": 10,
+          "lowLabel": "1",
+          "highLabel": "10",
+          "skippable": true
+        },
+        {
+          "id": "tired",
+          "type": "choice",
+          "question": "Where do you notice tiredness?",
+          "help": null,
+          "options": [
+            {
+              "id": "limbs",
+              "label": "Heavy arms or legs"
+            },
+            {
+              "id": "head",
+              "label": "Foggy head"
+            },
+            {
+              "id": "eyes",
+              "label": "Tired eyes"
+            },
+            {
+              "id": "chest",
+              "label": "Tight chest"
+            },
+            {
+              "id": "nowhere",
+              "label": "Nowhere yet"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Make your gesture and breathe out slowly. Notice your weight in the chair or on your feet."
+        },
+        {
+          "id": "spent",
+          "type": "choice",
+          "question": "What has already used your energy today?",
+          "help": null,
+          "options": [
+            {
+              "id": "work",
+              "label": "Work"
+            },
+            {
+              "id": "caring",
+              "label": "Caring for others"
+            },
+            {
+              "id": "worry",
+              "label": "Worry"
+            },
+            {
+              "id": "people",
+              "label": "Being around people"
+            },
+            {
+              "id": "sleep",
+              "label": "Poor sleep"
+            },
+            {
+              "id": "health",
+              "label": "My health"
+            },
+            {
+              "id": "noise",
+              "label": "Noise or busyness"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Hidden costs count too.",
+          "body": "Worry, noise and holding things together all use energy, even when nobody can see it."
+        },
+        {
+          "id": "request",
+          "type": "text",
+          "question": "What are you being asked to do?",
+          "help": null,
+          "placeholder": "For example: Run Friday’s workshop."
+        },
+        {
+          "id": "cost",
+          "type": "choice",
+          "question": "What would it cost?",
+          "help": null,
+          "options": [
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "a-lot",
+              "label": "A lot"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Imagine saying yes. Keep your gesture, and notice your body."
+        },
+        {
+          "id": "lean",
+          "type": "choice",
+          "question": "What do you notice in your body?",
+          "help": null,
+          "options": [
+            {
+              "id": "in",
+              "label": "Leans in"
+            },
+            {
+              "id": "same",
+              "label": "Stays the same"
+            },
+            {
+              "id": "heavy",
+              "label": "Goes heavy"
+            },
+            {
+              "id": "far",
+              "label": "Goes far away"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "afford",
+          "type": "choice",
+          "question": "Do you have the energy for this, without going under?",
+          "help": "Have to? Ask: what could make it cost a little less?",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes, I can afford it"
+            },
+            {
+              "id": "change",
+              "label": "Yes, if I change something else"
+            },
+            {
+              "id": "not-today",
+              "label": "Not today"
+            },
+            {
+              "id": "have-to",
+              "label": "I have to, whatever my budget"
+            },
+            {
+              "id": "not-sure",
+              "label": "Not sure yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p6",
+          "type": "prompt",
+          "title": "A no to the request can be a yes to you.",
+          "body": "Shutting down is what happens when the budget runs out. Saying no in time keeps you out of it."
+        },
+        {
+          "id": "words",
+          "type": "choice",
+          "question": "What could you say?",
+          "help": null,
+          "options": [
+            {
+              "id": "cant",
+              "label": "I can’t take this on today."
+            },
+            {
+              "id": "part",
+              "label": "I can do part of it."
+            },
+            {
+              "id": "tomorrow",
+              "label": "Can I come back to you tomorrow?"
+            },
+            {
+              "id": "week",
+              "label": "Let me check my week first."
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "words-own",
+          "type": "text",
+          "question": "Or say it in your own words",
+          "help": null,
+          "placeholder": "For example: Not this week, maybe next."
+        },
+        {
+          "id": "p7",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Say it once out loud, with your gesture and your feet on the floor."
+        },
+        {
+          "id": "p8",
+          "type": "prompt",
+          "title": null,
+          "body": "If saying no doesn’t feel safe yet, asking for time is a brave first step."
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How present do you feel now?",
+          "help": null,
+          "options": [
+            {
+              "id": "far",
+              "label": "Far away"
+            },
+            {
+              "id": "foggy",
+              "label": "Foggy"
+            },
+            {
+              "id": "partly",
+              "label": "Partly present"
+            },
+            {
+              "id": "present",
+              "label": "Present"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "coin-back",
+          "type": "choice",
+          "question": "One thing that gives you a coin back",
+          "help": null,
+          "options": [
+            {
+              "id": "rest",
+              "label": "Rest"
+            },
+            {
+              "id": "drink",
+              "label": "A warm drink"
+            },
+            {
+              "id": "air",
+              "label": "Fresh air"
+            },
+            {
+              "id": "kind",
+              "label": "Someone kind"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "Next time I’m asked for something, I’ll…",
+          "help": null,
+          "placeholder": "For example: check my coins first."
+        },
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "One moment this week to try it",
+          "help": null,
+          "placeholder": "For example: At Monday’s team meeting."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Your energy is real, and it runs out",
+        "message": "Spending it on purpose is a way of looking after yourself. Next time, notice whether you checked your coins before saying yes. If you often have very little energy, explore it with your practitioner or GP."
+      }
+    },
+    {
+      "slug": "delegation-mindset-shift",
+      "title": "The Delegation Mindset Shift",
+      "subtitle": "For when you’d rather do it all yourself than ask",
+      "intro": "Choose one task to hand over or share, notice the pull to keep control, decide what good enough looks like, and find the words to ask. You can skip any step.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": true,
+      "whyThisWorks": "Naming what control protects you from, and what good enough really means, can make handing something over feel less risky.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How tightly are you holding on right now?",
+          "help": "Very tightly? You’ll get a shorter version. Letting go can wait.",
+          "options": [
+            {
+              "id": "very",
+              "label": "Very tightly"
+            },
+            {
+              "id": "tightly",
+              "label": "Tightly"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "loosely",
+              "label": "Loosely"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your settling gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "hands",
+              "label": "Unclench my hands"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders down"
+            },
+            {
+              "id": "feet",
+              "label": "Feet pressing down"
+            },
+            {
+              "id": "jaw",
+              "label": "Soften my jaw"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Press your feet into the floor and push your palms together firmly for five seconds. Then let go. Breathe out slowly, longer than you breathe in, three times. Let your shoulders drop. That’s enough for today. You can choose a task when you feel steadier. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "task",
+          "type": "choice",
+          "question": "What’s one task you could hand over, or get help with?",
+          "help": null,
+          "options": [
+            {
+              "id": "cooking",
+              "label": "Cooking"
+            },
+            {
+              "id": "school-run",
+              "label": "The school run"
+            },
+            {
+              "id": "report",
+              "label": "A work report"
+            },
+            {
+              "id": "booking",
+              "label": "Booking things"
+            },
+            {
+              "id": "admin",
+              "label": "Household admin"
+            },
+            {
+              "id": "else",
+              "label": "Something else"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "who",
+          "type": "text",
+          "question": "Who could share it?",
+          "help": "No one to hand it to right now? That’s real. Choose something to make smaller, and come back when support is there.",
+          "placeholder": "For example: My partner, or Sam at work."
+        },
+        {
+          "id": "pull",
+          "type": "choice",
+          "question": "Imagine handing it over. What happens in your body?",
+          "help": null,
+          "options": [
+            {
+              "id": "jaw",
+              "label": "Jaw tightens"
+            },
+            {
+              "id": "hands",
+              "label": "Hands grip"
+            },
+            {
+              "id": "chest",
+              "label": "Chest tightens"
+            },
+            {
+              "id": "heat",
+              "label": "Heat rises"
+            },
+            {
+              "id": "shoulders",
+              "label": "Shoulders lift"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Press your feet into the floor. Then let your hands unclench and breathe out slowly. The energy can move without you acting on it."
+        },
+        {
+          "id": "protects",
+          "type": "choice",
+          "question": "What does keeping control protect you from?",
+          "help": null,
+          "options": [
+            {
+              "id": "not-right",
+              "label": "It won’t be done right"
+            },
+            {
+              "id": "judged",
+              "label": "Being judged for it"
+            },
+            {
+              "id": "chaos",
+              "label": "Chaos, if I let go"
+            },
+            {
+              "id": "burden",
+              "label": "Being a burden"
+            },
+            {
+              "id": "owing",
+              "label": "Owing someone"
+            },
+            {
+              "id": "not-sure",
+              "label": "I’m not sure yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Control once kept things safe.",
+          "body": "Maybe things fell apart when you didn’t hold them, or no one else could be relied on. It made sense."
+        },
+        {
+          "id": "enough",
+          "type": "text",
+          "question": "Good enough is…",
+          "help": null,
+          "placeholder": "For example: The children get to school on time, even if it’s not how I’d do it."
+        },
+        {
+          "id": "let-go",
+          "type": "choice",
+          "question": "What can you let go of?",
+          "help": "Good enough is a real standard, not a failure.",
+          "options": [
+            {
+              "id": "my-way",
+              "label": "Doing it my way"
+            },
+            {
+              "id": "checking",
+              "label": "Checking their work"
+            },
+            {
+              "id": "timing",
+              "label": "Perfect timing"
+            },
+            {
+              "id": "thanked",
+              "label": "Being thanked"
+            }
+          ],
+          "multiple": true,
+          "skippable": true
+        },
+        {
+          "id": "ask",
+          "type": "choice",
+          "question": "How will you ask?",
+          "help": null,
+          "options": [
+            {
+              "id": "take-on",
+              "label": "“Could you take this on this week?”"
+            },
+            {
+              "id": "help",
+              "label": "“Would you help me with this?”"
+            },
+            {
+              "id": "share",
+              "label": "“Can we share this?”"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": "Move",
+          "body": "With your gesture, say out loud: “I trust others to share this responsibility.”"
+        },
+        {
+          "id": "p6",
+          "type": "prompt",
+          "title": null,
+          "body": "If trust feels too big, try: “I’m learning to trust others with this.”"
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How tightly are you holding on now?",
+          "help": null,
+          "options": [
+            {
+              "id": "very",
+              "label": "Very tightly"
+            },
+            {
+              "id": "tightly",
+              "label": "Tightly"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "loosely",
+              "label": "Loosely"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When the urge to take it back rises, I’ll…",
+          "help": null,
+          "placeholder": "For example: unclench my hands."
+        },
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "When I’ll ask this week",
+          "help": null,
+          "placeholder": "For example: Tonight, after dinner."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "You don’t have to hold it all",
+        "message": "Next time, notice what happened: it went fine, it wasn’t done your way but it was done, you took it back, or you didn’t ask yet. Taking it back is fine. If letting go feels unsafe, explore it with your practitioner."
+      }
+    },
+    {
+      "slug": "daily-priority-clarifier",
+      "title": "Daily Priority Clarifier",
+      "subtitle": "For when everything feels urgent at once",
+      "intro": "Get everything out of your head, choose three work and three personal priorities, and decide how you’ll protect them. You can skip any step.",
+      "durationLabel": "About 5 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Urgent isn’t the same as important. Writing everything down and choosing a few priorities turns pressure into a plan.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How much feels urgent right now?",
+          "help": "Everything? You’ll get a shorter version. The list can wait.",
+          "options": [
+            {
+              "id": "everything",
+              "label": "Everything"
+            },
+            {
+              "id": "most",
+              "label": "Most things"
+            },
+            {
+              "id": "few",
+              "label": "A few things"
+            },
+            {
+              "id": "not-much",
+              "label": "Not much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your steadying gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "palms",
+              "label": "Palms pressing together"
+            },
+            {
+              "id": "feet",
+              "label": "Feet pushing down"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "long-out",
+              "label": "A long breath out"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Press your palms together firmly for a slow count of five. Let go and breathe out. Do this three times. Name one thing that can wait until tomorrow. That’s enough for today. Letting one thing wait counts. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "list",
+          "type": "text",
+          "question": "What’s asking for you today?",
+          "help": null,
+          "placeholder": "Report. Emails. Call the school. Dentist. Food shop. Reply to Sam…"
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Urgent isn’t the same as important.",
+          "body": "When you’re under pressure, everything can feel urgent. Writing it down lets you choose."
+        },
+        {
+          "id": "work1",
+          "type": "text",
+          "question": "First",
+          "help": null,
+          "placeholder": "For example: Finish the report."
+        },
+        {
+          "id": "work2",
+          "type": "text",
+          "question": "Second",
+          "help": null,
+          "placeholder": "For example: Reply to the client."
+        },
+        {
+          "id": "work3",
+          "type": "text",
+          "question": "Third",
+          "help": "Three is enough. The rest can wait, or move to another day.",
+          "placeholder": "For example: Plan next week."
+        },
+        {
+          "id": "home1",
+          "type": "text",
+          "question": "First",
+          "help": null,
+          "placeholder": "For example: School pick-up on time."
+        },
+        {
+          "id": "home2",
+          "type": "text",
+          "question": "Second",
+          "help": null,
+          "placeholder": "For example: Twenty minutes outside."
+        },
+        {
+          "id": "home3",
+          "type": "text",
+          "question": "Third",
+          "help": "Your own needs count as priorities too.",
+          "placeholder": "For example: Call Mum."
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Press your palms together firmly for a slow count of five. Then let them go, and breathe out slowly."
+        },
+        {
+          "id": "stand-down",
+          "type": "choice",
+          "question": "What do you notice?",
+          "help": "Still urgent? That’s your system trying to protect you. It doesn’t mean everything matters equally.",
+          "options": [
+            {
+              "id": "looser",
+              "label": "Looser"
+            },
+            {
+              "id": "calmer",
+              "label": "Calmer"
+            },
+            {
+              "id": "relief",
+              "label": "Relief"
+            },
+            {
+              "id": "still-urgent",
+              "label": "Still urgent"
+            },
+            {
+              "id": "restless",
+              "label": "Restless"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "protect",
+          "type": "choice",
+          "question": "How will you protect these priorities?",
+          "help": null,
+          "options": [
+            {
+              "id": "first",
+              "label": "Do the most important one first"
+            },
+            {
+              "id": "block",
+              "label": "Block time for it"
+            },
+            {
+              "id": "notifications",
+              "label": "Turn off notifications"
+            },
+            {
+              "id": "help",
+              "label": "Ask for help with one"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "boundary",
+          "type": "text",
+          "question": "What boundary will you set?",
+          "help": null,
+          "placeholder": "For example: No meetings before 10."
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How much feels urgent now?",
+          "help": null,
+          "options": [
+            {
+              "id": "everything",
+              "label": "Everything"
+            },
+            {
+              "id": "most",
+              "label": "Most things"
+            },
+            {
+              "id": "few",
+              "label": "A few things"
+            },
+            {
+              "id": "not-much",
+              "label": "Not much"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "If something new feels urgent today, I’ll…",
+          "help": null,
+          "placeholder": "For example: press my palms, then decide."
+        },
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "One moment this week to try it",
+          "help": null,
+          "placeholder": "For example: Monday, before email."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Not everything is urgent",
+        "message": "Next time, notice whether you held your boundary. If it slipped, notice what pulled you. If everything feels urgent most days, explore it with your practitioner: that level of pressure deserves support, not just better planning."
+      }
+    },
+    {
+      "slug": "task-energy-check",
+      "title": "The Task Energy Check",
+      "subtitle": "For when your week feels full and you can’t tell what’s draining you",
+      "intro": "List what’s on your plate, notice which tasks give you life and which drain you, and choose one small step for one task. You can skip any step.",
+      "durationLabel": "About 6 minutes",
+      "kind": "reflection",
+      "contentNote": false,
+      "safePlace": false,
+      "whyThisWorks": "Noticing how your body responds to each task helps you see where your energy goes, and where it comes back.",
+      "steps": [
+        {
+          "id": "p1",
+          "type": "prompt",
+          "title": null,
+          "body": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground."
+        },
+        {
+          "id": "before",
+          "type": "choice",
+          "question": "How on edge do you feel right now?",
+          "help": "Very on edge? You’ll get a shorter version. The list can wait.",
+          "options": [
+            {
+              "id": "very",
+              "label": "Very on edge"
+            },
+            {
+              "id": "on-edge",
+              "label": "On edge"
+            },
+            {
+              "id": "little",
+              "label": "A little on edge"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "gesture",
+          "type": "choice",
+          "question": "Choose your settling gesture",
+          "help": null,
+          "options": [
+            {
+              "id": "shoulders",
+              "label": "Shoulders down"
+            },
+            {
+              "id": "chest",
+              "label": "Hand on my chest"
+            },
+            {
+              "id": "feet",
+              "label": "Feet pressing down"
+            },
+            {
+              "id": "thighs",
+              "label": "Hands on my thighs"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p2",
+          "type": "prompt",
+          "title": "If it feels like too much right now",
+          "body": "Press your feet into the floor and breathe out slowly, longer than you breathe in, three times. Look around and find three things you can see. Then name just one task that can wait until tomorrow. That’s enough for today. Putting one thing down is a real step. You can stop here, or carry on when you feel steadier."
+        },
+        {
+          "id": "tasks",
+          "type": "text",
+          "question": "What’s on your plate this week?",
+          "help": null,
+          "placeholder": "The weekly report. Teaching on Tuesday. Mum’s appointments. Walking with Sam. Planning the team day…"
+        },
+        {
+          "id": "p3",
+          "type": "prompt",
+          "title": "Include the invisible ones.",
+          "body": "Remembering, organising, checking in on people and keeping things running all take energy too."
+        },
+        {
+          "id": "p4",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Say each task in your head, slowly. Notice your chest, jaw and stomach before you decide."
+        },
+        {
+          "id": "life",
+          "type": "text",
+          "question": "Gives me life",
+          "help": null,
+          "placeholder": "For example: Teaching, walking with Sam."
+        },
+        {
+          "id": "drains",
+          "type": "text",
+          "question": "Drains me",
+          "help": null,
+          "placeholder": "For example: The weekly report."
+        },
+        {
+          "id": "task",
+          "type": "text",
+          "question": "One draining task to look at closely",
+          "help": null,
+          "placeholder": "For example: The weekly report."
+        },
+        {
+          "id": "p5",
+          "type": "prompt",
+          "title": null,
+          "body": "Optional: score as many as feel useful. One is enough, and your body’s answer counts as much as your mind’s."
+        },
+        {
+          "id": "return",
+          "type": "scale",
+          "question": "Energy return: does it give anything back?",
+          "help": null,
+          "max": 10,
+          "lowLabel": "1",
+          "highLabel": "10",
+          "skippable": true
+        },
+        {
+          "id": "body",
+          "type": "scale",
+          "question": "Body reaction: 1 is tight, 10 is at ease",
+          "help": null,
+          "max": 10,
+          "lowLabel": "1",
+          "highLabel": "10",
+          "skippable": true
+        },
+        {
+          "id": "fits",
+          "type": "scale",
+          "question": "Fits what matters to me",
+          "help": null,
+          "max": 10,
+          "lowLabel": "1",
+          "highLabel": "10",
+          "skippable": true
+        },
+        {
+          "id": "why",
+          "type": "choice",
+          "question": "Why is this task really on your list?",
+          "help": null,
+          "options": [
+            {
+              "id": "matters",
+              "label": "It matters to me"
+            },
+            {
+              "id": "reliable",
+              "label": "To be seen as reliable"
+            },
+            {
+              "id": "peace",
+              "label": "To keep the peace"
+            },
+            {
+              "id": "fear",
+              "label": "Fear of what happens if I don’t"
+            },
+            {
+              "id": "no-choice",
+              "label": "I have no choice about this right now"
+            },
+            {
+              "id": "not-sure",
+              "label": "I’m not sure yet"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "p6",
+          "type": "prompt",
+          "title": "This isn’t a failing. It’s information.",
+          "body": "Overdrive often starts as a way to stay safe or valued. And some loads are real, with no choice right now: be kind to yourself as you carry them."
+        },
+        {
+          "id": "action",
+          "type": "choice",
+          "question": "What could you do with it?",
+          "help": null,
+          "options": [
+            {
+              "id": "delegate",
+              "label": "Delegate"
+            },
+            {
+              "id": "delay",
+              "label": "Delay"
+            },
+            {
+              "id": "delete",
+              "label": "Delete"
+            },
+            {
+              "id": "smaller",
+              "label": "Make it smaller"
+            },
+            {
+              "id": "keep",
+              "label": "Keep it"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "step",
+          "type": "text",
+          "question": "Your first small step",
+          "help": null,
+          "placeholder": "For example: Ask Jo to do the figures."
+        },
+        {
+          "id": "p7",
+          "type": "prompt",
+          "title": "Move",
+          "body": "Make your gesture and imagine it off your plate. Notice your body."
+        },
+        {
+          "id": "off-plate",
+          "type": "choice",
+          "question": "What do you notice in your body?",
+          "help": "A pull of guilt? Put a hand where you feel it, and breathe out slowly. Guilt often means you’re doing something new, not something wrong.",
+          "options": [
+            {
+              "id": "lighter",
+              "label": "Lighter"
+            },
+            {
+              "id": "guilt",
+              "label": "A pull of guilt"
+            },
+            {
+              "id": "relief",
+              "label": "Relief"
+            },
+            {
+              "id": "same",
+              "label": "About the same"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "after",
+          "type": "choice",
+          "question": "How on edge do you feel now?",
+          "help": null,
+          "options": [
+            {
+              "id": "very",
+              "label": "Very on edge"
+            },
+            {
+              "id": "on-edge",
+              "label": "On edge"
+            },
+            {
+              "id": "little",
+              "label": "A little on edge"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ],
+          "multiple": false,
+          "skippable": true
+        },
+        {
+          "id": "plan",
+          "type": "text",
+          "question": "When I notice a task draining me, I’ll…",
+          "help": null,
+          "placeholder": "For example: pause and drop my shoulders."
+        },
+        {
+          "id": "moment",
+          "type": "text",
+          "question": "One moment this week to try it",
+          "help": null,
+          "placeholder": "For example: Monday’s planning."
+        }
+      ],
+      "summary": {
+        "heading": "What you wrote and chose",
+        "intro": null,
+        "showAnswers": true,
+        "compare": []
+      },
+      "closing": {
+        "heading": "Spend energy where it gives back",
+        "message": "Next time, notice whether you took your small step. Noticing which tasks drain you counts too. If most of your tasks drain you and none can change, explore it with your practitioner."
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "real-talk-reflection",
+      "title": "Real Talk Reflection",
+      "description": "See the belief behind the push to keep going, and choose one thing you’d do if you didn’t need to prove anything. About five minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "somatic-anchor-card",
+      "title": "Somatic Anchor Card",
+      "description": "Find the sights, sounds, scents and textures that bring you back to the present, and link them to a gesture. About five minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "three-part-safety-scan",
+      "title": "The 3-Part Safety Scan",
+      "description": "Check your mind, feelings and body before you say yes, then choose to say yes, no, delay or renegotiate. About five minutes.",
+      "tags": ["Safety"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "release-the-rope",
+      "title": "Release the Rope",
+      "description": "Find one place you keep pulling the rope for others, ease off a little, and watch what happens. About six minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 360
+    },
+    {
+      "slug": "capacity-ledger",
+      "title": "Capacity Ledger",
+      "description": "See where your energy, attention, time, emotional labour and decisions really go in a typical week. About six minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 360
+    },
+    {
+      "slug": "self-honouring-plan",
+      "title": "The Self-Honouring Plan",
+      "description": "Find where your needs get lost, and choose one small boundary and three daily check-ins. About six minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 360
+    },
+    {
+      "slug": "energy-budget-check-in",
+      "title": "The Energy Budget Check-In",
+      "description": "Check your energy like a budget before you say yes, and find the words to protect it. About five minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "delegation-mindset-shift",
+      "title": "The Delegation Mindset Shift",
+      "description": "Choose one task to hand over, notice the pull to keep control, and find the words to ask. About six minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 360
+    },
+    {
+      "slug": "daily-priority-clarifier",
+      "title": "Daily Priority Clarifier",
+      "description": "Choose three work and three personal priorities for today, and a boundary to protect them. About five minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 300
+    },
+    {
+      "slug": "task-energy-check",
+      "title": "The Task Energy Check",
+      "description": "Notice which tasks give you life and which drain you, and choose one small step to lighten the load. About six minutes.",
+      "tags": ["Capacity"],
+      "durationSeconds": 360
+    }
+  ]
+}

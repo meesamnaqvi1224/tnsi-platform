@@ -1,0 +1,486 @@
+{
+  "slug": "daily-priority-clarifier",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 83-86, text, 'In the app' mock-ups and developer notes. 'Everything' goes to the shorter version: 'Finish for today' returns to the start, 'I feel steadier: start the list' continues to Out of your head. Let your body stand down cannot list the six priorities on screen (the app has no way to), so it says 'Look at your six'; the card shows each priority on its own row. The PDF's good next step, Delegation Reflection, is not in Sanity yet, so the card has no next-step link for now; add it when that tool is built.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "Not everything is urgent.",
+      "whenToUse": "When everything feels urgent at once.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How urgent it feels, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How much feels urgent right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "everything",
+                "label": "Everything",
+                "goto": "shorter"
+              },
+              {
+                "id": "most",
+                "label": "Most things"
+              },
+              {
+                "id": "few",
+                "label": "A few things"
+              },
+              {
+                "id": "not-much",
+                "label": "Not much"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Everything? You’ll get a shorter version. The list can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "palms",
+                "label": "Palms pressing together"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pushing down"
+              },
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "long-out",
+                "label": "A long breath out"
+              }
+            ],
+            "label": "Choose your steadying gesture"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "outlineTitle": "Out of your head",
+        "outlineHint": "Everything asking for you today.",
+        "eyebrow": "Out of your head",
+        "heading": "What’s asking for you today?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "list",
+            "label": "Everything, in any order",
+            "placeholder": "Report. Emails. Call the school. Dentist. Food shop. Reply to Sam…",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Urgent isn’t the same as important.",
+            "body": "When you’re under pressure, everything can feel urgent. Writing it down lets you choose."
+          }
+        ]
+      },
+      {
+        "id": "work",
+        "outlineTitle": "Work priorities",
+        "outlineHint": "Your top three for work.",
+        "eyebrow": "Work priorities",
+        "heading": "What are your top 3 work priorities today?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "work1",
+            "label": "First",
+            "placeholder": "For example: Finish the report."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "work2",
+            "label": "Second",
+            "placeholder": "For example: Reply to the client."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "work3",
+            "label": "Third",
+            "placeholder": "For example: Plan next week."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Three is enough. The rest can wait, or move to another day."
+          }
+        ]
+      },
+      {
+        "id": "personal",
+        "outlineTitle": "Family and personal",
+        "outlineHint": "Your top three for home and you.",
+        "eyebrow": "Family and personal",
+        "heading": "What are your top 3 family or personal priorities today?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "home1",
+            "label": "First",
+            "placeholder": "For example: School pick-up on time."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "home2",
+            "label": "Second",
+            "placeholder": "For example: Twenty minutes outside."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "home3",
+            "label": "Third",
+            "placeholder": "For example: Call Mum."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Your own needs count as priorities too."
+          }
+        ]
+      },
+      {
+        "id": "stand-down",
+        "outlineTitle": "Let your body stand down",
+        "outlineHint": "Feel the difference a choice makes.",
+        "eyebrow": "Let your body stand down",
+        "heading": "Look at your six. Then let go.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your palms together firmly for a slow count of five. Then let them go, and breathe out slowly."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "stand-down",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "looser",
+                "label": "Looser"
+              },
+              {
+                "id": "calmer",
+                "label": "Calmer"
+              },
+              {
+                "id": "relief",
+                "label": "Relief"
+              },
+              {
+                "id": "still-urgent",
+                "label": "Still urgent"
+              },
+              {
+                "id": "restless",
+                "label": "Restless"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              }
+            ],
+            "label": "What do you notice?"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Still urgent? That’s your system trying to protect you. It doesn’t mean everything matters equally."
+          }
+        ]
+      },
+      {
+        "id": "protect",
+        "outlineTitle": "Protect them",
+        "outlineHint": "How you’ll protect them, and a boundary.",
+        "eyebrow": "Protect them",
+        "heading": "How will you protect these priorities?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "protect",
+            "layout": "list",
+            "options": [
+              {
+                "id": "first",
+                "label": "Do the most important one first"
+              },
+              {
+                "id": "block",
+                "label": "Block time for it"
+              },
+              {
+                "id": "notifications",
+                "label": "Turn off notifications"
+              },
+              {
+                "id": "help",
+                "label": "Ask for help with one"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "boundary",
+            "label": "What boundary will you set?",
+            "placeholder": "For example: No meetings before 10."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When something new feels urgent.",
+        "eyebrow": "Your plan",
+        "heading": "How much feels urgent now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "everything",
+                "label": "Everything"
+              },
+              {
+                "id": "most",
+                "label": "Most things"
+              },
+              {
+                "id": "few",
+                "label": "A few things"
+              },
+              {
+                "id": "not-much",
+                "label": "Not much"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "If something new feels urgent today, I’ll…",
+            "placeholder": "For example: press my palms, then decide.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Monday, before email."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The list can wait",
+        "heading": "Not everything has to happen right now.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your palms together firmly for a slow count of five. Let go and breathe out. Do this three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Name one thing that can wait until tomorrow."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ],
+            "label": "What do you notice?"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. Letting one thing wait counts."
+          }
+        ],
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: start the list",
+          "goto": "head"
+        }
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Choose what matters in 30 seconds.",
+      "items": [
+        "1. Press your palms together, then let go and breathe out.",
+        "2. Ask: “What matters most today?”",
+        "3. Ask: “What can wait?”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "layout": "row",
+          "options": [
+            {
+              "id": "everything",
+              "label": "Everything"
+            },
+            {
+              "id": "most",
+              "label": "Most things"
+            },
+            {
+              "id": "few",
+              "label": "A few things"
+            },
+            {
+              "id": "not-much",
+              "label": "Not much"
+            }
+          ],
+          "label": "How much feels urgent now?"
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My priorities today",
+      "quote": "“Not everything is urgent. I choose what matters today.”",
+      "rows": [
+        {
+          "label": "Work",
+          "value": "{work1|upperfirst}"
+        },
+        {
+          "label": "Work",
+          "value": "{work2|upperfirst}"
+        },
+        {
+          "label": "Work",
+          "value": "{work3|upperfirst}"
+        },
+        {
+          "label": "Personal",
+          "value": "{home1|upperfirst}"
+        },
+        {
+          "label": "Personal",
+          "value": "{home2|upperfirst}"
+        },
+        {
+          "label": "Personal",
+          "value": "{home3|upperfirst}"
+        },
+        {
+          "label": "My boundary",
+          "value": "{boundary|upperfirst}"
+        },
+        {
+          "label": "How urgent it felt",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "When you choose what matters, your system can stop treating everything as a threat.",
+      "buttonLabel": "See my priorities"
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your boundary was: {boundary|lowerfirst}.",
+      "requires": ["boundary"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-how",
+          "layout": "row",
+          "options": [
+            {
+              "id": "held",
+              "label": "I held it"
+            },
+            {
+              "id": "partly",
+              "label": "Partly"
+            },
+            {
+              "id": "slipped",
+              "label": "It slipped"
+            }
+          ],
+          "label": "How did it go?"
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "label": "What happened in your body?"
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-notice",
+          "label": "What did you notice?",
+          "placeholder": "For example: I felt calmer once the report was done.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "If it slipped, notice what pulled you. That’s useful to know."
+        }
+      ]
+    }
+  }
+}

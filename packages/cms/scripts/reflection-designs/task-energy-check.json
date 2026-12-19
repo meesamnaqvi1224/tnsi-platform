@@ -1,0 +1,647 @@
+{
+  "slug": "task-energy-check",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 93-96, text, 'In the app' mock-ups and developer notes. 'Very on edge' goes to the shorter version: 'Finish for today' returns to the start, 'I feel steadier: look at my tasks' continues to Your tasks. Feel each one cannot rate each listed task separately (the app cannot build questions from a typed list), so it asks which tasks give life, which drain, and one draining task to look at; Score one and Delegate use that task's name. Scores are optional. 'No choice right now' is met by the card on Who it's for.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "Spend energy where it gives back.",
+      "whenToUse": "When you’re doing everything, and it never feels like enough.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very on edge",
+                "goto": "shorter"
+              },
+              {
+                "id": "on-edge",
+                "label": "On edge"
+              },
+              {
+                "id": "little",
+                "label": "A little on edge"
+              },
+              {
+                "id": "settled",
+                "label": "Settled"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version. The list can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "shoulders",
+                "label": "Shoulders down"
+              },
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              },
+              {
+                "id": "thighs",
+                "label": "Hands on my thighs"
+              }
+            ],
+            "label": "Choose your settling gesture"
+          }
+        ]
+      },
+      {
+        "id": "tasks",
+        "outlineTitle": "Your tasks",
+        "outlineHint": "What’s on your plate this week.",
+        "eyebrow": "Your tasks",
+        "heading": "What’s on your plate this week?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "tasks",
+            "label": "List your tasks",
+            "placeholder": "The weekly report. Teaching on Tuesday. Mum’s appointments. Walking with Sam. Planning the team day…",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Include the invisible ones.",
+            "body": "Remembering, organising, checking in on people and keeping things running all take energy too."
+          }
+        ]
+      },
+      {
+        "id": "feel",
+        "outlineTitle": "Feel each one",
+        "outlineHint": "Let your body sort them first.",
+        "eyebrow": "Feel each one",
+        "heading": "Does it give you life, or drain you?",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Say each task in your head, slowly. Notice your chest, jaw and stomach before you decide."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "life",
+            "label": "Gives me life",
+            "placeholder": "For example: Teaching, walking with Sam."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "drains",
+            "label": "Drains me",
+            "placeholder": "For example: The weekly report."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "task",
+            "label": "One draining task to look at closely",
+            "placeholder": "For example: The weekly report."
+          }
+        ]
+      },
+      {
+        "id": "score",
+        "outlineTitle": "Score one",
+        "outlineHint": "Look closely at one draining task.",
+        "eyebrow": "Score one",
+        "heading": "{task|upperfirst}",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Optional: score as many as feel useful. One is enough, and your body’s answer counts as much as your mind’s."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "return",
+            "layout": "scale",
+            "options": [
+              {
+                "id": "1",
+                "label": "1"
+              },
+              {
+                "id": "2",
+                "label": "2"
+              },
+              {
+                "id": "3",
+                "label": "3"
+              },
+              {
+                "id": "4",
+                "label": "4"
+              },
+              {
+                "id": "5",
+                "label": "5"
+              },
+              {
+                "id": "6",
+                "label": "6"
+              },
+              {
+                "id": "7",
+                "label": "7"
+              },
+              {
+                "id": "8",
+                "label": "8"
+              },
+              {
+                "id": "9",
+                "label": "9"
+              },
+              {
+                "id": "10",
+                "label": "10"
+              }
+            ],
+            "label": "Energy return: does it give anything back?"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "body",
+            "layout": "scale",
+            "options": [
+              {
+                "id": "1",
+                "label": "1"
+              },
+              {
+                "id": "2",
+                "label": "2"
+              },
+              {
+                "id": "3",
+                "label": "3"
+              },
+              {
+                "id": "4",
+                "label": "4"
+              },
+              {
+                "id": "5",
+                "label": "5"
+              },
+              {
+                "id": "6",
+                "label": "6"
+              },
+              {
+                "id": "7",
+                "label": "7"
+              },
+              {
+                "id": "8",
+                "label": "8"
+              },
+              {
+                "id": "9",
+                "label": "9"
+              },
+              {
+                "id": "10",
+                "label": "10"
+              }
+            ],
+            "label": "Body reaction: 1 is tight, 10 is at ease"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "fits",
+            "layout": "scale",
+            "options": [
+              {
+                "id": "1",
+                "label": "1"
+              },
+              {
+                "id": "2",
+                "label": "2"
+              },
+              {
+                "id": "3",
+                "label": "3"
+              },
+              {
+                "id": "4",
+                "label": "4"
+              },
+              {
+                "id": "5",
+                "label": "5"
+              },
+              {
+                "id": "6",
+                "label": "6"
+              },
+              {
+                "id": "7",
+                "label": "7"
+              },
+              {
+                "id": "8",
+                "label": "8"
+              },
+              {
+                "id": "9",
+                "label": "9"
+              },
+              {
+                "id": "10",
+                "label": "10"
+              }
+            ],
+            "label": "Fits what matters to me"
+          }
+        ],
+        "headingFallback": "Score one task"
+      },
+      {
+        "id": "why",
+        "outlineTitle": "Who it’s for",
+        "outlineHint": "Why it’s really on your list.",
+        "eyebrow": "Who it’s for",
+        "heading": "Why is this task really on your list?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "why",
+            "layout": "list",
+            "options": [
+              {
+                "id": "matters",
+                "label": "It matters to me"
+              },
+              {
+                "id": "reliable",
+                "label": "To be seen as reliable"
+              },
+              {
+                "id": "peace",
+                "label": "To keep the peace"
+              },
+              {
+                "id": "fear",
+                "label": "Fear of what happens if I don’t"
+              },
+              {
+                "id": "no-choice",
+                "label": "I have no choice about this right now"
+              },
+              {
+                "id": "not-sure",
+                "label": "I’m not sure yet"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "This isn’t a failing. It’s information.",
+            "body": "Overdrive often starts as a way to stay safe or valued. And some loads are real, with no choice right now: be kind to yourself as you carry them."
+          }
+        ]
+      },
+      {
+        "id": "ddd",
+        "outlineTitle": "Delegate, delay or delete",
+        "outlineHint": "Lighten the load by one.",
+        "eyebrow": "Delegate, delay or delete",
+        "heading": "What could you do with {task|lowerfirst}?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "action",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "delegate",
+                "label": "Delegate"
+              },
+              {
+                "id": "delay",
+                "label": "Delay"
+              },
+              {
+                "id": "delete",
+                "label": "Delete"
+              },
+              {
+                "id": "smaller",
+                "label": "Make it smaller"
+              },
+              {
+                "id": "keep",
+                "label": "Keep it"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "step",
+            "label": "Your first small step",
+            "placeholder": "For example: Ask Jo to do the figures."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and imagine it off your plate. Notice your body."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "off-plate",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "lighter",
+                "label": "Lighter"
+              },
+              {
+                "id": "guilt",
+                "label": "A pull of guilt"
+              },
+              {
+                "id": "relief",
+                "label": "Relief"
+              },
+              {
+                "id": "same",
+                "label": "About the same"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "A pull of guilt? Put a hand where you feel it, and breathe out slowly. Guilt often means you’re doing something new, not something wrong."
+          }
+        ],
+        "headingFallback": "What could you do with it?"
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When a task starts to drain you.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very on edge"
+              },
+              {
+                "id": "on-edge",
+                "label": "On edge"
+              },
+              {
+                "id": "little",
+                "label": "A little on edge"
+              },
+              {
+                "id": "settled",
+                "label": "Settled"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice a task draining me, I’ll…",
+            "placeholder": "For example: pause and drop my shoulders.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Monday’s planning."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The list can wait",
+        "heading": "Let your body settle first.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and find three things you can see. Then name just one task that can wait until tomorrow."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ],
+            "label": "What do you notice?"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. Putting one thing down is a real step."
+          }
+        ],
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: look at my tasks",
+          "goto": "tasks"
+        }
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Check one task in 30 seconds.",
+      "items": [
+        "1. Say the task in your head. Does your body feel lighter or heavier?",
+        "2. Ask: “Can I delegate, delay or delete it?”",
+        "3. Make your gesture, breathe out slowly, and choose one small step."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "layout": "row",
+          "options": [
+            {
+              "id": "very",
+              "label": "Very on edge"
+            },
+            {
+              "id": "on-edge",
+              "label": "On edge"
+            },
+            {
+              "id": "little",
+              "label": "A little on edge"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ],
+          "label": "How on edge do you feel now?"
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My task energy check",
+      "quote": "“My worth isn’t measured by how much I carry.”",
+      "rows": [
+        {
+          "label": "Gives me life",
+          "value": "{life|upperfirst}"
+        },
+        {
+          "label": "Drains me",
+          "value": "{drains|upperfirst}"
+        },
+        {
+          "label": "The task I looked at",
+          "value": "{task|upperfirst}"
+        },
+        {
+          "label": "What I’ll do",
+          "value": "{action}"
+        },
+        {
+          "label": "My next step",
+          "value": "{step|upperfirst}"
+        },
+        {
+          "label": "When a task drains me, I’ll",
+          "value": "{plan|upperfirst}"
+        },
+        {
+          "label": "How on edge I felt",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "Productivity can be about where your energy goes, not how much of it you spend.",
+      "buttonLabel": "See my check",
+      "nextStep": {
+        "label": "Release the Rope",
+        "slug": "release-the-rope"
+      }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your next step: {step|lowerfirst}.",
+      "requires": ["step"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "layout": "row",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "partly",
+              "label": "Partly"
+            },
+            {
+              "id": "not-yet",
+              "label": "Not yet"
+            }
+          ],
+          "label": "Did you?"
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "label": "What happened in your body?"
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: Jo said yes, and I left on time.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Noticing which tasks drain you counts too."
+        }
+      ]
+    }
+  }
+}

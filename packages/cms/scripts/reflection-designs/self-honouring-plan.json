@@ -1,0 +1,559 @@
+{
+  "slug": "self-honouring-plan",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 72-75, text, 'In the app' mock-ups and developer notes. 'None' goes to the shorter version: 'Finish for today' returns to the start, 'I feel steadier: make my plan' continues to Where they get lost. The mock-up's 'Remind me' choice on Your daily check-ins is left out, because the app has no reminders yet; the three check-ins are shown as text. No tracking of the evening answer over time.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "Your needs count too.",
+      "whenToUse": "When your needs keep coming last.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "Room for your needs, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How much room is there for your needs right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "none",
+                "label": "None",
+                "goto": "shorter"
+              },
+              {
+                "id": "little",
+                "label": "A little"
+              },
+              {
+                "id": "some",
+                "label": "Some"
+              },
+              {
+                "id": "plenty",
+                "label": "Plenty"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "None? You’ll get a shorter version. The plan can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "hands-open",
+                "label": "Hands open on my lap"
+              },
+              {
+                "id": "shoulders",
+                "label": "Shoulders soft"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              }
+            ],
+            "label": "Choose your settling gesture"
+          }
+        ]
+      },
+      {
+        "id": "lost",
+        "outlineTitle": "Where they get lost",
+        "outlineHint": "Where your needs are overridden.",
+        "eyebrow": "Where they get lost",
+        "heading": "Where are your needs most often overridden?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "lost",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "meetings",
+                "label": "In meetings"
+              },
+              {
+                "id": "caring",
+                "label": "Caring for others"
+              },
+              {
+                "id": "inbox",
+                "label": "My inbox"
+              },
+              {
+                "id": "perfect",
+                "label": "Getting it perfect"
+              },
+              {
+                "id": "family",
+                "label": "With family"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "happens",
+            "label": "What usually happens?",
+            "placeholder": "For example: I say yes before I’ve checked with myself.",
+            "multiline": true
+          }
+        ]
+      },
+      {
+        "id": "feel",
+        "outlineTitle": "Feel it",
+        "outlineHint": "Where you shrink in your body.",
+        "eyebrow": "Feel it",
+        "heading": "Picture that moment. Where do you feel yourself shrink?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "shrink",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "throat",
+                "label": "Throat"
+              },
+              {
+                "id": "chest",
+                "label": "Chest"
+              },
+              {
+                "id": "stomach",
+                "label": "Stomach"
+              },
+              {
+                "id": "shoulders",
+                "label": "Shoulders"
+              },
+              {
+                "id": "jaw",
+                "label": "Jaw"
+              },
+              {
+                "id": "not-sure",
+                "label": "Not sure"
+              }
+            ],
+            "multiple": true
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Put a hand there. Breathe out slowly and say inwardly: “My needs count too.”"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "feel-notice",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "sadness",
+                "label": "Sadness"
+              },
+              {
+                "id": "untrue",
+                "label": "It feels untrue"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              }
+            ],
+            "label": "What do you notice?"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If it feels untrue, that’s common. You’re practising, not pretending."
+          }
+        ]
+      },
+      {
+        "id": "need",
+        "outlineTitle": "What you need",
+        "outlineHint": "In those moments.",
+        "eyebrow": "What you need",
+        "heading": "What do you need in those moments?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "need",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "pause",
+                "label": "A pause before I answer"
+              },
+              {
+                "id": "say",
+                "label": "To say what I think"
+              },
+              {
+                "id": "break",
+                "label": "A break"
+              },
+              {
+                "id": "help",
+                "label": "Help"
+              },
+              {
+                "id": "quiet",
+                "label": "Quiet"
+              },
+              {
+                "id": "stop",
+                "label": "To stop on time"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "need-own",
+            "label": "Or in your own words",
+            "placeholder": "For example: To be asked, not told."
+          }
+        ]
+      },
+      {
+        "id": "boundary",
+        "outlineTitle": "Your micro-boundary",
+        "outlineHint": "One small, safe boundary.",
+        "eyebrow": "Your micro-boundary",
+        "heading": "Choose one small boundary to practise.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "boundary",
+            "layout": "list",
+            "options": [
+              {
+                "id": "pause",
+                "label": "Pause and breathe before I say yes"
+              },
+              {
+                "id": "check",
+                "label": "“Let me check and come back to you.”"
+              },
+              {
+                "id": "break",
+                "label": "Take my break away from my desk"
+              },
+              {
+                "id": "stop",
+                "label": "Stop work at a set time"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Say it once out loud, with your gesture."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Micro means small enough to feel safe. If saying no to someone feels unsafe, start with the pause."
+          }
+        ]
+      },
+      {
+        "id": "daily",
+        "outlineTitle": "Your daily check-ins",
+        "outlineHint": "Three short moments a day.",
+        "eyebrow": "Your daily check-ins",
+        "heading": "Three short check-ins a day.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "lead": null,
+            "text": "Morning: “What do I need today, not just what I must do?”"
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "lead": null,
+            "text": "Midday: a PowerDrop, then “What do I need right now?”"
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "lead": null,
+            "text": "Evening: “Did I abandon or stand up for myself today?”"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Some days you’ll abandon yourself. That’s part of learning. Notice it kindly."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When you feel yourself shrink.",
+        "eyebrow": "Your plan",
+        "heading": "How much room is there for your needs now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "none",
+                "label": "None"
+              },
+              {
+                "id": "little",
+                "label": "A little"
+              },
+              {
+                "id": "some",
+                "label": "Some"
+              },
+              {
+                "id": "plenty",
+                "label": "Plenty"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I feel myself shrinking, I’ll…",
+            "placeholder": "For example: pause and breathe out.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Tuesday’s team meeting."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Your plan can wait",
+        "heading": "Make a little room first.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Put a hand on your chest and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Ask yourself: what do I need in the next five minutes? A drink, a stretch, a moment alone?"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ],
+            "label": "What do you notice?"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Meeting one small need is enough for today."
+          }
+        ],
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: make my plan",
+          "goto": "lost"
+        }
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "A needs check in 30 seconds.",
+      "items": [
+        "1. Hand on your chest. Breathe out slowly.",
+        "2. Ask: “What do I need right now?”",
+        "3. Meet it in one small way, or say: “Let me check and come back to you.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "layout": "row",
+          "options": [
+            {
+              "id": "none",
+              "label": "None"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "some",
+              "label": "Some"
+            },
+            {
+              "id": "plenty",
+              "label": "Plenty"
+            }
+          ],
+          "label": "How much room for your needs now?"
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My self-honouring plan",
+      "quote": "“My needs count too. I can pause before I say yes.”",
+      "rows": [
+        {
+          "label": "Where my needs get lost",
+          "value": "{lost}"
+        },
+        {
+          "label": "What usually happens",
+          "value": "{happens|upperfirst}"
+        },
+        {
+          "label": "What I need",
+          "value": "{need}"
+        },
+        {
+          "label": "In my words",
+          "value": "{need-own|upperfirst}"
+        },
+        {
+          "label": "My micro-boundary",
+          "value": "{boundary}"
+        },
+        {
+          "label": "My daily check-ins",
+          "value": "Morning · Midday · Evening"
+        },
+        {
+          "label": "When I feel myself shrinking, I’ll",
+          "value": "{plan|upperfirst}"
+        },
+        {
+          "label": "Room for my needs",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "Each time you stand up for yourself, even a little, your system learns your needs are safe to have.",
+      "buttonLabel": "See my plan",
+      "nextStep": {
+        "label": "The Delegation Mindset Shift",
+        "slug": "delegation-mindset-shift"
+      }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your micro-boundary: {boundary}",
+      "requires": ["boundary"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "layout": "row",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "partly",
+              "label": "Partly"
+            },
+            {
+              "id": "not-yet",
+              "label": "Not yet"
+            }
+          ],
+          "label": "Did you use it?"
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "label": "What happened in your body?"
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: I said it once. My throat felt tight, then easier.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Noticing that you shrank counts too."
+        }
+      ]
+    }
+  }
+}
