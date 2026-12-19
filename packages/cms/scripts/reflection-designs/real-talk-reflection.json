@@ -1,0 +1,322 @@
+{
+  "slug": "real-talk-reflection",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 31-33, text, 'In the app' mock-ups and developer notes. 'Can't stop' goes to the 90-second pause on its own, which then goes to Your plan. No timer, reminders or trend tracking (the app has none yet).",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 5 minutes · Quick pause: 90 seconds",
+      "tagline": "Keeping busy once kept you safe. This helps you see the story behind it.",
+      "whenToUse": "When you can’t stop, even when you’re tired, or feel you have to earn rest.",
+      "quickLink": "Quick pause · 90 seconds"
+    },
+    "opener": null,
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How driven you feel, and a pause.",
+        "eyebrow": "Check in",
+        "heading": "How driven do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "cant-stop", "label": "Can’t stop", "goto": "pause" },
+              { "id": "driven", "label": "Driven" },
+              { "id": "little", "label": "A little driven" },
+              { "id": "ease", "label": "At ease" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Can’t stop? You’ll get the 90-second pause on its own."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your pause gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "heart-belly", "label": "Hands on heart and belly" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "lap", "label": "Hands in my lap" },
+              { "id": "shoulders", "label": "Shoulders down" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Stop for 90 seconds and make your gesture. Breathe in for 4, hold for 2, out for 6. Then say, aloud or silently: “In this moment, I am safe. I can pause. I am allowed to slow down.”"
+          }
+        ]
+      },
+      {
+        "id": "push",
+        "outlineTitle": "Notice the push",
+        "outlineHint": "Where you feel it in your body.",
+        "eyebrow": "Notice the push",
+        "heading": "Where do you feel the push to keep going?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "push",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "chest", "label": "Chest" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "thoughts", "label": "Racing thoughts" },
+              { "id": "legs", "label": "Restless legs" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and stay with that feeling for three slow breaths. You don’t need to change it."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "push-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Pushing made sense.",
+            "body": "Keeping busy once kept you safe or wanted."
+          }
+        ]
+      },
+      {
+        "id": "belief",
+        "outlineTitle": "The belief",
+        "outlineHint": "What you think you have to earn.",
+        "eyebrow": "The belief",
+        "heading": "What do you feel you have to earn by doing more?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "earn",
+            "layout": "grid",
+            "options": [
+              { "id": "rest", "label": "Rest" },
+              { "id": "love", "label": "Love" },
+              { "id": "success", "label": "Success" },
+              { "id": "safe", "label": "Being safe" },
+              { "id": "liked", "label": "Being liked" },
+              { "id": "place", "label": "My place" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "belief",
+            "label": "In your own words",
+            "placeholder": "For example: I have to earn rest by getting everything done.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "There’s no wrong answer. Just notice what comes."
+          }
+        ]
+      },
+      {
+        "id": "whose",
+        "outlineTitle": "Whose story",
+        "outlineHint": "Where it came from.",
+        "eyebrow": "Whose story",
+        "heading": "Whose voice or story is that?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "whose",
+            "layout": "grid",
+            "options": [
+              { "id": "parent", "label": "A parent" },
+              { "id": "teacher", "label": "A teacher" },
+              { "id": "boss", "label": "A boss" },
+              { "id": "culture", "label": "My culture" },
+              { "id": "old-part", "label": "An old part of me" },
+              { "id": "not-sure", "label": "I’m not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "say-back",
+            "label": "What would you say back to it now?",
+            "placeholder": "For example: I’m allowed to rest before everything is done.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Say it out loud, slowly, with your gesture. Notice what happens in your body."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "One thing you’d do with nothing to prove.",
+        "eyebrow": "Your plan",
+        "heading": "How driven do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "cant-stop", "label": "Can’t stop" },
+              { "id": "driven", "label": "Driven" },
+              { "id": "little", "label": "A little driven" },
+              { "id": "ease", "label": "At ease" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "step",
+            "label": "If I didn’t need to prove anything today, I would…",
+            "placeholder": "For example: take a proper lunch break.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice I’m pushing, I’ll…",
+            "placeholder": "For example: stop for 90 seconds, hands on heart and belly.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 90-second pause any time. Next time you open this tool, you’ll be asked how it went."
+          }
+        ]
+      },
+      {
+        "id": "pause",
+        "counted": false,
+        "headerLabel": "90-second pause",
+        "eyebrow": "Can’t stop",
+        "heading": "Stop for 90 seconds.",
+        "next": "plan",
+        "nextLabel": "Go to your plan",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "breath",
+            "lead": "Breathe.",
+            "text": "Make your gesture. Breathe in for 4, hold for 2, out for 6. Keep going for about 90 seconds."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Say.",
+            "text": "Aloud or silently: “In this moment, I am safe. I can pause. I am allowed to slow down.”"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "pause-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Stopping, even for a moment, counts."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick pause · 90 seconds",
+      "heading": "Stop for 90 seconds.",
+      "items": [
+        "1. Stop what you’re doing and make your gesture.",
+        "2. Breathe in for 4, hold for 2, out for 6, for 90 seconds.",
+        "3. Say: “In this moment, I am safe. I can pause. I am allowed to slow down.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How driven do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "cant-stop", "label": "Can’t stop" },
+            { "id": "driven", "label": "Driven" },
+            { "id": "little", "label": "A little driven" },
+            { "id": "ease", "label": "At ease" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My real talk",
+      "quote": "“If I didn’t need to prove anything today, I would {step|lowerfirst}”",
+      "quoteFallback": "“I don’t have to earn rest.”",
+      "rows": [
+        { "label": "The old story", "value": "{belief|upperfirst}" },
+        { "label": "Whose story", "value": "{whose}" },
+        { "label": "What I say now", "value": "{say-back|upperfirst}" },
+        { "label": "When I’m pushing, I’ll", "value": "{plan|upperfirst}" },
+        { "label": "My pause gesture", "value": "{gesture}" },
+        { "label": "How driven I felt", "value": "{before}, then {after|lower}" }
+      ],
+      "closingLine": "You don’t have to earn rest. You can pause, and still be enough.",
+      "buttonLabel": "See my real talk",
+      "nextStep": { "label": "The 3-Part Safety Scan", "slug": "three-part-safety-scan" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your real-life step: {step|lowerfirst}",
+      "requires": ["step"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you take it?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine: small steps count."
+        }
+      ]
+    }
+  }
+}

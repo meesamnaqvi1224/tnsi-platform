@@ -1,0 +1,371 @@
+{
+  "slug": "release-the-rope",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 50-53, text, 'In the app' mock-ups and developer notes. 'All of it' goes to the shorter version: 'Finish for today' returns to the start, 'I feel steadier: find the rope' continues to Find the rope. The safeguard line stays on Find the rope. The start screen links to the quick version from the text. No history of follow-up answers over time (the app keeps only the last saved card).",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "Loosen your grip, and watch.",
+      "whenToUse": "When you keep carrying more than your share for others.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How much you’re holding, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How much does it feel like it all depends on you?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "all", "label": "All of it", "goto": "shorter" },
+              { "id": "a-lot", "label": "A lot" },
+              { "id": "some", "label": "Some" },
+              { "id": "not-much", "label": "Not much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "All of it? You’ll get a shorter version. The rope can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "hands-open", "label": "Hands open on my lap" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "shoulders", "label": "Shoulders soft" },
+              { "id": "feet", "label": "Feet pressing down" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "rope",
+        "outlineTitle": "Find the rope",
+        "outlineHint": "Where you keep pulling for others.",
+        "eyebrow": "Find the rope",
+        "heading": "Where do you keep pulling the rope for someone else?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "rope",
+            "layout": "grid",
+            "options": [
+              { "id": "remembering", "label": "Remembering for everyone" },
+              { "id": "moods", "label": "Smoothing over moods" },
+              { "id": "share", "label": "Doing someone’s share" },
+              { "id": "organising", "label": "Organising everyone" },
+              { "id": "fixing", "label": "Fixing their problems" },
+              { "id": "else", "label": "Something else" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "who",
+            "label": "Who is on the other end?",
+            "placeholder": "For example: My brother, Mum’s appointments."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If someone could be harmed without you, like a child or someone in your care, choose a different rope."
+          }
+        ]
+      },
+      {
+        "id": "grip",
+        "outlineTitle": "Feel the grip",
+        "outlineHint": "Where you hold it in your body.",
+        "eyebrow": "Feel the grip",
+        "heading": "Where do you feel the rope in your body?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "grip",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "hands", "label": "Hands" },
+              { "id": "shoulders", "label": "Shoulders" },
+              { "id": "jaw", "label": "Jaw" },
+              { "id": "chest", "label": "Chest" },
+              { "id": "stomach", "label": "Stomach" },
+              { "id": "not-sure", "label": "Not sure" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Gently close one hand, as if you’re holding a rope. Notice the grip. Then slowly open your hand a little, and breathe out."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "loosen",
+            "label": "What do you notice as you loosen?",
+            "layout": "grid",
+            "options": [
+              { "id": "relief", "label": "Relief" },
+              { "id": "guilt", "label": "Guilt" },
+              { "id": "fear", "label": "Fear" },
+              { "id": "nothing-yet", "label": "Nothing yet" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fear",
+        "outlineTitle": "The fear",
+        "outlineHint": "What you’re afraid would happen.",
+        "eyebrow": "The fear",
+        "heading": "If you let go a little, what are you afraid would happen?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "fear",
+            "layout": "list",
+            "options": [
+              { "id": "upset", "label": "They’d be upset with me" },
+              { "id": "not-done", "label": "It wouldn’t get done" },
+              { "id": "bad", "label": "Something bad would happen" },
+              { "id": "dont-care", "label": "They’d think I don’t care" },
+              { "id": "not-sure", "label": "I’m not sure yet" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "This pull once kept you safe.",
+            "body": "Taking care of others may have been how you stayed close, or stayed out of trouble. It made sense."
+          }
+        ]
+      },
+      {
+        "id": "ease",
+        "outlineTitle": "Ease off",
+        "outlineHint": "One small way to pull a little less.",
+        "eyebrow": "Ease off",
+        "heading": "Choose one small way to pull a little less this week.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "ease",
+            "layout": "list",
+            "options": [
+              { "id": "remind", "label": "Don’t remind them, just once" },
+              { "id": "sort", "label": "Let them sort it themselves" },
+              { "id": "asked", "label": "Wait to be asked" },
+              { "id": "my-part", "label": "Do only my part" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "ease-own",
+            "label": "Or in your own words",
+            "placeholder": "For example: Let my brother book it."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Small is safer. You’re easing off, not dropping the rope."
+          }
+        ]
+      },
+      {
+        "id": "watch",
+        "outlineTitle": "Watch what happens",
+        "outlineHint": "Notice, don’t fix.",
+        "eyebrow": "Watch what happens",
+        "heading": "Your only job is to notice.",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "watch",
+            "label": "What will you watch for?",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              { "id": "happens", "label": "What happens" },
+              { "id": "they-do", "label": "What they do" },
+              { "id": "urge", "label": "My urge to step in" },
+              { "id": "feel", "label": "What I feel" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Imagine easing off. As the urge to step in rises, open your hand and breathe out slowly. Let the urge rise and pass."
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Some things will wobble. Some won’t.",
+            "body": "Both teach your nervous system what really depends on you, and what doesn’t."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When the urge to step in rises.",
+        "eyebrow": "Your plan",
+        "heading": "How much does it feel like it all depends on you now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "all", "label": "All of it" },
+              { "id": "a-lot", "label": "A lot" },
+              { "id": "some", "label": "Some" },
+              { "id": "not-much", "label": "Not much" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I feel the urge to step in, I’ll…",
+            "placeholder": "For example: open my hand, breathe out.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Sunday’s family call."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The rope can wait",
+        "heading": "Let your body rest first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: find the rope",
+          "goto": "rope"
+        },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Put a hand on your chest and breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Rest your hands open on your lap, palms up, for three breaths. You don’t have to hold anything right now."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. Noticing how much you’re holding is already a step."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Loosen your grip in 30 seconds.",
+      "items": [
+        "1. Notice the urge to step in, and where you feel it.",
+        "2. Open your hand and breathe out slowly.",
+        "3. Say: “This is theirs to carry. I can watch.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How much does it all depend on you now?",
+          "layout": "row",
+          "options": [
+            { "id": "all", "label": "All of it" },
+            { "id": "a-lot", "label": "A lot" },
+            { "id": "some", "label": "Some" },
+            { "id": "not-much", "label": "Not much" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My rope",
+      "quote": "“Not everything depends on me. I can loosen my grip and watch.”",
+      "rows": [
+        { "label": "The rope", "value": "{rope}" },
+        { "label": "Who’s on the other end", "value": "{who|upperfirst}" },
+        { "label": "My ease-off", "value": "{ease}" },
+        { "label": "In my words", "value": "{ease-own|upperfirst}" },
+        { "label": "What I’ll watch", "value": "{watch}" },
+        { "label": "When I feel the urge to step in, I’ll", "value": "{plan|upperfirst}" },
+        { "label": "How much it all depended on me", "value": "{before}, then {after|lower}" }
+      ],
+      "closingLine": "You can care about someone without carrying their end of the rope.",
+      "buttonLabel": "See my rope",
+      "nextStep": { "label": "The Self-Honouring Plan", "slug": "self-honouring-plan" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to ease off: {ease|lowerfirst}.",
+      "requires": ["ease"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-what",
+          "label": "What happened?",
+          "layout": "grid",
+          "options": [
+            { "id": "done", "label": "It got done" },
+            { "id": "wobbled", "label": "It wobbled" },
+            { "id": "asked", "label": "They asked for help" },
+            { "id": "stepped-in", "label": "I stepped in" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-learn",
+          "label": "What did you learn?",
+          "placeholder": "For example: He managed. I felt guilty, then lighter.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Stepping in is fine. Noticing the urge counts too."
+        }
+      ]
+    }
+  }
+}

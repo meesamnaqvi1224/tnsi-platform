@@ -1,0 +1,539 @@
+{
+  "slug": "delegation-mindset-shift",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 80-83, text, 'In the app' mock-ups and developer notes. 'Very tightly' goes to the shorter version: 'Finish for today' returns to the start, 'I feel steadier: choose a task' continues to Choose a task. 'No one to hand it to' is a note on Choose a task (the app cannot branch on a typed answer). The card lists the task and who could share it on separate rows. The PDF's good next step, Stop Before Collapse, is not in Sanity yet, so the card has no next-step link for now; add it when that tool is built.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "You don’t have to hold it all.",
+      "whenToUse": "When you’d rather do it all yourself than ask.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How tight your grip is, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How tightly are you holding on right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very tightly",
+                "goto": "shorter"
+              },
+              {
+                "id": "tightly",
+                "label": "Tightly"
+              },
+              {
+                "id": "little",
+                "label": "A little"
+              },
+              {
+                "id": "loosely",
+                "label": "Loosely"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very tightly? You’ll get a shorter version. Letting go can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "hands",
+                "label": "Unclench my hands"
+              },
+              {
+                "id": "shoulders",
+                "label": "Shoulders down"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              },
+              {
+                "id": "jaw",
+                "label": "Soften my jaw"
+              }
+            ],
+            "label": "Choose your settling gesture"
+          }
+        ]
+      },
+      {
+        "id": "task",
+        "outlineTitle": "Choose a task",
+        "outlineHint": "One thing to hand over or share.",
+        "eyebrow": "Choose a task",
+        "heading": "What’s one task you could hand over, or get help with?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "task",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "cooking",
+                "label": "Cooking"
+              },
+              {
+                "id": "school-run",
+                "label": "The school run"
+              },
+              {
+                "id": "report",
+                "label": "A work report"
+              },
+              {
+                "id": "booking",
+                "label": "Booking things"
+              },
+              {
+                "id": "admin",
+                "label": "Household admin"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "who",
+            "label": "Who could share it?",
+            "placeholder": "For example: My partner, or Sam at work."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "No one to hand it to right now? That’s real. Choose something to make smaller, and come back when support is there."
+          }
+        ]
+      },
+      {
+        "id": "pull",
+        "outlineTitle": "The pull to control",
+        "outlineHint": "What happens in your body.",
+        "eyebrow": "The pull to control",
+        "heading": "Imagine handing it over. What happens in your body?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "pull",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "jaw",
+                "label": "Jaw tightens"
+              },
+              {
+                "id": "hands",
+                "label": "Hands grip"
+              },
+              {
+                "id": "chest",
+                "label": "Chest tightens"
+              },
+              {
+                "id": "heat",
+                "label": "Heat rises"
+              },
+              {
+                "id": "shoulders",
+                "label": "Shoulders lift"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              }
+            ],
+            "multiple": true
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor. Then let your hands unclench and breathe out slowly. The energy can move without you acting on it."
+          }
+        ]
+      },
+      {
+        "id": "protects",
+        "outlineTitle": "What control protects",
+        "outlineHint": "Why holding on feels safer.",
+        "eyebrow": "What control protects",
+        "heading": "What does keeping control protect you from?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "protects",
+            "layout": "list",
+            "options": [
+              {
+                "id": "not-right",
+                "label": "It won’t be done right"
+              },
+              {
+                "id": "judged",
+                "label": "Being judged for it"
+              },
+              {
+                "id": "chaos",
+                "label": "Chaos, if I let go"
+              },
+              {
+                "id": "burden",
+                "label": "Being a burden"
+              },
+              {
+                "id": "owing",
+                "label": "Owing someone"
+              },
+              {
+                "id": "not-sure",
+                "label": "I’m not sure yet"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Control once kept things safe.",
+            "body": "Maybe things fell apart when you didn’t hold them, or no one else could be relied on. It made sense."
+          }
+        ]
+      },
+      {
+        "id": "enough",
+        "outlineTitle": "Good enough",
+        "outlineHint": "What ‘done’ really needs to be.",
+        "eyebrow": "Good enough",
+        "heading": "What would ‘done well enough’ look like?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "enough",
+            "label": "Good enough is…",
+            "placeholder": "For example: The children get to school on time, even if it’s not how I’d do it.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "let-go",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "my-way",
+                "label": "Doing it my way"
+              },
+              {
+                "id": "checking",
+                "label": "Checking their work"
+              },
+              {
+                "id": "timing",
+                "label": "Perfect timing"
+              },
+              {
+                "id": "thanked",
+                "label": "Being thanked"
+              }
+            ],
+            "label": "What can you let go of?",
+            "multiple": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Good enough is a real standard, not a failure."
+          }
+        ]
+      },
+      {
+        "id": "ask",
+        "outlineTitle": "Ask",
+        "outlineHint": "Find the words, and say them.",
+        "eyebrow": "Ask",
+        "heading": "How will you ask?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "ask",
+            "layout": "list",
+            "options": [
+              {
+                "id": "take-on",
+                "label": "“Could you take this on this week?”"
+              },
+              {
+                "id": "help",
+                "label": "“Would you help me with this?”"
+              },
+              {
+                "id": "share",
+                "label": "“Can we share this?”"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "With your gesture, say out loud: “I trust others to share this responsibility.”"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If trust feels too big, try: “I’m learning to trust others with this.”"
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When the urge to take it back rises.",
+        "eyebrow": "Your plan",
+        "heading": "How tightly are you holding on now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very tightly"
+              },
+              {
+                "id": "tightly",
+                "label": "Tightly"
+              },
+              {
+                "id": "little",
+                "label": "A little"
+              },
+              {
+                "id": "loosely",
+                "label": "Loosely"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When the urge to take it back rises, I’ll…",
+            "placeholder": "For example: unclench my hands.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "When I’ll ask this week",
+            "placeholder": "For example: Tonight, after dinner."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Letting go can wait",
+        "heading": "Let the energy settle first.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and push your palms together firmly for five seconds. Then let go."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Breathe out slowly, longer than you breathe in, three times. Let your shoulders drop."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ],
+            "label": "What do you notice?"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can choose a task when you feel steadier."
+          }
+        ],
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: choose a task",
+          "goto": "task"
+        }
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Hand it over in 30 seconds.",
+      "items": [
+        "1. Notice the urge to do it yourself, and where it grips.",
+        "2. Unclench your hands and breathe out slowly.",
+        "3. Say: “I trust others to share this.” Then ask."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "layout": "row",
+          "options": [
+            {
+              "id": "very",
+              "label": "Very tightly"
+            },
+            {
+              "id": "tightly",
+              "label": "Tightly"
+            },
+            {
+              "id": "little",
+              "label": "A little"
+            },
+            {
+              "id": "loosely",
+              "label": "Loosely"
+            }
+          ],
+          "label": "How tightly are you holding on now?"
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My delegation plan",
+      "quote": "“I trust others to share this responsibility.”",
+      "rows": [
+        {
+          "label": "I’m handing over",
+          "value": "{task}"
+        },
+        {
+          "label": "Who could share it",
+          "value": "{who|upperfirst}"
+        },
+        {
+          "label": "Good enough is",
+          "value": "{enough|upperfirst}"
+        },
+        {
+          "label": "I can let go of",
+          "value": "{let-go}"
+        },
+        {
+          "label": "How I’ll ask",
+          "value": "{ask}"
+        },
+        {
+          "label": "When I want it back, I’ll",
+          "value": "{plan|upperfirst}"
+        },
+        {
+          "label": "How tightly I held on",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "Sharing the load gives others the chance to show up, and gives you room to breathe.",
+      "buttonLabel": "See my plan"
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to hand over {task|lower}.",
+      "requires": ["task"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-what",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "fine",
+              "label": "It went fine"
+            },
+            {
+              "id": "not-my-way",
+              "label": "Not my way, but done"
+            },
+            {
+              "id": "took-back",
+              "label": "I took it back"
+            },
+            {
+              "id": "didnt-ask",
+              "label": "I didn’t ask yet"
+            }
+          ],
+          "label": "What happened?"
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "label": "What happened in your body?"
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-learn",
+          "label": "What did you learn?",
+          "placeholder": "For example: It got done. I wanted to check, and didn’t.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Taking it back is fine. Noticing the urge counts too."
+        }
+      ]
+    }
+  }
+}

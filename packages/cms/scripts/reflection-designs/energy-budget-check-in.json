@@ -1,0 +1,653 @@
+{
+  "slug": "energy-budget-check-in",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 75-78, text, 'In the app' mock-ups and developer notes. 'Far away' goes to the shorter version: 'Finish for today' returns to the start, 'I feel more here: check my budget' continues to Your budget today. 'I can’t tell right now' is handled by skipping the 1-10 coin scale (answers are optional), and the note says so. The 'Have to?' prompt shows as a note for everyone, because the app cannot show text only for one answer.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "Spend your energy on purpose.",
+      "whenToUse": "Before you say yes, or when you feel drained.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How present you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How present do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "far",
+                "label": "Far away",
+                "goto": "shorter"
+              },
+              {
+                "id": "foggy",
+                "label": "Foggy"
+              },
+              {
+                "id": "partly",
+                "label": "Partly present"
+              },
+              {
+                "id": "present",
+                "label": "Present"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Far away? You’ll get a shorter version that starts with your body."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "thighs",
+                "label": "Hands on my thighs"
+              },
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              },
+              {
+                "id": "warm",
+                "label": "Holding something warm"
+              }
+            ],
+            "label": "Choose your steadying gesture"
+          }
+        ]
+      },
+      {
+        "id": "budget",
+        "outlineTitle": "Your budget today",
+        "outlineHint": "How much energy you have.",
+        "eyebrow": "Your budget today",
+        "heading": "If today’s energy were 10 coins, how many do you have?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "coins",
+            "layout": "scale",
+            "options": [
+              {
+                "id": "1",
+                "label": "1"
+              },
+              {
+                "id": "2",
+                "label": "2"
+              },
+              {
+                "id": "3",
+                "label": "3"
+              },
+              {
+                "id": "4",
+                "label": "4"
+              },
+              {
+                "id": "5",
+                "label": "5"
+              },
+              {
+                "id": "6",
+                "label": "6"
+              },
+              {
+                "id": "7",
+                "label": "7"
+              },
+              {
+                "id": "8",
+                "label": "8"
+              },
+              {
+                "id": "9",
+                "label": "9"
+              },
+              {
+                "id": "10",
+                "label": "10"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Let your body answer, not your to-do list. Can’t tell? That’s common when you feel foggy: skip this, and know your body may be telling you it’s low."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "tired",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "limbs",
+                "label": "Heavy arms or legs"
+              },
+              {
+                "id": "head",
+                "label": "Foggy head"
+              },
+              {
+                "id": "eyes",
+                "label": "Tired eyes"
+              },
+              {
+                "id": "chest",
+                "label": "Tight chest"
+              },
+              {
+                "id": "nowhere",
+                "label": "Nowhere yet"
+              },
+              {
+                "id": "not-sure",
+                "label": "Not sure"
+              }
+            ],
+            "label": "Where do you notice tiredness?",
+            "multiple": true
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture and breathe out slowly. Notice your weight in the chair or on your feet."
+          }
+        ]
+      },
+      {
+        "id": "spent",
+        "outlineTitle": "Already spent",
+        "outlineHint": "What has used energy today.",
+        "eyebrow": "Already spent",
+        "heading": "What has already used your energy today?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "spent",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "caring",
+                "label": "Caring for others"
+              },
+              {
+                "id": "worry",
+                "label": "Worry"
+              },
+              {
+                "id": "people",
+                "label": "Being around people"
+              },
+              {
+                "id": "sleep",
+                "label": "Poor sleep"
+              },
+              {
+                "id": "health",
+                "label": "My health"
+              },
+              {
+                "id": "noise",
+                "label": "Noise or busyness"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ],
+            "multiple": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Hidden costs count too.",
+            "body": "Worry, noise and holding things together all use energy, even when nobody can see it."
+          }
+        ]
+      },
+      {
+        "id": "request",
+        "outlineTitle": "The request",
+        "outlineHint": "What you’re being asked to do.",
+        "eyebrow": "The request",
+        "heading": "What are you being asked to do?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "request",
+            "label": "In a few words",
+            "placeholder": "For example: Run Friday’s workshop."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "cost",
+            "layout": "row",
+            "options": [
+              {
+                "id": "little",
+                "label": "A little"
+              },
+              {
+                "id": "some",
+                "label": "Some"
+              },
+              {
+                "id": "a-lot",
+                "label": "A lot"
+              },
+              {
+                "id": "not-sure",
+                "label": "Not sure"
+              }
+            ],
+            "label": "What would it cost?"
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Imagine saying yes. Keep your gesture, and notice your body."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "lean",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "in",
+                "label": "Leans in"
+              },
+              {
+                "id": "same",
+                "label": "Stays the same"
+              },
+              {
+                "id": "heavy",
+                "label": "Goes heavy"
+              },
+              {
+                "id": "far",
+                "label": "Goes far away"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "afford",
+        "outlineTitle": "Can you afford it?",
+        "outlineHint": "Without going under.",
+        "eyebrow": "Can you afford it?",
+        "heading": "Do you have the energy for this, without going under?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "afford",
+            "layout": "list",
+            "options": [
+              {
+                "id": "yes",
+                "label": "Yes, I can afford it"
+              },
+              {
+                "id": "change",
+                "label": "Yes, if I change something else"
+              },
+              {
+                "id": "not-today",
+                "label": "Not today"
+              },
+              {
+                "id": "have-to",
+                "label": "I have to, whatever my budget"
+              },
+              {
+                "id": "not-sure",
+                "label": "Not sure yet"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Have to? Ask: what could make it cost a little less?"
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "A no to the request can be a yes to you.",
+            "body": "Shutting down is what happens when the budget runs out. Saying no in time keeps you out of it."
+          }
+        ]
+      },
+      {
+        "id": "words",
+        "outlineTitle": "Your words",
+        "outlineHint": "A boundary you can offer.",
+        "eyebrow": "Your words",
+        "heading": "What could you say?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "words",
+            "layout": "list",
+            "options": [
+              {
+                "id": "cant",
+                "label": "I can’t take this on today."
+              },
+              {
+                "id": "part",
+                "label": "I can do part of it."
+              },
+              {
+                "id": "tomorrow",
+                "label": "Can I come back to you tomorrow?"
+              },
+              {
+                "id": "week",
+                "label": "Let me check my week first."
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "words-own",
+            "label": "Or in your own words",
+            "placeholder": "For example: Not this week, maybe next."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Say it once out loud, with your gesture and your feet on the floor."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "If saying no doesn’t feel safe yet, asking for time is a brave first step."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "Check your coins before you say yes.",
+        "eyebrow": "Your plan",
+        "heading": "How present do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "far",
+                "label": "Far away"
+              },
+              {
+                "id": "foggy",
+                "label": "Foggy"
+              },
+              {
+                "id": "partly",
+                "label": "Partly present"
+              },
+              {
+                "id": "present",
+                "label": "Present"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "coin-back",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "rest",
+                "label": "Rest"
+              },
+              {
+                "id": "drink",
+                "label": "A warm drink"
+              },
+              {
+                "id": "air",
+                "label": "Fresh air"
+              },
+              {
+                "id": "kind",
+                "label": "Someone kind"
+              }
+            ],
+            "label": "One thing that gives you a coin back"
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "Next time I’m asked for something, I’ll…",
+            "placeholder": "For example: check my coins first.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: At Monday’s team meeting."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Body first",
+        "heading": "Let’s come back into your body first.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and your hands onto your thighs. Feel the pressure for three slow breaths."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and name three things you can see, slowly. Then three things you can hear."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "more-here",
+                "label": "More in the room"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ],
+            "label": "What do you notice?"
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. If someone needs an answer, you can say: “Can I come back to you tomorrow?”"
+          }
+        ],
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel more here: check my budget",
+          "goto": "budget"
+        }
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Check your budget in 30 seconds.",
+      "items": [
+        "1. Press your feet down and make your gesture.",
+        "2. Ask: “How many coins do I have left today?”",
+        "3. Ask: “Can I afford this without going under?” If not: “Can I come back to you tomorrow?”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "layout": "row",
+          "options": [
+            {
+              "id": "far",
+              "label": "Far away"
+            },
+            {
+              "id": "foggy",
+              "label": "Foggy"
+            },
+            {
+              "id": "partly",
+              "label": "Partly present"
+            },
+            {
+              "id": "present",
+              "label": "Present"
+            }
+          ],
+          "label": "How present do you feel now?"
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My energy budget",
+      "quote": "“Next time I’m asked for something, I’ll {plan|lowerfirst}”",
+      "quoteFallback": "“Before I say yes, I’ll press my feet down and check my coins.”",
+      "rows": [
+        {
+          "label": "Today I had",
+          "value": "{coins} of 10 coins"
+        },
+        {
+          "label": "Already spent on",
+          "value": "{spent}"
+        },
+        {
+          "label": "The request",
+          "value": "{request|upperfirst}"
+        },
+        {
+          "label": "My words",
+          "value": "{words}"
+        },
+        {
+          "label": "In my words",
+          "value": "{words-own|upperfirst}"
+        },
+        {
+          "label": "A coin back",
+          "value": "{coin-back}"
+        },
+        {
+          "label": "How present I felt",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "Your energy is real, and it runs out. Spending it on purpose is a way of looking after yourself.",
+      "buttonLabel": "See my budget",
+      "nextStep": {
+        "label": "The Task Energy Check",
+        "slug": "task-energy-check"
+      }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You planned to check your coins before saying yes: {moment|lowerfirst}.",
+      "requires": ["moment"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "layout": "row",
+          "options": [
+            {
+              "id": "yes",
+              "label": "Yes"
+            },
+            {
+              "id": "partly",
+              "label": "Partly"
+            },
+            {
+              "id": "not-yet",
+              "label": "Not yet"
+            }
+          ],
+          "label": "Did you?"
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "more-here",
+              "label": "More in the room"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ],
+          "label": "What happened in your body?"
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What happened?",
+          "placeholder": "For example: I said I’d come back to them, and I felt lighter.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Noticing afterwards that you overspent counts too."
+        }
+      ]
+    }
+  }
+}

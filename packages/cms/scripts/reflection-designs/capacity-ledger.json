@@ -1,0 +1,699 @@
+{
+  "slug": "capacity-ledger",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 65-68, text, 'In the app' mock-ups and developer notes. 'Very on edge' goes to the shorter version: 'Finish for today' returns to the start, 'I feel steadier: start the ledger' continues to Your week. Steps 3 and 4 offer the same fixed list of areas as Your week, because the app cannot yet build options from earlier answers. Each ledger saves as the latest card only (no week-by-week history), and there are no reminders or trend tracking.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "See where your capacity really goes.",
+      "whenToUse": "When you’re busy all the time but can’t see where it goes.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How on edge you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How on edge do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very on edge",
+                "goto": "shorter"
+              },
+              {
+                "id": "on-edge",
+                "label": "On edge"
+              },
+              {
+                "id": "little",
+                "label": "A little on edge"
+              },
+              {
+                "id": "settled",
+                "label": "Settled"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Very on edge? You’ll get a shorter version. The ledger can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your steadying gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              },
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "thighs",
+                "label": "Hands on my thighs"
+              },
+              {
+                "id": "long-out",
+                "label": "A long breath out"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "week",
+        "outlineTitle": "Your week",
+        "outlineHint": "The main areas of a typical week.",
+        "eyebrow": "Your week",
+        "heading": "Think of a typical week. Where does your life go?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "week",
+            "layout": "grid",
+            "multiple": true,
+            "options": [
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "family",
+                "label": "Family"
+              },
+              {
+                "id": "caring",
+                "label": "Caring for someone"
+              },
+              {
+                "id": "home",
+                "label": "Home"
+              },
+              {
+                "id": "friends",
+                "label": "Friends"
+              },
+              {
+                "id": "admin",
+                "label": "Admin and money"
+              },
+              {
+                "id": "health",
+                "label": "Health"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "week-else",
+            "label": "Anything else?",
+            "placeholder": "For example: Volunteering at school."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "A rough picture is enough. This is a look, not a test."
+          }
+        ]
+      },
+      {
+        "id": "eat",
+        "outlineTitle": "Energy, attention, time",
+        "outlineHint": "Where each one mostly goes.",
+        "eyebrow": "Energy, attention, time",
+        "heading": "Where does each one mostly go?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "energy",
+            "label": "Energy",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "family",
+                "label": "Family"
+              },
+              {
+                "id": "caring",
+                "label": "Caring"
+              },
+              {
+                "id": "home",
+                "label": "Home"
+              },
+              {
+                "id": "friends",
+                "label": "Friends"
+              },
+              {
+                "id": "admin",
+                "label": "Admin and money"
+              },
+              {
+                "id": "health",
+                "label": "Health"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "attention",
+            "label": "Attention",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "family",
+                "label": "Family"
+              },
+              {
+                "id": "caring",
+                "label": "Caring"
+              },
+              {
+                "id": "home",
+                "label": "Home"
+              },
+              {
+                "id": "friends",
+                "label": "Friends"
+              },
+              {
+                "id": "admin",
+                "label": "Admin and money"
+              },
+              {
+                "id": "health",
+                "label": "Health"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "time",
+            "label": "Time",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "family",
+                "label": "Family"
+              },
+              {
+                "id": "caring",
+                "label": "Caring"
+              },
+              {
+                "id": "home",
+                "label": "Home"
+              },
+              {
+                "id": "friends",
+                "label": "Friends"
+              },
+              {
+                "id": "admin",
+                "label": "Admin and money"
+              },
+              {
+                "id": "health",
+                "label": "Health"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Attention can go somewhere your time doesn’t, like worrying about someone while you work."
+          }
+        ]
+      },
+      {
+        "id": "hidden",
+        "outlineTitle": "The hidden costs",
+        "outlineHint": "Emotional labour and decisions.",
+        "eyebrow": "The hidden costs",
+        "heading": "Where do your emotional labour and decisions go?",
+        "blocks": [
+          {
+            "_type": "reflectionCard",
+            "title": "Emotional labour",
+            "body": "Keeping the peace, remembering for everyone, managing other people’s moods."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "labour",
+            "label": "Emotional labour",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "family",
+                "label": "Family"
+              },
+              {
+                "id": "caring",
+                "label": "Caring"
+              },
+              {
+                "id": "home",
+                "label": "Home"
+              },
+              {
+                "id": "friends",
+                "label": "Friends"
+              },
+              {
+                "id": "admin",
+                "label": "Admin and money"
+              },
+              {
+                "id": "health",
+                "label": "Health"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "decisions",
+            "label": "Decision-making",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "work",
+                "label": "Work"
+              },
+              {
+                "id": "family",
+                "label": "Family"
+              },
+              {
+                "id": "caring",
+                "label": "Caring"
+              },
+              {
+                "id": "home",
+                "label": "Home"
+              },
+              {
+                "id": "friends",
+                "label": "Friends"
+              },
+              {
+                "id": "admin",
+                "label": "Admin and money"
+              },
+              {
+                "id": "health",
+                "label": "Health"
+              },
+              {
+                "id": "else",
+                "label": "Something else"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "These rarely show up in a diary, but they use up capacity all the same."
+          }
+        ]
+      },
+      {
+        "id": "cost",
+        "outlineTitle": "Feel the cost",
+        "outlineHint": "Pause on what your ledger shows.",
+        "eyebrow": "Feel the cost",
+        "heading": "Pause on the biggest cost.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Make your gesture. Picture where most of your capacity went this week. Breathe out slowly, longer than you breathe in."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "cost",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "tight",
+                "label": "Tight chest"
+              },
+              {
+                "id": "move-on",
+                "label": "Wanting to move on"
+              },
+              {
+                "id": "heavier",
+                "label": "Heavier"
+              },
+              {
+                "id": "clearer",
+                "label": "Clearer"
+              },
+              {
+                "id": "sadness",
+                "label": "Sadness"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Wanting to skip this is common when you’re used to keeping busy. Staying for one breath is enough."
+          }
+        ]
+      },
+      {
+        "id": "shows",
+        "outlineTitle": "What it shows you",
+        "outlineHint": "What you see in your ledger.",
+        "eyebrow": "What it shows you",
+        "heading": "What does your ledger show you?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "shows",
+            "layout": "list",
+            "options": [
+              {
+                "id": "others",
+                "label": "More goes to others than I thought"
+              },
+              {
+                "id": "worry",
+                "label": "A lot goes on worry, not doing"
+              },
+              {
+                "id": "decisions",
+                "label": "Decisions drain me more than tasks"
+              },
+              {
+                "id": "expected",
+                "label": "It’s about what I expected"
+              },
+              {
+                "id": "not-sure",
+                "label": "I’m not sure yet"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Seeing it is the practice. You don’t need to change anything yet."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When you spend without choosing.",
+        "eyebrow": "Your plan",
+        "heading": "How on edge do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "very",
+                "label": "Very on edge"
+              },
+              {
+                "id": "on-edge",
+                "label": "On edge"
+              },
+              {
+                "id": "little",
+                "label": "A little on edge"
+              },
+              {
+                "id": "settled",
+                "label": "Settled"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice I’m spending capacity without choosing, I’ll…",
+            "placeholder": "For example: press my feet down.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: Sunday evening."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The ledger can wait",
+        "heading": "Let’s slow things down first.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: start the ledger",
+          "goto": "week"
+        },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor. Breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Look around and name three things you can see."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. Stopping to look, even for a moment, counts."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Check today’s ledger in 30 seconds.",
+      "items": [
+        "1. Press your feet down and breathe out slowly.",
+        "2. Ask: “Where did most of my capacity go today?”",
+        "3. Ask: “Was that on purpose?”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "layout": "row",
+          "options": [
+            {
+              "id": "very",
+              "label": "Very on edge"
+            },
+            {
+              "id": "on-edge",
+              "label": "On edge"
+            },
+            {
+              "id": "little",
+              "label": "A little on edge"
+            },
+            {
+              "id": "settled",
+              "label": "Settled"
+            }
+          ],
+          "label": "How on edge do you feel now?"
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My capacity ledger",
+      "quote": "“I know where my time goes. Now I can see where my capacity goes.”",
+      "rows": [
+        {
+          "label": "Most energy",
+          "value": "{energy}"
+        },
+        {
+          "label": "Most attention",
+          "value": "{attention}"
+        },
+        {
+          "label": "Most time",
+          "value": "{time}"
+        },
+        {
+          "label": "Most emotional labour",
+          "value": "{labour}"
+        },
+        {
+          "label": "Most decisions",
+          "value": "{decisions}"
+        },
+        {
+          "label": "What it shows me",
+          "value": "{shows}"
+        },
+        {
+          "label": "When I’m spending without choosing, I’ll",
+          "value": "{plan|upperfirst}"
+        },
+        {
+          "label": "How on edge I felt",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "Most people know where their time goes. Far fewer know where their capacity goes.",
+      "buttonLabel": "See my ledger",
+      "nextStep": {
+        "label": "Daily Priority Clarifier",
+        "slug": "daily-priority-clarifier"
+      }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "You saw that most of your emotional labour goes to {labour|lower}.",
+      "requires": ["labour"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-how",
+          "label": "How did it go?",
+          "layout": "row",
+          "options": [
+            {
+              "id": "noticed",
+              "label": "I noticed it"
+            },
+            {
+              "id": "later",
+              "label": "Noticed later"
+            },
+            {
+              "id": "didnt",
+              "label": "I didn’t notice"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-notice",
+          "label": "What did you notice?",
+          "placeholder": "For example: I caught myself managing everyone’s moods at dinner.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Noticing later still counts. It’s how noticing sooner begins."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "slug": "somatic-anchor-card",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 34-37, text, 'In the app' mock-ups and developer notes. 'Far away' goes to the shorter, body-first version, which then goes to Your plan. The card lists each anchor on its own row, because a row with an unanswered anchor would not show. No reminders or trend tracking (the app has none yet).",
+  "design": {
+    "start": {
+      "eyebrow": "Safety · Reflection tool",
+      "meta": "About 5 minutes · Quick version: 30 seconds",
+      "tagline": "Your senses can bring you back to the present, one at a time.",
+      "whenToUse": "When you feel numb, foggy or far away, or before a stressful moment or a change of scene.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How present you feel, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How present do you feel right now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              { "id": "far", "label": "Far away", "goto": "shorter" },
+              { "id": "foggy", "label": "Foggy" },
+              { "id": "partly", "label": "Partly present" },
+              { "id": "present", "label": "Present" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Far away? You’ll get a shorter version that starts with your body."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your anchor gesture",
+            "layout": "grid",
+            "options": [
+              { "id": "thighs", "label": "Hands on my thighs" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "feet", "label": "Feet pressing down" },
+              { "id": "warm", "label": "Holding something warm" }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Breathe out slowly and make your gesture. Feel the pressure and warmth. You’ll use it with each anchor, so later the gesture alone can help bring you back."
+          }
+        ]
+      },
+      {
+        "id": "look",
+        "outlineTitle": "Look",
+        "outlineHint": "Find something you like to see.",
+        "eyebrow": "Look",
+        "heading": "Let your eyes find something you like.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Let your eyes move slowly around the room. Rest them on one thing you like: light, a colour, a plant, the sky. Make your gesture and stay with it for three slow breaths."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "look",
+            "label": "What did you find?",
+            "placeholder": "For example: The light on the wall."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "look-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "more-here", "label": "More in the room" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "listen",
+        "outlineTitle": "Listen",
+        "outlineHint": "Find a sound you can hear.",
+        "eyebrow": "Listen",
+        "heading": "What can you hear right now?",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Turn your head slowly and listen for one sound around you: birds, traffic, the hum of a fridge, your own breath. Or play a sound you love. Make your gesture and listen for three slow breaths."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "hear",
+            "label": "What did you hear?",
+            "placeholder": "For example: The radio in the kitchen."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "listen-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "more-here", "label": "More in the room" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "smell",
+        "outlineTitle": "Smell or taste",
+        "outlineHint": "Find one near you.",
+        "eyebrow": "Smell or taste",
+        "heading": "Find a scent or taste near you.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Reach for tea, coffee, hand cream or a mint, or open a window. Make your gesture, then breathe it in, or taste it, slowly, three times."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "smell",
+            "label": "What did you find?",
+            "placeholder": "For example: Peppermint tea."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "smell-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "more-here", "label": "More in the room" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "touch",
+        "outlineTitle": "Touch",
+        "outlineHint": "Feel something you like.",
+        "eyebrow": "Touch",
+        "heading": "Rest your hands on something you like to touch.",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "A warm mug, soft fabric, or your own thighs. Press down gently and feel the weight and warmth under your palms. Three slow breaths, sitting or standing."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "touch",
+            "label": "What did you touch?",
+            "placeholder": "For example: My warm mug."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "touch-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "more-here", "label": "More in the room" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Switching off made sense.",
+            "body": "Feeling less once protected you. You’re coming back gently, at your own pace."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "Your gesture, and one real-life step.",
+        "eyebrow": "Your plan",
+        "heading": "How present do you feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              { "id": "far", "label": "Far away" },
+              { "id": "foggy", "label": "Foggy" },
+              { "id": "partly", "label": "Partly present" },
+              { "id": "present", "label": "Present" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I notice I’m going far away, I’ll…",
+            "placeholder": "For example: press my hands onto my thighs and look at the light.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "step",
+            "label": "One real-life step this week",
+            "placeholder": "For example: Keep peppermint tea in my bag.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how your real-life step went."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "Far away",
+        "heading": "Start with your body.",
+        "next": "plan",
+        "nextLabel": "Go to your plan",
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Press your feet into the floor and your hands onto your thighs. Feel the pressure for three slow breaths."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Look.",
+            "text": "Look around and name three colours you can see, out loud if you can. Then make your gesture and keep it there for three slow breaths."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              { "id": "more-here", "label": "More in the room" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Come back in 30 seconds.",
+      "items": [
+        "1. Press your feet down and breathe out slowly.",
+        "2. Make your gesture.",
+        "3. Use one of your anchors for three breaths."
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How present do you feel now?",
+          "layout": "row",
+          "options": [
+            { "id": "far", "label": "Far away" },
+            { "id": "foggy", "label": "Foggy" },
+            { "id": "partly", "label": "Partly present" },
+            { "id": "present", "label": "Present" }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My somatic anchor card",
+      "quote": "“When I notice I’m going far away, I’ll {plan|lowerfirst}”",
+      "quoteFallback": "“My senses can bring me back.”",
+      "rows": [
+        { "label": "My gesture", "value": "{gesture}" },
+        { "label": "Something I see", "value": "{look|upperfirst}" },
+        { "label": "Something I hear", "value": "{hear|upperfirst}" },
+        { "label": "A scent or taste", "value": "{smell|upperfirst}" },
+        { "label": "Something I touch", "value": "{touch|upperfirst}" },
+        { "label": "This week", "value": "{step|upperfirst}" },
+        { "label": "How present I felt", "value": "{before}, then {after|lower}" }
+      ],
+      "closingLine": "You went far away, and you came back. Your gesture can help you do it again.",
+      "buttonLabel": "See my card",
+      "nextStep": { "label": "Borrowed Calm Scan", "slug": "borrowed-calm-scan" }
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "Your real-life step: {step|lowerfirst}",
+      "requires": ["step"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-did",
+          "label": "Did you take it?",
+          "layout": "row",
+          "options": [
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            { "id": "more-here", "label": "More in the room" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
+          ]
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine: small steps count."
+        }
+      ]
+    }
+  }
+}
