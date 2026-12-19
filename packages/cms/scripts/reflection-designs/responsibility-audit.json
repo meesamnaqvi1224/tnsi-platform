@@ -1,0 +1,505 @@
+{
+  "slug": "responsibility-audit",
+  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 47-50, text and 'In the app' mock-ups. Sort them uses three written lists, because the app cannot yet build a list from what was written in an earlier step.",
+  "design": {
+    "start": {
+      "eyebrow": "Capacity · Reflection tool",
+      "meta": "About 6 minutes · Quick version: 30 seconds",
+      "tagline": "Care, without carrying it all.",
+      "whenToUse": "When you carry worries that aren’t yours.",
+      "quickLink": "Quick version · 30 seconds"
+    },
+    "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
+    "screens": [
+      {
+        "id": "check-in",
+        "outlineTitle": "Check in",
+        "outlineHint": "How heavy it feels, and your gesture.",
+        "eyebrow": "Check in",
+        "heading": "How heavy does everything you’re carrying feel?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "before",
+            "layout": "row",
+            "options": [
+              {
+                "id": "too-heavy",
+                "label": "Too heavy",
+                "goto": "shorter"
+              },
+              {
+                "id": "heavy",
+                "label": "Heavy"
+              },
+              {
+                "id": "little",
+                "label": "A little heavy"
+              },
+              {
+                "id": "light",
+                "label": "Light"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Too heavy? You’ll get a shorter version. The audit can wait."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "gesture",
+            "label": "Choose your settling gesture",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "hands-open",
+                "label": "Hands open on my lap"
+              },
+              {
+                "id": "chest",
+                "label": "Hand on my chest"
+              },
+              {
+                "id": "shoulders",
+                "label": "Shoulders soft"
+              },
+              {
+                "id": "feet",
+                "label": "Feet pressing down"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "carrying",
+        "outlineTitle": "What you’re carrying",
+        "outlineHint": "Everything on your mind.",
+        "eyebrow": "What you’re carrying",
+        "heading": "What are you carrying right now?",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "carrying",
+            "label": "Everything on your mind",
+            "placeholder": "For example: Mum’s health. My sister’s divorce. The team deadline. My son’s exams.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Include the worries you hold for others.",
+            "body": "The things you carry for other people count too, even if no one asked you to."
+          }
+        ]
+      },
+      {
+        "id": "sort",
+        "outlineTitle": "Sort them",
+        "outlineHint": "Responsible, influencing or concerned.",
+        "eyebrow": "Sort them",
+        "heading": "Am I responsible, influencing, or concerned?",
+        "blocks": [
+          {
+            "_type": "reflectionNote",
+            "text": "Put each thing you wrote under one heading. A word or two is enough."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "responsible",
+            "label": "Responsible: it’s mine to do",
+            "placeholder": "For example: The team deadline."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "influencing",
+            "label": "Influencing: I can help shape it",
+            "placeholder": "For example: My son’s exams."
+          },
+          {
+            "_type": "reflectionText",
+            "id": "concerned",
+            "label": "Concerned: I care, but it isn’t mine to manage",
+            "placeholder": "For example: My sister’s divorce."
+          }
+        ]
+      },
+      {
+        "id": "feel",
+        "outlineTitle": "Feel the difference",
+        "outlineHint": "Put down what isn’t yours.",
+        "eyebrow": "Feel the difference",
+        "heading": "Choose one you marked “concerned”.",
+        "blocks": [
+          {
+            "_type": "reflectionText",
+            "id": "held",
+            "label": "The one you’ll put down for a moment",
+            "placeholder": "For example: My sister’s divorce."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Open your hands on your lap. Breathe out slowly, and say: “I care about this. It isn’t mine to fix.”"
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "feel-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "lighter",
+                "label": "Lighter"
+              },
+              {
+                "id": "guilt",
+                "label": "Guilt"
+              },
+              {
+                "id": "relief",
+                "label": "Relief"
+              },
+              {
+                "id": "resistance",
+                "label": "Resistance"
+              },
+              {
+                "id": "sadness",
+                "label": "Sadness"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Guilt often shows up when you put down what isn’t yours. It doesn’t mean you’re doing it wrong."
+          }
+        ]
+      },
+      {
+        "id": "energy",
+        "outlineTitle": "Where your energy goes",
+        "outlineHint": "Which kind takes the most.",
+        "eyebrow": "Where your energy goes",
+        "heading": "Where is most of your energy going?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "energy",
+            "layout": "row",
+            "options": [
+              {
+                "id": "responsible",
+                "label": "Responsible"
+              },
+              {
+                "id": "influencing",
+                "label": "Influencing"
+              },
+              {
+                "id": "concerned",
+                "label": "Concerned"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionCard",
+            "title": "Your system may be confusing concern with responsibility.",
+            "body": "That’s common. Caring deeply isn’t the same as having to carry it."
+          }
+        ]
+      },
+      {
+        "id": "hold",
+        "outlineTitle": "Hold it differently",
+        "outlineHint": "How you’ll hold one concern now.",
+        "eyebrow": "Hold it differently",
+        "heading": "How will you hold it now?",
+        "blocks": [
+          {
+            "_type": "reflectionCard",
+            "title": "{held|upperfirst}",
+            "fallback": "The concern you chose",
+            "body": "The one you’re putting down."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "hold-how",
+            "layout": "list",
+            "options": [
+              {
+                "id": "care",
+                "label": "Care about it, without fixing it",
+                "short": "as care, without fixing"
+              },
+              {
+                "id": "support",
+                "label": "Offer support once, then step back",
+                "short": "by offering support once, then stepping back"
+              },
+              {
+                "id": "hand-back",
+                "label": "Hand it back, kindly",
+                "short": "by handing it back, kindly"
+              },
+              {
+                "id": "keep",
+                "label": "Keep holding it for now. It’s too soon.",
+                "short": "for now, because it’s too soon"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Choose with your hands open. Breathe out as you decide."
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Keeping hold for now is allowed. Noticing it isn’t yours is already a shift."
+          }
+        ]
+      },
+      {
+        "id": "plan",
+        "outlineTitle": "Your plan",
+        "outlineHint": "When you pick up what isn’t yours.",
+        "eyebrow": "Your plan",
+        "heading": "How heavy does it feel now?",
+        "blocks": [
+          {
+            "_type": "reflectionChoice",
+            "id": "after",
+            "layout": "row",
+            "options": [
+              {
+                "id": "too-heavy",
+                "label": "Too heavy"
+              },
+              {
+                "id": "heavy",
+                "label": "Heavy"
+              },
+              {
+                "id": "little",
+                "label": "A little heavy"
+              },
+              {
+                "id": "light",
+                "label": "Light"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "plan",
+            "label": "When I pick up what isn’t mine, I’ll…",
+            "placeholder": "For example: open my hands, breathe out.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionText",
+            "id": "moment",
+            "label": "One moment this week to try it",
+            "placeholder": "For example: After my sister’s call.",
+            "multiline": true
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
+          }
+        ]
+      },
+      {
+        "id": "shorter",
+        "counted": false,
+        "headerLabel": "Shorter version",
+        "eyebrow": "The audit can wait",
+        "heading": "Put it down for a moment.",
+        "next": "start",
+        "nextLabel": "Finish for today",
+        "secondary": {
+          "label": "I feel steadier: start the audit",
+          "goto": "carrying"
+        },
+        "blocks": [
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Rest your hands open on your lap, palms up. Breathe out slowly, longer than you breathe in, three times."
+          },
+          {
+            "_type": "reflectionCue",
+            "icon": "move",
+            "lead": "Move.",
+            "text": "Name one thing you’re carrying that you don’t have to solve today."
+          },
+          {
+            "_type": "reflectionChoice",
+            "id": "shorter-notice",
+            "label": "What do you notice?",
+            "layout": "grid",
+            "options": [
+              {
+                "id": "slower",
+                "label": "Slower breath"
+              },
+              {
+                "id": "softer",
+                "label": "Softer"
+              },
+              {
+                "id": "nothing-yet",
+                "label": "Nothing yet"
+              },
+              {
+                "id": "too-much",
+                "label": "Too much"
+              }
+            ]
+          },
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. Putting one thing down, even for a moment, counts."
+          }
+        ]
+      }
+    ],
+    "quick": {
+      "eyebrow": "Quick version · 30 seconds",
+      "heading": "Sort one worry in 30 seconds.",
+      "items": [
+        "1. Name the worry.",
+        "2. Ask: “Am I responsible, influencing, or just concerned?”",
+        "3. If concerned, open your hands and say: “I care. It isn’t mine to fix.”"
+      ],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "quick-after",
+          "label": "How heavy does it feel now?",
+          "layout": "row",
+          "options": [
+            {
+              "id": "too-heavy",
+              "label": "Too heavy"
+            },
+            {
+              "id": "heavy",
+              "label": "Heavy"
+            },
+            {
+              "id": "little",
+              "label": "A little heavy"
+            },
+            {
+              "id": "light",
+              "label": "Light"
+            }
+          ]
+        }
+      ]
+    },
+    "card": {
+      "eyebrow": "My responsibility audit",
+      "quote": "“I can care about it without carrying it.”",
+      "rows": [
+        {
+          "label": "Mine to do",
+          "value": "{responsible|upperfirst}"
+        },
+        {
+          "label": "I can influence",
+          "value": "{influencing|upperfirst}"
+        },
+        {
+          "label": "I care, but it’s not mine",
+          "value": "{concerned|upperfirst}"
+        },
+        {
+          "label": "How I’ll hold it",
+          "value": "{hold-how|label}"
+        },
+        {
+          "label": "My plan",
+          "value": "{plan|upperfirst}"
+        },
+        {
+          "label": "How heavy it felt",
+          "value": "{before}, then {after|lower}"
+        }
+      ],
+      "closingLine": "Caring deeply isn’t the same as having to carry it.",
+      "buttonLabel": "See my audit"
+    },
+    "followUp": {
+      "eyebrow": "Last time",
+      "heading": "{held|upperfirst}: you planned to hold it {hold-how}.",
+      "requires": ["held", "hold-how"],
+      "blocks": [
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-how",
+          "label": "How did it go?",
+          "layout": "row",
+          "options": [
+            {
+              "id": "managed",
+              "label": "I managed it"
+            },
+            {
+              "id": "partly",
+              "label": "Partly"
+            },
+            {
+              "id": "picked-up",
+              "label": "I picked it up"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionChoice",
+          "id": "fu-body",
+          "label": "What happened in your body?",
+          "layout": "grid",
+          "options": [
+            {
+              "id": "slower",
+              "label": "Slower breath"
+            },
+            {
+              "id": "softer",
+              "label": "Softer"
+            },
+            {
+              "id": "nothing-yet",
+              "label": "Nothing yet"
+            },
+            {
+              "id": "too-much",
+              "label": "Too much"
+            }
+          ]
+        },
+        {
+          "_type": "reflectionText",
+          "id": "fu-what",
+          "label": "What did you notice?",
+          "placeholder": "For example: I listened, and didn’t try to solve it.",
+          "multiline": true
+        },
+        {
+          "_type": "reflectionNote",
+          "text": "Picking it back up is fine. Noticing it counts too."
+        }
+      ]
+    }
+  }
+}
