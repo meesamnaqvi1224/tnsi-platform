@@ -1,7 +1,7 @@
 import { ApiRequestError } from '@/api/types';
 import { humanizeApiError, isMembershipRequiredError } from '@/lib/api-errors';
 
-/** What the PowerDrop™ detail screen shows when GET /api/v1/powerdrops/[slug] fails. */
+/** What the PowerDrop detail screen shows when GET /api/v1/powerdrops/[slug] fails. */
 export type PowerDropDetailFailure =
   { status: 'not-found' } | { status: 'locked' } | { status: 'error'; message: string };
 

@@ -12,7 +12,7 @@ import { spacing, createStyles } from '@/theme';
 import { home } from '@/components/home/homeTheme';
 
 /**
- * The PowerDrops™ library: small interventions for the moment you're in -
+ * The PowerDrops library: small interventions for the moment you're in -
  * not the Practices library (a set of things to learn and practise over
  * time). Fetches GET /api/v1/powerdrops once; category filtering happens
  * client-side against the already-fetched list, same as
@@ -40,7 +40,7 @@ export default function PowerDropsLibraryScreen() {
 
   return (
     <ScreenContainer scroll underHeader inTabs background={home.page}>
-      <PageTitle title="PowerDrops™" subtitle="Small practices for real moments." />
+      <PageTitle title="PowerDrops" subtitle="Small practices for real moments." />
 
       {state.status === 'loading' && <PowerDropsSkeleton />}
 

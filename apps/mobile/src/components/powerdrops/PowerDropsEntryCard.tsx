@@ -10,7 +10,7 @@ interface PowerDropsEntryCardProps {
 }
 
 /**
- * Compact entry point into the PowerDrops™ experience - used on Home and
+ * Compact entry point into the PowerDrops experience - used on Home and
  * at the top of the Practices library. Deliberately static/small: no
  * recommendation logic, no randomly chosen content, just a way in.
  */

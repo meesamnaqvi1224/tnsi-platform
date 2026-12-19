@@ -1,5 +1,5 @@
 /**
- * Sizing rules for standalone PowerDrop™ artwork. Pure (no React Native), so
+ * Sizing rules for standalone PowerDrop artwork. Pure (no React Native), so
  * it can be unit-tested with the rest of the mobile logic.
  *
  * The artwork is shown whole: its own aspect ratio is read from the image

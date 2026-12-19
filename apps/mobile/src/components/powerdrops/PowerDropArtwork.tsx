@@ -27,7 +27,7 @@ const FALLBACK_RATIO = 16 / 9;
 const LOADING_HEIGHT = 240;
 
 /**
- * A PowerDrop™'s standalone visual. The artwork is a finished image in its
+ * A PowerDrop's standalone visual. The artwork is a finished image in its
  * own right: it is drawn whole, at its own aspect ratio (read from the image,
  * never assumed), with `contain` — never cropped, never stretched — and with
  * no background, so transparent artwork sits directly on the page. No text is

@@ -1,5 +1,5 @@
 /**
- * Pure logic for the PowerDrops™ importer (`import-powerdrops.ts`): manifest
+ * Pure logic for the PowerDrops importer (`import-powerdrops.ts`): manifest
  * validation against the existing `powerDrop` Sanity schema
  * (`src/schema/documents/powerDrop.ts`), stable document-id derivation, and an
  * import runner whose I/O is injected so its behaviour (above all, that a dry
@@ -69,7 +69,7 @@ export interface PowerDropManifest {
   powerDrops: PowerDropManifestEntry[];
 }
 
-/** The approved model offers exactly three free PowerDrops™ (see `MEMBERSHIP_FREE_POWERDROPS`). */
+/** The approved model offers exactly three free PowerDrops (see `MEMBERSHIP_FREE_POWERDROPS`). */
 export const APPROVED_FREE_POWERDROPS = 3;
 
 /** Sanity-style slug: lowercase, runs of non-alphanumerics become one hyphen. */

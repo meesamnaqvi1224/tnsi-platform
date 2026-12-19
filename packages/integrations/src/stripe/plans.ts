@@ -32,7 +32,7 @@ export type MembershipPlanTier = keyof typeof MEMBERSHIP_PLANS;
 export const MEMBERSHIP_ANNUAL_SAVING_PERCENT = 17;
 
 /**
- * The approved number of PowerDrops™ a free account can open. Which three is
+ * The approved number of PowerDrops a free account can open. Which three is
  * an editorial choice made in Sanity (`freeAccess` on each PowerDrop), not
  * here — this is only the figure shown to members.
  */

@@ -2,7 +2,7 @@ import { defineField, defineType } from 'sanity';
 import { protectionPatternsField } from '../protectionPatternOptions';
 
 /**
- * PowerDrops™ — short, practical interventions for a specific moment,
+ * PowerDrops — short, practical interventions for a specific moment,
  * distinct from `practice` (a library to learn and practise over time).
  * A PowerDrop is consumed in one sitting: read the card, use it, return to
  * life. No progress/duration-tracking fields live here on purpose — see

@@ -456,7 +456,7 @@ export interface PowerDropImage {
 }
 
 /**
- * PowerDrops™ are short, practical interventions for a specific moment -
+ * PowerDrops are short, practical interventions for a specific moment -
  * conceptually distinct from `Practice` (a library to learn and practise
  * over time). Fields the library/card view needs, per
  * apps/web/src/app/api/v1/powerdrops/route.ts's response shape.

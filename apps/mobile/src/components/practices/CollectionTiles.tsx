@@ -18,7 +18,7 @@ export function CollectionTiles() {
   return (
     <View style={[styles.row, stacked && styles.rowStacked]}>
       <Tile
-        title="PowerDrops™"
+        title="PowerDrops"
         body="A small practice for the moment you’re in."
         image={require('../../../assets/images/explore-powerdrops.jpg')}
         href="/practices/powerdrops"

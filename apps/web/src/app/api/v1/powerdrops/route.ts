@@ -1,5 +1,5 @@
 /**
- * PowerDrops™ library for native mobile — short, practical interventions
+ * PowerDrops library for native mobile — short, practical interventions
  * for a specific moment, conceptually distinct from `/api/v1/practices`
  * (a library to learn and practise over time; see
  * packages/cms/src/schema/documents/powerDrop.ts).

@@ -1,5 +1,5 @@
 /**
- * Focused, idempotent importer for the nine real PowerDrops™ in
+ * Focused, idempotent importer for the nine real PowerDrops in
  * `content/powerdrops/powerdrops-v1.json` (transcribed from the approved card
  * deck). Writes `powerDrop` documents to Sanity using only the fields the
  * existing schema defines — it changes no schema and never writes to Postgres
@@ -124,7 +124,7 @@ const io: ImportIo = {
 };
 
 async function main() {
-  console.log(`\n=== PowerDrops™ importer (${EXECUTE ? 'EXECUTE' : 'DRY RUN'}) ===\n`);
+  console.log(`\n=== PowerDrops importer (${EXECUTE ? 'EXECUTE' : 'DRY RUN'}) ===\n`);
   const manifest = JSON.parse(
     readFileSync(path.join(REPO_ROOT, 'content/powerdrops/powerdrops-v1.json'), 'utf-8'),
   ) as PowerDropManifest;

@@ -37,7 +37,7 @@ export function membershipDetailLines(entitlements: Entitlements): string[] {
     switch (membership.state) {
       case 'free': {
         const base = membership.contentLocking
-          ? 'You have free access to selected practices and PowerDrops™. A membership unlocks the full Regulation Suite™ library.'
+          ? 'You have free access to selected practices and PowerDrops. A membership unlocks the full Regulation Suite™ library.'
           : 'You currently have free access to TNSI.';
         const lines = [base];
         if (membership.trialExpired === true) lines.push(TRIAL_ENDED);
