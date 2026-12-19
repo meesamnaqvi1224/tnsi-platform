@@ -12,7 +12,7 @@ import { home, homeCardStyle } from '@/components/home/homeTheme';
  * prompt. It points at the existing Membership & Access screen, which hands
  * membership management off to the website exactly as it already does; no
  * purchase flow lives in the app. Also shown, with its own `message`, for a
- * PowerDrop™ the server refused (403 `MEMBERSHIP_REQUIRED`).
+ * PowerDrop the server refused (403 `MEMBERSHIP_REQUIRED`).
  */
 export function MembershipLockedNotice({
   message = 'This practice is part of the full Regulation Suite™ library, available with a membership.',

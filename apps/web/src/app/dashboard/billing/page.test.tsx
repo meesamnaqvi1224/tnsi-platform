@@ -145,7 +145,7 @@ afterEach(() => {
 
 const PAID_INCLUDES = [
   'Full Practice Library',
-  'Full PowerDrops™',
+  'Full PowerDrops',
   'Guided nervous-system exercises',
   'Somatic practices',
   'Meditation & visualisation',
@@ -199,14 +199,14 @@ describe('MembershipPage — free member (membership open)', () => {
       'Daily Check-In',
       'Selected Practices',
       'Selected Resources',
-      '3 selected PowerDrops™',
+      '3 selected PowerDrops',
       'Explore Regulation Suite™',
     ]) {
       expect(t).toContain(item);
     }
   });
 
-  it('links only to real destinations (PowerDrops™ has no web page, so it is not a link)', async () => {
+  it('links only to real destinations (PowerDrops has no web page, so it is not a link)', async () => {
     const html = await render(billing({}));
     expect(html).toContain('href="/dashboard"');
     expect(html).toContain('href="/dashboard/practices"');
@@ -573,7 +573,7 @@ describe('MembershipPage — ended', () => {
       'Daily Check-In',
       'Selected Practices',
       'Selected Resources',
-      '3 selected PowerDrops™',
+      '3 selected PowerDrops',
     ]) {
       expect(t).toContain(item);
     }

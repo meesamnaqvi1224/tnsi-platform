@@ -55,7 +55,7 @@ interface AccessItem {
 /**
  * What a free account includes. `Daily Check-In`, `Practices`, `Resources`
  * and the Regulation Suite™ page are real destinations on the website;
- * PowerDrops™ have no web library page today (they live in the app), so
+ * PowerDrops have no web library page today (they live in the app), so
  * they are listed without a link rather than pointing somewhere that does
  * not exist.
  */
@@ -63,7 +63,7 @@ const FREE_ACCESS: AccessItem[] = [
   { label: 'Daily Check-In', href: '/dashboard' },
   { label: 'Selected Practices', href: '/dashboard/practices' },
   { label: 'Selected Resources', href: '/resources' },
-  { label: `${MEMBERSHIP_FREE_POWERDROPS} selected PowerDrops™` },
+  { label: `${MEMBERSHIP_FREE_POWERDROPS} selected PowerDrops` },
 ];
 
 const EXPLORE_ITEM: AccessItem = {
@@ -74,7 +74,7 @@ const EXPLORE_ITEM: AccessItem = {
 /** The approved paid-membership contents, verbatim from Membership & Commercial Model v1. */
 export const PAID_INCLUDES = [
   'Full Practice Library',
-  'Full PowerDrops™',
+  'Full PowerDrops',
   'Guided nervous-system exercises',
   'Somatic practices',
   'Meditation & visualisation',
@@ -346,7 +346,7 @@ function UpgradeSection({
         </p>
         <p className={bodyClass}>
           Paid membership unlocks the whole Regulation Suite™: the full Practice Library and every
-          PowerDrop™, with your practice history and progress kept alongside. It supports
+          PowerDrop, with your practice history and progress kept alongside. It supports
           nervous-system regulation and sits alongside, never in place of, professional or clinical
           care.
         </p>

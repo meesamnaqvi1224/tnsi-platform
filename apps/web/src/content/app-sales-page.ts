@@ -160,7 +160,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       },
       {
         title: 'Practise and reflect',
-        body: 'The app suggests a practice matched to your check-in — from a brief PowerDrop™ to a longer somatic practice. Reflect afterwards and notice what changes over time.',
+        body: 'The app suggests a practice matched to your check-in — from a brief PowerDrop to a longer somatic practice. Reflect afterwards and notice what changes over time.',
       },
     ],
   },
@@ -200,9 +200,9 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
         label: '',
       },
       {
-        title: 'PowerDrops™',
+        title: 'PowerDrops',
         body: 'Brief interventions designed for moments of pressure or overwhelm — between meetings, before a difficult conversation, at the end of a long day.',
-        label: 'PowerDrops™',
+        label: 'PowerDrops',
       },
       {
         title: 'Guided meditation & visualisation',
@@ -305,7 +305,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       {
         question: 'What is the TNSI app?',
         answer:
-          'The TNSI app is The Nervous System Institute’s digital practice space. It helps you notice what’s happening in your nervous system and find an appropriate response in the moment — from brief PowerDrops™ to longer somatic practices, guided meditation and visualisation.',
+          'The TNSI app is The Nervous System Institute’s digital practice space. It helps you notice what’s happening in your nervous system and find an appropriate response in the moment — from brief PowerDrops to longer somatic practices, guided meditation and visualisation.',
       },
       {
         question: 'Do I need to understand nervous-system science first?',

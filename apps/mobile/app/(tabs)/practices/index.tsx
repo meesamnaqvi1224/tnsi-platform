@@ -36,7 +36,7 @@ const GUIDED_PRACTICES = [NINETY_SECOND_RESET, THE_EMPTY_CHAIR];
  * The Practices Library, in three clearly separate parts:
  *
  * - Guided practices: the two standalone guided audio experiences.
- * - Collections: PowerDrops™ and Somatic Cards, each its own library.
+ * - Collections: PowerDrops and Somatic Cards, each its own library.
  * - Practice library: GET /api/v1/practices (fetched once, up to 50), which the Focus (category)
  *   and Format (content type) filters narrow.
  *

@@ -638,7 +638,7 @@ export function hasPaidAccess(
 
 /**
  * Can this user open a specific piece of Regulation Suite™ content
- * (a Practice or a PowerDrop™)?
+ * (a Practice or a PowerDrop)?
  *
  * - No member access at all → never.
  * - `gatingActive` false → yes. Membership is not commercially open yet

@@ -256,7 +256,7 @@ const INCLUDE_GROUPS: readonly IncludeGroup[] = [
     title: 'PowerDrops and support',
     tint: 'dusk',
     Icon: Zap,
-    items: ['Full PowerDrops™', 'State-based support'],
+    items: ['Full PowerDrops', 'State-based support'],
   },
   {
     title: 'Meditation and learning',

@@ -18,7 +18,7 @@ function Section({ heading, children }: PropsWithChildren<{ heading: string }>) 
 }
 
 /**
- * The PowerDrop™ reading experience, in the Core Series' editorial order:
+ * The PowerDrop reading experience, in the Core Series' editorial order:
  * the standalone visual, title, Purpose, Description, Practice, Anchor
  * Statement. The artwork is its own element above the text — never behind
  * it, never carrying it — and every word of the practice is native text, so

@@ -65,7 +65,7 @@ export default function PowerDropDetailScreen() {
     return (
       <ScreenContainer underHeader inTabs background={home.page}>
         <ThemedText variant="heading">This PowerDrop is for members.</ThemedText>
-        <MembershipLockedNotice message="This PowerDrop is part of the full PowerDrops™ library, available with a membership." />
+        <MembershipLockedNotice message="This PowerDrop is part of the full PowerDrops library, available with a membership." />
       </ScreenContainer>
     );
   }

@@ -48,7 +48,7 @@ describe('formatDay', () => {
 describe('free account', () => {
   it('says what a free account includes while locking is on, and nothing about a trial by default', () => {
     const t = text(entitlements({ state: 'free' }));
-    expect(t).toContain('free access to selected practices and PowerDrops™');
+    expect(t).toContain('free access to selected practices and PowerDrops');
     expect(t).not.toMatch(/trial/i);
   });
 
