@@ -7,7 +7,7 @@ export const APP_WELCOME_PATH = '/app/welcome';
 export const APP_START_PATH = '/app/start';
 
 /** The day the app, and so the free trial, opens. ISO date for structured data; the page shows the Sanity text. */
-export const APP_LAUNCH_DATE_ISO = '2026-12-15';
+export const APP_LAUNCH_DATE_ISO = '2027-01-01';
 
 /**
  * The page state a visitor sees: the Sanity setting, except that on a preview deployment a

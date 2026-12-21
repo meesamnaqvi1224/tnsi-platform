@@ -11,7 +11,7 @@ import { createBreadcrumbJsonLd, createPageMetadata, createWebPageJsonLd } from 
  * (`appSalesPage`, with approved defaults in content/app-sales-page.ts). `/app` redirects here.
  *
  * Two states, set in Sanity: "waitlist" (email sign-up, until launch) and "trial" (free-trial
- * buttons and store badges, from 15 December 2026). On a preview deployment `?state=trial` or
+ * buttons and store badges, from 1 January 2027). On a preview deployment `?state=trial` or
  * `?state=waitlist` shows either one without touching the setting; production ignores it.
  */
 export async function generateMetadata(): Promise<Metadata> {
