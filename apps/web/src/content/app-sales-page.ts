@@ -112,7 +112,7 @@ export interface AppSalesContent {
 export const APP_SALES_DEFAULTS: AppSalesContent = {
   settings: {
     pageState: 'waitlist',
-    launchDate: '15 December 2026',
+    launchDate: '1 January 2027',
   },
   hero: {
     eyebrow: 'The TNSI App · For individuals',
@@ -123,7 +123,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
     joinButton: 'Join the launch list',
     joiningButton: 'Joining…',
     waitlistNote:
-      'Launching 15 December 2026 · iPhone, Android and web · We’ll email you once, on launch day.',
+      'Launching 1 January 2027 · iPhone, Android and web · We’ll email you once, on launch day.',
     trialPrimary: 'Start your 30-day free trial',
     trialSecondary: 'See how it works',
     trialNote: 'Full access for 30 days · No card needed · Cancel anytime',
@@ -330,7 +330,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       {
         question: 'Which devices can I use it on?',
         answer:
-          'From 15 December 2026 the app is available on iPhone, Android and the web, using the same account.',
+          'From 1 January 2027 the app is available on iPhone, Android and the web, using the same account.',
       },
       {
         question: 'How is it different from the Life Beyond Trauma Method™?',
@@ -342,7 +342,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
   final: {
     eyebrow: 'The TNSI App',
     heading: 'Success shouldn’t cost your nervous system.',
-    waitlistLead: 'Launching 15 December 2026. Join the list and we’ll tell you the day it opens.',
+    waitlistLead: 'Launching 1 January 2027. Join the list and we’ll tell you the day it opens.',
     trialLead: 'Try everything free for 30 days. No card needed.',
     trialButton: 'Start your free trial',
     callButton: 'Book a Discovery Call',
@@ -354,7 +354,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
     welcomeStartButton: 'Start my 30-day free trial',
     welcomeStartedMessage: 'Your free trial has started. Thank you — enjoy the full app.',
     welcomeNotOpenMessage:
-      'Free trials open on launch day, 15 December 2026. Your account is ready and we’ll be here when it opens.',
+      'Free trials open on launch day, 1 January 2027. Your account is ready and we’ll be here when it opens.',
     welcomeNextButton: 'Go to my dashboard',
     startHeading: 'Nervous-system support, in a few minutes.',
     startLead:

@@ -52,7 +52,7 @@ describe('TNSI app sales page — waitlist state', () => {
     const { html, text } = await render();
     expect(html).toContain('type="email"');
     expect(text).toContain('Join the launch list');
-    expect(text).toContain('Launching 15 December 2026');
+    expect(text).toContain('Launching 1 January 2027');
     expect(text).not.toContain('Start your 30-day free trial');
     expect(text).not.toContain('App Store');
     expect(text).not.toContain('Google Play');
@@ -81,7 +81,7 @@ describe('TNSI app sales page — trial state', () => {
     expect(text).toContain('Google Play');
     expect(html).toContain('href="/sign-up?redirect_url=%2Fapp%2Fwelcome"');
     expect(html).not.toContain('type="email"');
-    expect(text).not.toContain('Launching 15 December 2026. Join the list');
+    expect(text).not.toContain('Launching 1 January 2027. Join the list');
   });
 
   it('lets a preview deployment look at the other state with ?state=, but production ignores it', async () => {

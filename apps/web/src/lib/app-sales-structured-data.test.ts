@@ -30,7 +30,7 @@ describe('createAppSalesJsonLd', () => {
     expect(offers[0]!.eligibleDuration.value).toBe(30);
     expect(offers[1]!.priceSpecification.billingDuration).toBe('P1M');
     expect(offers[2]!.priceSpecification.billingDuration).toBe('P1Y');
-    expect(offers.every((o) => o.availabilityStarts === '2026-12-15')).toBe(true);
+    expect(offers.every((o) => o.availabilityStarts === '2027-01-01')).toBe(true);
   });
 
   it('is pre-order before launch and in stock in the trial state', () => {
