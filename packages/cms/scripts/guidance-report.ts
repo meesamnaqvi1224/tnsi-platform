@@ -12,6 +12,11 @@
  *   pnpm --filter @tnsi/cms guidance:report
  *   pnpm --filter @tnsi/cms guidance:report -- --out ../../guidance-report.md
  *
+ * `--snapshot <file>` also writes the library it read (id, title, format, minutes, tags, free) as
+ * JSON. That is how the test fixture in @tnsi/core (`live-catalogue.json`), which every ranking change
+ * is checked against, is refreshed:
+ *   pnpm --filter @tnsi/cms guidance:report -- --snapshot ../core/src/practices/__fixtures__/live-catalogue.json
+ *
  * Always exits 0 when the report was made: the flags are for review (content decisions for Caroline),
  * not failures.
  */
@@ -155,7 +160,16 @@ function toMarkdown(r: GuidanceReport, today: string): string {
 async function main() {
   const outIndex = process.argv.indexOf('--out');
   const outFile = outIndex > -1 ? process.argv[outIndex + 1] : undefined;
+  const snapshotIndex = process.argv.indexOf('--snapshot');
+  const snapshotFile = snapshotIndex > -1 ? process.argv[snapshotIndex + 1] : undefined;
   const catalogue = (await fetchPractices()).map(toSimPractice);
+  if (snapshotFile) {
+    writeFileSync(
+      path.resolve(process.cwd(), snapshotFile),
+      `${JSON.stringify(catalogue, null, 2)}\n`,
+    );
+    console.error(`Library snapshot written to ${snapshotFile} (${catalogue.length} practices).`);
+  }
   const report = simulateGuidance(catalogue);
   const markdown = toMarkdown(report, new Date().toISOString().slice(0, 10));
   if (outFile) {
