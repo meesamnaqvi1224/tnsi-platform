@@ -100,3 +100,33 @@ describe('Developmental Conditions offered in the CMS', () => {
     expect([...block.matchAll(/'([A-Za-z]+)'/g)].map((m) => m[1])).toEqual([...HET_CONDITIONS]);
   });
 });
+
+/**
+ * Hard failures, not review flags: a change to the ranking that leaves any check-in without a Today's
+ * Practice must not pass. The other flags stay for review (content decisions for Caroline).
+ */
+describe('every check-in gets a suggestion', () => {
+  const noSuggestion = (r: ReturnType<typeof simulateGuidance>) =>
+    r.scenarios.filter((s) => s.noSuggestionShare > 0).map(describeScenario);
+
+  it('on the live library (snapshot from Sanity, refreshed with guidance:report --snapshot)', () => {
+    const live = JSON.parse(
+      readFileSync(path.resolve(__dirname, '__fixtures__/live-catalogue.json'), 'utf8'),
+    ) as SimPractice[];
+    expect(live.length).toBeGreaterThan(0);
+    const r = simulateGuidance(live, { members: 20, days: 30 });
+    expect(noSuggestion(r)).toEqual([]);
+    expect(r.scenarios).toHaveLength(GUIDANCE_SCENARIOS.length);
+  });
+
+  it.each(HET_CONDITIONS)('when the only practice is tagged %s', (condition) => {
+    const r = simulateGuidance([p(`only-${condition}`, 'audio', 5, [condition], true)], OPTIONS);
+    expect(noSuggestion(r)).toEqual([]);
+  });
+
+  it('for paid members when every practice is paid', () => {
+    const paidOnly = HET_CONDITIONS.map((c) => p(`paid-${c}`, 'audio', 5, [c]));
+    const r = simulateGuidance(paidOnly, OPTIONS);
+    expect(noSuggestion(r).filter((name) => name.startsWith('Paid'))).toEqual([]);
+  });
+});
