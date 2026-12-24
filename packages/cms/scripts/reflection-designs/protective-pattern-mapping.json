@@ -317,8 +317,11 @@
       "quoteFallback": "“This pattern kept me safe. I can respect it and still choose differently.”",
       "rows": [
         { "label": "What it does", "value": "{pattern|label}" },
-        { "label": "It protects me from", "value": "{protects|label}" },
-        { "label": "In my words", "value": "{protects-words|upperfirst}" },
+        {
+          "label": "It protects me from",
+          "value": "{protects|label} · {protects-words|upperfirst}",
+          "fallbacks": ["{protects|label}", "{protects-words|upperfirst}"]
+        },
         { "label": "What it costs me now", "value": "{costs|label}" }
       ],
       "closingLine": "This pattern kept you safe. You can respect it and still choose differently.",

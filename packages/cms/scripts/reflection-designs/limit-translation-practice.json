@@ -374,10 +374,6 @@
             "label": "One moment this week to try it",
             "placeholder": "For example: Wednesday afternoon.",
             "multiline": true
-          },
-          {
-            "_type": "reflectionNote",
-            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
           }
         ]
       },
@@ -478,19 +474,13 @@
       "rows": [
         {
           "label": "The signal",
-          "value": "{signal|label}"
-        },
-        {
-          "label": "Where I feel it",
-          "value": "{where|label}"
+          "value": "{signal|label}, {where|lower}",
+          "fallbacks": ["{signal|label}"]
         },
         {
           "label": "It’s telling me",
-          "value": "{message|label}"
-        },
-        {
-          "label": "In my words",
-          "value": "{message-own|upperfirst}"
+          "value": "{message|label}. {message-own|upperfirst}",
+          "fallbacks": ["{message|label}", "{message-own|upperfirst}"]
         },
         {
           "label": "What’s missing",
@@ -499,14 +489,6 @@
         {
           "label": "My adjustment",
           "value": "{adjustment|label}"
-        },
-        {
-          "label": "My plan",
-          "value": "{plan|upperfirst}"
-        },
-        {
-          "label": "How present I felt",
-          "value": "{before}, then {after|lower}"
         }
       ],
       "closingLine": "Your limits aren’t something to push through. They’re your body asking for what it needs.",

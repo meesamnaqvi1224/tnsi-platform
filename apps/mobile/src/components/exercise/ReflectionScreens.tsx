@@ -10,11 +10,16 @@ import {
   fillTemplate,
   followUpMemory,
   hasTokens,
+  boxItems,
+  hiddenTextIds,
+  itemsInGroup,
   mainScreens,
   nextScreenId,
+  placeItem,
   REFLECTION_JOURNAL_TEXT,
   REFLECTION_SCREEN_TEXT as T,
   REFLECTION_TEXT,
+  sortItems,
   START,
   stepPosition,
   toggleBlockChoice,
@@ -187,7 +192,13 @@ export function ReflectionScreens({
             screen.headingFallback ??
             screen.heading}
         </ThemedText>
-        <Blocks blocks={screen.blocks} design={design} answers={answers} onAnswer={setAnswer} />
+        <Blocks
+          key={screen.id}
+          blocks={screen.blocks}
+          design={design}
+          answers={answers}
+          onAnswer={setAnswer}
+        />
         <LinkText label={T.tooMuch} onPress={() => setPaused(true)} />
       </>
     );
@@ -505,6 +516,7 @@ function Blocks({
   answers: ExerciseAnswers;
   onAnswer: (key: string, a: ExerciseAnswer) => void;
 }) {
+  const hidden = hiddenTextIds(blocks, answers);
   return (
     <>
       {blocks.map((b, i) => {
@@ -556,7 +568,59 @@ function Blocks({
               </View>
             );
           }
+          case 'sort':
+            return (
+              <SortList
+                key={b.id}
+                block={b}
+                design={design}
+                answers={answers}
+                onAnswer={onAnswer}
+              />
+            );
+          case 'boxes': {
+            const boxes = b.boxes.map((x) => ({
+              label: x.label,
+              items: boxItems(design, x, answers),
+            }));
+            if (boxes.every((x) => x.items.length === 0)) return null;
+            return (
+              <View key={i} style={[styles.boxRow, styles.gapSm]}>
+                {boxes.map((x) => (
+                  <View key={x.label} style={[styles.outlinedCard, styles.flex]}>
+                    <Eyebrow text={x.label} style={styles.boxLabel} />
+                    {x.items.map((item) => (
+                      <ThemedText key={item} variant="caption" color={colors.navy}>
+                        {item}
+                      </ThemedText>
+                    ))}
+                  </View>
+                ))}
+              </View>
+            );
+          }
+          case 'pick': {
+            const items = itemsInGroup(design, b.from, answers);
+            const options = [...items, ...(b.none ? [b.none] : [])];
+            if (options.length === 0) return null;
+            const a = answers[b.id];
+            const chosen = a?.kind === 'text' ? a.text : '';
+            return (
+              <View key={b.id} style={styles.gapSm}>
+                {b.label ? <Eyebrow text={b.label} /> : null}
+                <Chips
+                  layout="list"
+                  options={options.map((label) => ({ id: label, label }))}
+                  selected={[chosen]}
+                  onPick={(label) =>
+                    onAnswer(b.id, { kind: 'text', text: label === chosen ? '' : label })
+                  }
+                />
+              </View>
+            );
+          }
           case 'text': {
+            if (hidden.includes(b.id)) return null;
             const a = answers[b.id];
             return (
               <View key={b.id} style={styles.gapSm}>
@@ -581,18 +645,69 @@ function Blocks({
   );
 }
 
+/**
+ * One line per thing the member listed, each with a button per group. If they listed nothing, the
+ * question they skipped is asked here first, so the step is never empty.
+ */
+function SortList({
+  block,
+  design,
+  answers,
+  onAnswer,
+}: {
+  block: Extract<ScreenBlock, { type: 'sort' }>;
+  design: ReflectionDesign;
+  answers: ExerciseAnswers;
+  onAnswer: (key: string, a: ExerciseAnswer) => void;
+}) {
+  const items = sortItems(design, block, answers);
+  // Decided once, so the box does not vanish at the first letter typed into it.
+  const [askHere] = useState(items.length === 0);
+  const a = answers[block.id];
+  const placed = a?.kind === 'sort' ? a.placed : [];
+  const source = askHere
+    ? design.screens
+        .flatMap((s) => s.blocks)
+        .filter((b) => (b.type === 'text' || b.type === 'choice') && block.from.includes(b.id))
+    : [];
+  return (
+    <>
+      {source.length > 0 ? (
+        <Blocks blocks={source} design={design} answers={answers} onAnswer={onAnswer} />
+      ) : null}
+      {items.map((item) => (
+        <View key={item} style={styles.gapSm}>
+          <ThemedText variant="caption" color={colors.navy} style={styles.bold}>
+            {item}
+          </ThemedText>
+          <Chips
+            layout="row"
+            options={block.groups}
+            selected={placed.filter((p) => p.item === item).map((p) => p.group)}
+            onPick={(group) => onAnswer(block.id, placeItem(a, item, group))}
+            describe={(label) => `${item}: ${label}`}
+          />
+        </View>
+      ))}
+    </>
+  );
+}
+
 function Chips({
   layout,
   options,
   selected,
   onPick,
   multiple = false,
+  describe = (label) => label,
 }: {
   layout: 'row' | 'grid' | 'list' | 'scale';
   options: { id: string; label: string; hint?: string | null }[];
   selected: string[];
   onPick: (id: string) => void;
   multiple?: boolean;
+  /** What a screen reader says for an option, when its label needs more context. */
+  describe?: (label: string) => string;
 }) {
   return (
     <View
@@ -608,7 +723,7 @@ function Chips({
             onPress={() => onPick(o.id)}
             accessibilityRole={multiple ? 'checkbox' : 'radio'}
             accessibilityState={{ checked: on }}
-            accessibilityLabel={o.label}
+            accessibilityLabel={describe(o.label)}
             style={[
               styles.chip,
               layout === 'row' && styles.chipRow,
@@ -889,6 +1004,8 @@ const styles = createStyles(() => ({
     padding: spacing.md,
     marginTop: spacing.sm + 2,
   },
+  boxRow: { flexDirection: 'row', gap: spacing.sm },
+  boxLabel: { marginTop: 0 },
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   chipScaleWrap: { flexDirection: 'row', gap: 4 },
   chip: {

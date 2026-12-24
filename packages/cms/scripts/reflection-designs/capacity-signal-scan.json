@@ -35,10 +35,7 @@
               { "id": "nothing", "label": "Nothing I notice" }
             ]
           },
-          {
-            "_type": "reflectionCard",
-            "title": "Just notice. You don’t need to fix anything yet."
-          }
+          { "_type": "reflectionCard", "title": "Just notice. You don’t need to fix anything yet." }
         ]
       },
       {
@@ -165,15 +162,10 @@
               { "id": "help", "label": "Ask for help with one thing" },
               { "id": "eat", "label": "Eat something and drink some water" },
               { "id": "bed", "label": "Go to bed a little earlier" },
-              { "id": "own", "label": "Write my own" }
+              { "id": "own", "label": "Write my own", "own": "small-own" }
             ]
           },
-          {
-            "_type": "reflectionText",
-            "id": "small-own",
-            "label": "In your own words (optional)",
-            "placeholder": "For example: Leave my phone in another room tonight."
-          },
+          { "_type": "reflectionText", "id": "small-own" },
           {
             "_type": "reflectionCue",
             "icon": "breath",
@@ -192,10 +184,9 @@
         { "label": "Feelings", "value": "{feelings|label}" },
         { "label": "People", "value": "{people|label}" },
         { "label": "Doing", "value": "{doing|label}" },
-        { "label": "My one small thing", "value": "{small|label}" },
-        { "label": "In my words", "value": "{small-own|upperfirst}" }
+        { "label": "My one small thing", "value": "{small|label}" }
       ],
-      "closingLine": "Noticing early is a kindness to yourself. Over time, notice which signals show up first for you. When you notice them, come back here, before it gets too much.",
+      "closingLine": "Noticing early is a kindness to yourself.",
       "buttonLabel": "See your scan"
     }
   }

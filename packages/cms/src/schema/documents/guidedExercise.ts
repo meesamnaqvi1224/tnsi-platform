@@ -71,6 +71,12 @@ const REFLECTION_BLOCKS = [
                 type: 'string',
                 description: 'Screen id Next goes to when chosen.',
               }),
+              defineField({
+                name: 'own',
+                type: 'string',
+                description:
+                  '"Write my own": id of a written answer on this screen, shown only when chosen.',
+              }),
             ],
             preview: { select: { title: 'label', subtitle: 'id' } },
           }),
@@ -112,6 +118,98 @@ const REFLECTION_BLOCKS = [
       defineField({ name: 'body', type: 'text', rows: 2 }),
     ],
     preview: { select: { title: 'title', subtitle: 'body' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionSort',
+    title: 'Sort their list',
+    type: 'object',
+    fields: [
+      defineField({ name: 'id', type: 'string', description: 'Answer id, unique in the tool.' }),
+      defineField({
+        name: 'from',
+        type: 'array',
+        of: [defineArrayMember({ type: 'string' })],
+        description: 'Ids of the earlier answers the list is built from.',
+      }),
+      defineField({
+        name: 'groups',
+        type: 'array',
+        of: [
+          defineArrayMember({
+            name: 'reflectionSortGroup',
+            type: 'object',
+            fields: [
+              defineField({
+                name: 'id',
+                type: 'string',
+                description: 'Can be used as {answer id}, e.g. {not-mine}.',
+              }),
+              defineField({ name: 'label', type: 'string', description: 'e.g. "Not mine".' }),
+            ],
+          }),
+        ],
+      }),
+    ],
+    preview: { select: { title: 'id' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionPick',
+    title: 'Choose from a sorted group',
+    type: 'object',
+    fields: [
+      defineField({ name: 'id', type: 'string', description: 'Answer id, unique in the tool.' }),
+      defineField({ name: 'label', type: 'string' }),
+      defineField({ name: 'from', type: 'string', description: 'Id of the sort group.' }),
+      defineField({
+        name: 'none',
+        type: 'string',
+        description: 'Optional extra choice, e.g. "Nothing today. Rest comes first."',
+      }),
+    ],
+    preview: { select: { title: 'label', subtitle: 'id' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionBoxes',
+    title: 'Boxes of what they sorted',
+    type: 'object',
+    fields: [
+      defineField({
+        name: 'boxes',
+        type: 'array',
+        of: [
+          defineArrayMember({
+            name: 'reflectionBox',
+            type: 'object',
+            fields: [
+              defineField({ name: 'label', type: 'string', description: 'e.g. "I keep".' }),
+              defineField({
+                name: 'groups',
+                type: 'array',
+                of: [
+                  defineArrayMember({
+                    name: 'reflectionBoxGroup',
+                    type: 'object',
+                    fields: [
+                      defineField({
+                        name: 'from',
+                        type: 'string',
+                        description: 'Id of the sort group.',
+                      }),
+                      defineField({
+                        name: 'suffix',
+                        type: 'string',
+                        description: 'Optional, after each item, e.g. "(shared)".',
+                      }),
+                    ],
+                  }),
+                ],
+              }),
+            ],
+          }),
+        ],
+      }),
+    ],
+    preview: { select: { title: 'boxes.0.label' } },
   }),
 ];
 
@@ -540,6 +638,12 @@ export const guidedExercise = defineType({
                   fields: [
                     defineField({ name: 'label', type: 'string' }),
                     defineField({ name: 'value', type: 'string' }),
+                    defineField({
+                      name: 'fallbacks',
+                      type: 'array',
+                      of: [defineArrayMember({ type: 'string' })],
+                      description: 'Used in order when an answer in the value was not given.',
+                    }),
                   ],
                 }),
               ],

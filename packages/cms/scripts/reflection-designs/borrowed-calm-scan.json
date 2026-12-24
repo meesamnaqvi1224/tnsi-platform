@@ -255,7 +255,7 @@
     ],
     "quick": {
       "eyebrow": "Quick version · 30 seconds",
-      "heading": "Borrow calm in 30 seconds.",
+      "heading": "Borrow your calm.",
       "items": [
         "1. Breathe out slowly.",
         "2. Make your gesture.",
@@ -299,7 +299,7 @@
         {
           "_type": "reflectionChoice",
           "id": "fu-did",
-          "label": "Did you take it?",
+          "label": "Did you?",
           "layout": "row",
           "options": [
             { "id": "yes", "label": "Yes" },
@@ -323,7 +323,7 @@
           "_type": "reflectionText",
           "id": "fu-what",
           "label": "What happened?",
-          "placeholder": "For example: I messaged Sam, and my shoulders dropped.",
+          "placeholder": "For example: Sam replied and I felt my chest loosen.",
           "multiline": true
         },
         { "_type": "reflectionNote", "text": "Not yet is fine: small steps count." }

@@ -107,26 +107,23 @@
         "heading": "Mark each one: today, later, or not mine.",
         "blocks": [
           {
-            "_type": "reflectionNote",
-            "text": "Put each thing you wrote under one heading. A word or two is enough."
-          },
-          {
-            "_type": "reflectionText",
-            "id": "today",
-            "label": "Today",
-            "placeholder": "For example: Reply to Sam."
-          },
-          {
-            "_type": "reflectionText",
-            "id": "later",
-            "label": "Later",
-            "placeholder": "For example: Book the dentist. Plan the weekend."
-          },
-          {
-            "_type": "reflectionText",
-            "id": "not-mine",
-            "label": "Not mine",
-            "placeholder": "For example: The team rota. Mum’s party plans."
+            "_type": "reflectionSort",
+            "id": "sorted",
+            "from": ["everything"],
+            "groups": [
+              {
+                "id": "today",
+                "label": "Today"
+              },
+              {
+                "id": "later",
+                "label": "Later"
+              },
+              {
+                "id": "not-mine",
+                "label": "Not mine"
+              }
+            ]
           },
           {
             "_type": "reflectionNote",
@@ -142,14 +139,10 @@
         "heading": "Choose one thing to do next.",
         "blocks": [
           {
-            "_type": "reflectionText",
+            "_type": "reflectionPick",
             "id": "next-thing",
-            "label": "One “today” item to do next",
-            "placeholder": "For example: Reply to Sam."
-          },
-          {
-            "_type": "reflectionNote",
-            "text": "If nothing feels possible today, choose rest: rest comes first."
+            "from": "today",
+            "none": "Nothing today. Rest comes first."
           },
           {
             "_type": "reflectionCard",
@@ -256,10 +249,6 @@
             "label": "One moment this week to try it",
             "placeholder": "For example: Before work on Monday.",
             "multiline": true
-          },
-          {
-            "_type": "reflectionNote",
-            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
           }
         ]
       },

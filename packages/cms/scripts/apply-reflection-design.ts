@@ -59,6 +59,29 @@ function keyBlocks(blocks: Json[] | undefined): Json[] {
           })),
         }
       : {}),
+    ...(Array.isArray(b.boxes)
+      ? {
+          boxes: (b.boxes as Json[]).map((x, i) => ({
+            _type: 'reflectionBox',
+            _key: `box-${i}`,
+            ...x,
+            groups: (x.groups as Json[]).map((g) => ({
+              _type: 'reflectionBoxGroup',
+              _key: String(g.from),
+              ...g,
+            })),
+          })),
+        }
+      : {}),
+    ...(Array.isArray(b.groups)
+      ? {
+          groups: (b.groups as Json[]).map((g) => ({
+            _type: 'reflectionSortGroup',
+            _key: String(g.id),
+            ...g,
+          })),
+        }
+      : {}),
   }));
 }
 
