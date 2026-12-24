@@ -40,6 +40,9 @@ export const sanityPracticeDocumentSchema = z.object({
   difficulty: z.number().nullable().optional(),
   freeAccess: z.boolean().nullable().optional(),
   status: z.enum(['published', 'draft']).nullable().optional(),
+  /** "Practices page title". Kept as any string here and checked where it's read
+   * (librarySectionOf in @tnsi/core), so a title added later can't make a sync fail. */
+  librarySection: z.string().nullable().optional(),
 });
 
 export type SanityPracticeDocument = z.infer<typeof sanityPracticeDocumentSchema>;

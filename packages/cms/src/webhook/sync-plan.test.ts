@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildPracticeSyncPlan, normalizeSanityId } from './sync-plan';
-import type { SanityPracticeWebhookPayload } from './schema';
+import { sanityPracticeWebhookSchema, type SanityPracticeWebhookPayload } from './schema';
 
 function publishedEvent(
   overrides: Partial<SanityPracticeWebhookPayload['document']> = {},
@@ -53,6 +53,21 @@ describe('buildPracticeSyncPlan — free access flag', () => {
       if (plan.action !== 'upsert') throw new Error('expected upsert');
       expect(plan.values.isFree).toBe(false);
     }
+  });
+});
+
+describe('buildPracticeSyncPlan — Practices page title', () => {
+  it('keeps librarySection through the webhook schema into the stored document', () => {
+    const payload = sanityPracticeWebhookSchema.parse(
+      publishedEvent({ librarySection: 'powerdrops' }),
+    );
+    const plan = buildPracticeSyncPlan(payload);
+    if (plan.action !== 'upsert') throw new Error('expected upsert');
+    expect(plan.values.sanityData.librarySection).toBe('powerdrops');
+  });
+
+  it('accepts a practice with no title set', () => {
+    expect(sanityPracticeWebhookSchema.safeParse(publishedEvent()).success).toBe(true);
   });
 });
 
