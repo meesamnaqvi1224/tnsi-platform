@@ -1,6 +1,6 @@
 {
   "slug": "three-minute-mental-declutter",
-  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 86-90, text and 'In the app' mock-ups. Minute 2 uses three written lists, because the app cannot yet build a list from what was written in Minute 1, and has no timer.",
+  "source": "Reflection Tools - Full Detail (Caroline, 23 Dec 2026), pages 87-89, text and 'In the app' mock-ups.",
   "design": {
     "start": {
       "eyebrow": "Capacity · Reflection tool",
@@ -23,23 +23,10 @@
             "id": "before",
             "layout": "row",
             "options": [
-              {
-                "id": "very",
-                "label": "Very on edge",
-                "goto": "shorter"
-              },
-              {
-                "id": "on-edge",
-                "label": "On edge"
-              },
-              {
-                "id": "little",
-                "label": "A little on edge"
-              },
-              {
-                "id": "settled",
-                "label": "Settled"
-              }
+              { "id": "very", "label": "Very on edge", "goto": "shorter" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
             ]
           },
           {
@@ -52,22 +39,10 @@
             "label": "Choose your settling gesture",
             "layout": "grid",
             "options": [
-              {
-                "id": "shoulders",
-                "label": "Shoulders down"
-              },
-              {
-                "id": "chest",
-                "label": "Hand on my chest"
-              },
-              {
-                "id": "feet",
-                "label": "Feet pressing down"
-              },
-              {
-                "id": "thighs",
-                "label": "Hands on my thighs"
-              }
+              { "id": "shoulders", "label": "Shoulders down" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "feet", "label": "Feet pressing down" },
+              { "id": "thighs", "label": "Hands on my thighs" }
             ]
           }
         ]
@@ -80,15 +55,15 @@
         "heading": "Write down everything in your head.",
         "blocks": [
           {
-            "_type": "reflectionCard",
-            "title": "About one minute.",
+            "_type": "reflectionTimer",
+            "seconds": 60,
             "body": "Tasks, worries, reminders, half-thoughts. No order, no editing. Keep going until it slows down."
           },
           {
             "_type": "reflectionText",
             "id": "everything",
             "label": "Everything in your head",
-            "placeholder": "For example: Reply to Sam. Book the dentist. Team rota. Mum’s party. Plan the weekend…",
+            "placeholder": "Reply to Sam. Book the dentist. Team rota. Mum’s party. Is the car making a noise? Plan the weekend…",
             "multiline": true
           },
           {
@@ -111,18 +86,9 @@
             "id": "sorted",
             "from": ["everything"],
             "groups": [
-              {
-                "id": "today",
-                "label": "Today"
-              },
-              {
-                "id": "later",
-                "label": "Later"
-              },
-              {
-                "id": "not-mine",
-                "label": "Not mine"
-              }
+              { "id": "today", "label": "Today" },
+              { "id": "later", "label": "Later" },
+              { "id": "not-mine", "label": "Not mine" }
             ]
           },
           {
@@ -171,30 +137,12 @@
             "layout": "grid",
             "multiple": true,
             "options": [
-              {
-                "id": "lighter",
-                "label": "Lighter"
-              },
-              {
-                "id": "slower",
-                "label": "Slower breath"
-              },
-              {
-                "id": "shoulders",
-                "label": "Shoulders dropped"
-              },
-              {
-                "id": "busy",
-                "label": "Still busy"
-              },
-              {
-                "id": "nothing-yet",
-                "label": "Nothing yet"
-              },
-              {
-                "id": "too-much",
-                "label": "Too much"
-              }
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "shoulders", "label": "Shoulders dropped" },
+              { "id": "busy", "label": "Still busy" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
             ]
           },
           {
@@ -218,22 +166,10 @@
             "id": "after",
             "layout": "row",
             "options": [
-              {
-                "id": "very",
-                "label": "Very on edge"
-              },
-              {
-                "id": "on-edge",
-                "label": "On edge"
-              },
-              {
-                "id": "little",
-                "label": "A little on edge"
-              },
-              {
-                "id": "settled",
-                "label": "Settled"
-              }
+              { "id": "very", "label": "Very on edge" },
+              { "id": "on-edge", "label": "On edge" },
+              { "id": "little", "label": "A little on edge" },
+              { "id": "settled", "label": "Settled" }
             ]
           },
           {
@@ -260,10 +196,7 @@
         "heading": "Let your body settle first.",
         "next": "start",
         "nextLabel": "Finish for today",
-        "secondary": {
-          "label": "I feel steadier: empty my head",
-          "goto": "empty"
-        },
+        "secondary": { "label": "I feel steadier: empty my head", "goto": "empty" },
         "blocks": [
           {
             "_type": "reflectionCue",
@@ -283,22 +216,10 @@
             "label": "What do you notice?",
             "layout": "grid",
             "options": [
-              {
-                "id": "slower",
-                "label": "Slower breath"
-              },
-              {
-                "id": "softer",
-                "label": "Softer"
-              },
-              {
-                "id": "nothing-yet",
-                "label": "Nothing yet"
-              },
-              {
-                "id": "too-much",
-                "label": "Too much"
-              }
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
             ]
           },
           {
@@ -323,22 +244,10 @@
           "label": "How on edge do you feel now?",
           "layout": "row",
           "options": [
-            {
-              "id": "very",
-              "label": "Very on edge"
-            },
-            {
-              "id": "on-edge",
-              "label": "On edge"
-            },
-            {
-              "id": "little",
-              "label": "A little on edge"
-            },
-            {
-              "id": "settled",
-              "label": "Settled"
-            }
+            { "id": "very", "label": "Very on edge" },
+            { "id": "on-edge", "label": "On edge" },
+            { "id": "little", "label": "A little on edge" },
+            { "id": "settled", "label": "Settled" }
           ]
         }
       ]
@@ -348,33 +257,17 @@
       "quote": "“When my head feels too full, I’ll {plan|lowerfirst}.”",
       "quoteFallback": "“I don’t have to hold it all at once.”",
       "rows": [
-        {
-          "label": "Today",
-          "value": "{today|upperfirst}"
-        },
-        {
-          "label": "Later",
-          "value": "{later|upperfirst}"
-        },
-        {
-          "label": "Not mine",
-          "value": "{not-mine|upperfirst}"
-        },
-        {
-          "label": "Can wait",
-          "value": "{can-wait|upperfirst}"
-        },
-        {
-          "label": "How on edge I felt",
-          "value": "{before}, then {after|lower}"
-        }
+        { "label": "Today", "value": "{today|upperfirst}" },
+        { "label": "Later", "value": "{later|upperfirst}" },
+        { "label": "Not mine", "value": "{not-mine|upperfirst}" }
       ],
       "closingLine": "You don’t have to hold it all at once. It’s on paper now.",
-      "buttonLabel": "See my list"
+      "buttonLabel": "See my list",
+      "nextStep": { "label": "The Task Energy Check", "slug": "task-energy-check" }
     },
     "followUp": {
       "eyebrow": "Last time",
-      "heading": "You planned to declutter: {moment}.",
+      "heading": "You planned to declutter: {moment|lowerfirst}.",
       "requires": ["moment"],
       "blocks": [
         {
@@ -383,18 +276,9 @@
           "label": "Did you?",
           "layout": "row",
           "options": [
-            {
-              "id": "yes",
-              "label": "Yes"
-            },
-            {
-              "id": "partly",
-              "label": "Partly"
-            },
-            {
-              "id": "not-yet",
-              "label": "Not yet"
-            }
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
           ]
         },
         {
@@ -403,22 +287,10 @@
           "label": "What happened in your body?",
           "layout": "grid",
           "options": [
-            {
-              "id": "slower",
-              "label": "Slower breath"
-            },
-            {
-              "id": "softer",
-              "label": "Softer"
-            },
-            {
-              "id": "nothing-yet",
-              "label": "Nothing yet"
-            },
-            {
-              "id": "too-much",
-              "label": "Too much"
-            }
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
           ]
         },
         {

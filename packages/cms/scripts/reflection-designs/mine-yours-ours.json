@@ -6,7 +6,8 @@
       "eyebrow": "Capacity · Reflection tool",
       "meta": "About 6 minutes · When you carry too much",
       "tagline": "Not everything you’re carrying is yours to carry.",
-      "whenToUse": "When you feel weighed down by other people’s problems or moods."
+      "whenToUse": "When you feel weighed down by other people’s problems or moods.",
+      "privateLine": "This isn’t about caring less. You can pause at any point."
     },
     "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
     "screens": [
@@ -176,7 +177,6 @@
           {
             "_type": "reflectionCue",
             "icon": "move",
-            "lead": "Move.",
             "text": "Cup your hands as if holding it. Breathe in. As you breathe out, open your palms and let it go. Then say: “I can care about you without carrying this for you.”"
           }
         ]
@@ -204,9 +204,14 @@
             ]
           },
           {
+            "_type": "reflectionNote",
+            "heading": true,
+            "text": "While you’ve been carrying everyone else, what of yours has been left on the floor?"
+          },
+          { "_type": "reflectionNote", "text": "Choose one to pick back up this week." },
+          {
             "_type": "reflectionChoice",
             "id": "pick-up",
-            "label": "While you’ve been carrying everyone else, what of yours has been left on the floor? Choose one to pick back up this week.",
             "layout": "row",
             "options": [
               { "id": "rest", "label": "Rest" },
@@ -222,16 +227,17 @@
     ],
     "card": {
       "eyebrow": "Mine, yours, ours",
-      "quote": "“I can care about you without carrying this for you.”",
       "rows": [
-        { "label": "Mine", "value": "{mine|label}" },
-        { "label": "Yours", "value": "{yours|label}" },
-        { "label": "Ours", "value": "{ours|label}" },
+        { "label": "Mine", "value": "{mine|label}", "width": "third" },
+        { "label": "Yours", "value": "{yours|label}", "width": "third" },
+        { "label": "Ours", "value": "{ours|label}", "width": "third" },
+        { "label": "I’ll say", "value": "“I can care about you without carrying this for you.”" },
         { "label": "My line to hold", "value": "{line|label}" },
         { "label": "I’m picking back up", "value": "{pick-up|label}" }
       ],
       "closingLine": "You can care deeply and still put down what isn’t yours.",
-      "buttonLabel": "See your sort"
+      "buttonLabel": "See your sort",
+      "shareLabel": "Share with my practitioner"
     }
   }
 }

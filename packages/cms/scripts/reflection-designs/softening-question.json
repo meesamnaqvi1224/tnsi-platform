@@ -55,8 +55,17 @@
         "heading": "Which protection is with you right now?",
         "blocks": [
           {
-            "_type": "reflectionText",
+            "_type": "reflectionChoice",
             "id": "protection",
+            "layout": "list",
+            "fromMap": true,
+            "options": [
+              { "id": "something-else", "label": "Something else", "own": "protection-own" }
+            ]
+          },
+          {
+            "_type": "reflectionText",
+            "id": "protection-own",
             "label": "Its name, or a few words for it",
             "placeholder": "For example: The Planner."
           },
@@ -214,8 +223,9 @@
           },
           {
             "_type": "reflectionCard",
-            "title": "If it dropped, even by one,",
-            "body": "that’s your system learning it can soften a little and still be safe. Stay with it, with your gesture, for one more breath."
+            "title": "From {strength-before} to {strength-after}.",
+            "body": "That’s your system learning it can soften a little and still be safe. Stay with it, with your gesture, for one more breath.",
+            "ifLower": ["strength-after", "strength-before"]
           },
           {
             "_type": "reflectionNote",
@@ -244,9 +254,10 @@
           {
             "_type": "reflectionText",
             "id": "plan",
-            "label": "When I feel it rise, I’ll…",
+            "label": "When I feel {protection} rise, I’ll…",
             "placeholder": "For example: let my shoulders drop 5%.",
-            "multiline": true
+            "multiline": true,
+            "labelFallback": "When I feel it rise, I’ll…"
           },
           {
             "_type": "reflectionText",
@@ -302,7 +313,7 @@
       "eyebrow": "Quick version · 30 seconds",
       "heading": "Soften by 5% in 30 seconds.",
       "items": [
-        "1. Notice your protection, and how strong it feels, from 1 to 10.",
+        "1. Notice {protection}, and how strong it feels, from 1 to 10.",
         "2. Ask: “What would help you soften by just 5%?”",
         "3. Let your shoulders drop a little, for three breaths. It can come back if it needs to."
       ],
@@ -319,20 +330,26 @@
             { "id": "settled", "label": "Settled" }
           ]
         }
+      ],
+      "fallbackItems": [
+        "1. Notice your protection, and how strong it feels, from 1 to 10.",
+        "2. Ask: “What would help you soften by just 5%?”",
+        "3. Let your shoulders drop a little, for three breaths. It can come back if it needs to."
       ]
     },
     "card": {
-      "eyebrow": "What helps it soften",
+      "eyebrow": "What helps {protection} soften",
       "quote": "“It doesn’t have to disappear. It can rest a little.”",
       "rows": [
         { "label": "How strong it felt", "value": "{strength-before}, then {strength-after}" },
         { "label": "What helps it soften", "value": "{helps|label}" },
-        { "label": "My 5%", "value": "{five|label}" },
-        { "label": "When I feel it rise, I’ll", "value": "{plan|upperfirst}" }
+        { "label": "My 5%", "value": "{five|label}" }
       ],
-      "closingLine": "Thank it for trying to keep you safe today.",
+      "closingLine": "Thank {protection} for trying to keep you safe today.",
       "buttonLabel": "See what helped",
-      "nextStep": { "label": "Borrowed Calm Scan", "slug": "borrowed-calm-scan" }
+      "nextStep": { "label": "Borrowed Calm Scan", "slug": "borrowed-calm-scan" },
+      "eyebrowFallback": "What helps it soften",
+      "closingLineFallback": "Thank it for trying to keep you safe today."
     },
     "followUp": {
       "eyebrow": "Last time",

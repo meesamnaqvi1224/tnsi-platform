@@ -1,28 +1,42 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Pressable, ScrollView, Share, TextInput, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { useAuth } from '@clerk/clerk-expo';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as SecureStore from 'expo-secure-store';
 import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
 import {
+  addMap,
   buildCard,
   cardText,
+  fillOr,
   fillTemplate,
   followUpMemory,
+  giveAnswer,
   hasTokens,
+  isLower,
   boxItems,
   hiddenTextIds,
   itemsInGroup,
   mainScreens,
+  mapFrom,
   nextScreenId,
+  parseMaps,
   placeItem,
+  prefillFromMap,
+  quickItems,
+  quickMemory,
+  recapItems,
   REFLECTION_JOURNAL_TEXT,
   REFLECTION_SCREEN_TEXT as T,
   REFLECTION_TEXT,
   sortItems,
   START,
+  startingAnswers,
   stepPosition,
   toggleBlockChoice,
+  withMapAnswers,
+  withMaps,
   type ExerciseAnswer,
   type ExerciseAnswers,
   type GuidedExercise,
@@ -43,17 +57,33 @@ type Phase =
   | { kind: 'quick' }
   | { kind: 'card' };
 
-/** Saved answers the "Last time" screen uses, on this device only (see `followUpMemory`). */
-const followUpKey = (slug: string) => `reflection-followup.${slug}`;
+/**
+ * What is kept from a saved card, on this device only and under the member's own id, so nobody else who
+ * signs in here is shown it: the answers for the "Last time" screen, those the quick version uses, and
+ * the patterns named in Protective Pattern Mapping, which other tools list as "from your map".
+ */
+const keptKeys = (userId: string | null | undefined, slug: string) => ({
+  followUp: `reflection-followup.${userId ?? 'none'}.${slug}`,
+  quick: `reflection-quick.${userId ?? 'none'}.${slug}`,
+  maps: `reflection-maps.${userId ?? 'none'}`,
+});
 
-function readFollowUp(slug: string): ExerciseAnswers | null {
+function readKept(key: string): unknown {
   try {
-    const raw = SecureStore.getItem(followUpKey(slug));
-    const parsed: unknown = raw ? JSON.parse(raw) : null;
-    return parsed && typeof parsed === 'object' ? (parsed as ExerciseAnswers) : null;
+    const raw = SecureStore.getItem(key);
+    return raw ? (JSON.parse(raw) as unknown) : null;
   } catch {
     return null;
   }
+}
+
+function readAnswers(key: string): ExerciseAnswers | null {
+  const kept = readKept(key);
+  return kept && typeof kept === 'object' ? (kept as ExerciseAnswers) : null;
+}
+
+function keep(key: string, value: unknown) {
+  SecureStore.setItemAsync(key, JSON.stringify(value)).catch(() => undefined);
 }
 
 /**
@@ -66,20 +96,28 @@ function readFollowUp(slug: string): ExerciseAnswers | null {
  */
 export function ReflectionScreens({
   exercise,
-  design,
+  design: tool,
 }: {
   exercise: GuidedExercise;
   design: ReflectionDesign;
 }) {
   const router = useRouter();
   const api = useApiClient();
-  const [remembered] = useState(() => (design.followUp ? readFollowUp(exercise.slug) : null));
+  const { userId } = useAuth();
+  const keys = keptKeys(userId, exercise.slug);
+  const [remembered] = useState(() => (tool.followUp ? readAnswers(keys.followUp) : null));
+  const [forQuick] = useState(() => (tool.quick ? readAnswers(keys.quick) : null) ?? {});
+  const [maps] = useState(() => parseMaps(readKept(keys.maps)));
+  const design = useMemo(() => withMaps(tool, maps), [tool, maps]);
   const [phase, setPhase] = useState<Phase>(
     remembered && design.followUp ? { kind: 'followUp' } : { kind: 'start' },
   );
   const [history, setHistory] = useState<Phase[]>([]);
   const [paused, setPaused] = useState(false);
-  const [answers, setAnswers] = useState<ExerciseAnswers>({});
+  const [given, setAnswers] = useState<ExerciseAnswers>(() => startingAnswers(design));
+  const answers = withMapAnswers(design, given, maps);
+  // Kept here so that a countdown carries on from where it was after Pause.
+  const [secondsLeft, setSecondsLeft] = useState<number | null>(null);
   const recorded = useRef(false);
   const scrollRef = useRef<ScrollView>(null);
 
@@ -117,7 +155,21 @@ export function ReflectionScreens({
     setHistory((h) => h.slice(0, -1));
   };
   const exit = () => stepBack(router);
-  const setAnswer = (key: string, a: ExerciseAnswer) => setAnswers((p) => ({ ...p, [key]: a }));
+  const setAnswer = (key: string, a: ExerciseAnswer) =>
+    setAnswers((p) => giveAnswer(design, p, key, a));
+  const goToScreen = (id: string) => {
+    setAnswers((p) => prefillFromMap(design, id, p, maps));
+    go({ kind: 'screen', id });
+  };
+  const goNext = (from: string) => {
+    const to = nextScreenId(design, from, answers);
+    if (to === START) {
+      // "Finish for today": back to the start screen, as if newly opened.
+      setHistory([]);
+      setPhase({ kind: 'start' });
+    } else if (to === 'card') go({ kind: 'card' });
+    else goToScreen(to);
+  };
 
   const firstScreen = mainScreens(design)[0]!;
 
@@ -137,7 +189,7 @@ export function ReflectionScreens({
     body = <StartBody exercise={exercise} design={design} />;
     footer = (
       <>
-        <GoldButton label={T.begin} onPress={() => go({ kind: 'screen', id: firstScreen.id })} />
+        <GoldButton label={T.begin} onPress={() => goToScreen(firstScreen.id)} />
         {design.quick && design.start.quickLink ? (
           <LinkText label={design.start.quickLink} onPress={() => go({ kind: 'quick' })} center />
         ) : null}
@@ -165,7 +217,7 @@ export function ReflectionScreens({
         label={T.continue}
         onPress={() => {
           // Asked once: the follow-up is not shown again until a new card is saved.
-          SecureStore.deleteItemAsync(followUpKey(exercise.slug)).catch(() => undefined);
+          SecureStore.deleteItemAsync(keys.followUp).catch(() => undefined);
           setHistory([]);
           setPhase({ kind: 'start' });
         }}
@@ -198,29 +250,26 @@ export function ReflectionScreens({
           design={design}
           answers={answers}
           onAnswer={setAnswer}
+          secondsLeft={secondsLeft}
+          onTick={setSecondsLeft}
         />
-        <LinkText label={T.tooMuch} onPress={() => setPaused(true)} />
+        {screen.skipLabel ? (
+          <LinkText label={screen.skipLabel} onPress={() => goNext(screen.id)} />
+        ) : (
+          <LinkText label={T.tooMuch} onPress={() => setPaused(true)} />
+        )}
       </>
     );
     footer = (
       <>
         <GoldButton
           label={screen.nextLabel ?? (isLast ? design.card.buttonLabel : T.next)}
-          onPress={() => {
-            const to = nextScreenId(design, screen.id, answers);
-            if (to === START) {
-              // "Finish for today": back to the start screen, as if newly opened.
-              setHistory([]);
-              setPhase({ kind: 'start' });
-              return;
-            }
-            go(to === 'card' ? { kind: 'card' } : { kind: 'screen', id: to });
-          }}
+          onPress={() => goNext(screen.id)}
         />
         {screen.secondary ? (
           <OutlineButton
             label={screen.secondary.label}
-            onPress={() => go({ kind: 'screen', id: screen.secondary!.goto })}
+            onPress={() => goToScreen(screen.secondary!.goto)}
           />
         ) : null}
       </>
@@ -234,10 +283,15 @@ export function ReflectionScreens({
         <ThemedText variant="heading" style={styles.screenHeading} accessibilityRole="header">
           {quick.heading}
         </ThemedText>
-        {quick.items.map((item) => (
+        {quickItems(design, forQuick).map((item) => (
           <Cue key={item} icon="breath" lead={null} text={item} />
         ))}
-        <Blocks blocks={quick.blocks} design={design} answers={answers} onAnswer={setAnswer} />
+        <Blocks
+          blocks={quick.blocks}
+          design={design}
+          answers={{ ...forQuick, ...answers }}
+          onAnswer={setAnswer}
+        />
       </>
     );
     footer = (
@@ -257,6 +311,13 @@ export function ReflectionScreens({
         answers={answers}
         onAnswer={setAnswer}
         onNextStep={(slug) => router.replace(`/practices/exercise/${slug}`)}
+        onSaved={() => {
+          const forNextTime = followUpMemory(design, answers);
+          if (forNextTime) keep(keys.followUp, forNextTime);
+          if (design.quick) keep(keys.quick, quickMemory(design, answers));
+          const map = mapFrom(design, answers);
+          if (map) keep(keys.maps, addMap(parseMaps(readKept(keys.maps)), map));
+        }}
       />
     );
     footer = <LinkText label={T.done} onPress={exit} center />;
@@ -320,7 +381,7 @@ function StartBody({ exercise, design }: { exercise: GuidedExercise; design: Ref
         ))}
       </View>
       <ThemedText variant="caption" style={styles.gapSm}>
-        {T.private}
+        {design.start.privateLine ?? T.private}
       </ThemedText>
     </>
   );
@@ -332,12 +393,14 @@ function CardBody({
   answers,
   onAnswer,
   onNextStep,
+  onSaved,
 }: {
   exercise: GuidedExercise;
   design: ReflectionDesign;
   answers: ExerciseAnswers;
   onAnswer: (key: string, a: ExerciseAnswer) => void;
   onNextStep: (slug: string) => void;
+  onSaved: () => void;
 }) {
   const card = buildCard(design, answers);
   const [whyOpen, setWhyOpen] = useState(false);
@@ -346,26 +409,39 @@ function CardBody({
 
   return (
     <>
-      <Eyebrow text={design.card.eyebrow} />
+      <Eyebrow text={card.eyebrow} />
       <View style={styles.summaryCard}>
-        <ThemedText variant="heading" color={colors.navy}>
-          {card.quote}
-        </ThemedText>
-        {card.rows.length > 0 ? <View style={styles.divider} /> : null}
-        {card.rows.map((row) => (
-          <View key={row.label} style={styles.gapSm}>
-            <ThemedText variant="caption" color={colors.bronze} style={styles.upper}>
-              {row.label}
-            </ThemedText>
-            <ThemedText variant="caption" color={colors.navy}>
-              {row.value}
-            </ThemedText>
-          </View>
-        ))}
+        {card.quote ? (
+          <ThemedText variant="heading" color={colors.navy}>
+            {card.quote}
+          </ThemedText>
+        ) : null}
+        {card.quote && card.rows.length > 0 ? <View style={styles.divider} /> : null}
+        <View style={styles.cardRows}>
+          {card.rows.map((row, i) => (
+            <View
+              key={row.label}
+              style={[
+                styles.cardRow,
+                row.width === 'half' && styles.cardHalf,
+                row.width === 'third' && styles.cardThird,
+                // A line under rows that sit side by side.
+                !row.width && !!card.rows[i - 1]?.width && styles.cardRowRuled,
+              ]}
+            >
+              <ThemedText variant="caption" color={colors.bronze} style={styles.upper}>
+                {row.label}
+              </ThemedText>
+              <ThemedText variant="caption" color={colors.navy}>
+                {row.width === 'third' ? row.value.split(' · ').join('\n') : row.value}
+              </ThemedText>
+            </View>
+          ))}
+        </View>
       </View>
-      {design.card.closingLine ? (
+      {card.closingLine ? (
         <ThemedText variant="body" color={colors.navy} style={[styles.italicSerif, styles.gapSm]}>
-          {design.card.closingLine}
+          {card.closingLine}
         </ThemedText>
       ) : null}
 
@@ -411,18 +487,22 @@ function CardBody({
         </Pressable>
       ) : null}
 
-      <Eyebrow text={T.shareWith} style={styles.gapLg} />
-      <Chips
-        layout="grid"
-        options={T.shareOptions.map((o) => ({ ...o, short: null, goto: null }))}
-        selected={share?.kind === 'choice' ? share.optionIds : []}
-        onPick={(id) =>
-          onAnswer('share-with', {
-            kind: 'choice',
-            optionIds: share?.kind === 'choice' && share.optionIds.includes(id) ? [] : [id],
-          })
-        }
-      />
+      {design.card.shareLabel ? null : (
+        <>
+          <Eyebrow text={T.shareWith} style={styles.gapLg} />
+          <Chips
+            layout="grid"
+            options={T.shareOptions.map((o) => ({ ...o, short: null, goto: null }))}
+            selected={share?.kind === 'choice' ? share.optionIds : []}
+            onPick={(id) =>
+              onAnswer('share-with', {
+                kind: 'choice',
+                optionIds: share?.kind === 'choice' && share.optionIds.includes(id) ? [] : [id],
+              })
+            }
+          />
+        </>
+      )}
       <View style={styles.gapSm}>
         <JournalSave
           entry={{
@@ -438,20 +518,13 @@ function CardBody({
             failed: T.saveFailed,
             open: REFLECTION_JOURNAL_TEXT.open,
           }}
-          onSaved={() => {
-            const keep = followUpMemory(design, answers);
-            if (keep) {
-              SecureStore.setItemAsync(followUpKey(exercise.slug), JSON.stringify(keep)).catch(
-                () => undefined,
-              );
-            }
-          }}
+          onSaved={onSaved}
           SaveButton={GoldButton}
         />
       </View>
       <View style={styles.gapSm} />
       <OutlineButton
-        label={T.share}
+        label={design.card.shareLabel ?? T.share}
         icon="share"
         onPress={() => void Share.share({ message: text }).catch(() => undefined)}
       />
@@ -510,11 +583,15 @@ function Blocks({
   design,
   answers,
   onAnswer,
+  secondsLeft = null,
+  onTick,
 }: {
   blocks: ScreenBlock[];
   design: ReflectionDesign;
   answers: ExerciseAnswers;
   onAnswer: (key: string, a: ExerciseAnswer) => void;
+  secondsLeft?: number | null;
+  onTick?: (secondsLeft: number) => void;
 }) {
   const hidden = hiddenTextIds(blocks, answers);
   return (
@@ -528,6 +605,18 @@ function Blocks({
             // they are given, rather than shown with a gap.
             const text = hasTokens(b.text) ? fillTemplate(design, b.text, answers) : b.text;
             if (!text) return null;
+            if (b.heading) {
+              return (
+                <ThemedText
+                  key={i}
+                  variant="heading"
+                  style={styles.gapMd}
+                  accessibilityRole="header"
+                >
+                  {text}
+                </ThemedText>
+              );
+            }
             return (
               <ThemedText key={i} variant="caption" style={styles.gapSm}>
                 {text}
@@ -535,16 +624,13 @@ function Blocks({
             );
           }
           case 'card': {
-            const title = hasTokens(b.title)
-              ? (fillTemplate(design, b.title, answers) ?? b.fallback ?? null)
-              : b.title;
+            const title = fillOr(design, b.title, b.fallback, answers);
+            if (!title || (b.ifLower && !isLower(design, b.ifLower, answers))) return null;
             return (
               <View key={i} style={[styles.outlinedCard, styles.gapSm]}>
-                {title ? (
-                  <ThemedText variant="body" color={colors.navy} style={styles.serif}>
-                    {title}
-                  </ThemedText>
-                ) : null}
+                <ThemedText variant="body" color={colors.navy} style={styles.serif}>
+                  {title}
+                </ThemedText>
                 {b.body ? (
                   <ThemedText variant="caption" style={styles.gapXs}>
                     {b.body}
@@ -619,12 +705,59 @@ function Blocks({
               </View>
             );
           }
+          case 'recap': {
+            const items = recapItems(design, b.from, answers);
+            if (items.length === 0) return null;
+            const line = items.length === 1 ? b.one : b.many;
+            return (
+              <View key={i} style={styles.recap}>
+                <ThemedText variant="caption" color={colors.navy} style={styles.bold}>
+                  {line.replace('{n}', String(items.length))}
+                </ThemedText>
+                <View style={styles.recapItems}>
+                  {items.map((item) => (
+                    <View key={item} style={styles.recapItem}>
+                      <ThemedText variant="caption" color={colors.navy}>
+                        {item}
+                      </ThemedText>
+                    </View>
+                  ))}
+                </View>
+              </View>
+            );
+          }
+          case 'answers': {
+            const options = b.from.flatMap(
+              (key) => fillTemplate(design, `{${key}}`, answers) ?? [],
+            );
+            if (options.length === 0) return null;
+            const a = answers[b.id];
+            const chosen = a?.kind === 'text' ? a.text : '';
+            return (
+              <View key={b.id} style={styles.gapSm}>
+                {b.label ? <Eyebrow text={b.label} /> : null}
+                <Chips
+                  layout="grid"
+                  options={[...new Set(options)].map((label) => ({ id: label, label }))}
+                  selected={[chosen]}
+                  onPick={(label) =>
+                    onAnswer(b.id, { kind: 'text', text: label === chosen ? '' : label })
+                  }
+                />
+              </View>
+            );
+          }
+          case 'timer':
+            return (
+              <Countdown key={i} now={secondsLeft ?? b.seconds} body={b.body} onTick={onTick} />
+            );
           case 'text': {
             if (hidden.includes(b.id)) return null;
             const a = answers[b.id];
+            const label = b.label ? fillOr(design, b.label, b.labelFallback, answers) : null;
             return (
               <View key={b.id} style={styles.gapSm}>
-                {b.label ? <ThemedText variant="caption">{b.label}</ThemedText> : null}
+                {label ? <ThemedText variant="caption">{label}</ThemedText> : null}
                 <TextInput
                   multiline={b.multiline}
                   maxLength={2000}
@@ -632,7 +765,7 @@ function Blocks({
                   onChangeText={(text) => onAnswer(b.id, { kind: 'text', text })}
                   placeholder={b.placeholder ?? ''}
                   placeholderTextColor={colors.charcoal + 'B0'}
-                  accessibilityLabel={b.label ?? b.placeholder ?? 'Your answer'}
+                  accessibilityLabel={label ?? b.placeholder ?? 'Your answer'}
                   textAlignVertical="top"
                   style={[styles.input, b.multiline && styles.inputMultiline]}
                 />
@@ -675,7 +808,23 @@ function SortList({
       {source.length > 0 ? (
         <Blocks blocks={source} design={design} answers={answers} onAnswer={onAnswer} />
       ) : null}
-      {items.map((item) => (
+      {block.byGroup
+        ? items.length > 0 &&
+          block.groups.map((group) => (
+            <View key={group.id} style={styles.gapSm}>
+              <Eyebrow text={group.label} />
+              <Chips
+                layout="grid"
+                multiple
+                options={items.map((item) => ({ id: item, label: item }))}
+                selected={placed.filter((p) => p.group === group.id).map((p) => p.item)}
+                onPick={(item) => onAnswer(block.id, placeItem(a, item, group.id, true))}
+                describe={(label) => `${group.label}: ${label}`}
+              />
+            </View>
+          ))
+        : null}
+      {(block.byGroup ? [] : items).map((item) => (
         <View key={item} style={styles.gapSm}>
           <ThemedText variant="caption" color={colors.navy} style={styles.bold}>
             {item}
@@ -690,6 +839,35 @@ function SortList({
         </View>
       ))}
     </>
+  );
+}
+
+/** Counts down quietly while they write. It asks for nothing at zero and never moves them on. */
+function Countdown({
+  now,
+  body,
+  onTick,
+}: {
+  now: number;
+  body: string | null;
+  onTick?: (secondsLeft: number) => void;
+}) {
+  useEffect(() => {
+    if (now <= 0 || !onTick) return;
+    const timer = setTimeout(() => onTick(now - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [now, onTick]);
+  return (
+    <View style={[styles.outlinedCard, styles.gapSm]}>
+      <ThemedText variant="body" color={colors.navy} style={styles.serif}>
+        {`${Math.floor(now / 60)}:${String(now % 60).padStart(2, '0')}`}
+      </ThemedText>
+      {body ? (
+        <ThemedText variant="caption" style={styles.gapXs}>
+          {body}
+        </ThemedText>
+      ) : null}
+    </View>
   );
 }
 
@@ -1067,6 +1245,29 @@ const styles = createStyles(() => ({
     marginTop: spacing.xs,
   },
   divider: { height: 1, backgroundColor: colors.border, marginTop: spacing.md },
+  cardRows: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.sm },
+  cardRow: { width: '100%', marginTop: spacing.sm + 2 },
+  cardRowRuled: {
+    borderTopWidth: 1,
+    borderTopColor: colors.border,
+    paddingTop: spacing.sm + 2,
+  },
+  cardHalf: { width: '47%' },
+  cardThird: { width: '30%' },
+  recap: {
+    backgroundColor: surface(),
+    borderRadius: radius.md,
+    padding: spacing.md,
+    marginTop: spacing.sm + 2,
+    gap: spacing.sm,
+  },
+  recapItems: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  recapItem: {
+    borderRadius: 999,
+    backgroundColor: colors.cream,
+    paddingHorizontal: spacing.sm + 2,
+    paddingVertical: 3,
+  },
   whyBlock: {
     marginTop: spacing.md,
     paddingVertical: spacing.sm + 2,

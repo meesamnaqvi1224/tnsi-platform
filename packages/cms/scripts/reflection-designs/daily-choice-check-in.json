@@ -38,18 +38,14 @@
         "heading": "Did you truly choose it, or only feel you had to?",
         "blocks": [
           {
-            "_type": "reflectionText",
-            "id": "chose",
-            "label": "What I truly chose",
-            "placeholder": "For example: Walk at lunch, call with Mum, cooked dinner.",
-            "multiline": true
-          },
-          {
-            "_type": "reflectionText",
-            "id": "had-to",
-            "label": "What I did only because I had to",
-            "placeholder": "For example: Extra report for Sam, said yes to Saturday, late emails.",
-            "multiline": true
+            "_type": "reflectionSort",
+            "id": "sorted",
+            "from": ["day"],
+            "byGroup": true,
+            "groups": [
+              { "id": "chose", "label": "What I truly chose" },
+              { "id": "had-to", "label": "What I did only because I had to" }
+            ]
           },
           {
             "_type": "reflectionCue",
@@ -148,9 +144,9 @@
             "label": "One “had to” I could…",
             "layout": "row",
             "options": [
-              { "id": "smaller", "label": "Make smaller" },
-              { "id": "share", "label": "Share" },
-              { "id": "no", "label": "Say no to" }
+              { "id": "smaller", "label": "Make smaller", "short": "make smaller" },
+              { "id": "share", "label": "Share", "short": "share" },
+              { "id": "no", "label": "Say no to", "short": "say no to" }
             ]
           },
           {
@@ -164,12 +160,16 @@
     ],
     "card": {
       "eyebrow": "My daily choice",
-      "quote": "“Tomorrow I’d choose again: {again|lowerfirst}”",
+      "quote": "“Tomorrow I’ll choose {again|lowerfirst} again.”",
       "quoteFallback": "“More of my day can feel like mine.”",
       "rows": [
-        { "label": "I truly chose", "value": "{chose|upperfirst}" },
+        { "label": "I truly chose", "value": "{chose}" },
         { "label": "A truer answer", "value": "{truer|label}" },
-        { "label": "One “had to” I could…", "value": "{could|label}: {which}" }
+        {
+          "label": "I’ll {could}",
+          "value": "{which|upperfirst}",
+          "labelFallback": "One “had to” I could…"
+        }
       ],
       "closingLine": "More of your day can feel like yours.",
       "buttonLabel": "See my daily choice",

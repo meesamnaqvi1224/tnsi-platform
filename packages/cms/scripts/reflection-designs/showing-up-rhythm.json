@@ -167,7 +167,7 @@
       "quote": "“{keep|upperfirst}: {minimum|lowerfirst}”",
       "quoteFallback": "“Steady lasts longer than intense.”",
       "rows": [
-        { "label": "My days", "value": "{days}" },
+        { "label": "My days", "value": "{days|list}" },
         { "label": "My burst warning sign", "value": "{warning|label}" },
         { "label": "When I notice it", "value": "Come back to my minimum" }
       ],

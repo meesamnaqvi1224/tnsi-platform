@@ -55,14 +55,29 @@
         "heading": "Which protection would you like to look at?",
         "blocks": [
           {
-            "_type": "reflectionText",
+            "_type": "reflectionChoice",
             "id": "protection",
-            "label": "Its name, or a few words for it",
-            "placeholder": "For example: The Planner, or needing to be in control."
+            "layout": "list",
+            "fromMap": true,
+            "options": [
+              {
+                "id": "control",
+                "label": "Needing to be in control",
+                "short": "needing to be in control"
+              },
+              {
+                "id": "pulling-away",
+                "label": "Pulling away from people",
+                "short": "pulling away from people"
+              },
+              { "id": "something-else", "label": "Something else", "own": "protection-own" }
+            ]
           },
           {
-            "_type": "reflectionNote",
-            "text": "Use a name from your map in Protective Pattern Mapping, or a pattern such as pulling away from people."
+            "_type": "reflectionText",
+            "id": "protection-own",
+            "label": "Its name, or a few words for it",
+            "placeholder": "For example: The Planner, or needing to be in control."
           },
           {
             "_type": "reflectionCue",
@@ -86,17 +101,42 @@
             "layout": "grid",
             "multiple": true,
             "options": [
-              { "id": "predictability", "label": "Predictability", "short": "predictability" },
-              { "id": "ready", "label": "Being ready", "short": "being ready" },
-              { "id": "approval", "label": "Approval", "short": "approval" },
-              { "id": "respect", "label": "Respect at work", "short": "respect at work" },
-              { "id": "safe", "label": "Feeling safe", "short": "feeling safe" },
+              {
+                "id": "predictability",
+                "label": "Predictability",
+                "short": "gave me predictability",
+                "card": "gave me predictability"
+              },
+              {
+                "id": "ready",
+                "label": "Being ready",
+                "short": "made sure I was ready",
+                "card": "kept me ready"
+              },
+              {
+                "id": "approval",
+                "label": "Approval",
+                "short": "gave me approval",
+                "card": "gave me approval"
+              },
+              {
+                "id": "respect",
+                "label": "Respect at work",
+                "short": "gave me respect at work",
+                "card": "gave me respect at work"
+              },
+              {
+                "id": "safe",
+                "label": "Feeling safe",
+                "short": "kept me safe",
+                "card": "kept me safe"
+              },
               { "id": "something-else", "label": "Something else" }
             ]
           },
           {
             "_type": "reflectionCard",
-            "title": "“{protection} gave me {gifts}.”",
+            "title": "“{protection|upperfirst} {gifts|andit}.”",
             "fallback": "These gifts were real.",
             "body": "These gifts were real. At one time, you needed them. Say it with your gesture, and notice your body as you do."
           }
@@ -112,7 +152,7 @@
         "blocks": [
           {
             "_type": "reflectionNote",
-            "text": "If you’ve mapped this pattern, start with the costs from your map. Add any others that feel true."
+            "text": "From your map: {map-costs}. Add any others that feel true."
           },
           {
             "_type": "reflectionChoice",
@@ -128,7 +168,8 @@
               { "id": "health", "label": "Health", "short": "health" },
               { "id": "myself", "label": "Being myself", "short": "being myself" },
               { "id": "something-else", "label": "Something else" }
-            ]
+            ],
+            "costsFromMap": true
           },
           {
             "_type": "reflectionCard",
@@ -146,7 +187,7 @@
         "blocks": [
           {
             "_type": "reflectionCard",
-            "title": "“{protection} gave me {gifts}. It also cost me {costs}. Both are true.”",
+            "title": "“{protection|upperfirst} {gifts|card|andit}. It also cost me {costs}. Both are true.”",
             "fallback": "“It kept me safe. It also cost me something. Both are true.”",
             "body": "Read it slowly, with your gesture."
           },
@@ -260,7 +301,7 @@
       "eyebrow": "Quick version · 30 seconds",
       "heading": "Hold both in 30 seconds.",
       "items": [
-        "1. Notice your protection, for example The Planner, and where you feel it.",
+        "1. Notice {protection}, and where you feel it.",
         "2. Make your gesture and breathe out slowly.",
         "3. Say: “You kept me ready. You also cost me rest. Both are true.”"
       ],
@@ -277,11 +318,16 @@
             { "id": "settled", "label": "Settled" }
           ]
         }
+      ],
+      "fallbackItems": [
+        "1. Notice your protection, for example The Planner, and where you feel it.",
+        "2. Make your gesture and breathe out slowly.",
+        "3. Say: “You kept me ready. You also cost me rest. Both are true.”"
       ]
     },
     "card": {
       "eyebrow": "My cost and gift inventory",
-      "quote": "“{protection} gave me {gifts}. It also cost me {costs}. Both are true.”",
+      "quote": "“{protection|upperfirst} {gifts|card|andit}. It also cost me {costs}. Both are true.”",
       "quoteFallback": "“It kept me safe. It also cost me something. Both are true.”",
       "rows": [
         { "label": "It gave me", "value": "{gifts|label}" },

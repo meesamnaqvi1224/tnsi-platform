@@ -47,6 +47,17 @@ const REFLECTION_BLOCKS = [
       }),
       defineField({ name: 'multiple', type: 'boolean', initialValue: false }),
       defineField({
+        name: 'fromMap',
+        type: 'boolean',
+        description:
+          'Show the names they saved in Protective Pattern Mapping first ("The Planner · from your map").',
+      }),
+      defineField({
+        name: 'costsFromMap',
+        type: 'boolean',
+        description: 'Tick in advance the costs saved on the map they chose.',
+      }),
+      defineField({
         name: 'options',
         type: 'array',
         of: [
@@ -77,6 +88,18 @@ const REFLECTION_BLOCKS = [
                 description:
                   '"Write my own": id of a written answer on this screen, shown only when chosen.',
               }),
+              defineField({
+                name: 'card',
+                type: 'string',
+                description:
+                  'Optional: its words on the card. If any option has these, options without are left off that row.',
+              }),
+              defineField({
+                name: 'filler',
+                type: 'boolean',
+                description:
+                  'Tick for "Nothing I notice" or "Something else": not counted or listed as one of their answers.',
+              }),
             ],
             preview: { select: { title: 'label', subtitle: 'id' } },
           }),
@@ -91,7 +114,12 @@ const REFLECTION_BLOCKS = [
     type: 'object',
     fields: [
       defineField({ name: 'id', type: 'string', description: 'Answer id, unique in the tool.' }),
-      defineField({ name: 'label', type: 'string' }),
+      defineField({ name: 'label', type: 'string', description: 'May use {answer id}.' }),
+      defineField({
+        name: 'labelFallback',
+        type: 'string',
+        description: 'Needed when the label uses an answer: shown when that answer is not given.',
+      }),
       defineField({ name: 'placeholder', type: 'string' }),
       defineField({ name: 'multiline', type: 'boolean', initialValue: false }),
     ],
@@ -101,7 +129,14 @@ const REFLECTION_BLOCKS = [
     name: 'reflectionNote',
     title: 'Small note',
     type: 'object',
-    fields: [defineField({ name: 'text', type: 'text', rows: 2 })],
+    fields: [
+      defineField({ name: 'text', type: 'text', rows: 2 }),
+      defineField({
+        name: 'heading',
+        type: 'boolean',
+        description: 'A question in the middle of a screen, set like a heading.',
+      }),
+    ],
     preview: { select: { title: 'text' } },
   }),
   defineArrayMember({
@@ -116,6 +151,13 @@ const REFLECTION_BLOCKS = [
         description: "Shown when the title's answer is missing.",
       }),
       defineField({ name: 'body', type: 'text', rows: 2 }),
+      defineField({
+        name: 'ifLower',
+        type: 'array',
+        of: [defineArrayMember({ type: 'string' })],
+        description:
+          'Two rating ids: the card is only shown when the first is lower than the second ("From 7 to 6.").',
+      }),
     ],
     preview: { select: { title: 'title', subtitle: 'body' } },
   }),
@@ -130,6 +172,12 @@ const REFLECTION_BLOCKS = [
         type: 'array',
         of: [defineArrayMember({ type: 'string' })],
         description: 'Ids of the earlier answers the list is built from.',
+      }),
+      defineField({
+        name: 'byGroup',
+        type: 'boolean',
+        description:
+          'Show the whole list under each group instead, so a thing can be in more than one.',
       }),
       defineField({
         name: 'groups',
@@ -211,6 +259,56 @@ const REFLECTION_BLOCKS = [
     ],
     preview: { select: { title: 'boxes.0.label' } },
   }),
+  defineArrayMember({
+    name: 'reflectionRecap',
+    title: 'Everything they chose, counted',
+    type: 'object',
+    fields: [
+      defineField({
+        name: 'from',
+        type: 'array',
+        of: [defineArrayMember({ type: 'string' })],
+        description: 'Ids of the earlier choices.',
+      }),
+      defineField({
+        name: 'one',
+        type: 'string',
+        description: 'For one: "You noticed {n} signal".',
+      }),
+      defineField({
+        name: 'many',
+        type: 'string',
+        description: 'For more: "You noticed {n} signals".',
+      }),
+    ],
+    preview: { select: { title: 'many' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionAnswers',
+    title: 'Choose one of their saved answers',
+    type: 'object',
+    fields: [
+      defineField({ name: 'id', type: 'string', description: 'Answer id, unique in the tool.' }),
+      defineField({ name: 'label', type: 'string', description: 'e.g. "Your calm cues".' }),
+      defineField({
+        name: 'from',
+        type: 'array',
+        of: [defineArrayMember({ type: 'string' })],
+        description: 'Ids of the answers to offer.',
+      }),
+    ],
+    preview: { select: { title: 'label' } },
+  }),
+  defineArrayMember({
+    name: 'reflectionTimer',
+    title: 'Countdown',
+    type: 'object',
+    fields: [
+      defineField({ name: 'seconds', type: 'number', description: 'e.g. 60 for 1:00.' }),
+      defineField({ name: 'body', type: 'text', rows: 2 }),
+    ],
+    preview: { select: { title: 'seconds', subtitle: 'body' } },
+  }),
 ];
 
 /** One reflection-tool screen. */
@@ -270,6 +368,12 @@ export const reflectionScreen = defineType({
         defineField({ name: 'label', type: 'string' }),
         defineField({ name: 'goto', type: 'string' }),
       ],
+    }),
+    defineField({
+      name: 'skipLabel',
+      type: 'string',
+      description:
+        'Optional: a link that goes on to the next step, shown instead of "Too much? Stop here".',
     }),
   ],
   preview: { select: { title: 'heading', subtitle: 'id' } },
@@ -583,6 +687,11 @@ export const guidedExercise = defineType({
               type: 'string',
               description: 'e.g. "Quick version · 30 seconds". Needs a quick version below.',
             }),
+            defineField({
+              name: 'privateLine',
+              type: 'string',
+              description: 'Optional: instead of "Private to you. You can pause at any point."',
+            }),
           ],
         }),
         defineField({
@@ -610,6 +719,14 @@ export const guidedExercise = defineType({
               name: 'items',
               type: 'array',
               of: [defineArrayMember({ type: 'string' })],
+              description: 'May use answers saved last time, e.g. "1. Notice {protection}".',
+            }),
+            defineField({
+              name: 'fallbackItems',
+              type: 'array',
+              of: [defineArrayMember({ type: 'string' })],
+              description:
+                'Needed when a line uses an answer: the same lines in order, without answers.',
             }),
             defineField({ name: 'blocks', type: 'array', of: REFLECTION_BLOCKS }),
           ],
@@ -621,8 +738,17 @@ export const guidedExercise = defineType({
           description:
             'Answers go into text with {answer id}, e.g. "{notice}". Add |label, |lower, |lowerfirst or |upperfirst, e.g. "{after|lower}".',
           fields: [
-            defineField({ name: 'eyebrow', type: 'string', description: 'e.g. "My alarm check".' }),
-            defineField({ name: 'quote', type: 'string' }),
+            defineField({
+              name: 'eyebrow',
+              type: 'string',
+              description: 'e.g. "My alarm check". May use {answer id}.',
+            }),
+            defineField({ name: 'eyebrowFallback', type: 'string' }),
+            defineField({
+              name: 'quote',
+              type: 'string',
+              description: 'Leave empty for a card with only rows.',
+            }),
             defineField({
               name: 'quoteFallback',
               type: 'string',
@@ -637,7 +763,14 @@ export const guidedExercise = defineType({
                   name: 'reflectionCardRow',
                   fields: [
                     defineField({ name: 'label', type: 'string' }),
+                    defineField({ name: 'labelFallback', type: 'string' }),
                     defineField({ name: 'value', type: 'string' }),
+                    defineField({
+                      name: 'width',
+                      type: 'string',
+                      options: { list: ['half', 'third'], layout: 'radio' },
+                      description: 'Optional: side by side with its neighbours.',
+                    }),
                     defineField({
                       name: 'fallbacks',
                       type: 'array',
@@ -649,6 +782,13 @@ export const guidedExercise = defineType({
               ],
             }),
             defineField({ name: 'closingLine', type: 'string' }),
+            defineField({ name: 'closingLineFallback', type: 'string' }),
+            defineField({
+              name: 'shareLabel',
+              type: 'string',
+              description:
+                'Optional: one share button with these words, and no "Who could you share this with?".',
+            }),
             defineField({
               name: 'buttonLabel',
               type: 'string',
@@ -682,6 +822,18 @@ export const guidedExercise = defineType({
               of: [defineArrayMember({ type: 'string' })],
             }),
             defineField({ name: 'blocks', type: 'array', of: REFLECTION_BLOCKS }),
+          ],
+        }),
+        defineField({
+          name: 'map',
+          title: 'Makes a map',
+          type: 'object',
+          description:
+            'Protective Pattern Mapping only: the answer ids other tools use as "from your map".',
+          fields: [
+            defineField({ name: 'name', type: 'string' }),
+            defineField({ name: 'needed', type: 'string' }),
+            defineField({ name: 'costs', type: 'string' }),
           ],
         }),
       ],

@@ -56,14 +56,19 @@
         "heading": "Which protector would you like to thank?",
         "blocks": [
           {
-            "_type": "reflectionText",
+            "_type": "reflectionChoice",
             "id": "protector",
-            "label": "Its name",
-            "placeholder": "For example: The Planner."
+            "layout": "list",
+            "fromMap": true,
+            "options": [
+              { "id": "new", "label": "One I haven’t mapped yet", "own": "protector-own" }
+            ]
           },
           {
-            "_type": "reflectionNote",
-            "text": "Use the name from your map in Protective Pattern Mapping, or give a new one a name."
+            "_type": "reflectionText",
+            "id": "protector-own",
+            "label": "Its name",
+            "placeholder": "For example: The Planner."
           },
           {
             "_type": "reflectionChoice",
@@ -104,7 +109,8 @@
               {
                 "id": "judged",
                 "label": "Kept me from being judged",
-                "short": "keeping me from being judged"
+                "short": "keeping me from being judged",
+                "card": "Being judged"
               },
               {
                 "id": "school",
@@ -125,7 +131,7 @@
           },
           {
             "_type": "reflectionCard",
-            "title": "“Thank you, {protector}, for {thanks}.”",
+            "title": "“Thank you, {protector|name}, {thanks|for}.”",
             "fallback": "“I see you, and I know you were trying to help.”",
             "body": "With your gesture, say it silently, or out loud if you can. Then notice how it lands in your body."
           },
@@ -171,8 +177,9 @@
         "headingFallback": "What does it need to hear from you now?",
         "blocks": [
           {
-            "_type": "reflectionNote",
-            "text": "Start with what you needed back then, from your map, for example: “Mistakes are allowed now.”"
+            "_type": "reflectionCard",
+            "title": "{map-needed}",
+            "body": "On your map, you said this is what you needed back then. You can offer it now."
           },
           {
             "_type": "reflectionChoice",
@@ -200,7 +207,7 @@
         "outlineTitle": "Notice",
         "outlineHint": "Feel what changes in your body.",
         "eyebrow": "Notice",
-        "heading": "How does it feel in your {where} now?",
+        "heading": "How {where|does} feel now?",
         "headingFallback": "How does that place feel now?",
         "blocks": [
           {
@@ -246,9 +253,10 @@
           {
             "_type": "reflectionText",
             "id": "plan",
-            "label": "When I feel my protector, I’ll…",
+            "label": "When I feel {protector}, I’ll…",
             "placeholder": "For example: put my hand on my heart.",
-            "multiline": true
+            "multiline": true,
+            "labelFallback": "When I feel my protector, I’ll…"
           },
           {
             "_type": "reflectionText",
@@ -311,9 +319,9 @@
       "eyebrow": "Quick version · 30 seconds",
       "heading": "Thank your protector in 30 seconds.",
       "items": [
-        "1. Notice your protector, for example The Planner in your shoulders.",
+        "1. Notice it: {protector}, in your {where}.",
         "2. Make your gesture and breathe out slowly.",
-        "3. Say, for example: “Thank you, Planner. Mistakes are allowed now.”"
+        "3. Say: “Thank you, {protector|name}. {reassure|first}”"
       ],
       "blocks": [
         {
@@ -328,20 +336,26 @@
             { "id": "settled", "label": "Settled" }
           ]
         }
+      ],
+      "fallbackItems": [
+        "1. Notice your protector, for example The Planner in your shoulders.",
+        "2. Make your gesture and breathe out slowly.",
+        "3. Say, for example: “Thank you, Planner. Mistakes are allowed now.”"
       ]
     },
     "card": {
-      "eyebrow": "My letter to my protector",
-      "quote": "“Thank you, {protector}. {say|upperfirst}”",
+      "eyebrow": "My letter to {protector}",
+      "quote": "“Thank you, {protector|name}. {reassure|lines}”",
       "quoteFallback": "“I see you, and I know you were trying to help.”",
       "rows": [
-        { "label": "It kept me from", "value": "{thanks|label}" },
+        { "label": "It kept me from", "value": "{thanks|card}" },
         { "label": "It’s afraid that", "value": "{fear|label}" },
         { "label": "When I feel it, I’ll", "value": "{plan|upperfirst}" }
       ],
       "closingLine": "Protectors take time to trust. Each time you thank it, it can soften a little more.",
       "buttonLabel": "See my letter",
-      "nextStep": { "label": "The Cost and Gift Inventory", "slug": "cost-and-gift-inventory" }
+      "nextStep": { "label": "The Cost and Gift Inventory", "slug": "cost-and-gift-inventory" },
+      "eyebrowFallback": "My letter to my protector"
     },
     "followUp": {
       "eyebrow": "Last time",
@@ -378,10 +392,7 @@
           "placeholder": "For example: My shoulders dropped a little when I said it.",
           "multiline": true
         },
-        {
-          "_type": "reflectionNote",
-          "text": "Not yet is fine. Thanking it afterwards counts too."
-        }
+        { "_type": "reflectionNote", "text": "Not yet is fine. Thanking it afterwards counts too." }
       ]
     }
   }

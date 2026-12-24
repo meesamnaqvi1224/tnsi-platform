@@ -181,7 +181,11 @@
       "quote": "“{sentence}”",
       "quoteFallback": "“Honest, and still connected.”",
       "rows": [
-        { "label": "Said to", "value": "{to|label}, {when}" },
+        {
+          "label": "Said to",
+          "value": "{to|label} · {when|upperfirst}",
+          "fallbacks": ["{to|label}"]
+        },
         { "label": "In me", "value": "{in-me|label}" },
         { "label": "In the conversation", "value": "{conversation|label}" }
       ],

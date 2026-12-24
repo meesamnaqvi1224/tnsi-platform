@@ -6,7 +6,8 @@
       "eyebrow": "Capacity · Reflection tool",
       "meta": "About 4 minutes · Before it all gets too much",
       "tagline": "Your system has been sending you signals. This is a chance to listen before it has to shout.",
-      "whenToUse": "When you sense you’re running low but aren’t sure how full you are."
+      "whenToUse": "When you sense you’re running low but aren’t sure how full you are.",
+      "privateLine": "There are no wrong answers. You can pause at any point."
     },
     "opener": "Take one deep breath in through your nose. Let it out slowly through your mouth, and feel your feet on the ground.",
     "screens": [
@@ -32,7 +33,7 @@
               { "id": "aching", "label": "Aching or sore" },
               { "id": "heavy", "label": "Heavy" },
               { "id": "restless", "label": "Restless or agitated" },
-              { "id": "nothing", "label": "Nothing I notice" }
+              { "id": "nothing", "label": "Nothing I notice", "filler": true }
             ]
           },
           { "_type": "reflectionCard", "title": "Just notice. You don’t need to fix anything yet." }
@@ -92,7 +93,7 @@
               { "id": "pulling-away", "label": "Pulling away" },
               { "id": "impatient", "label": "Impatient" },
               { "id": "yes-too-much", "label": "Saying yes too much" },
-              { "id": "no-change", "label": "No change" }
+              { "id": "no-change", "label": "No change", "filler": true }
             ]
           },
           {
@@ -117,6 +118,12 @@
         "eyebrow": "Read the signal",
         "heading": "How full is your capacity today?",
         "blocks": [
+          {
+            "_type": "reflectionRecap",
+            "from": ["body", "mind", "feelings", "people", "doing"],
+            "one": "You noticed {n} signal",
+            "many": "You noticed {n} signals"
+          },
           {
             "_type": "reflectionChoice",
             "id": "capacity",
@@ -179,15 +186,16 @@
       "quote": "{capacity|label}",
       "quoteFallback": "Noticing early is a kindness to yourself.",
       "rows": [
-        { "label": "Body", "value": "{body|label}" },
-        { "label": "Mind", "value": "{mind|label}" },
-        { "label": "Feelings", "value": "{feelings|label}" },
-        { "label": "People", "value": "{people|label}" },
-        { "label": "Doing", "value": "{doing|label}" },
+        { "label": "Body", "value": "{body|label}", "width": "half" },
+        { "label": "Mind", "value": "{mind|label}", "width": "half" },
+        { "label": "Feelings", "value": "{feelings|label}", "width": "half" },
+        { "label": "People", "value": "{people|label}", "width": "half" },
+        { "label": "Doing", "value": "{doing|label}", "width": "half" },
         { "label": "My one small thing", "value": "{small|label}" }
       ],
       "closingLine": "Noticing early is a kindness to yourself.",
-      "buttonLabel": "See your scan"
+      "buttonLabel": "See your scan",
+      "shareLabel": "Share with my practitioner"
     }
   }
 }
