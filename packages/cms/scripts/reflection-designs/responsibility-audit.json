@@ -1,6 +1,6 @@
 {
   "slug": "responsibility-audit",
-  "source": "Reflection Tools - Full Detail (Caroline, 17 Dec 2026), pages 47-50, text and 'In the app' mock-ups. Sort them uses three written lists, because the app cannot yet build a list from what was written in an earlier step.",
+  "source": "Reflection Tools - Full Detail (Caroline, 23 Dec 2026), pages 47-50, text and 'In the app' mock-ups.",
   "design": {
     "start": {
       "eyebrow": "Capacity · Reflection tool",
@@ -23,23 +23,10 @@
             "id": "before",
             "layout": "row",
             "options": [
-              {
-                "id": "too-heavy",
-                "label": "Too heavy",
-                "goto": "shorter"
-              },
-              {
-                "id": "heavy",
-                "label": "Heavy"
-              },
-              {
-                "id": "little",
-                "label": "A little heavy"
-              },
-              {
-                "id": "light",
-                "label": "Light"
-              }
+              { "id": "too-heavy", "label": "Too heavy", "goto": "shorter" },
+              { "id": "heavy", "label": "Heavy" },
+              { "id": "little", "label": "A little heavy" },
+              { "id": "light", "label": "Light" }
             ]
           },
           {
@@ -52,22 +39,10 @@
             "label": "Choose your settling gesture",
             "layout": "grid",
             "options": [
-              {
-                "id": "hands-open",
-                "label": "Hands open on my lap"
-              },
-              {
-                "id": "chest",
-                "label": "Hand on my chest"
-              },
-              {
-                "id": "shoulders",
-                "label": "Shoulders soft"
-              },
-              {
-                "id": "feet",
-                "label": "Feet pressing down"
-              }
+              { "id": "hands-open", "label": "Hands open on my lap" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "shoulders", "label": "Shoulders soft" },
+              { "id": "feet", "label": "Feet pressing down" }
             ]
           }
         ]
@@ -83,7 +58,7 @@
             "_type": "reflectionText",
             "id": "carrying",
             "label": "Everything on your mind",
-            "placeholder": "For example: Mum’s health. My sister’s divorce. The team deadline. My son’s exams.",
+            "placeholder": "Mum’s health. My sister’s divorce. The team deadline. My son’s exams. The neighbour’s fence…",
             "multiline": true
           },
           {
@@ -105,18 +80,9 @@
             "id": "sorted",
             "from": ["carrying"],
             "groups": [
-              {
-                "id": "responsible",
-                "label": "Responsible"
-              },
-              {
-                "id": "influencing",
-                "label": "Influencing"
-              },
-              {
-                "id": "concerned",
-                "label": "Concerned"
-              }
+              { "id": "responsible", "label": "Responsible" },
+              { "id": "influencing", "label": "Influencing" },
+              { "id": "concerned", "label": "Concerned" }
             ]
           },
           {
@@ -132,11 +98,7 @@
         "eyebrow": "Feel the difference",
         "heading": "Choose one you marked “concerned”.",
         "blocks": [
-          {
-            "_type": "reflectionPick",
-            "id": "held",
-            "from": "concerned"
-          },
+          { "_type": "reflectionPick", "id": "held", "from": "concerned" },
           {
             "_type": "reflectionCue",
             "icon": "move",
@@ -149,30 +111,12 @@
             "label": "What do you notice?",
             "layout": "grid",
             "options": [
-              {
-                "id": "lighter",
-                "label": "Lighter"
-              },
-              {
-                "id": "guilt",
-                "label": "Guilt"
-              },
-              {
-                "id": "relief",
-                "label": "Relief"
-              },
-              {
-                "id": "resistance",
-                "label": "Resistance"
-              },
-              {
-                "id": "sadness",
-                "label": "Sadness"
-              },
-              {
-                "id": "nothing-yet",
-                "label": "Nothing yet"
-              }
+              { "id": "lighter", "label": "Lighter" },
+              { "id": "guilt", "label": "Guilt" },
+              { "id": "relief", "label": "Relief" },
+              { "id": "resistance", "label": "Resistance" },
+              { "id": "sadness", "label": "Sadness" },
+              { "id": "nothing-yet", "label": "Nothing yet" }
             ]
           },
           {
@@ -193,18 +137,9 @@
             "id": "energy",
             "layout": "row",
             "options": [
-              {
-                "id": "responsible",
-                "label": "Responsible"
-              },
-              {
-                "id": "influencing",
-                "label": "Influencing"
-              },
-              {
-                "id": "concerned",
-                "label": "Concerned"
-              }
+              { "id": "responsible", "label": "Responsible" },
+              { "id": "influencing", "label": "Influencing" },
+              { "id": "concerned", "label": "Concerned" }
             ]
           },
           {
@@ -273,22 +208,10 @@
             "id": "after",
             "layout": "row",
             "options": [
-              {
-                "id": "too-heavy",
-                "label": "Too heavy"
-              },
-              {
-                "id": "heavy",
-                "label": "Heavy"
-              },
-              {
-                "id": "little",
-                "label": "A little heavy"
-              },
-              {
-                "id": "light",
-                "label": "Light"
-              }
+              { "id": "too-heavy", "label": "Too heavy" },
+              { "id": "heavy", "label": "Heavy" },
+              { "id": "little", "label": "A little heavy" },
+              { "id": "light", "label": "Light" }
             ]
           },
           {
@@ -315,10 +238,7 @@
         "heading": "Put it down for a moment.",
         "next": "start",
         "nextLabel": "Finish for today",
-        "secondary": {
-          "label": "I feel steadier: start the audit",
-          "goto": "carrying"
-        },
+        "secondary": { "label": "I feel steadier: start the audit", "goto": "carrying" },
         "blocks": [
           {
             "_type": "reflectionCue",
@@ -338,22 +258,10 @@
             "label": "What do you notice?",
             "layout": "grid",
             "options": [
-              {
-                "id": "slower",
-                "label": "Slower breath"
-              },
-              {
-                "id": "softer",
-                "label": "Softer"
-              },
-              {
-                "id": "nothing-yet",
-                "label": "Nothing yet"
-              },
-              {
-                "id": "too-much",
-                "label": "Too much"
-              }
+              { "id": "slower", "label": "Slower breath" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
             ]
           },
           {
@@ -378,22 +286,10 @@
           "label": "How heavy does it feel now?",
           "layout": "row",
           "options": [
-            {
-              "id": "too-heavy",
-              "label": "Too heavy"
-            },
-            {
-              "id": "heavy",
-              "label": "Heavy"
-            },
-            {
-              "id": "little",
-              "label": "A little heavy"
-            },
-            {
-              "id": "light",
-              "label": "Light"
-            }
+            { "id": "too-heavy", "label": "Too heavy" },
+            { "id": "heavy", "label": "Heavy" },
+            { "id": "little", "label": "A little heavy" },
+            { "id": "light", "label": "Light" }
           ]
         }
       ]
@@ -402,25 +298,13 @@
       "eyebrow": "My responsibility audit",
       "quote": "“I can care about it without carrying it.”",
       "rows": [
-        {
-          "label": "Mine to do",
-          "value": "{responsible|upperfirst}"
-        },
-        {
-          "label": "I can influence",
-          "value": "{influencing|upperfirst}"
-        },
-        {
-          "label": "I care, but it’s not mine",
-          "value": "{concerned|upperfirst}"
-        },
-        {
-          "label": "My plan",
-          "value": "{plan|upperfirst}"
-        }
+        { "label": "Mine to do", "value": "{responsible|upperfirst}" },
+        { "label": "I can influence", "value": "{influencing|upperfirst}" },
+        { "label": "I care, but it’s not mine", "value": "{concerned|upperfirst}" }
       ],
       "closingLine": "Caring deeply isn’t the same as having to carry it.",
-      "buttonLabel": "See my audit"
+      "buttonLabel": "See my audit",
+      "nextStep": { "label": "Capacity Ledger", "slug": "capacity-ledger" }
     },
     "followUp": {
       "eyebrow": "Last time",
@@ -433,18 +317,9 @@
           "label": "How did it go?",
           "layout": "row",
           "options": [
-            {
-              "id": "managed",
-              "label": "I managed it"
-            },
-            {
-              "id": "partly",
-              "label": "Partly"
-            },
-            {
-              "id": "picked-up",
-              "label": "I picked it up"
-            }
+            { "id": "managed", "label": "I managed it" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "picked-up", "label": "I picked it up" }
           ]
         },
         {
@@ -453,22 +328,10 @@
           "label": "What happened in your body?",
           "layout": "grid",
           "options": [
-            {
-              "id": "slower",
-              "label": "Slower breath"
-            },
-            {
-              "id": "softer",
-              "label": "Softer"
-            },
-            {
-              "id": "nothing-yet",
-              "label": "Nothing yet"
-            },
-            {
-              "id": "too-much",
-              "label": "Too much"
-            }
+            { "id": "slower", "label": "Slower breath" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
           ]
         },
         {
@@ -478,10 +341,7 @@
           "placeholder": "For example: I listened, and didn’t try to solve it.",
           "multiline": true
         },
-        {
-          "_type": "reflectionNote",
-          "text": "Picking it back up is fine. Noticing it counts too."
-        }
+        { "_type": "reflectionNote", "text": "Picking it back up is fine. Noticing it counts too." }
       ]
     }
   }

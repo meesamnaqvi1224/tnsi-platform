@@ -23,23 +23,10 @@
             "id": "before",
             "layout": "row",
             "options": [
-              {
-                "id": "far",
-                "label": "Far away",
-                "goto": "shorter"
-              },
-              {
-                "id": "foggy",
-                "label": "Foggy"
-              },
-              {
-                "id": "partly",
-                "label": "Partly present"
-              },
-              {
-                "id": "present",
-                "label": "Present"
-              }
+              { "id": "far", "label": "Far away", "goto": "shorter" },
+              { "id": "foggy", "label": "Foggy" },
+              { "id": "partly", "label": "Partly present" },
+              { "id": "present", "label": "Present" }
             ]
           },
           {
@@ -52,22 +39,10 @@
             "label": "Choose your steadying gesture",
             "layout": "grid",
             "options": [
-              {
-                "id": "thighs",
-                "label": "Hands on my thighs"
-              },
-              {
-                "id": "chest",
-                "label": "Hand on my chest"
-              },
-              {
-                "id": "feet",
-                "label": "Feet pressing down"
-              },
-              {
-                "id": "warm",
-                "label": "Holding something warm"
-              }
+              { "id": "thighs", "label": "Hands on my thighs" },
+              { "id": "chest", "label": "Hand on my chest" },
+              { "id": "feet", "label": "Feet pressing down" },
+              { "id": "warm", "label": "Holding something warm" }
             ]
           }
         ]
@@ -84,30 +59,12 @@
             "id": "signal",
             "layout": "grid",
             "options": [
-              {
-                "id": "exhaustion",
-                "label": "Exhaustion"
-              },
-              {
-                "id": "fog",
-                "label": "Brain fog"
-              },
-              {
-                "id": "snapping",
-                "label": "Snapping at people"
-              },
-              {
-                "id": "stuck",
-                "label": "Can’t get started"
-              },
-              {
-                "id": "aches",
-                "label": "Aches or tension"
-              },
-              {
-                "id": "hide",
-                "label": "Wanting to hide"
-              }
+              { "id": "exhaustion", "label": "Exhaustion" },
+              { "id": "fog", "label": "Brain fog" },
+              { "id": "snapping", "label": "Snapping at people" },
+              { "id": "stuck", "label": "Can’t get started" },
+              { "id": "aches", "label": "Aches or tension" },
+              { "id": "hide", "label": "Wanting to hide" }
             ]
           },
           {
@@ -116,30 +73,12 @@
             "label": "Where do you feel it?",
             "layout": "grid",
             "options": [
-              {
-                "id": "head",
-                "label": "Head"
-              },
-              {
-                "id": "eyes",
-                "label": "Eyes"
-              },
-              {
-                "id": "chest",
-                "label": "Chest"
-              },
-              {
-                "id": "stomach",
-                "label": "Stomach"
-              },
-              {
-                "id": "shoulders",
-                "label": "Shoulders"
-              },
-              {
-                "id": "all-over",
-                "label": "All over"
-              }
+              { "id": "head", "label": "Head", "short": "in my head" },
+              { "id": "eyes", "label": "Eyes", "short": "behind my eyes" },
+              { "id": "chest", "label": "Chest", "short": "in my chest" },
+              { "id": "stomach", "label": "Stomach", "short": "in my stomach" },
+              { "id": "shoulders", "label": "Shoulders", "short": "in my shoulders" },
+              { "id": "all-over", "label": "All over", "short": "all over" }
             ]
           }
         ]
@@ -168,22 +107,10 @@
             "label": "What do you notice?",
             "layout": "grid",
             "options": [
-              {
-                "id": "more-here",
-                "label": "More in the room"
-              },
-              {
-                "id": "softer",
-                "label": "Softer"
-              },
-              {
-                "id": "nothing-yet",
-                "label": "Nothing yet"
-              },
-              {
-                "id": "too-much",
-                "label": "Too much"
-              }
+              { "id": "more-here", "label": "More in the room" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
             ]
           }
         ]
@@ -200,30 +127,12 @@
             "id": "message",
             "layout": "grid",
             "options": [
-              {
-                "id": "slow",
-                "label": "Slow down"
-              },
-              {
-                "id": "stop",
-                "label": "Stop"
-              },
-              {
-                "id": "care",
-                "label": "I need care"
-              },
-              {
-                "id": "not-right",
-                "label": "Something isn’t right"
-              },
-              {
-                "id": "alone",
-                "label": "I can’t do this alone"
-              },
-              {
-                "id": "unsure",
-                "label": "I’m not sure yet"
-              }
+              { "id": "slow", "label": "Slow down" },
+              { "id": "stop", "label": "Stop" },
+              { "id": "care", "label": "I need care" },
+              { "id": "not-right", "label": "Something isn’t right" },
+              { "id": "alone", "label": "I can’t do this alone" },
+              { "id": "unsure", "label": "I’m not sure yet" }
             ]
           },
           {
@@ -247,38 +156,14 @@
             "layout": "grid",
             "multiple": true,
             "options": [
-              {
-                "id": "sleep",
-                "label": "Sleep"
-              },
-              {
-                "id": "food",
-                "label": "Food or water"
-              },
-              {
-                "id": "quiet",
-                "label": "Quiet"
-              },
-              {
-                "id": "connection",
-                "label": "Connection"
-              },
-              {
-                "id": "outside",
-                "label": "Time outside"
-              },
-              {
-                "id": "help",
-                "label": "Help"
-              },
-              {
-                "id": "screens",
-                "label": "Rest from screens"
-              },
-              {
-                "id": "else",
-                "label": "Something else"
-              }
+              { "id": "sleep", "label": "Sleep" },
+              { "id": "food", "label": "Food or water" },
+              { "id": "quiet", "label": "Quiet" },
+              { "id": "connection", "label": "Connection" },
+              { "id": "outside", "label": "Time outside" },
+              { "id": "help", "label": "Help" },
+              { "id": "screens", "label": "Rest from screens" },
+              { "id": "else", "label": "Something else" }
             ]
           },
           {
@@ -301,27 +186,39 @@
             "options": [
               {
                 "id": "rest",
-                "label": "Rest for ten minutes"
+                "label": "Rest for ten minutes",
+                "short": "rest for ten minutes",
+                "card": "Rest for ten minutes"
               },
               {
                 "id": "eat",
-                "label": "Eat or drink something"
+                "label": "Eat or drink something",
+                "short": "eat or drink something",
+                "card": "Eat or drink something"
               },
               {
                 "id": "help",
-                "label": "Ask for help"
+                "label": "Ask for help",
+                "short": "ask for help",
+                "card": "Ask for help"
               },
               {
                 "id": "move",
-                "label": "Cancel or move one thing"
+                "label": "Cancel or move one thing",
+                "short": "cancel or move one thing",
+                "card": "Cancel or move one thing"
               },
               {
                 "id": "outside",
-                "label": "Step outside"
+                "label": "Step outside",
+                "short": "step outside",
+                "card": "Step outside"
               },
               {
                 "id": "noticing",
-                "label": "I can’t change anything today: noticing is my adjustment"
+                "label": "I can’t change anything today",
+                "short": "notice the signal",
+                "card": "Noticing the signal"
               }
             ]
           },
@@ -343,22 +240,10 @@
             "id": "after",
             "layout": "row",
             "options": [
-              {
-                "id": "far",
-                "label": "Far away"
-              },
-              {
-                "id": "foggy",
-                "label": "Foggy"
-              },
-              {
-                "id": "partly",
-                "label": "Partly present"
-              },
-              {
-                "id": "present",
-                "label": "Present"
-              }
+              { "id": "far", "label": "Far away" },
+              { "id": "foggy", "label": "Foggy" },
+              { "id": "partly", "label": "Partly present" },
+              { "id": "present", "label": "Present" }
             ]
           },
           {
@@ -385,10 +270,7 @@
         "heading": "Let’s come back into your body first.",
         "next": "start",
         "nextLabel": "Finish for today",
-        "secondary": {
-          "label": "I feel more here: find the signal",
-          "goto": "signal"
-        },
+        "secondary": { "label": "I feel more here: find the signal", "goto": "signal" },
         "blocks": [
           {
             "_type": "reflectionCue",
@@ -408,22 +290,10 @@
             "label": "What do you notice?",
             "layout": "grid",
             "options": [
-              {
-                "id": "more-here",
-                "label": "More in the room"
-              },
-              {
-                "id": "softer",
-                "label": "Softer"
-              },
-              {
-                "id": "nothing-yet",
-                "label": "Nothing yet"
-              },
-              {
-                "id": "too-much",
-                "label": "Too much"
-              }
+              { "id": "more-here", "label": "More in the room" },
+              { "id": "softer", "label": "Softer" },
+              { "id": "nothing-yet", "label": "Nothing yet" },
+              { "id": "too-much", "label": "Too much" }
             ]
           },
           {
@@ -448,22 +318,10 @@
           "label": "How present do you feel now?",
           "layout": "row",
           "options": [
-            {
-              "id": "far",
-              "label": "Far away"
-            },
-            {
-              "id": "foggy",
-              "label": "Foggy"
-            },
-            {
-              "id": "partly",
-              "label": "Partly present"
-            },
-            {
-              "id": "present",
-              "label": "Present"
-            }
+            { "id": "far", "label": "Far away" },
+            { "id": "foggy", "label": "Foggy" },
+            { "id": "partly", "label": "Partly present" },
+            { "id": "present", "label": "Present" }
           ]
         }
       ]
@@ -474,7 +332,7 @@
       "rows": [
         {
           "label": "The signal",
-          "value": "{signal|label}, {where|lower}",
+          "value": "{signal|label}, {where}",
           "fallbacks": ["{signal|label}"]
         },
         {
@@ -482,26 +340,16 @@
           "value": "{message|label}. {message-own|upperfirst}",
           "fallbacks": ["{message|label}", "{message-own|upperfirst}"]
         },
-        {
-          "label": "What’s missing",
-          "value": "{missing|label}"
-        },
-        {
-          "label": "My adjustment",
-          "value": "{adjustment|label}"
-        }
+        { "label": "My adjustment", "value": "{adjustment|card}" }
       ],
       "closingLine": "Your limits aren’t something to push through. They’re your body asking for what it needs.",
       "buttonLabel": "See my translation",
-      "nextStep": {
-        "label": "The Responsibility Audit",
-        "slug": "responsibility-audit"
-      }
+      "nextStep": { "label": "The Responsibility Audit", "slug": "responsibility-audit" }
     },
     "followUp": {
       "eyebrow": "Last time",
-      "heading": "Your signal said: {message|lowerfirst}. You planned to try it: {moment}.",
-      "requires": ["message", "moment"],
+      "heading": "Your signal said: {message|lowerfirst}. You planned to {adjustment}.",
+      "requires": ["message", "adjustment"],
       "blocks": [
         {
           "_type": "reflectionChoice",
@@ -509,18 +357,9 @@
           "label": "Did you?",
           "layout": "row",
           "options": [
-            {
-              "id": "yes",
-              "label": "Yes"
-            },
-            {
-              "id": "partly",
-              "label": "Partly"
-            },
-            {
-              "id": "not-yet",
-              "label": "Not yet"
-            }
+            { "id": "yes", "label": "Yes" },
+            { "id": "partly", "label": "Partly" },
+            { "id": "not-yet", "label": "Not yet" }
           ]
         },
         {
@@ -529,22 +368,10 @@
           "label": "What happened in your body?",
           "layout": "grid",
           "options": [
-            {
-              "id": "more-here",
-              "label": "More in the room"
-            },
-            {
-              "id": "softer",
-              "label": "Softer"
-            },
-            {
-              "id": "nothing-yet",
-              "label": "Nothing yet"
-            },
-            {
-              "id": "too-much",
-              "label": "Too much"
-            }
+            { "id": "more-here", "label": "More in the room" },
+            { "id": "softer", "label": "Softer" },
+            { "id": "nothing-yet", "label": "Nothing yet" },
+            { "id": "too-much", "label": "Too much" }
           ]
         },
         {
@@ -554,10 +381,7 @@
           "placeholder": "For example: The fog lifted a little after a short walk.",
           "multiline": true
         },
-        {
-          "_type": "reflectionNote",
-          "text": "Not yet is fine. Noticing the signal counts too."
-        }
+        { "_type": "reflectionNote", "text": "Not yet is fine. Noticing the signal counts too." }
       ]
     }
   }

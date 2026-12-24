@@ -174,12 +174,9 @@
             "_type": "reflectionCard",
             "title": "It made sense then.",
             "body": "This pattern was a clever answer to something hard. Looking at where it came from isn’t about blame."
-          },
-          {
-            "_type": "reflectionNote",
-            "text": "This feels like too much today? It’s fine to skip this step."
           }
-        ]
+        ],
+        "skipLabel": "This feels like too much today? Skip this step."
       },
       {
         "id": "costs",
@@ -201,7 +198,7 @@
               { "id": "health", "label": "Health" },
               { "id": "time", "label": "Time" },
               { "id": "trust", "label": "Trust in myself" },
-              { "id": "something-else", "label": "Something else" }
+              { "id": "something-else", "label": "Something else", "filler": true }
             ]
           },
           { "_type": "reflectionNote", "text": "Choose as many as fit." }
@@ -292,9 +289,9 @@
       "eyebrow": "Quick version · 30 seconds",
       "heading": "Catch the pattern in 30 seconds.",
       "items": [
-        "1. Notice where you feel your pattern, for example The Planner in your shoulders.",
+        "1. Notice where you feel it: {character}, in your {where}.",
         "2. Make your gesture and breathe out slowly.",
-        "3. Say its name, for example: “That’s The Planner. It’s trying to keep me safe.”"
+        "3. Say: “That’s {character}. It’s trying to keep me safe.”"
       ],
       "blocks": [
         {
@@ -309,6 +306,11 @@
             { "id": "settled", "label": "Settled" }
           ]
         }
+      ],
+      "fallbackItems": [
+        "1. Notice where you feel your pattern, for example The Planner in your shoulders.",
+        "2. Make your gesture and breathe out slowly.",
+        "3. Say its name, for example: “That’s The Planner. It’s trying to keep me safe.”"
       ]
     },
     "card": {
@@ -324,9 +326,10 @@
         },
         { "label": "What it costs me now", "value": "{costs|label}" }
       ],
-      "closingLine": "This pattern kept you safe. You can respect it and still choose differently.",
+      "closingLine": "{character|upperfirst} kept you safe. You can respect it and still choose differently.",
       "buttonLabel": "See my map",
-      "nextStep": { "label": "Thank the Protector", "slug": "thank-the-protector" }
+      "nextStep": { "label": "Thank the Protector", "slug": "thank-the-protector" },
+      "closingLineFallback": "This pattern kept you safe. You can respect it and still choose differently."
     },
     "followUp": {
       "eyebrow": "Last time",
@@ -368,6 +371,7 @@
           "text": "Not yet is fine. Catching it after the fact counts too."
         }
       ]
-    }
+    },
+    "map": { "name": "character", "needed": "needed", "costs": "costs" }
   }
 }

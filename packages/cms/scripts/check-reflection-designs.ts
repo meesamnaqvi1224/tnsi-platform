@@ -9,7 +9,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { mainScreens, parseReflectionDesign } from '@tnsi/core';
+import { droppedText, mainScreens, parseReflectionDesign } from '@tnsi/core';
 
 const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'reflection-designs');
 
@@ -26,6 +26,13 @@ for (const file of readdirSync(DIR)
   if (!design || !slugOk) {
     failed += 1;
     console.log(`FAIL  ${file}${slugOk ? '' : ' (slug does not match the file name)'}`);
+    continue;
+  }
+  const dropped = droppedText(raw.design, design);
+  if (dropped.length > 0) {
+    failed += 1;
+    console.log(`FAIL  ${file} (too long, so the app would leave it out)`);
+    for (const text of dropped) console.log(`        ${text}`);
     continue;
   }
   const parts = [

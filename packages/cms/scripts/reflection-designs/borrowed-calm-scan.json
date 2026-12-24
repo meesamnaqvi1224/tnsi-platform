@@ -39,14 +39,10 @@
             "label": "Choose your calm gesture",
             "layout": "grid",
             "options": [
-              { "id": "chest", "label": "Hand on my chest", "short": "press my hand to my chest" },
-              {
-                "id": "thumb",
-                "label": "Thumb and finger",
-                "short": "press my thumb and finger together"
-              },
-              { "id": "belly", "label": "Hand on my belly", "short": "rest my hand on my belly" },
-              { "id": "arms", "label": "Arms round myself", "short": "put my arms round myself" }
+              { "id": "chest", "label": "Hand on my chest", "short": "your hand on your chest" },
+              { "id": "thumb", "label": "Thumb and finger", "short": "your thumb and finger" },
+              { "id": "belly", "label": "Hand on my belly", "short": "your hand on your belly" },
+              { "id": "arms", "label": "Arms round myself", "short": "your arms round yourself" }
             ]
           },
           {
@@ -221,8 +217,8 @@
         "id": "shorter",
         "counted": false,
         "headerLabel": "Shorter version",
-        "eyebrow": "Start with your body",
-        "heading": "Let your body settle first.",
+        "eyebrow": "Let’s keep it simple",
+        "heading": "Your body first. Nothing to imagine.",
         "next": "plan",
         "blocks": [
           {
@@ -249,19 +245,29 @@
               { "id": "too-much", "label": "Too much" }
             ]
           },
-          { "_type": "reflectionNote", "text": "That’s enough for today." }
-        ]
+          {
+            "_type": "reflectionNote",
+            "text": "That’s enough for today. You can do the full scan when you feel steadier."
+          }
+        ],
+        "secondary": { "label": "I feel steadier: do the full scan", "goto": "here" }
       }
     ],
     "quick": {
       "eyebrow": "Quick version · 30 seconds",
       "heading": "Borrow your calm.",
       "items": [
-        "1. Breathe out slowly.",
-        "2. Make your gesture.",
-        "3. Bring one of your calm cues to mind, and stay with it for three breaths."
+        "1. Breathe out slowly, longer than you breathe in.",
+        "2. Make your gesture: {gesture}.",
+        "3. Bring one calm cue to mind and stay with it for three breaths."
       ],
       "blocks": [
+        {
+          "_type": "reflectionAnswers",
+          "id": "quick-cue",
+          "label": "Your calm cues",
+          "from": ["sign", "who", "place-words"]
+        },
         {
           "_type": "reflectionChoice",
           "id": "quick-after",
@@ -274,6 +280,11 @@
             { "id": "settled", "label": "Settled" }
           ]
         }
+      ],
+      "fallbackItems": [
+        "1. Breathe out slowly, longer than you breathe in.",
+        "2. Make your gesture.",
+        "3. Bring one calm cue to mind and stay with it for three breaths."
       ]
     },
     "card": {
@@ -289,11 +300,12 @@
         }
       ],
       "closingLine": "Calm is already part of your life. Your gesture can bring it back.",
-      "buttonLabel": "See my calm"
+      "buttonLabel": "See my calm",
+      "nextStep": { "label": "Real Talk Reflection", "slug": "real-talk-reflection" }
     },
     "followUp": {
       "eyebrow": "Last time",
-      "heading": "Your real-life step: {step|lowerfirst}",
+      "heading": "You planned to: {step}",
       "requires": ["step"],
       "blocks": [
         {
@@ -313,20 +325,23 @@
           "label": "What happened in your body?",
           "layout": "grid",
           "options": [
-            { "id": "slower", "label": "Slower breath" },
-            { "id": "softer", "label": "Softer" },
-            { "id": "nothing-yet", "label": "Nothing yet" },
-            { "id": "too-much", "label": "Too much" }
+            { "id": "breath", "label": "Breath slows" },
+            { "id": "shoulders", "label": "Shoulders drop" },
+            { "id": "jaw", "label": "Jaw softens" },
+            { "id": "nothing-yet", "label": "Nothing yet" }
           ]
         },
         {
           "_type": "reflectionText",
           "id": "fu-what",
-          "label": "What happened?",
+          "label": "Anything you noticed?",
           "placeholder": "For example: Sam replied and I felt my chest loosen.",
           "multiline": true
         },
-        { "_type": "reflectionNote", "text": "Not yet is fine: small steps count." }
+        {
+          "_type": "reflectionNote",
+          "text": "Not yet is fine. Small steps count, and you can try again this week."
+        }
       ]
     }
   }

@@ -17,7 +17,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseReflectionDesign } from '@tnsi/core';
+import { droppedText, parseReflectionDesign } from '@tnsi/core';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(HERE, '../../..');
@@ -133,10 +133,15 @@ async function main() {
 
   const value = toSanity(file.design);
   // Checked as the app will read it back (Sanity block names, keys and all).
-  if (!parseReflectionDesign(value)) {
+  const parsed = parseReflectionDesign(value);
+  if (!parsed) {
     throw new Error(
       'The app would reject this design, so nothing was written. Fix the file first.',
     );
+  }
+  const dropped = droppedText(value, parsed);
+  if (dropped.length > 0) {
+    throw new Error(`Nothing was written. The app would leave out:\n- ${dropped.join('\n- ')}`);
   }
 
   const docs = await query<Json[]>(
