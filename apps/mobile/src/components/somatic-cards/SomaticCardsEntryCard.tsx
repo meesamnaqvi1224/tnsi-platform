@@ -20,14 +20,14 @@ export function SomaticCardsEntryCard() {
     <Pressable
       onPress={() => router.push('/practices/somatic-cards')}
       accessibilityRole="button"
-      accessibilityLabel="Explore Somatic Cards"
+      accessibilityLabel="Explore Somatic Tools"
       style={({ pressed }) => pressed && styles.pressed}
     >
       <Card variant="accent" style={styles.card}>
         <View style={styles.row}>
           <View style={styles.textColumn}>
             <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
-              SOMATIC CARDS
+              SOMATIC TOOLS
             </ThemedText>
             <ThemedText variant="body" color={colors.charcoal}>
               A guided library of somatic practice cards.

@@ -14,6 +14,7 @@ import { isPracticeSaved } from '@/lib/practices';
 import { practiceIdParam } from '@/lib/validation';
 import { success, notFound } from '@/lib/api-response';
 import { contentAccessFor, withPracticeAccess } from '@/lib/membership';
+import { practiceLibrarySection } from '@/lib/practices';
 
 export const runtime = 'nodejs';
 
@@ -82,6 +83,7 @@ export async function GET(request: Request, { params }: RouteParams) {
 
   return success({
     ...withPracticeAccess(practice[0], access),
+    section: practiceLibrarySection(practice[0]),
     saved,
     progress: completion[0]
       ? {

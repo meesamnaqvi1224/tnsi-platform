@@ -12,6 +12,8 @@ import { eq, and, inArray, desc } from 'drizzle-orm';
 import { practiceContentType } from '@/lib/validation';
 import { success, badRequest } from '@/lib/api-response';
 import { contentAccessFor, withPracticeAccess } from '@/lib/membership';
+import { isLibrarySection } from '@tnsi/core';
+import { practiceLibrarySection } from '@/lib/practices';
 
 export const runtime = 'nodejs';
 
@@ -31,7 +33,14 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const category = searchParams.get('category');
   const contentTypeParam = searchParams.get('contentType');
-  const limit = Math.min(parseInt(searchParams.get('limit') || '20'), 50);
+  const sectionParam = searchParams.get('section');
+  if (sectionParam !== null && !isLibrarySection(sectionParam)) {
+    return badRequest('Invalid section');
+  }
+  const section = sectionParam;
+  // One title is listed in full (Reflection Tools alone has more than 50), so it allows a longer
+  // page. The whole library stays at 50: the app is guided by the check-in, not a catalogue.
+  const limit = Math.min(parseInt(searchParams.get('limit') || '20'), section ? 200 : 50);
   const offset = parseInt(searchParams.get('offset') || '0');
 
   let contentType: (typeof practiceContentType)['options'][number] | null = null;
@@ -47,13 +56,18 @@ export async function GET(request: Request) {
   if (category) conditions.push(eq(practices.category, category));
   if (contentType) conditions.push(eq(practices.contentType, contentType));
 
-  const practiceList = await db
+  const query = db
     .select()
     .from(practices)
     .where(and(...conditions))
-    .orderBy(practices.category, practices.difficulty, practices.title)
-    .limit(limit)
-    .offset(offset);
+    .orderBy(practices.category, practices.difficulty, practices.title);
+  // A practice's title is worked out from its CMS document (see practiceLibrarySection), not
+  // stored in a column, so one title is filtered here. The published library is small.
+  const practiceList = section
+    ? (await query)
+        .filter((p) => practiceLibrarySection(p) === section)
+        .slice(offset, offset + limit)
+    : await query.limit(limit).offset(offset);
 
   // Get completions for these practices. Practice History (see
   // practice_completions's own schema comment) means a practice can now
@@ -98,6 +112,7 @@ export async function GET(request: Request) {
     const completion = completionsMap.get(practice.id);
     return {
       ...withPracticeAccess(practice, access),
+      section: practiceLibrarySection(practice),
       saved: savedIds.has(practice.id),
       progress: completion
         ? {

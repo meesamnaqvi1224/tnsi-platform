@@ -39,7 +39,8 @@ route expects:
     "tags": tags,
     "difficulty": difficulty,
     "freeAccess": freeAccess,
-    "status": status
+    "status": status,
+    "librarySection": librarySection
   }
 }
 ```
@@ -54,6 +55,12 @@ key and the member page shows "not available yet".
 change must be saved in the Sanity dashboard **before** membership is opened;
 an older projection without it simply leaves every practice paid (`false`),
 never free.
+
+`librarySection` (added 24 Dec 2026) is the practice's "Practices page title",
+one of Caroline's six titles on the app's Practices page. Without it in the
+projection every practice falls back to its default title. After adding it,
+re-save (or re-publish) any practice that already has a title set, so the
+webhook sends it again.
 
 ## Draft exclusion
 

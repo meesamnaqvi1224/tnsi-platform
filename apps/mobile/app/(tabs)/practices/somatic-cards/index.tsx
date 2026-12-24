@@ -17,7 +17,7 @@ export default function SomaticCardsScreen() {
   return (
     <ScreenContainer scroll underHeader inTabs background={home.page}>
       <PageTitle
-        title="Somatic Cards"
+        title="Somatic Tools"
         subtitle="A library of somatic practice cards from The Nervous System Institute."
       />
 

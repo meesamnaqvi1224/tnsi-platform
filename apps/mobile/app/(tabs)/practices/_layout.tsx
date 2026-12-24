@@ -101,8 +101,9 @@ export default function PracticesLayout() {
       <Stack.Screen name="powerdrops/[slug]" options={{ title: '' }} />
       <Stack.Screen
         name="somatic-cards/index"
-        options={{ title: 'Somatic Cards', headerTitle: '' }}
+        options={{ title: 'Somatic Tools', headerTitle: '' }}
       />
+      <Stack.Screen name="section/[section]" options={{ title: '', headerTitle: '' }} />
       <Stack.Screen name="somatic-cards/[seriesSlug]" options={{ title: '' }} />
       <Stack.Screen name="somatic-cards/card/[cardSlug]" options={{ title: '' }} />
       {/* The breathing flow builds its own header/close controls to match

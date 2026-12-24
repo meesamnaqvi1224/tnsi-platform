@@ -7,6 +7,7 @@ import { SaveToggleButton } from './SaveToggleButton';
 import { capitalize, formatDuration } from '@/lib/format';
 import { inProgressPractices, percentLabel } from '@/lib/my-learning';
 import { categoryLabel } from '@/lib/practice-library';
+import { LIBRARY_SECTION_TITLES } from '@tnsi/core';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { spacing, createStyles } from '@/theme';
 import type { Practice } from '@/api/types';
@@ -18,7 +19,7 @@ interface PracticeCardProps {
 }
 
 /**
- * One library entry, in the order a member scans it: the focus it belongs to (category), the
+ * One library entry, in the order a member scans it: the title it is listed under, the
  * title, a short description, then format · duration and, when they have started it, how far
  * they got. Only real fields: no popularity, ratings, streaks or "trending".
  *
@@ -27,7 +28,13 @@ interface PracticeCardProps {
 export function PracticeCard({ practice, onSavedChange }: PracticeCardProps) {
   const router = useRouter();
   const title = practice.title.trim();
-  const category = practice.category?.trim() ? categoryLabel(practice.category) : null;
+  // Caroline's title for it (e.g. "Reflection Tools") when the server sends one; older servers
+  // only have the category.
+  const category = practice.section
+    ? LIBRARY_SECTION_TITLES[practice.section]
+    : practice.category?.trim()
+      ? categoryLabel(practice.category)
+      : null;
   const meta = [capitalize(practice.contentType)];
   if (practice.durationSeconds) meta.push(formatDuration(practice.durationSeconds));
   // Decided by the server (see Practice.locked): a paid-library practice the

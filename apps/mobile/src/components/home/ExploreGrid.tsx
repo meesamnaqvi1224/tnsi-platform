@@ -36,11 +36,11 @@ const DESTINATIONS: Destination[] = [
     label: 'PowerDrops, short grounding audio sessions',
   },
   {
-    title: 'Somatic Cards',
+    title: 'Somatic Tools',
     description: 'Body-based practices and reflections',
     href: '/practices/somatic-cards',
     image: require('../../../assets/images/quick-reconnect.jpg'),
-    label: 'Somatic Cards, body-based practices and reflections',
+    label: 'Somatic Tools, body-based practices and reflections',
   },
   {
     title: 'My Learning',

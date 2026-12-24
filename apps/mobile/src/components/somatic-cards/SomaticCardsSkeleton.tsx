@@ -4,7 +4,7 @@ import { colors, radius, spacing, createStyles } from '@/theme';
 /** Static placeholder blocks while a Somatic Card screen loads - no animation, matches PowerDropsSkeleton/PracticesSkeleton. */
 export function SomaticCardsSkeleton() {
   return (
-    <View accessibilityLabel="Loading Somatic Cards">
+    <View accessibilityLabel="Loading Somatic Tools">
       <View style={styles.block} />
       <View style={styles.block} />
       <View style={styles.block} />

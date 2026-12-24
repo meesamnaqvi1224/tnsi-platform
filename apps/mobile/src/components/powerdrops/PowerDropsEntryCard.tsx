@@ -28,7 +28,7 @@ export function PowerDropsEntryCard({ subtitle }: PowerDropsEntryCardProps) {
         <View style={styles.row}>
           <View style={styles.textColumn}>
             <ThemedText variant="label" color={colors.bronzeMuted} style={styles.eyebrow}>
-              POWERDROPS™
+              POWERDROPS
             </ThemedText>
             <ThemedText variant="body" color={colors.onFill}>
               {subtitle ?? 'A small practice for the moment you’re in.'}

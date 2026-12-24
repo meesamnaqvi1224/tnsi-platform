@@ -8,6 +8,8 @@ import { PowerDropCard } from '@/components/powerdrops/PowerDropCard';
 import { PowerDropCategoryBar } from '@/components/powerdrops/PowerDropCategoryBar';
 import { PowerDropsSkeleton } from '@/components/powerdrops/PowerDropsSkeleton';
 import { usePowerDrops } from '@/hooks/usePowerDrops';
+import { usePractices } from '@/hooks/usePractices';
+import { PracticeCard } from '@/components/practices/PracticeCard';
 import { spacing, createStyles } from '@/theme';
 import { home } from '@/components/home/homeTheme';
 
@@ -22,6 +24,11 @@ import { home } from '@/components/home/homeTheme';
  */
 export default function PowerDropsLibraryScreen() {
   const { state, reload } = usePowerDrops();
+  // Practices Caroline lists under PowerDrops too (set per practice in the CMS). Shown after the
+  // PowerDrops themselves; nothing is shown while they load or if they fail, as the page's own
+  // content does not depend on them.
+  const { state: practicesState } = usePractices('powerdrops');
+  const sectionPractices = practicesState.status === 'success' ? practicesState.practices : [];
   const params = useLocalSearchParams<{ category?: string }>();
   const [category, setCategory] = useState<string | null>(params.category ?? null);
 
@@ -78,6 +85,15 @@ export default function PowerDropsLibraryScreen() {
           )}
         </>
       )}
+
+      {sectionPractices.length > 0 ? (
+        <View style={styles.practices}>
+          <SectionHeading>More practices</SectionHeading>
+          {sectionPractices.map((practice) => (
+            <PracticeCard key={`${practice.id}:${practice.saved ? 1 : 0}`} practice={practice} />
+          ))}
+        </View>
+      ) : null}
     </ScreenContainer>
   );
 }
@@ -92,6 +108,9 @@ const styles = createStyles(() => ({
   },
   section: {
     marginBottom: spacing.xl,
+  },
+  practices: {
+    marginTop: spacing.xl,
   },
   sectionTitle: {
     marginBottom: spacing.md,

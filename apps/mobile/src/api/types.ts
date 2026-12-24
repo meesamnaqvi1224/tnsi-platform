@@ -1,4 +1,4 @@
-import type { FollowUp, GuidedExercise } from '@tnsi/core';
+import type { FollowUp, GuidedExercise, LibrarySection } from '@tnsi/core';
 /**
  * Mirrors apps/web/src/lib/api-response.ts's response envelope. Not
  * imported directly from @tnsi/web (apps can't depend on each other), so
@@ -166,6 +166,8 @@ export interface Practice {
   isFree?: boolean;
   /** Decided by the server: true when this practice is in the paid library and the member lacks paid access. `mediaUrl` is then null - the server withholds it. Absent from older servers, i.e. treated as unlocked. */
   locked?: boolean;
+  /** Which of Caroline's six titles it is listed under on the Practices page (see librarySectionOf in @tnsi/core). Set by GET /api/v1/practices and /api/v1/practices/[id]; absent from older servers and from /today. */
+  section?: LibrarySection;
 }
 
 /**
