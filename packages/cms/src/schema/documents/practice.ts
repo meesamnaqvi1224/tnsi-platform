@@ -106,6 +106,24 @@ export const practice = defineType({
       },
     }),
     defineField({
+      name: 'librarySection',
+      title: 'Practices page title',
+      type: 'string',
+      description:
+        'Which of the six titles this practice is listed under on the Practices page. Leave empty to use the usual one: reflection tools and guided exercises go under Reflection Tools, recordings under Guided Meditations, other interactive practices under Rituals/Practices. Has no effect on what the daily check-in recommends.',
+      // Same keys and titles as LIBRARY_SECTIONS in packages/core/src/practices/library-section.ts.
+      options: {
+        list: [
+          { title: 'PowerDrops', value: 'powerdrops' },
+          { title: 'Somatic Tools', value: 'somatic-tools' },
+          { title: 'Reflection Tools', value: 'reflection-tools' },
+          { title: 'Self-Talk Scripts', value: 'self-talk-scripts' },
+          { title: 'Guided Meditations', value: 'guided-meditations' },
+          { title: 'Rituals/Practices', value: 'rituals-practices' },
+        ],
+      },
+    }),
+    defineField({
       name: 'tags',
       title: 'Developmental Conditions (Human Expansion Theory)',
       type: 'array',

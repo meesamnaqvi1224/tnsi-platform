@@ -3,8 +3,10 @@ import { eq, and, desc, gt, count, countDistinct, inArray } from 'drizzle-orm';
 import {
   exerciseInteractiveKey,
   hetPreferenceForFollowUp,
+  librarySectionOf,
   pickHetPrimaryAndAlternative,
   type HetCondition,
+  type LibrarySection,
 } from '@tnsi/core';
 import { everyCheckInDrives, getLatestCheckIn, getShownEarlierToday } from './check-ins';
 import { followUpOfCheckIn } from './check-in-follow-up';
@@ -12,6 +14,25 @@ import { drivingDayKey } from './check-in-driving';
 import { paginateRows } from './practice-sessions';
 import type { PracticeReflection as PracticeReflectionRow } from '@tnsi/db/schema';
 import { decideLockedMatch } from './locked-match';
+
+/**
+ * Which of Caroline's six titles a practice is listed under on the Practices page: the CMS field
+ * `librarySection` when it is set, otherwise the default for what the practice is (see
+ * `librarySectionOf`). Read from the synced CMS document, so it needs no column of its own. Call
+ * it before `withPracticeAccess`, which empties that document for a locked practice.
+ */
+export function practiceLibrarySection(row: {
+  contentType: string;
+  interactiveKey: string | null;
+  sanityData?: unknown;
+}): LibrarySection {
+  const doc = row.sanityData;
+  const librarySection =
+    doc && typeof doc === 'object'
+      ? (doc as { librarySection?: unknown }).librarySection
+      : undefined;
+  return librarySectionOf({ ...row, librarySection });
+}
 
 /**
  * Fields the member-facing UI is allowed to see. Deliberately excludes

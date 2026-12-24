@@ -9,43 +9,45 @@ import { PracticeCard } from '@/components/practices/PracticeCard';
 import { PracticeFilterBar } from '@/components/practices/PracticeFilterBar';
 import { PracticeSearchField } from '@/components/practices/PracticeSearchField';
 import { PracticesSkeleton } from '@/components/practices/PracticesSkeleton';
-import { CollectionTiles } from '@/components/practices/CollectionTiles';
-import { standaloneGuidedKey } from '@tnsi/core';
-import { GuidedPracticeCard } from '@/components/guided-practice/GuidedPracticeCard';
+import {
+  LibrarySectionTiles,
+  librarySectionHref,
+} from '@/components/practices/LibrarySectionTiles';
+import {
+  LIBRARY_SECTIONS,
+  LIBRARY_SECTION_TITLES,
+  isLibrarySection,
+  type LibrarySection,
+} from '@tnsi/core';
 import { usePractices } from '@/hooks/usePractices';
-import { capitalize } from '@/lib/format';
-import { NINETY_SECOND_RESET, THE_EMPTY_CHAIR } from '@/lib/guided-practices';
 import {
   NO_FILTERS,
-  categoryLabel,
-  filterGuidedPractices,
   filterPractices,
-  hasLibraryFilters,
   isSearching,
-  practiceCategories,
-  practiceTypes,
   resultSummary,
   type LibraryFilters,
 } from '@/lib/practice-library';
 import { spacing, linkHitSlop, createStyles } from '@/theme';
-import type { PracticeContentType } from '@/api/types';
 
-const GUIDED_PRACTICES = [NINETY_SECOND_RESET, THE_EMPTY_CHAIR];
+const SECTION_OPTIONS = LIBRARY_SECTIONS.map((key) => ({
+  key,
+  label: LIBRARY_SECTION_TITLES[key],
+}));
 
 /**
- * The Practices Library, in three clearly separate parts:
+ * The Practices page, organised under Caroline's six titles (her corrections of 23 Dec 2026):
  *
- * - Guided practices: the two standalone guided audio experiences.
- * - Collections: PowerDrops and Somatic Cards, each its own library.
- * - Practice library: GET /api/v1/practices (fetched once, up to 50), which the Focus (category)
- *   and Format (content type) filters narrow.
+ * - The six titles, each opening its own list: PowerDrops, Somatic Tools, Reflection Tools,
+ *   Self-Talk Scripts, Guided Meditations, Rituals/Practices.
+ * - Practice library: GET /api/v1/practices. "All" is the library as a whole (capped at 50, as the
+ *   app is guided by the check-in); choosing a title fetches everything under it.
  *
- * Search runs over what is already loaded (guided practices and the library); nothing extra is
- * fetched. Search and filters combine. See src/lib/practice-library.ts.
+ * Search runs over what is already loaded; nothing extra is fetched. See src/lib/practice-library.ts.
  */
 export default function PracticesScreen() {
   const router = useRouter();
-  const { state, reload, refresh } = usePractices();
+  const [section, setSection] = useState<LibrarySection | null>(null);
+  const { state, reload, refresh } = usePractices(section);
   const [filters, setFilters] = useState<LibraryFilters>(NO_FILTERS);
 
   // Coming back to this tab (after practising or saving) shows what the server says now, so the
@@ -67,24 +69,7 @@ export default function PracticesScreen() {
     }, []),
   );
 
-  // The two standalone guided practices already have their own cards under Guided practices.
-  const practices = useMemo(
-    () =>
-      state.status === 'success' ? state.practices.filter((p) => !standaloneGuidedKey(p)) : [],
-    [state],
-  );
-  const categoryOptions = useMemo(
-    () => practiceCategories(practices).map((key) => ({ key, label: categoryLabel(key) })),
-    [practices],
-  );
-  const typeOptions = useMemo(
-    () => practiceTypes(practices).map((key) => ({ key, label: capitalize(key) })),
-    [practices],
-  );
-  const guided = useMemo(
-    () => filterGuidedPractices(GUIDED_PRACTICES, filters.query),
-    [filters.query],
-  );
+  const practices = useMemo(() => (state.status === 'success' ? state.practices : []), [state]);
   const results = useMemo(() => filterPractices(practices, filters), [practices, filters]);
 
   // A card is rebuilt when a filter hides it and shows it again, so a save made on it is kept here
@@ -97,8 +82,9 @@ export default function PracticesScreen() {
   const savedByMe = mine.list === practices ? mine.saved : {};
 
   const searching = isSearching(filters);
-  const narrowed = hasLibraryFilters(filters);
+  const narrowed = section !== null;
   const query = filters.query.trim();
+  const sectionTitle = section ? LIBRARY_SECTION_TITLES[section] : null;
 
   return (
     <ScreenContainer scroll underHeader inTabs keyboardPersistTaps background={home.page}>
@@ -137,30 +123,21 @@ export default function PracticesScreen() {
         </Pressable>
       </View>
 
+      {searching ? null : <LibrarySectionTiles />}
+
       <PracticeSearchField
         value={filters.query}
         onChangeText={(text) => setFilters((current) => ({ ...current, query: text }))}
       />
 
-      {guided.length > 0 ? (
-        <>
-          <SectionHeading>Guided practices</SectionHeading>
-          <View style={styles.section}>
-            {guided.map((practice) => (
-              <GuidedPracticeCard key={practice.slug} practice={practice} />
-            ))}
-          </View>
-        </>
-      ) : null}
-
-      {searching ? null : (
-        <>
-          <SectionHeading>Collections</SectionHeading>
-          <CollectionTiles />
-        </>
-      )}
-
       <SectionHeading>Practice library</SectionHeading>
+
+      <PracticeFilterBar
+        label="Show"
+        options={SECTION_OPTIONS}
+        selected={section}
+        onSelect={(key) => setSection(isLibrarySection(key) ? key : null)}
+      />
 
       {state.status === 'loading' && <PracticesSkeleton />}
 
@@ -168,20 +145,14 @@ export default function PracticesScreen() {
 
       {state.status === 'success' && (
         <>
-          <PracticeFilterBar
-            label="Focus"
-            options={categoryOptions}
-            selected={filters.category}
-            onSelect={(category) => setFilters((current) => ({ ...current, category }))}
-          />
-          <PracticeFilterBar
-            label="Format"
-            options={typeOptions}
-            selected={filters.type}
-            onSelect={(type) =>
-              setFilters((current) => ({ ...current, type: type as PracticeContentType | null }))
-            }
-          />
+          {section === 'powerdrops' || section === 'somatic-tools' ? (
+            <View style={styles.collectionLink}>
+              <HintLink
+                label={`All ${LIBRARY_SECTION_TITLES[section]} →`}
+                onPress={() => router.push(librarySectionHref(section))}
+              />
+            </View>
+          ) : null}
 
           {practices.length > 0 ? (
             <ThemedText
@@ -198,14 +169,18 @@ export default function PracticesScreen() {
             <View style={styles.empty}>
               <ThemedText variant="body" color={home.ink}>
                 {practices.length === 0
-                  ? 'No practices are available yet.'
-                  : searching
-                    ? `No practices match “${query}”${narrowed ? ' with these filters' : ''}.`
-                    : 'No practices match these filters.'}
+                  ? section === 'self-talk-scripts'
+                    ? 'Self-Talk Scripts are coming soon.'
+                    : section === 'somatic-tools' || section === 'powerdrops'
+                      ? `${sectionTitle} have their own page.`
+                      : sectionTitle
+                        ? `Nothing is listed under ${sectionTitle} yet.`
+                        : 'No practices are available yet.'
+                  : `No practices match “${query}”${narrowed ? ` in ${sectionTitle}` : ''}.`}
               </ThemedText>
               {practices.length > 0 ? (
                 <PrimaryButton
-                  label={searching ? 'Clear search and filters' : 'Clear filters'}
+                  label="Clear search"
                   variant="secondary"
                   onPress={() => setFilters(NO_FILTERS)}
                   style={styles.emptyButton}
@@ -231,12 +206,12 @@ export default function PracticesScreen() {
       {searching ? (
         <View style={styles.collectionsHint}>
           <ThemedText variant="caption" color={home.ink}>
-            Looking for a PowerDrop or a Somatic Card? They are separate collections.
+            Looking for a PowerDrop or a Somatic Tool? They have their own pages.
           </ThemedText>
           <View style={styles.hintLinks}>
             <HintLink label="PowerDrops →" onPress={() => router.push('/practices/powerdrops')} />
             <HintLink
-              label="Somatic Cards →"
+              label="Somatic Tools →"
               onPress={() => router.push('/practices/somatic-cards')}
             />
           </View>
@@ -269,9 +244,6 @@ const styles = createStyles(() => ({
     gap: spacing.md,
     marginBottom: spacing.md,
   },
-  section: {
-    marginBottom: spacing.lg,
-  },
   summary: {
     marginBottom: spacing.md,
   },
@@ -280,6 +252,9 @@ const styles = createStyles(() => ({
   },
   emptyButton: {
     marginTop: spacing.md,
+  },
+  collectionLink: {
+    marginBottom: spacing.sm,
   },
   collectionsHint: {
     marginTop: spacing.lg,
