@@ -1,19 +1,25 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { parseGuidedExercise, type ExerciseAnswers } from './exercise';
+import { parseGuidedExercise, type ExerciseAnswer, type ExerciseAnswers } from './exercise';
 import {
+  boxItems,
   buildCard,
   cardText,
   fillTemplate,
   followUpMemory,
+  itemsInGroup,
   mainScreens,
   nextScreenId,
   parseReflectionDesign,
+  placeItem,
+  sortItems,
+  splitList,
   START,
   stepPosition,
   toggleBlockChoice,
   type ReflectionDesign,
+  type ScreenBlock,
 } from './screens';
 
 const fixture = JSON.parse(
@@ -213,6 +219,171 @@ describe('features the other Safety and Capacity tools need', () => {
     expect(choice?.type === 'choice' && choice.options[2]).toMatchObject({
       label: 'Near my limit',
       hint: 'Something needs to give soon',
+    });
+  });
+});
+
+describe('sorting the member’s own list, one item at a time', () => {
+  const audit = load('responsibility-audit');
+  const declutter = load('three-minute-mental-declutter');
+  const mine = load('mine-yours-ours');
+  const sortBlock = (d: ReflectionDesign) =>
+    d.screens
+      .flatMap((s) => s.blocks)
+      .find((b): b is Extract<ScreenBlock, { type: 'sort' }> => b.type === 'sort')!;
+  const place = (pairs: [string, string][]) =>
+    pairs.reduce<ExerciseAnswer | undefined>((a, [item, g]) => placeItem(a, item, g), undefined)!;
+
+  it('splits what they wrote into separate things', () => {
+    expect(splitList('Reply to Sam. Book the dentist. Is the car making a noise? Rota…')).toEqual([
+      'Reply to Sam',
+      'Book the dentist',
+      'Is the car making a noise?',
+      'Rota',
+    ]);
+    expect(splitList('- reply to Sam\n2. book the dentist\n\n• reply to sam')).toEqual([
+      'Reply to Sam',
+      'Book the dentist',
+    ]);
+    expect(splitList('reply to Sam, book the dentist, and plan the weekend')).toEqual([
+      'Reply to Sam',
+      'Book the dentist',
+      'Plan the weekend',
+    ]);
+    expect(splitList('Call Dr. Patel at 3.30pm. Mum’s party')).toEqual([
+      'Call Dr. Patel at 3.30pm',
+      'Mum’s party',
+    ]);
+    expect(splitList('  \n ')).toEqual([]);
+  });
+
+  it('builds the list from what they wrote, and the card from where they put each thing', () => {
+    const answers: ExerciseAnswers = {
+      everything: write('Reply to Sam. Book the dentist. The team rota. Mum’s party plans.'),
+      sorted: place([
+        ['Reply to Sam', 'today'],
+        ['Mum’s party plans', 'not-mine'],
+        ['The team rota', 'not-mine'],
+        ['Book the dentist', 'later'],
+      ]),
+    };
+    expect(sortItems(declutter, sortBlock(declutter), answers)).toHaveLength(4);
+    expect(fillTemplate(declutter, 'Not mine: {not-mine}', answers)).toBe(
+      'Not mine: The team rota · Mum’s party plans',
+    );
+    expect(buildCard(declutter, answers).rows.slice(0, 3)).toEqual([
+      { label: 'Today', value: 'Reply to Sam' },
+      { label: 'Later', value: 'Book the dentist' },
+      { label: 'Not mine', value: 'The team rota · Mum’s party plans' },
+    ]);
+  });
+
+  it('moves an item between groups, takes it out again, and forgets items they delete', () => {
+    const once = placeItem(undefined, 'A', 'today');
+    expect(placeItem(once, 'A', 'later')).toEqual(place([['A', 'later']]));
+    expect(placeItem(once, 'A', 'today')).toEqual({ kind: 'sort', placed: [] });
+    const answers = { everything: write('B'), sorted: once };
+    expect(itemsInGroup(declutter, 'today', answers)).toEqual([]);
+  });
+
+  it('says the concern they chose back to them, now and next time', () => {
+    const answers: ExerciseAnswers = {
+      carrying: write('The team deadline. My sister’s divorce.'),
+      sorted: place([['My sister’s divorce', 'concerned']]),
+      held: write('My sister’s divorce'),
+      'hold-how': choose('care'),
+    };
+    const hold = audit.screens.find((s) => s.id === 'hold')!;
+    expect(fillTemplate(audit, hold.heading, answers)).toBe(
+      'How will you hold your sister’s divorce now?',
+    );
+    const kept = followUpMemory(audit, answers)!;
+    expect(fillTemplate(audit, audit.followUp!.heading, kept)).toBe(
+      'You chose to hold your sister’s divorce as care, without fixing.',
+    );
+    // Moved out of "concerned" afterwards: the old choice no longer counts.
+    const moved = { ...answers, sorted: place([['My sister’s divorce', 'responsible']]) };
+    expect(fillTemplate(audit, hold.heading, moved)).toBeNull();
+    expect(followUpMemory(audit, moved)).toBeNull();
+  });
+
+  it('lists chosen things and “Write my own” together', () => {
+    const answers: ExerciseAnswers = {
+      carrying: { kind: 'choice', optionIds: ['friend', 'own'] },
+      'carrying-own': write('Mum’s health'),
+    };
+    expect(sortItems(mine, sortBlock(mine), answers)).toEqual([
+      'My friend’s worry',
+      'Mum’s health',
+    ]);
+    const without = { ...answers, carrying: choose('friend') };
+    expect(sortItems(mine, sortBlock(mine), without)).toEqual(['My friend’s worry']);
+  });
+
+  it('shows what they keep, share and set down in boxes', () => {
+    const answers: ExerciseAnswers = {
+      carrying: { kind: 'choice', optionIds: ['friend', 'deadline', 'project'] },
+      sorted: place([
+        ['My friend’s worry', 'yours'],
+        ['The team deadline', 'ours'],
+        ['My own project', 'mine'],
+      ]),
+    };
+    const block = mine.screens.flatMap((s) => s.blocks).find((b) => b.type === 'boxes');
+    const boxes = block?.type === 'boxes' ? block.boxes : [];
+    expect(boxes.map((b) => [b.label, boxItems(mine, b, answers)])).toEqual([
+      ['I keep', ['My own project', 'The team deadline (shared)']],
+      ['I set down', ['My friend’s worry']],
+    ]);
+  });
+
+  it('drops a design whose sort or pick reads something that does not exist', () => {
+    const raw = () =>
+      JSON.parse(
+        readFileSync(
+          join(__dirname, '../../../cms/scripts/reflection-designs/responsibility-audit.json'),
+          'utf8',
+        ),
+      ).design as { screens: { id: string; blocks: { from?: unknown }[] }[] };
+    const badSort = raw();
+    badSort.screens.find((s) => s.id === 'sort')!.blocks[0]!.from = ['nope'];
+    expect(parseReflectionDesign(badSort)).toBeNull();
+    const badPick = raw();
+    badPick.screens.find((s) => s.id === 'feel')!.blocks[0]!.from = 'nope';
+    expect(parseReflectionDesign(badPick)).toBeNull();
+  });
+});
+
+describe('the member’s own words on the card', () => {
+  it('uses what they wrote for “Write my own”, and nothing when it is blank', () => {
+    const scan = load('capacity-signal-scan');
+    const value = (a: ExerciseAnswers) =>
+      buildCard(scan, a).rows.find((r) => r.label === 'My one small thing')?.value;
+    expect(value({ small: choose('own'), 'small-own': write('Walk home') })).toBe('Walk home');
+    expect(value({ small: choose('own') })).toBeUndefined();
+    expect(value({ small: choose('say-no'), 'small-own': write('Walk home') })).toBe(
+      'Say no to one thing',
+    );
+  });
+
+  it('keeps written words in the main row, with or without a choice', () => {
+    const limit = load('limit-translation-practice');
+    const rows = (a: ExerciseAnswers) =>
+      Object.fromEntries(buildCard(limit, a).rows.map((r) => [r.label, r.value]));
+    expect(
+      rows({
+        signal: choose('fog'),
+        where: choose('eyes'),
+        message: choose('slow'),
+        'message-own': write('I need rest.'),
+      }),
+    ).toMatchObject({
+      'The signal': 'Brain fog, eyes',
+      'It’s telling me': 'Slow down. I need rest.',
+    });
+    expect(rows({ signal: choose('fog'), 'message-own': write('rest') })).toMatchObject({
+      'The signal': 'Brain fog',
+      'It’s telling me': 'Rest',
     });
   });
 });

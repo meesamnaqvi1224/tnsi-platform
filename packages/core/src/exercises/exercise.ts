@@ -317,7 +317,9 @@ export function parseGuidedExercise(raw: unknown): GuidedExercise | null {
 export type ExerciseAnswer =
   | { kind: 'choice'; optionIds: string[] }
   | { kind: 'scale'; value: number }
-  | { kind: 'text'; text: string };
+  | { kind: 'text'; text: string }
+  /** The member's own list, each item put under one heading (reflection tools' sort steps). */
+  | { kind: 'sort'; placed: { item: string; group: string }[] };
 
 export type ExerciseAnswers = Record<string, ExerciseAnswer>;
 

@@ -169,7 +169,7 @@
       "rows": [
         { "label": "I truly chose", "value": "{chose|upperfirst}" },
         { "label": "A truer answer", "value": "{truer|label}" },
-        { "label": "One “had to” I’ll change", "value": "{could|label}: {which}" }
+        { "label": "One “had to” I could…", "value": "{could|label}: {which}" }
       ],
       "closingLine": "More of your day can feel like yours.",
       "buttonLabel": "See my daily choice",

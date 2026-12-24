@@ -101,26 +101,27 @@
         "heading": "Am I responsible, influencing, or concerned?",
         "blocks": [
           {
+            "_type": "reflectionSort",
+            "id": "sorted",
+            "from": ["carrying"],
+            "groups": [
+              {
+                "id": "responsible",
+                "label": "Responsible"
+              },
+              {
+                "id": "influencing",
+                "label": "Influencing"
+              },
+              {
+                "id": "concerned",
+                "label": "Concerned"
+              }
+            ]
+          },
+          {
             "_type": "reflectionNote",
-            "text": "Put each thing you wrote under one heading. A word or two is enough."
-          },
-          {
-            "_type": "reflectionText",
-            "id": "responsible",
-            "label": "Responsible: it’s mine to do",
-            "placeholder": "For example: The team deadline."
-          },
-          {
-            "_type": "reflectionText",
-            "id": "influencing",
-            "label": "Influencing: I can help shape it",
-            "placeholder": "For example: My son’s exams."
-          },
-          {
-            "_type": "reflectionText",
-            "id": "concerned",
-            "label": "Concerned: I care, but it isn’t mine to manage",
-            "placeholder": "For example: My sister’s divorce."
+            "text": "Responsible: it’s yours to do. Influencing: you can help shape it. Concerned: you care, but it isn’t yours to manage."
           }
         ]
       },
@@ -132,10 +133,9 @@
         "heading": "Choose one you marked “concerned”.",
         "blocks": [
           {
-            "_type": "reflectionText",
+            "_type": "reflectionPick",
             "id": "held",
-            "label": "The one you’ll put down for a moment",
-            "placeholder": "For example: My sister’s divorce."
+            "from": "concerned"
           },
           {
             "_type": "reflectionCue",
@@ -219,14 +219,8 @@
         "outlineTitle": "Hold it differently",
         "outlineHint": "How you’ll hold one concern now.",
         "eyebrow": "Hold it differently",
-        "heading": "How will you hold it now?",
+        "heading": "How will you hold {held|your} now?",
         "blocks": [
-          {
-            "_type": "reflectionCard",
-            "title": "{held|upperfirst}",
-            "fallback": "The concern you chose",
-            "body": "The one you’re putting down."
-          },
           {
             "_type": "reflectionChoice",
             "id": "hold-how",
@@ -264,7 +258,8 @@
             "_type": "reflectionNote",
             "text": "Keeping hold for now is allowed. Noticing it isn’t yours is already a shift."
           }
-        ]
+        ],
+        "headingFallback": "How will you hold it now?"
       },
       {
         "id": "plan",
@@ -309,10 +304,6 @@
             "label": "One moment this week to try it",
             "placeholder": "For example: After my sister’s call.",
             "multiline": true
-          },
-          {
-            "_type": "reflectionNote",
-            "text": "Use the 30-second version any time. Next time you open this tool, you’ll be asked how it went."
           }
         ]
       },
@@ -424,16 +415,8 @@
           "value": "{concerned|upperfirst}"
         },
         {
-          "label": "How I’ll hold it",
-          "value": "{hold-how|label}"
-        },
-        {
           "label": "My plan",
           "value": "{plan|upperfirst}"
-        },
-        {
-          "label": "How heavy it felt",
-          "value": "{before}, then {after|lower}"
         }
       ],
       "closingLine": "Caring deeply isn’t the same as having to carry it.",
@@ -441,7 +424,7 @@
     },
     "followUp": {
       "eyebrow": "Last time",
-      "heading": "{held|upperfirst}: you planned to hold it {hold-how}.",
+      "heading": "You chose to hold {held|your} {hold-how}.",
       "requires": ["held", "hold-how"],
       "blocks": [
         {

@@ -17,10 +17,7 @@
         "eyebrow": "What you’re carrying",
         "heading": "What are you carrying right now?",
         "blocks": [
-          {
-            "_type": "reflectionNote",
-            "text": "Choose up to five. Big or small, they all count."
-          },
+          { "_type": "reflectionNote", "text": "Choose up to five. Big or small, they all count." },
           {
             "_type": "reflectionChoice",
             "id": "carrying",
@@ -33,15 +30,11 @@
               { "id": "project", "label": "My own project" },
               { "id": "family", "label": "Family plans" },
               { "id": "housework", "label": "The housework" },
-              { "id": "health", "label": "My health" }
+              { "id": "health", "label": "My health" },
+              { "id": "own", "label": "Write my own", "own": "carrying-own" }
             ]
           },
-          {
-            "_type": "reflectionText",
-            "id": "carrying-own",
-            "label": "Write your own (optional)",
-            "placeholder": "For example: My mum’s appointments."
-          }
+          { "_type": "reflectionText", "id": "carrying-own" }
         ]
       },
       {
@@ -52,55 +45,13 @@
         "heading": "Whose is it to carry?",
         "blocks": [
           {
-            "_type": "reflectionNote",
-            "text": "Go with your first answer. You can change it."
-          },
-          {
-            "_type": "reflectionChoice",
-            "id": "mine",
-            "label": "Mine",
-            "layout": "grid",
-            "multiple": true,
-            "options": [
-              { "id": "friend", "label": "My friend’s worry" },
-              { "id": "partner", "label": "My partner’s mood" },
-              { "id": "deadline", "label": "The team deadline" },
-              { "id": "project", "label": "My own project" },
-              { "id": "family", "label": "Family plans" },
-              { "id": "housework", "label": "The housework" },
-              { "id": "health", "label": "My health" }
-            ]
-          },
-          {
-            "_type": "reflectionChoice",
-            "id": "yours",
-            "label": "Yours",
-            "layout": "grid",
-            "multiple": true,
-            "options": [
-              { "id": "friend", "label": "My friend’s worry" },
-              { "id": "partner", "label": "My partner’s mood" },
-              { "id": "deadline", "label": "The team deadline" },
-              { "id": "project", "label": "My own project" },
-              { "id": "family", "label": "Family plans" },
-              { "id": "housework", "label": "The housework" },
-              { "id": "health", "label": "My health" }
-            ]
-          },
-          {
-            "_type": "reflectionChoice",
-            "id": "ours",
-            "label": "Ours",
-            "layout": "grid",
-            "multiple": true,
-            "options": [
-              { "id": "friend", "label": "My friend’s worry" },
-              { "id": "partner", "label": "My partner’s mood" },
-              { "id": "deadline", "label": "The team deadline" },
-              { "id": "project", "label": "My own project" },
-              { "id": "family", "label": "Family plans" },
-              { "id": "housework", "label": "The housework" },
-              { "id": "health", "label": "My health" }
+            "_type": "reflectionSort",
+            "id": "sorted",
+            "from": ["carrying", "carrying-own"],
+            "groups": [
+              { "id": "mine", "label": "Mine" },
+              { "id": "yours", "label": "Yours" },
+              { "id": "ours", "label": "Ours" }
             ]
           },
           {
@@ -136,10 +87,18 @@
             ]
           },
           {
+            "_type": "reflectionBoxes",
+            "boxes": [
+              {
+                "label": "I keep",
+                "groups": [{ "from": "mine" }, { "from": "ours", "suffix": "(shared)" }]
+              },
+              { "label": "I set down", "groups": [{ "from": "yours" }] }
+            ]
+          },
+          {
             "_type": "reflectionCard",
-            "title": "I set down: {yours|label}",
-            "fallback": "I set down what isn’t mine.",
-            "body": "Now imagine setting them down beside you, gently. Breathe out slowly through your mouth."
+            "title": "Now imagine setting them down beside you, gently. Breathe out slowly through your mouth."
           },
           {
             "_type": "reflectionChoice",
@@ -183,10 +142,7 @@
             "title": "This makes sense.",
             "body": "Somewhere along the way, you learned that keeping other people okay kept you safe, or kept you loved."
           },
-          {
-            "_type": "reflectionCard",
-            "title": "Caring is still yours. Carrying it all isn’t."
-          }
+          { "_type": "reflectionCard", "title": "Caring is still yours. Carrying it all isn’t." }
         ]
       },
       {

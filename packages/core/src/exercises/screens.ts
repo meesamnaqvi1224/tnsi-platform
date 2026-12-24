@@ -63,6 +63,11 @@ export type ScreenOption = {
   hint: string | null;
   /** Choosing this option sends Next to another screen (e.g. "Very on edge" to the shorter version). */
   goto: string | null;
+  /**
+   * "Write my own": the id of a written answer on the same screen. That box is only shown while this
+   * option is chosen, and what is written there is used wherever the option's words would be.
+   */
+  own: string | null;
 };
 
 export type ScreenBlock =
@@ -85,7 +90,21 @@ export type ScreenBlock =
     }
   | { type: 'note'; text: string }
   /** A bordered card: a serif line and a smaller line under it. The title may use {answer} tokens. */
-  | { type: 'card'; title: string; body: string | null; fallback: string | null };
+  | { type: 'card'; title: string; body: string | null; fallback: string | null }
+  /**
+   * One line per thing the member listed earlier (`from`: written or chosen answers), each with a
+   * button per group, e.g. Today / Later / Not mine. A group's id can be used as an {answer} token.
+   */
+  | { type: 'sort'; id: string; from: string[]; groups: { id: string; label: string }[] }
+  /** Choose one of the things put under a sort group. `none` is an extra choice, e.g. "Nothing today." */
+  | { type: 'pick'; id: string; label: string | null; from: string; none: string | null }
+  /**
+   * What they sorted, in side-by-side boxes, e.g. "I keep" and "I set down". A box can hold more than
+   * one group; `suffix` follows each item of that group, e.g. "(shared)".
+   */
+  | { type: 'boxes'; boxes: SortBox[] };
+
+export type SortBox = { label: string; groups: { from: string; suffix: string | null }[] };
 
 export type ReflectionScreen = {
   id: string;
@@ -118,7 +137,8 @@ export type ReflectionCard = {
   /** The quote at the top of the card, with {answer} tokens; `quoteFallback` when a token is unanswered. */
   quote: string;
   quoteFallback: string;
-  rows: { label: string; value: string }[];
+  /** `fallbacks`: used in order when an answer in `value` was not given. */
+  rows: { label: string; value: string; fallbacks: string[] }[];
   closingLine: string | null;
   /** The last main screen's button, e.g. "See my alarm check". */
   buttonLabel: string;
@@ -177,6 +197,9 @@ const BLOCK_TYPES: Record<string, ScreenBlock['type']> = {
   reflectionText: 'text',
   reflectionNote: 'note',
   reflectionCard: 'card',
+  reflectionSort: 'sort',
+  reflectionPick: 'pick',
+  reflectionBoxes: 'boxes',
 };
 
 function parseBlock(raw: unknown): ScreenBlock | null {
@@ -205,6 +228,7 @@ function parseBlock(raw: unknown): ScreenBlock | null {
           short: str(o?.short, 80),
           hint: str(o?.hint, 120),
           goto: id(o?.goto),
+          own: id(o?.own),
         });
       }
       if (options.length < 2 || options.length > 12) return null;
@@ -239,6 +263,45 @@ function parseBlock(raw: unknown): ScreenBlock | null {
       const title = str(b.title, 300);
       return title ? { type, title, body: str(b.body, 600), fallback: str(b.fallback, 300) } : null;
     }
+    case 'sort': {
+      const blockId = id(b.id);
+      const from = (Array.isArray(b.from) ? b.from : []).map(id);
+      const groups = (Array.isArray(b.groups) ? b.groups : []).map((g) => ({
+        id: id(rec(g)?.id),
+        label: str(rec(g)?.label, 40),
+      }));
+      if (!blockId || from.length === 0 || groups.length < 2 || groups.length > 4) return null;
+      if (from.some((x) => !x) || groups.some((g) => !g.id || !g.label)) return null;
+      return {
+        type,
+        id: blockId,
+        from: from as string[],
+        groups: groups as { id: string; label: string }[],
+      };
+    }
+    case 'boxes': {
+      const boxes = (Array.isArray(b.boxes) ? b.boxes : []).map((x) => {
+        const groups = rec(x)?.groups;
+        return {
+          label: str(rec(x)?.label, 40),
+          groups: (Array.isArray(groups) ? groups : []).map((g) => ({
+            from: id(rec(g)?.from),
+            suffix: str(rec(g)?.suffix, 40),
+          })),
+        };
+      });
+      if (boxes.length < 1 || boxes.length > 3) return null;
+      if (boxes.some((x) => !x.label || x.groups.length === 0 || x.groups.some((g) => !g.from)))
+        return null;
+      return { type, boxes: boxes as SortBox[] };
+    }
+    case 'pick': {
+      const blockId = id(b.id);
+      const from = id(b.from);
+      return blockId && from
+        ? { type, id: blockId, label: str(b.label, 160), from, none: str(b.none, 160) }
+        : null;
+    }
     default:
       return null;
   }
@@ -258,7 +321,11 @@ function parseBlocks(raw: unknown): ScreenBlock[] | null {
 
 /** Answer ids used by blocks, so two inputs can never share one. */
 function inputIds(blocks: ScreenBlock[]): string[] {
-  return blocks.flatMap((b) => (b.type === 'choice' || b.type === 'text' ? [b.id] : []));
+  return blocks.flatMap((b) =>
+    b.type === 'choice' || b.type === 'text' || b.type === 'sort' || b.type === 'pick'
+      ? [b.id]
+      : [],
+  );
 }
 
 /**
@@ -311,7 +378,28 @@ export function parseReflectionDesign(raw: unknown): ReflectionDesign | null {
 
   // Every answer id is used once across the whole tool, and every jump lands on a real screen.
   const allIds = screens.flatMap((x) => inputIds(x.blocks));
-  if (new Set(allIds).size !== allIds.length) return null;
+  const everyBlock = screens.flatMap((x) => x.blocks);
+  const groupIds = everyBlock.flatMap((b) => (b.type === 'sort' ? b.groups.map((g) => g.id) : []));
+  if (new Set([...allIds, ...groupIds]).size !== allIds.length + groupIds.length) return null;
+
+  // A sort reads answers that exist, a pick reads a group that exists, and "Write my own" opens a
+  // written answer on its own screen.
+  const listable = new Set(
+    everyBlock.flatMap((b) => (b.type === 'choice' || b.type === 'text' ? [b.id] : [])),
+  );
+  for (const b of everyBlock) {
+    if (b.type === 'sort' && b.from.some((x) => !listable.has(x))) return null;
+    if (b.type === 'pick' && !groupIds.includes(b.from)) return null;
+    if (b.type === 'boxes' && b.boxes.some((x) => x.groups.some((g) => !groupIds.includes(g.from))))
+      return null;
+  }
+  for (const screen of screens) {
+    const texts = screen.blocks.flatMap((b) => (b.type === 'text' ? [b.id] : []));
+    for (const b of screen.blocks) {
+      if (b.type === 'choice' && b.options.some((o) => o.own && !texts.includes(o.own)))
+        return null;
+    }
+  }
   if (screens.some((x) => x.id === START)) return null;
   const known = new Set(screens.map((x) => x.id));
   for (const screen of screens) {
@@ -335,7 +423,10 @@ export function parseReflectionDesign(raw: unknown): ReflectionDesign | null {
     const label = row ? str(row.label, 60) : null;
     const value = row ? str(row.value, 300) : null;
     if (!label || !value) return null;
-    rows.push({ label, value });
+    const fallbacks = (Array.isArray(row?.fallbacks) ? row.fallbacks : [])
+      .map((x) => str(x, 300))
+      .filter((x): x is string => !!x);
+    rows.push({ label, value, fallbacks });
   }
   const ns = rec(c.nextStep);
   const nsLabel = ns ? str(ns.label, 120) : null;
@@ -458,6 +549,110 @@ export function toggleBlockChoice(
   };
 }
 
+/* ------------------------------------------------------------------ sorting */
+
+/** Titles that end in a full stop without ending the sentence. */
+const TITLE_END = /(?:^|\s)(?:mr|mrs|ms|dr|st)$/i;
+
+/**
+ * The separate things in a written list: one per line, sentence or semicolon ("Reply to Sam. Book the
+ * dentist."). When that finds only one, commas are used ("reply to Sam, book the dentist").
+ */
+export function splitList(text: string): string[] {
+  const lines = text
+    .split(/[\n;•]+/)
+    .map((line) => line.trim().replace(/^(?:[-*–—]\s*|\d+[.)]\s+)/, ''))
+    .map((line) =>
+      line
+        .replace(/([?!])\s+/g, '$1\n')
+        .replace(/[.…]+(?:\s+|$)/g, (stop: string, at: number, whole: string) =>
+          TITLE_END.test(whole.slice(0, at)) ? stop : '\n',
+        ),
+    )
+    .join('\n');
+  let parts = lines.split('\n').filter((p) => p.trim().length > 0);
+  if (parts.length === 1) parts = parts[0]!.split(/,\s+(?:and\s+)?/);
+  const items: string[] = [];
+  for (const part of parts) {
+    const item = upperFirst(part.trim().replace(/,$/, ''));
+    if (item && !items.some((x) => x.toLowerCase() === item.toLowerCase())) items.push(item);
+  }
+  return items;
+}
+
+type SortBlock = Extract<ScreenBlock, { type: 'sort' }>;
+
+/** The written answers a choice opens with "Write my own", when that option is not chosen. */
+export function hiddenTextIds(blocks: ScreenBlock[], answers: ExerciseAnswers): string[] {
+  return blocks.flatMap((b) => {
+    if (b.type !== 'choice') return [];
+    const a = answers[b.id];
+    const chosen = a?.kind === 'choice' ? a.optionIds : [];
+    return b.options.flatMap((o) => (o.own && !chosen.includes(o.id) ? [o.own] : []));
+  });
+}
+
+/** What there is to sort: everything the member wrote or chose in the block's `from` answers. */
+export function sortItems(
+  design: ReflectionDesign,
+  block: SortBlock,
+  answers: ExerciseAnswers,
+): string[] {
+  const hidden = hiddenTextIds(allBlocks(design), answers);
+  const items: string[] = [];
+  const add = (item: string) => {
+    if (!items.some((x) => x.toLowerCase() === item.toLowerCase())) items.push(item);
+  };
+  for (const key of block.from) {
+    const a = answers[key];
+    if (a?.kind === 'text' && !hidden.includes(key)) splitList(a.text).forEach(add);
+    if (a?.kind !== 'choice') continue;
+    const choice = allBlocks(design).find((b) => b.type === 'choice' && b.id === key);
+    if (choice?.type !== 'choice') continue;
+    for (const o of choice.options) if (a.optionIds.includes(o.id) && !o.own) add(o.label);
+  }
+  return items;
+}
+
+/** The items the member put under one group, in list order. Items since removed are left out. */
+export function itemsInGroup(
+  design: ReflectionDesign,
+  groupId: string,
+  answers: ExerciseAnswers,
+): string[] {
+  const block = allBlocks(design).find(
+    (b): b is SortBlock => b.type === 'sort' && b.groups.some((g) => g.id === groupId),
+  );
+  const a = block ? answers[block.id] : undefined;
+  if (!block || a?.kind !== 'sort') return [];
+  return sortItems(design, block, answers).filter((item) =>
+    a.placed.some((p) => p.item === item && p.group === groupId),
+  );
+}
+
+/** The lines in one box: "My own project", "The team deadline (shared)". */
+export function boxItems(
+  design: ReflectionDesign,
+  box: SortBox,
+  answers: ExerciseAnswers,
+): string[] {
+  return box.groups.flatMap((g) =>
+    itemsInGroup(design, g.from, answers).map((item) => (g.suffix ? `${item} ${g.suffix}` : item)),
+  );
+}
+
+/** Puts one item under a group, moving it from any other; the same group again takes it out. */
+export function placeItem(
+  current: ExerciseAnswer | undefined,
+  item: string,
+  group: string,
+): ExerciseAnswer {
+  const placed = current?.kind === 'sort' ? current.placed : [];
+  const same = placed.some((p) => p.item === item && p.group === group);
+  const others = placed.filter((p) => p.item !== item);
+  return { kind: 'sort', placed: same ? others : [...others, { item, group }] };
+}
+
 /* ---------------------------------------------------------------- templates */
 
 function allBlocks(design: ReflectionDesign): ScreenBlock[] {
@@ -475,10 +670,22 @@ export function answerWords(
   answers: ExerciseAnswers,
   form: 'short' | 'label' = 'short',
 ): string | null {
+  const grouped = itemsInGroup(design, answerId, answers);
+  if (grouped.length > 0) return grouped.join(' · ');
   const a = answers[answerId];
   if (!a) return null;
   if (a.kind === 'text') {
     const t = a.text.trim();
+    // An item picked from a group and since moved out of it no longer counts. (The "Last time" screen
+    // has only the picked words, without the sort, and uses them as saved.)
+    const pick = allBlocks(design).find((b) => b.type === 'pick' && b.id === answerId);
+    if (pick?.type === 'pick' && t !== pick.none) {
+      const sorted = allBlocks(design).find(
+        (b): b is SortBlock => b.type === 'sort' && b.groups.some((g) => g.id === pick.from),
+      );
+      if (sorted && answers[sorted.id] && !itemsInGroup(design, pick.from, answers).includes(t))
+        return null;
+    }
     return t.length > 0 ? t : null;
   }
   if (a.kind !== 'choice') return null;
@@ -492,7 +699,10 @@ export function answerWords(
   const words = a.optionIds
     .map((oid) => block.options.find((o) => o.id === oid))
     .filter((o): o is ScreenOption => !!o)
-    .map((o) => (form === 'label' ? o.label : forSentences ? o.short : o.label))
+    .map((o) => {
+      if (o.own) return answerWords(design, o.own, answers);
+      return form === 'label' ? o.label : forSentences ? o.short : o.label;
+    })
     .filter((w): w is string => !!w);
   return words.length > 0 ? words.join(', ') : null;
 }
@@ -500,9 +710,15 @@ export function answerWords(
 const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
 const upperFirst = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** The member's words said back to them mid-sentence: "My sister's divorce" as "your sister's divorce". */
+const saidBack = (s: string) =>
+  s
+    .replace(/^(?:my|our|the|an?|his|her|their|this|that)\b/i, (w) => w.toLowerCase())
+    .replace(/\bmy\b/gi, 'your');
+
 /**
  * Fills `{answerId}` tokens with the member's answers. A token may end in `|label` (the full option
- * label), `|lower`, `|lowerfirst` or `|upperfirst`. Returns `null` when any token is unanswered, so a
+ * label), `|lower`, `|lowerfirst`, `|upperfirst` or `|your` (see `saidBack`). Returns `null` when any token is unanswered, so a
  * sentence is never shown with a hole in it.
  */
 export function fillTemplate(
@@ -523,6 +739,7 @@ export function fillTemplate(
       if (flags.includes('lower')) words = words.toLowerCase();
       if (flags.includes('lowerfirst')) words = lowerFirst(words);
       if (flags.includes('upperfirst')) words = upperFirst(words);
+      if (flags.includes('your')) words = saidBack(words);
       return words;
     },
   );
@@ -539,7 +756,12 @@ export function buildCard(
 ): { quote: string; rows: { label: string; value: string }[] } {
   const quote = fillTemplate(design, design.card.quote, answers) ?? design.card.quoteFallback;
   const rows = design.card.rows
-    .map((r) => ({ label: r.label, value: fillTemplate(design, r.value, answers) }))
+    .map((r) => ({
+      label: r.label,
+      value: [r.value, ...r.fallbacks]
+        .map((template) => fillTemplate(design, template, answers))
+        .find((filled) => !!filled),
+    }))
     .filter((r): r is { label: string; value: string } => !!r.value);
   return { quote, rows };
 }
