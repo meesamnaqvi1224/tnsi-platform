@@ -1,10 +1,10 @@
 import { db, practices, practiceCompletions, practiceReflections, practiceSaves } from '@tnsi/db';
-import { eq, and, desc, gt, count, countDistinct, inArray } from 'drizzle-orm';
+import { eq, and, desc, gt, count, countDistinct, inArray, sql } from 'drizzle-orm';
 import {
   exerciseInteractiveKey,
   hetPreferenceForFollowUp,
   librarySectionOf,
-  pickHetPrimaryAndAlternative,
+  pickTodaysPractices,
   type HetCondition,
   type LibrarySection,
 } from '@tnsi/core';
@@ -162,6 +162,19 @@ export async function getRecommendedPractice(
   return (await getRecommendedPractices(userId, options)).primary;
 }
 
+/** The candidate the ranking works on: the row to return, plus what today's rules need to know about it. */
+export function toTodayCandidate(row: PracticeSummary, librarySection: string | null) {
+  return {
+    id: row.id,
+    tags: row.tags,
+    isWritten:
+      row.contentType === 'journal' || (row.interactiveKey?.startsWith('exercise:') ?? false),
+    minutes: row.durationSeconds === null ? null : row.durationSeconds / 60,
+    isPowerDrop: librarySectionOf({ ...row, librarySection }) === 'powerdrops',
+    row,
+  };
+}
+
 /**
  * The primary recommendation plus one optional alternative, chosen by Human
  * Expansion Theory™ conditions rather than the legacy category: the latest
@@ -175,6 +188,9 @@ export async function getRecommendedPractice(
  * no check-in or no published practice carries a HET condition tag.
  * `condition` is the condition the primary pick answers to, for explaining
  * why it was offered.
+ *
+ * "A lot is going on" and "I'm feeling unsettled" have their own rules about what may be offered
+ * (short and body-based first): see `pickTodaysPractices` in `@tnsi/core`.
  */
 export async function getRecommendedPractices(
   userId: string,
@@ -187,8 +203,11 @@ export async function getRecommendedPractices(
   const latestCheckIn = await getLatestCheckIn(userId);
   if (!latestCheckIn) return { primary: null, alternative: null, condition: null };
 
-  const candidates = await db
-    .select(PRACTICE_SUMMARY_COLUMNS)
+  const rows = await db
+    .select({
+      practice: PRACTICE_SUMMARY_COLUMNS,
+      librarySection: sql<string | null>`${practices.sanityData}->>'librarySection'`,
+    })
     .from(practices)
     .where(
       and(
@@ -196,6 +215,7 @@ export async function getRecommendedPractices(
         ...(options.freeOnly ? [eq(practices.isFree, true)] : []),
       ),
     );
+  const candidates = rows.map((r) => toTodayCandidate(r.practice, r.librarySection));
 
   // Practices finished in the last week are offered after unseen ones of the same relevance.
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
@@ -215,39 +235,29 @@ export async function getRecommendedPractices(
   // A later check-in the same day (when every check-in drives) prefers what the member has not been
   // shown yet today. Where nothing new is left, an earlier pick is allowed to repeat.
   const shown = await getShownEarlierToday(latestCheckIn);
-  const pickFrom = (pool: typeof candidates) =>
-    pickHetPrimaryAndAlternative(
-      pool,
-      {
-        capacityScore: latestCheckIn.capacityScore,
-        preference: hetPreferenceForFollowUp(latestCheckIn.capacityScore, followUp),
-        userKey: userId,
-        // The check-in's own day, so the pick stays the same all day and moves on with the next day's
-        // check-in. A later check-in the same day (every check-in drives) adds its own id, so it rotates.
-        dayKey: drivingDayKey(latestCheckIn, everyCheckInDrives()),
-        recentlyCompletedIds: new Set(recent.map((r) => r.practiceId)),
-      },
+  const { picks, condition } = pickTodaysPractices(
+    candidates,
+    {
+      capacityScore: latestCheckIn.capacityScore,
+      preference: hetPreferenceForFollowUp(latestCheckIn.capacityScore, followUp),
+      userKey: userId,
+      // The check-in's own day, so the pick stays the same all day and moves on with the next day's
+      // check-in. A later check-in the same day (every check-in drives) adds its own id, so it rotates.
+      dayKey: drivingDayKey(latestCheckIn, everyCheckInDrives()),
+      recentlyCompletedIds: new Set(recent.map((r) => r.practiceId)),
+    },
+    {
       // "Show up more fully in my life": Today's Practice only ever has Participation first, but the
       // alternative may also be one that holds Participation second, so all seven can appear.
-      {
-        alternativeFromCondition:
-          followUp?.path === 'grow' && followUp.growArea === 'participation'
-            ? 'Participation'
-            : undefined,
-      },
-    );
-  const full = pickFrom(candidates);
-  let { picks, condition } = full;
-  if (shown.size > 0) {
-    const fresh = pickFrom(candidates.filter((c) => !shown.has(c.id)));
-    if (fresh.picks.length > 0) {
-      // Fresh picks first; fill any slot they cannot (nothing new left) from the unrestricted result.
-      const rest = full.picks.filter((p) => !fresh.picks.some((f) => f.id === p.id));
-      picks = [...fresh.picks, ...rest].slice(0, full.picks.length);
-      condition = fresh.condition;
-    }
-  }
-  const [primary = null, alternative = null] = picks;
+      alternativeFromCondition:
+        followUp?.path === 'grow' && followUp.growArea === 'participation'
+          ? 'Participation'
+          : undefined,
+      shownEarlierTodayIds: shown,
+    },
+  );
+  const primary = picks[0]?.row ?? null;
+  const alternative = picks[1]?.row ?? null;
   return { primary, alternative, condition };
 }
 

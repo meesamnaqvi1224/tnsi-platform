@@ -1,7 +1,7 @@
 /**
  * What the guidance engine actually serves: a deterministic simulation of Today's Practice and its
  * alternative over a practice library, for every check-in answer, both "Help me grow" choices, and
- * paid and free members. It calls the real ranking (`pickHetPrimaryAndAlternative`) with the same
+ * paid and free members. It calls the real ranking (`pickTodaysPractices`) with the same
  * inputs `getRecommendedPractices` gives it: the answer, the follow-up's order of conditions, the
  * per-member per-day rotation, and the practices finished in the last seven days.
  *
@@ -18,7 +18,7 @@ import { hetPreferenceForFollowUp, type FollowUp } from '../check-in/follow-up';
 import {
   HET_CONDITIONS,
   hetConditionsOf,
-  pickHetPrimaryAndAlternative,
+  pickTodaysPractices,
   type HetCondition,
 } from './het-recommendation';
 
@@ -32,6 +32,8 @@ export type SimPractice = {
   minutes: number;
   tags: readonly string[];
   isFree: boolean;
+  /** Listed under PowerDrops on the Practices page. */
+  isPowerDrop?: boolean;
 };
 
 export type GuidancePath = 'none' | 'grow-expansion' | 'grow-participation';
@@ -73,6 +75,7 @@ export type ScenarioResult = GuidanceScenario & {
   primaryReflectionToolShare: number;
   primaryLongAudioShare: number;
   alternativeReflectionToolShare: number;
+  alternativeLongAudioShare: number;
   repeatShare: number;
   primaryByCondition: Partial<Record<HetCondition, number>>;
   /** Most frequent Today's Practices, most frequent first. */
@@ -156,7 +159,13 @@ export function simulateGuidance(
   const flags: GuidanceFlag[] = [];
 
   for (const scenario of GUIDANCE_SCENARIOS) {
-    const pool = scenario.tier === 'free' ? catalogue.filter((p) => p.isFree) : catalogue;
+    const pool = catalogue
+      .filter((p) => scenario.tier === 'paid' || p.isFree)
+      .map((p) => ({
+        ...p,
+        isWritten: p.format === 'reflection-tool' || p.format === 'guided-exercise',
+        isPowerDrop: p.isPowerDrop ?? false,
+      }));
     const followUp = followUpFor(scenario.path);
     const primaries = new Map<string, number>();
     const conditions = new Map<HetCondition, number>();
@@ -165,6 +174,7 @@ export function simulateGuidance(
     let reflection = 0;
     let longAudio = 0;
     let altReflection = 0;
+    let altLongAudio = 0;
     let repeats = 0;
 
     for (let m = 0; m < members; m++) {
@@ -172,7 +182,7 @@ export function simulateGuidance(
       const done: string[] = [];
       for (let d = 0; d < days; d++) {
         checkIns++;
-        const { picks, condition } = pickHetPrimaryAndAlternative(
+        const { picks, condition } = pickTodaysPractices(
           pool,
           {
             capacityScore: scenario.answer,
@@ -198,6 +208,8 @@ export function simulateGuidance(
         if (primary.format === 'reflection-tool') reflection++;
         if (primary.format === 'audio' && primary.minutes >= L.longAudioMinutes) longAudio++;
         if (alternative?.format === 'reflection-tool') altReflection++;
+        if (alternative?.format === 'audio' && alternative.minutes >= L.longAudioMinutes)
+          altLongAudio++;
         if (scenario.tier === 'paid') {
           offeredToPaid.add(primary.id);
           if (alternative) offeredToPaid.add(alternative.id);
@@ -214,6 +226,7 @@ export function simulateGuidance(
       primaryReflectionToolShare: share(reflection, checkIns),
       primaryLongAudioShare: share(longAudio, checkIns),
       alternativeReflectionToolShare: share(altReflection, checkIns),
+      alternativeLongAudioShare: share(altLongAudio, checkIns),
       repeatShare: share(repeats, checkIns),
       primaryByCondition: Object.fromEntries(
         [...conditions].map(([c, n]) => [c, share(n, checkIns)]),
