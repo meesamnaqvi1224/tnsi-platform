@@ -217,6 +217,97 @@ export function pickHetPrimaryAndAlternative<T extends HetCandidate>(
   return { picks: alternative ? [primary, alternative] : [primary], condition: first.condition };
 }
 
+/** What today's rules need to know about a practice besides its tags. */
+export type GuidanceTraits = {
+  /** Done by writing or answering on screen: a reflection tool, guided exercise or journal. */
+  isWritten: boolean;
+  /** `null` when the length is unknown, which never counts as short. */
+  minutes: number | null;
+  /** Caroline lists it under PowerDrops, so it counts as short and body-based whatever its format. */
+  isPowerDrop: boolean;
+};
+
+export type TodayCandidate = HetCandidate & GuidanceTraits;
+
+/** "Short" for someone who is overwhelmed or unsettled. */
+export const SHORT_PRACTICE_MAX_MINUTES = 5;
+
+const isShort = (p: GuidanceTraits) =>
+  p.minutes !== null && p.minutes > 0 && p.minutes <= SHORT_PRACTICE_MAX_MINUTES;
+
+/** Short and body-based: five minutes or less and not written, or listed under PowerDrops. */
+export function isShortBodyPractice(p: GuidanceTraits): boolean {
+  return p.isPowerDrop || (!p.isWritten && isShort(p));
+}
+
+/**
+ * A gentle reflection: a short written practice whose first condition is Safety. A working definition
+ * for "I'm feeling unsettled"; which tools count as gentle is a content decision for Caroline.
+ */
+export function isGentleReflection(p: TodayCandidate): boolean {
+  return p.isWritten && isShort(p) && hetConditionsOf(p.tags)[0] === 'Safety';
+}
+
+/**
+ * Today's Practice and its alternative, as the member sees them.
+ *
+ * For the two lowest answers, what a practice asks of the person comes before the ranking (Caroline's
+ * answers A, B and E, 23 Dec 2026):
+ * - Today's Practice is short and body-based: never a written tool, never a long recording.
+ * - "A lot is going on" (1): the alternative is another short, body-based practice.
+ * - "I'm feeling unsettled" (2): the alternative may also be a gentle reflection or a longer recording.
+ * Within what is allowed, the usual ranking and rotation decide. When the library has nothing that
+ * fits, everything is allowed again, so a check-in is never left without a suggestion.
+ *
+ * Every other answer is exactly `pickHetPrimaryAndAlternative`.
+ *
+ * `shownEarlierTodayIds` holds what earlier check-ins the same day offered; new items are preferred.
+ * For the two lowest answers a short practice is repeated rather than replaced by one that does not fit.
+ */
+export function pickTodaysPractices<T extends TodayCandidate>(
+  candidates: readonly T[],
+  options: HetPickOptions,
+  settings: {
+    alternativeFromCondition?: HetCondition;
+    shownEarlierTodayIds?: ReadonlySet<string>;
+  } = {},
+): HetPick<T> {
+  const shown = settings.shownEarlierTodayIds ?? new Set<string>();
+  const state = normalizeCapacityScore(options.capacityScore);
+
+  if (state === 'LOW' || state === 'LOW_MODERATE') {
+    const pickOne = (pool: readonly T[], fits: (p: T) => boolean): HetPick<T> => {
+      const tagged = pool.filter((p) => hetConditionsOf(p.tags).length > 0);
+      const fitting = tagged.filter(fits);
+      const allowed = fitting.length > 0 ? fitting : tagged;
+      const fresh = allowed.filter((p) => !shown.has(p.id));
+      return pickHetRecommendations(fresh.length > 0 ? fresh : allowed, options, 1);
+    };
+    const first = pickOne(candidates, isShortBodyPractice);
+    const primary = first.picks[0];
+    if (!primary) return first;
+    const second = pickOne(
+      candidates.filter((p) => p.id !== primary.id),
+      state === 'LOW'
+        ? isShortBodyPractice
+        : (p) => isShortBodyPractice(p) || !p.isWritten || isGentleReflection(p),
+    );
+    return { picks: [primary, ...second.picks], condition: first.condition };
+  }
+
+  const pickFrom = (pool: readonly T[]) => pickHetPrimaryAndAlternative(pool, options, settings);
+  const full = pickFrom(candidates);
+  if (shown.size === 0) return full;
+  const fresh = pickFrom(candidates.filter((c) => !shown.has(c.id)));
+  if (fresh.picks.length === 0) return full;
+  // Fresh picks first; fill any slot they cannot (nothing new left) from the unrestricted result.
+  const rest = full.picks.filter((p) => !fresh.picks.some((f) => f.id === p.id));
+  return {
+    picks: [...fresh.picks, ...rest].slice(0, full.picks.length),
+    condition: fresh.condition,
+  };
+}
+
 export const HET_CONTENT_KINDS = ['practice', 'powerDrop', 'somaticCard'] as const;
 export type HetContentKind = (typeof HET_CONTENT_KINDS)[number];
 

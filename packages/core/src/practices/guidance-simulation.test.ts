@@ -52,12 +52,17 @@ describe('simulateGuidance', () => {
     expect(r.scenarios.every((s) => s.checkIns === 140)).toBe(true);
   });
 
-  it('points out written tools and long audio offered to an overwhelmed member', () => {
-    const r = simulateGuidance(LIBRARY, OPTIONS);
+  it('points out written tools and long audio when an overwhelmed member can get nothing shorter', () => {
+    const nothingShort = LIBRARY.filter((x) => x.format === 'reflection-tool' || x.minutes >= 10);
+    const r = simulateGuidance(nothingShort, OPTIONS);
     expect(flagsFor(r, scenario('paid', 1))).toEqual(
       expect.arrayContaining(['reflection-tool-when-overwhelmed', 'long-audio-when-overwhelmed']),
     );
-    // Answer 3 leads with Capacity: neither is pointed out there.
+    // With short practices in the library, neither is offered as Today's Practice.
+    const full = flagsFor(simulateGuidance(LIBRARY, OPTIONS), scenario('paid', 1));
+    expect(full).not.toContain('reflection-tool-when-overwhelmed');
+    expect(full).not.toContain('long-audio-when-overwhelmed');
+    // Only the two lowest answers are pointed out.
     expect(flagsFor(r, scenario('paid', 3))).not.toContain('reflection-tool-when-overwhelmed');
   });
 

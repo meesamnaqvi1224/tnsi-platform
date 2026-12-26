@@ -12,7 +12,7 @@
  *   pnpm --filter @tnsi/cms guidance:report
  *   pnpm --filter @tnsi/cms guidance:report -- --out ../../guidance-report.md
  *
- * `--snapshot <file>` also writes the library it read (id, title, format, minutes, tags, free) as
+ * `--snapshot <file>` also writes the library it read (id, title, format, minutes, tags, free, PowerDrops or not) as
  * JSON. That is how the test fixture in @tnsi/core (`live-catalogue.json`), which every ranking change
  * is checked against, is refreshed:
  *   pnpm --filter @tnsi/cms guidance:report -- --snapshot ../core/src/practices/__fixtures__/live-catalogue.json
@@ -54,12 +54,13 @@ type SanityPractice = {
   durationSeconds: number | null;
   tags: string[] | null;
   freeAccess: boolean | null;
+  librarySection: string | null;
   /** The linked exercise's `kind` ("reflection" for a reflection tool), for exercise practices. */
   exerciseKind: string | null;
 };
 
 const PUBLISHED_PRACTICES = `*[_type == "practice" && !(_id in path("drafts.**")) && status == "published"]{
-  _id, title, contentType, interactiveKey, durationSeconds, tags, freeAccess,
+  _id, title, contentType, interactiveKey, durationSeconds, tags, freeAccess, librarySection,
   "exerciseKind": *[_type == "guidedExercise" && !(_id in path("drafts.**"))
     && slug.current == string::split(^.interactiveKey, ":")[1]][0].kind
 } | order(title asc)`;
@@ -97,6 +98,7 @@ function toSimPractice(p: SanityPractice): SimPractice {
     minutes: Math.round((p.durationSeconds ?? 0) / 60),
     tags: p.tags ?? [],
     isFree: p.freeAccess ?? false,
+    isPowerDrop: p.librarySection === 'powerdrops',
   };
 }
 
@@ -129,13 +131,13 @@ function toMarkdown(r: GuidanceReport, today: string): string {
 
   lines.push('## Every check-in', '');
   lines.push(
-    `| Check-in | Practices to choose from | Different in ${r.days} days | Reflection tool | Audio ${L.longAudioMinutes}+ min | Repeats | Most offered |`,
-    '|---|---|---|---|---|---|---|',
+    `| Check-in | Practices to choose from | Different in ${r.days} days | Reflection tool | Audio ${L.longAudioMinutes}+ min | Alternative: reflection tool | Alternative: audio ${L.longAudioMinutes}+ min | Repeats | Most offered |`,
+    '|---|---|---|---|---|---|---|---|---|',
   );
   for (const s of r.scenarios) {
     const top = s.topPrimaries[0];
     lines.push(
-      `| ${describeScenario(s)} | ${s.poolSize} | ${s.distinctPrimaries} | ${pct(s.primaryReflectionToolShare)} | ${pct(s.primaryLongAudioShare)} | ${pct(s.repeatShare)} | ${top ? `${top.title} (${pct(top.share)})` : 'none'} |`,
+      `| ${describeScenario(s)} | ${s.poolSize} | ${s.distinctPrimaries} | ${pct(s.primaryReflectionToolShare)} | ${pct(s.primaryLongAudioShare)} | ${pct(s.alternativeReflectionToolShare)} | ${pct(s.alternativeLongAudioShare)} | ${pct(s.repeatShare)} | ${top ? `${top.title} (${pct(top.share)})` : 'none'} |`,
     );
   }
   lines.push('');

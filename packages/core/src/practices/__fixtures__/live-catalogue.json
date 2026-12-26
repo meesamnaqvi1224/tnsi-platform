@@ -5,7 +5,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice-90-second-reset",
@@ -13,7 +14,8 @@
     "format": "interactive",
     "minutes": 2,
     "tags": ["Safety"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": true
   },
   {
     "id": "practice.exercise-action-before-certainty",
@@ -21,7 +23,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-borrowed-calm-scan",
@@ -29,7 +32,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-borrowed-pressure-check",
@@ -37,7 +41,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-borrowing-stability",
@@ -45,7 +50,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-boundary-field-activation",
@@ -53,15 +59,8 @@
     "format": "audio",
     "minutes": 3,
     "tags": ["Availability"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-capacity-expansion-tracker",
-    "title": "Capacity Expansion Tracker",
-    "format": "guided-exercise",
-    "minutes": 4,
-    "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": true
   },
   {
     "id": "practice.exercise-capacity-ledger",
@@ -69,15 +68,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Capacity"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-capacity-protection-plan",
-    "title": "Capacity Protection Plan",
-    "format": "guided-exercise",
-    "minutes": 4,
-    "tags": ["Participation", "Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-capacity-signal-scan",
@@ -85,7 +77,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-choosing-again",
@@ -93,7 +86,8 @@
     "format": "reflection-tool",
     "minutes": 2,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-daily-priority-clarifier",
@@ -101,7 +95,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-delegation-tracker",
@@ -109,15 +104,8 @@
     "format": "guided-exercise",
     "minutes": 4,
     "tags": ["Capacity"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-early-warning-signs",
-    "title": "Early Warning Sign Tracker",
-    "format": "guided-exercise",
-    "minutes": 3,
-    "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-energetic-separation",
@@ -125,15 +113,8 @@
     "format": "audio",
     "minutes": 3,
     "tags": ["Availability"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-evening-regulation-reflection",
-    "title": "Evening Regulation Reflection Page",
-    "format": "guided-exercise",
-    "minutes": 3,
-    "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": true
   },
   {
     "id": "practice.meditation-feet-first",
@@ -141,15 +122,8 @@
     "format": "audio",
     "minutes": 3,
     "tags": ["Safety"],
-    "isFree": true
-  },
-  {
-    "id": "practice.exercise-future-self-capacity-map",
-    "title": "Future Self Capacity Map",
-    "format": "guided-exercise",
-    "minutes": 5,
-    "tags": ["Expansion"],
-    "isFree": false
+    "isFree": true,
+    "isPowerDrop": true
   },
   {
     "id": "practice.meditation-future-self-integration",
@@ -157,7 +131,8 @@
     "format": "audio",
     "minutes": 10,
     "tags": ["Expansion", "Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-giving-from-fullness",
@@ -165,15 +140,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Participation"],
-    "isFree": false
-  },
-  {
-    "id": "practice.meditation-interoceptive-reprocessing",
-    "title": "Interoceptive Reprocessing",
-    "format": "audio",
-    "minutes": 4,
-    "tags": ["Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-interrupt-the-spiral",
@@ -181,7 +149,8 @@
     "format": "audio",
     "minutes": 3,
     "tags": ["Safety"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": true
   },
   {
     "id": "practice.exercise-living-from-safety",
@@ -189,7 +158,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-load-bearing-ground",
@@ -197,15 +167,8 @@
     "format": "audio",
     "minutes": 3,
     "tags": ["Safety"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-looking-back-looking-forward",
-    "title": "Looking Back, Looking Forward",
-    "format": "guided-exercise",
-    "minutes": 5,
-    "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": true
   },
   {
     "id": "practice.exercise-small-moments-of-connection",
@@ -213,7 +176,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Participation"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-mine-yours-ours",
@@ -221,23 +185,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Capacity"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-my-participation-plan",
-    "title": "My Participation Plan",
-    "format": "guided-exercise",
-    "minutes": 5,
-    "tags": ["Participation", "Capacity"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-nervous-system-scorecard",
-    "title": "Nervous System Scorecard",
-    "format": "guided-exercise",
-    "minutes": 4,
-    "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-one-true-sentence",
@@ -245,7 +194,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-orient-notice-name",
@@ -253,31 +203,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Safety"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-participation-area-check-in",
-    "title": "Participation Area Check-In",
-    "format": "guided-exercise",
-    "minutes": 4,
-    "tags": ["Capacity", "Participation"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-participation-bridge-tracker",
-    "title": "Participation Bridge Tracker",
-    "format": "guided-exercise",
-    "minutes": 4,
-    "tags": ["Participation"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-participation-goals",
-    "title": "Participation Goals",
-    "format": "guided-exercise",
-    "minutes": 4,
-    "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-pause-before-responding",
@@ -285,15 +212,8 @@
     "format": "guided-exercise",
     "minutes": 3,
     "tags": ["Safety"],
-    "isFree": false
-  },
-  {
-    "id": "practice.meditation-pendulation-training",
-    "title": "Pendulation Training",
-    "format": "audio",
-    "minutes": 3,
-    "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": true
   },
   {
     "id": "practice.exercise-protective-pattern-mapping",
@@ -301,7 +221,8 @@
     "format": "reflection-tool",
     "minutes": 8,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-real-talk-reflection",
@@ -309,7 +230,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-receiving-without-earning",
@@ -317,15 +239,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Safety"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-receiving-and-support-map",
-    "title": "Receiving and Support Map",
-    "format": "guided-exercise",
-    "minutes": 4,
-    "tags": ["Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-release-the-rope",
@@ -333,7 +248,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-root-to-rise",
@@ -341,7 +257,8 @@
     "format": "audio",
     "minutes": 18,
     "tags": ["Safety", "Expansion"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-safe-harbour-mapping",
@@ -349,15 +266,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Safety"],
-    "isFree": false
-  },
-  {
-    "id": "practice.meditation-safe-to-rest",
-    "title": "Safe to Rest",
-    "format": "audio",
-    "minutes": 3,
-    "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-self-compassion-check-in",
@@ -365,31 +275,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Safety"],
-    "isFree": false
-  },
-  {
-    "id": "6c46c83d-ac22-4387-bf7c-6e67290c56a2",
-    "title": "Shoreline Reset",
-    "format": "audio",
-    "minutes": 11,
-    "tags": ["Safety"],
-    "isFree": false
-  },
-  {
-    "id": "practice.meditation-shut-down-the-day",
-    "title": "Shut Down the Day",
-    "format": "audio",
-    "minutes": 4,
-    "tags": ["Capacity"],
-    "isFree": true
-  },
-  {
-    "id": "practice.meditation-sleep-entry",
-    "title": "Sleep Entry",
-    "format": "audio",
-    "minutes": 4,
-    "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-somatic-anchor-card",
@@ -397,7 +284,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-somatic-containment",
@@ -405,15 +293,8 @@
     "format": "audio",
     "minutes": 4,
     "tags": ["Availability"],
-    "isFree": false
-  },
-  {
-    "id": "practice.meditation-something-worth-planting",
-    "title": "Something Worth Planting",
-    "format": "audio",
-    "minutes": 3,
-    "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-state-before-after",
@@ -421,7 +302,8 @@
     "format": "guided-exercise",
     "minutes": 3,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-support-plan",
@@ -429,7 +311,8 @@
     "format": "guided-exercise",
     "minutes": 4,
     "tags": ["Participation", "Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-taking-the-seat",
@@ -437,7 +320,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-thank-the-protector",
@@ -445,7 +329,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-three-part-safety-scan",
@@ -453,7 +338,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-the-body-softening-experience",
@@ -461,7 +347,8 @@
     "format": "audio",
     "minutes": 20,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-boundaried-yes",
@@ -469,7 +356,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-contribution-inventory",
@@ -477,7 +365,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-cost-and-gift-inventory",
@@ -485,7 +374,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-daily-choice-check-in",
@@ -493,7 +383,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-delegation-mindset-shift",
@@ -501,7 +392,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice-the-empty-chair",
@@ -509,7 +401,8 @@
     "format": "interactive",
     "minutes": 5,
     "tags": ["Participation"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-energy-budget-check-in",
@@ -517,7 +410,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-evidence-of-security",
@@ -525,7 +419,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-expansion-inventory",
@@ -533,7 +428,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-five-percent-adjustment",
@@ -541,7 +437,8 @@
     "format": "reflection-tool",
     "minutes": 3,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-five-percent-lean",
@@ -549,7 +446,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-walk-in-the-forest",
@@ -557,7 +455,8 @@
     "format": "audio",
     "minutes": 12,
     "tags": ["Safety", "Availability"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-the-growing-edge",
@@ -565,7 +464,8 @@
     "format": "audio",
     "minutes": 5,
     "tags": ["Expansion"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-inner-boardroom",
@@ -573,7 +473,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-the-inner-compass",
@@ -581,7 +482,8 @@
     "format": "audio",
     "minutes": 3,
     "tags": ["Availability"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-known-inventory",
@@ -589,7 +491,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-letter-forward",
@@ -597,7 +500,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-limit-translation-practice",
@@ -605,7 +509,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-the-mountain-state",
@@ -613,7 +518,8 @@
     "format": "audio",
     "minutes": 10,
     "tags": ["Safety", "Capacity"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-the-nervous-system-greenhouse",
@@ -621,7 +527,8 @@
     "format": "audio",
     "minutes": 25,
     "tags": ["Expansion", "Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-people-pleasing-reflection",
@@ -629,7 +536,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-responsibility-audit",
@@ -637,7 +545,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-return-after-absence",
@@ -645,7 +554,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice-the-return-path",
@@ -653,7 +563,8 @@
     "format": "interactive",
     "minutes": 4,
     "tags": ["Availability", "Safety", "Capacity"],
-    "isFree": true
+    "isFree": true,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-ripple-reflection",
@@ -661,7 +572,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-the-room-with-no-demands",
@@ -669,7 +581,8 @@
     "format": "audio",
     "minutes": 25,
     "tags": ["Safety", "Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-the-safe-distance-visualization",
@@ -677,7 +590,8 @@
     "format": "audio",
     "minutes": 18,
     "tags": ["Safety", "Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-self-honouring-plan",
@@ -685,7 +599,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-self-worth-inventory",
@@ -693,7 +608,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Availability"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-showing-up-rhythm",
@@ -701,15 +617,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Participation"],
-    "isFree": false
-  },
-  {
-    "id": "practice.exercise-smallest-meaningful-movement",
-    "title": "The Smallest Meaningful Movement",
-    "format": "guided-exercise",
-    "minutes": 3,
-    "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-softening-question",
@@ -717,7 +626,8 @@
     "format": "reflection-tool",
     "minutes": 5,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-space-i-shrink-from",
@@ -725,7 +635,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-step-forward-map",
@@ -733,7 +644,8 @@
     "format": "reflection-tool",
     "minutes": 4,
     "tags": ["Participation"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-task-energy-check",
@@ -741,7 +653,8 @@
     "format": "reflection-tool",
     "minutes": 6,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.meditation-titrated-discharge",
@@ -749,7 +662,8 @@
     "format": "audio",
     "minutes": 5,
     "tags": ["Capacity"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-track-your-states",
@@ -757,7 +671,8 @@
     "format": "reflection-tool",
     "minutes": 1,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   },
   {
     "id": "practice.exercise-trigger-map",
@@ -765,6 +680,7 @@
     "format": "guided-exercise",
     "minutes": 4,
     "tags": ["Safety"],
-    "isFree": false
+    "isFree": false,
+    "isPowerDrop": false
   }
 ]
