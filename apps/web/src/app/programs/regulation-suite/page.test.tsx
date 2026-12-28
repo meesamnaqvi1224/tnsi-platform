@@ -52,7 +52,7 @@ describe('TNSI app sales page — waitlist state', () => {
     const { html, text } = await render();
     expect(html).toContain('type="email"');
     expect(text).toContain('Join the launch list');
-    expect(text).toContain('Launching 1 January 2027');
+    expect(text).toContain('Opening on the web 1 January 2027');
     expect(text).not.toContain('Start your 30-day free trial');
     expect(text).not.toContain('App Store');
     expect(text).not.toContain('Google Play');
@@ -72,16 +72,15 @@ describe('TNSI app sales page — waitlist state', () => {
 });
 
 describe('TNSI app sales page — trial state', () => {
-  it('shows the trial buttons that go through sign-up to /app/welcome, and the store badges, with no email form', async () => {
+  it('shows the trial buttons that go through sign-up to /app/welcome, with no email form', async () => {
     content = withState('trial');
     const { html, text } = await render();
     expect(text).toContain('Start your 30-day free trial');
     expect(text).toContain('Full access for 30 days · No card needed · Cancel anytime');
-    expect(text).toContain('App Store');
-    expect(text).toContain('Google Play');
+    expect(text).toContain('Use it on the web now. iPhone and Android apps coming soon.');
     expect(html).toContain('href="/sign-up?redirect_url=%2Fapp%2Fwelcome"');
     expect(html).not.toContain('type="email"');
-    expect(text).not.toContain('Launching 1 January 2027. Join the list');
+    expect(text).not.toContain('Join the list and we’ll tell you');
   });
 
   it('lets a preview deployment look at the other state with ?state=, but production ignores it', async () => {
@@ -93,6 +92,22 @@ describe('TNSI app sales page — trial state', () => {
     expect(prod.text).not.toContain('Start your 30-day free trial');
     expect(prod.html).toContain('type="email"');
   });
+});
+
+describe('TNSI app sales page — no promise the web launch cannot keep', () => {
+  it.each(['waitlist', 'trial'] as const)(
+    '%s: the phone apps are only ever "coming soon"',
+    async (state) => {
+      content = withState(state);
+      const { text } = await render();
+      expect(text).toContain('iPhone and Android apps coming soon');
+      expect(text).not.toContain('iPhone, Android and web');
+      expect(text).not.toContain('App Store');
+      expect(text).not.toContain('Google Play');
+      // PowerDrops are in the phone app only.
+      expect(text).toContain('Coming with the iPhone and Android apps.');
+    },
+  );
 });
 
 describe('TNSI app sales page — wording that must stay exactly as written', () => {

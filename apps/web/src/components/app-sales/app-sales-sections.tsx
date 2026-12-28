@@ -2,7 +2,7 @@ import Image from 'next/image';
 import NextLink from 'next/link';
 import { formatPrice, type AppSalesContent, type PageState } from '@/content/app-sales-page';
 import { SIGN_UP_TO_WELCOME_HREF } from '@/lib/app-sales-state';
-import { AppleGlyph, CardGlyph, CrossIcon, PlayGlyph, TickIcon } from './icons';
+import { CardGlyph, CrossIcon, TickIcon } from './icons';
 import { Rich } from './rich';
 import { WaitlistForm, type WaitlistFormProps } from './waitlist-form';
 import s from './app-sales.module.css';
@@ -144,36 +144,13 @@ export function Hero({ content, state }: SectionProps) {
                 </a>
               </div>
               <p className={s.note}>{hero.trialNote}</p>
-              <StoreBadges />
+              <p className={s.note}>{hero.trialAppsNote}</p>
             </>
           )}
         </div>
         <PhoneScreens />
       </div>
     </section>
-  );
-}
-
-/**
- * Stand-ins for the official badges. Apple's and Google's artwork and links are added once the
- * store listings are live (they are not links yet, on purpose).
- */
-function StoreBadges() {
-  return (
-    <div className={s.stores} aria-label="Download">
-      <span className={s.store}>
-        <AppleGlyph />
-        <span>
-          Download on the<b>App Store</b>
-        </span>
-      </span>
-      <span className={s.store}>
-        <PlayGlyph />
-        <span>
-          Get it on<b>Google Play</b>
-        </span>
-      </span>
-    </div>
   );
 }
 

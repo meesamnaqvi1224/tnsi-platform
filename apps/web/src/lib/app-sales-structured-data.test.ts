@@ -14,7 +14,7 @@ describe('createAppSalesJsonLd', () => {
   it('describes the app', () => {
     expect(software['@type']).toBe('SoftwareApplication');
     expect(software.name).toBe('The TNSI App');
-    expect(software.operatingSystem).toBe('iOS, Android, Web');
+    expect(software.operatingSystem).toBe('Web');
     expect(software.publisher.name).toBe('The Nervous System Institute');
     expect(software).not.toHaveProperty('aggregateRating');
     expect(software).not.toHaveProperty('review');

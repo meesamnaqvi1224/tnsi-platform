@@ -54,7 +54,8 @@ export function createAppSalesJsonLd(content: AppSalesContent, state: PageState)
     url,
     description: plain(content.seo.description),
     applicationCategory: 'HealthApplication',
-    operatingSystem: 'iOS, Android, Web',
+    // Web only until the store listings are live; then add iOS and Android.
+    operatingSystem: 'Web',
     inLanguage: 'en-GB',
     publisher: { '@type': 'EducationalOrganization', name: SITE_NAME, url: getSiteUrl() },
     offers: [
