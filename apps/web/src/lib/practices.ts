@@ -1,5 +1,14 @@
-import { db, practices, practiceCompletions, practiceReflections, practiceSaves } from '@tnsi/db';
-import { eq, and, desc, gt, count, countDistinct, inArray, sql } from 'drizzle-orm';
+import {
+  db,
+  powerDropUsages,
+  practices,
+  practiceCompletions,
+  practiceReflections,
+  practiceSaves,
+  somaticCardCompletions,
+  somaticCards,
+} from '@tnsi/db';
+import { eq, and, desc, gt, lt, count, countDistinct, inArray, sql } from 'drizzle-orm';
 import {
   exerciseInteractiveKey,
   hetPreferenceForFollowUp,
@@ -175,6 +184,67 @@ export function toTodayCandidate(row: PracticeSummary, librarySection: string | 
   };
 }
 
+/** Every published practice the ranking may choose from; only the free ones with `freeOnly`. */
+export async function getTodayCandidates(options: { freeOnly?: boolean } = {}) {
+  const rows = await db
+    .select({
+      practice: PRACTICE_SUMMARY_COLUMNS,
+      librarySection: sql<string | null>`${practices.sanityData}->>'librarySection'`,
+    })
+    .from(practices)
+    .where(
+      and(
+        eq(practices.isPublished, true),
+        ...(options.freeOnly ? [eq(practices.isFree, true)] : []),
+      ),
+    );
+  return rows.map((r) => toTodayCandidate(r.practice, r.librarySection));
+}
+
+/**
+ * Everything the member finished in the seven days before `before`: practices by their id, Somatic Cards
+ * and PowerDrops by their Sanity id (the ids the suggestions use). Counting only what came before the
+ * check-in keeps the day's suggestion in place after the member has done it.
+ */
+export async function getRecentlyDoneIds(userId: string, before: Date): Promise<Set<string>> {
+  const since = new Date(before.getTime() - 7 * 24 * 60 * 60 * 1000);
+  const [done, cards, drops] = await Promise.all([
+    db
+      .selectDistinct({ id: practiceCompletions.practiceId })
+      .from(practiceCompletions)
+      .where(
+        and(
+          eq(practiceCompletions.userId, userId),
+          eq(practiceCompletions.completed, true),
+          gt(practiceCompletions.completedAt, since),
+          lt(practiceCompletions.completedAt, before),
+        ),
+      ),
+    db
+      .selectDistinct({ id: somaticCards.sanityId })
+      .from(somaticCardCompletions)
+      .innerJoin(somaticCards, eq(somaticCards.id, somaticCardCompletions.cardId))
+      .where(
+        and(
+          eq(somaticCardCompletions.userId, userId),
+          gt(somaticCardCompletions.completedAt, since),
+          lt(somaticCardCompletions.completedAt, before),
+        ),
+      ),
+    db
+      .selectDistinct({ id: powerDropUsages.powerDropId })
+      .from(powerDropUsages)
+      .where(
+        and(
+          eq(powerDropUsages.userId, userId),
+          gt(powerDropUsages.usedAt, since),
+          lt(powerDropUsages.usedAt, before),
+        ),
+      ),
+  ]);
+  return new Set([...done, ...cards, ...drops].map((row) => row.id));
+}
+
 /**
  * The primary recommendation plus one optional alternative, chosen by Human
  * Expansion Theory™ conditions rather than the legacy category: the latest
@@ -190,7 +260,9 @@ export function toTodayCandidate(row: PracticeSummary, librarySection: string | 
  * why it was offered.
  *
  * "A lot is going on" and "I'm feeling unsettled" have their own rules about what may be offered
- * (short and body-based first): see `pickTodaysPractices` in `@tnsi/core`.
+ * (short and body-based first): see `pickTodaysPractices` in `@tnsi/core`. This function knows guided
+ * practices only; for those two answers Today's Practice is chosen together with the Somatic Cards and
+ * PowerDrops in `getHetSuggestions`, whose `today` takes precedence over the primary here.
  */
 export async function getRecommendedPractices(
   userId: string,
@@ -203,19 +275,7 @@ export async function getRecommendedPractices(
   const latestCheckIn = await getLatestCheckIn(userId);
   if (!latestCheckIn) return { primary: null, alternative: null, condition: null };
 
-  const rows = await db
-    .select({
-      practice: PRACTICE_SUMMARY_COLUMNS,
-      librarySection: sql<string | null>`${practices.sanityData}->>'librarySection'`,
-    })
-    .from(practices)
-    .where(
-      and(
-        eq(practices.isPublished, true),
-        ...(options.freeOnly ? [eq(practices.isFree, true)] : []),
-      ),
-    );
-  const candidates = rows.map((r) => toTodayCandidate(r.practice, r.librarySection));
+  const candidates = await getTodayCandidates(options);
 
   // Practices finished in the last week are offered after unseen ones of the same relevance.
   const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);

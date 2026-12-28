@@ -14,7 +14,7 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { somaticCardSlugParamSchema } from '@/lib/validation';
 import { success, badRequest, notFound, membershipRequired } from '@/lib/api-response';
-import { somaticCardAccessFor } from '@/lib/somatic-card-access';
+import { contentAccessFor } from '@/lib/membership';
 
 export const runtime = 'nodejs';
 
@@ -85,7 +85,7 @@ export async function POST(_request: Request, { params }: RouteParams) {
   const card = await findPublishedCard(parsed.data.cardSlug);
   if (!card) return notFound('Card not found');
   // A Card this member cannot open cannot be recorded as done either (same rule as its detail route).
-  if (!(await somaticCardAccessFor(user)).canOpen(card)) return membershipRequired();
+  if (!contentAccessFor(user.entitlements).canOpen(card)) return membershipRequired();
   const cardId = card.id;
 
   const [latest] = await db

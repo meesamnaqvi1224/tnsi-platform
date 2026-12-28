@@ -11,7 +11,7 @@ import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { somaticCardSlugParamSchema } from '@/lib/validation';
 import { mapSomaticCardDetail, parseSomaticCardJsonbFields } from '@/lib/somatic-card-api';
 import { success, badRequest, notFound, internalError } from '@/lib/api-response';
-import { somaticCardAccessFor } from '@/lib/somatic-card-access';
+import { contentAccessFor } from '@/lib/membership';
 
 export const runtime = 'nodejs';
 
@@ -69,6 +69,6 @@ export async function GET(_request: Request, { params }: RouteParams) {
 
   // A Card this member cannot open comes back `locked`, without the practice itself.
   return success(
-    mapSomaticCardDetail(row.card, row.series, jsonbFields, await somaticCardAccessFor(user)),
+    mapSomaticCardDetail(row.card, row.series, jsonbFields, contentAccessFor(user.entitlements)),
   );
 }

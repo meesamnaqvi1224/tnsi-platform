@@ -225,9 +225,17 @@ export type GuidanceTraits = {
   minutes: number | null;
   /** Caroline lists it under PowerDrops, so it counts as short and body-based whatever its format. */
   isPowerDrop: boolean;
+  /** A Somatic Card: always short and body-based (Caroline, 28 Dec 2026). */
+  isSomaticCard?: boolean;
 };
 
 export type TodayCandidate = HetCandidate & GuidanceTraits;
+
+/** The two lowest answers, "A lot is going on" and "I'm feeling unsettled". */
+export function isLowAnswer(capacityScore: number): boolean {
+  const state = normalizeCapacityScore(capacityScore);
+  return state === 'LOW' || state === 'LOW_MODERATE';
+}
 
 /** "Short" for someone who is overwhelmed or unsettled. */
 export const SHORT_PRACTICE_MAX_MINUTES = 5;
@@ -235,9 +243,9 @@ export const SHORT_PRACTICE_MAX_MINUTES = 5;
 const isShort = (p: GuidanceTraits) =>
   p.minutes !== null && p.minutes > 0 && p.minutes <= SHORT_PRACTICE_MAX_MINUTES;
 
-/** Short and body-based: five minutes or less and not written, or listed under PowerDrops. */
+/** Short and body-based: a Somatic Card, a PowerDrop, or five minutes or less and not written. */
 export function isShortBodyPractice(p: GuidanceTraits): boolean {
-  return p.isPowerDrop || (!p.isWritten && isShort(p));
+  return p.isSomaticCard === true || p.isPowerDrop || (!p.isWritten && isShort(p));
 }
 
 /**
@@ -305,6 +313,68 @@ export function pickTodaysPractices<T extends TodayCandidate>(
   return {
     picks: [...fresh.picks, ...rest].slice(0, full.picks.length),
     condition: fresh.condition,
+  };
+}
+
+export type LowStatePicks<T> = {
+  /** Today's Practice: short and body-based. `null` only when nothing at all is tagged. */
+  primary: T | null;
+  /** Up to two more short, body-based choices. */
+  short: T[];
+  /** "I'm feeling unsettled" only: a gentle reflection or a longer recording, when there is one. */
+  longer: T | null;
+  /** The condition `primary` answers to. */
+  condition: HetCondition | null;
+  /** The condition the first of `short` answers to, for a list that does not show `primary`. */
+  shortCondition: HetCondition | null;
+};
+
+/**
+ * What "A lot is going on" (1) and "I'm feeling unsettled" (2) are offered, from ONE pool of guided
+ * practices, PowerDrops and Somatic Cards (Caroline, 28 Dec 2026: the cards and PowerDrops are short and
+ * body-based too, so they share Today's Practice instead of only sitting beside it).
+ *
+ * The caller passes only what the member can open where they are (no PowerDrops on the website, only
+ * free items for a free member). `excludeIds` are items already shown next to these, such as the two for
+ * a feeling. `shownEarlierTodayIds` are avoided while something else fits, then allowed to repeat.
+ */
+export function pickLowStatePractices<T extends TodayCandidate>(
+  candidates: readonly T[],
+  options: HetPickOptions,
+  settings: {
+    excludeIds?: ReadonlySet<string>;
+    shownEarlierTodayIds?: ReadonlySet<string>;
+  } = {},
+): LowStatePicks<T> {
+  const used = new Set(settings.excludeIds ?? []);
+  const shown = settings.shownEarlierTodayIds ?? new Set<string>();
+  const take = (fits: (p: T) => boolean): HetPick<T> => {
+    const pool = candidates.filter((p) => !used.has(p.id) && fits(p));
+    const fresh = pickHetRecommendations(
+      pool.filter((p) => !shown.has(p.id)),
+      options,
+      1,
+    );
+    const pick = fresh.picks.length > 0 ? fresh : pickHetRecommendations(pool, options, 1);
+    for (const p of pick.picks) used.add(p.id);
+    return pick;
+  };
+
+  let first = take(isShortBodyPractice);
+  // A library with nothing short still suggests something.
+  if (first.picks.length === 0) first = take(() => true);
+  const isUnsettled = normalizeCapacityScore(options.capacityScore) === 'LOW_MODERATE';
+  const longer = isUnsettled
+    ? take((p) => !isShortBodyPractice(p) && (!p.isWritten || isGentleReflection(p)))
+    : null;
+  const second = take(isShortBodyPractice);
+  const third = take(isShortBodyPractice);
+  return {
+    primary: first.picks[0] ?? null,
+    short: [...second.picks, ...third.picks],
+    longer: longer?.picks[0] ?? null,
+    condition: first.condition,
+    shortCondition: second.condition,
   };
 }
 

@@ -141,17 +141,22 @@ export async function POST(request: Request) {
       const access = contentAccessFor(user.entitlements);
       const freeOnly = access.gatingActive && !access.membership.hasPaidAccess;
       const { primary, alternative } = await getRecommendedPractices(user.id, { freeOnly });
-      const ids = new Set<string>(
-        [primary?.id, alternative?.id].filter((id): id is string => !!id),
-      );
+      const ids = new Set<string>();
+      let hasOwnToday = false;
       for (const surface of ['app', 'web'] as const) {
-        const { items } = await getHetSuggestions(user.id, {
+        const { items, today } = await getHetSuggestions(user.id, {
           freeOnly,
           practice: primary,
           surface,
         });
         for (const item of items) ids.add(item.id);
+        if (today) {
+          hasOwnToday = true;
+          ids.add(today.item.id);
+        }
       }
+      // For the two lowest answers the guided pair is not what was shown, so it is not recorded.
+      if (!hasOwnToday) for (const p of [primary, alternative]) if (p) ids.add(p.id);
       await recordSuggestedIds(checkIn.id, ids);
     } catch (error) {
       console.error('[check-ins] could not store the suggested ids:', error);

@@ -1,8 +1,9 @@
 /**
  * What the guidance engine actually serves: a deterministic simulation of Today's Practice and its
  * alternative over a practice library, for every check-in answer, both "Help me grow" choices, and
- * paid and free members. It calls the real ranking (`pickTodaysPractices`) with the same
- * inputs `getRecommendedPractices` gives it: the answer, the follow-up's order of conditions, the
+ * paid and free members. It calls the real ranking (`pickTodaysPractices`, and `pickLowStatePractices` for
+ * the two lowest answers, as in the app: the website leaves PowerDrops out) with the same inputs the
+ * website and API give it: the answer, the follow-up's order of conditions, the
  * per-member per-day rotation, and the practices finished in the last seven days.
  *
  * Simulated members check in once a day with the same answer and do Today's Practice each day, so the
@@ -18,12 +19,18 @@ import { hetPreferenceForFollowUp, type FollowUp } from '../check-in/follow-up';
 import {
   HET_CONDITIONS,
   hetConditionsOf,
+  isLowAnswer,
+  pickLowStatePractices,
   pickTodaysPractices,
   type HetCondition,
 } from './het-recommendation';
 
 /** How a practice is done. Reflection tools and guided exercises are written; audio is listened to. */
-export type GuidanceFormat = 'reflection-tool' | 'guided-exercise' | 'audio' | 'interactive';
+export type GuidanceFormat =
+  'reflection-tool' | 'guided-exercise' | 'audio' | 'interactive' | 'somatic-card' | 'powerdrop';
+
+/** Somatic Cards and PowerDrops can be Today's Practice for the two lowest answers only. */
+const LOW_ANSWERS_ONLY: readonly GuidanceFormat[] = ['somatic-card', 'powerdrop'];
 
 export type SimPractice = {
   id: string;
@@ -32,7 +39,7 @@ export type SimPractice = {
   minutes: number;
   tags: readonly string[];
   isFree: boolean;
-  /** Listed under PowerDrops on the Practices page. */
+  /** A guided practice listed under PowerDrops on the Practices page. */
   isPowerDrop?: boolean;
 };
 
@@ -161,10 +168,12 @@ export function simulateGuidance(
   for (const scenario of GUIDANCE_SCENARIOS) {
     const pool = catalogue
       .filter((p) => scenario.tier === 'paid' || p.isFree)
+      .filter((p) => isLowAnswer(scenario.answer) || !LOW_ANSWERS_ONLY.includes(p.format))
       .map((p) => ({
         ...p,
         isWritten: p.format === 'reflection-tool' || p.format === 'guided-exercise',
-        isPowerDrop: p.isPowerDrop ?? false,
+        isPowerDrop: p.format === 'powerdrop' || (p.isPowerDrop ?? false),
+        isSomaticCard: p.format === 'somatic-card',
       }));
     const followUp = followUpFor(scenario.path);
     const primaries = new Map<string, number>();
@@ -182,21 +191,30 @@ export function simulateGuidance(
       const done: string[] = [];
       for (let d = 0; d < days; d++) {
         checkIns++;
-        const { picks, condition } = pickTodaysPractices(
-          pool,
-          {
-            capacityScore: scenario.answer,
-            preference: hetPreferenceForFollowUp(scenario.answer, followUp),
-            userKey,
-            dayKey: dayKey(startDay, d),
-            recentlyCompletedIds: new Set(done.slice(-7)),
-          },
-          {
+        const pick = {
+          capacityScore: scenario.answer,
+          preference: hetPreferenceForFollowUp(scenario.answer, followUp),
+          userKey,
+          dayKey: dayKey(startDay, d),
+          recentlyCompletedIds: new Set(done.slice(-7)),
+        };
+        let primary: (typeof pool)[number] | null | undefined;
+        let alternative: (typeof pool)[number] | null | undefined;
+        let condition: HetCondition | null;
+        if (isLowAnswer(scenario.answer)) {
+          const low = pickLowStatePractices(pool, pick);
+          primary = low.primary;
+          alternative = low.longer ?? low.short[0];
+          condition = low.condition;
+          if (scenario.tier === 'paid') for (const p of low.short) offeredToPaid.add(p.id);
+        } else {
+          const usual = pickTodaysPractices(pool, pick, {
             alternativeFromCondition:
               scenario.path === 'grow-participation' ? 'Participation' : undefined,
-          },
-        );
-        const [primary, alternative] = picks;
+          });
+          [primary, alternative] = usual.picks;
+          condition = usual.condition;
+        }
         if (!primary) {
           none++;
           continue;
@@ -293,7 +311,7 @@ export function simulateGuidance(
     scenarios,
     flags,
     neverOffered: catalogue
-      .filter((p) => !offeredToPaid.has(p.id))
+      .filter((p) => !offeredToPaid.has(p.id) && !LOW_ANSWERS_ONLY.includes(p.format))
       .map((p) => ({ title: p.title, tags: p.tags })),
   };
 }

@@ -18,7 +18,7 @@ import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { somaticSeriesSlugParamSchema } from '@/lib/validation';
 import { mapSomaticSeriesDetail } from '@/lib/somatic-card-api';
 import { success, badRequest, notFound } from '@/lib/api-response';
-import { somaticCardAccessFor } from '@/lib/somatic-card-access';
+import { contentAccessFor } from '@/lib/membership';
 
 export const runtime = 'nodejs';
 
@@ -70,5 +70,5 @@ export async function GET(_request: Request, { params }: RouteParams) {
 
   // Every Card is listed (so a free member sees what membership includes); each is marked `locked` when
   // this member cannot open it.
-  return success(mapSomaticSeriesDetail(series, cards, await somaticCardAccessFor(user)));
+  return success(mapSomaticSeriesDetail(series, cards, contentAccessFor(user.entitlements)));
 }

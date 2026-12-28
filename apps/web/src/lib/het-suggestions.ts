@@ -7,19 +7,23 @@ import {
 import {
   FOLLOW_UP_ROUTING,
   hetPreferenceForFollowUp,
+  isLowAnswer,
   isSettleFollowUp,
+  pickHetRecommendations,
   pickHetSuggestions,
+  pickLowStatePractices,
   pickSettleItems,
   type FollowUpCandidate,
   type HetCondition,
   type HetContentKind,
   type HetPickOptions,
+  type TodayCandidate,
 } from '@tnsi/core';
 import { everyCheckInDrives, getLatestCheckIn, getShownEarlierToday } from './check-ins';
 import { drivingDayKey, preferFresh } from './check-in-driving';
 import { followUpOfCheckIn } from './check-in-follow-up';
 import { patternConfidenceOf } from './pattern-confidence';
-import type { PracticeSummary } from './practices';
+import { getRecentlyDoneIds, getTodayCandidates, type PracticeSummary } from './practices';
 
 type RawItem = {
   id: string;
@@ -43,6 +47,17 @@ export type HetSuggestions = {
   /** The Developmental Condition the first suggestion answers to, or `null` when there is nothing to suggest. */
   condition: HetCondition | null;
   items: HetSuggestionItem[];
+  /**
+   * Only for "A lot is going on" and "I'm feeling unsettled": Today's Practice, which may be a guided
+   * practice, a Somatic Card or (in the app) a PowerDrop. `practice` is set when it is a guided practice.
+   */
+  today?: { item: HetSuggestionItem; practice: PracticeSummary | null };
+};
+
+type LowCandidate = TodayCandidate & {
+  out: HetSuggestionItem;
+  isFree: boolean;
+  practice: PracticeSummary | null;
 };
 
 type Candidate = { id: string; tags: string[]; out: HetSuggestionItem; isFree: boolean };
@@ -55,17 +70,28 @@ type SettleCandidate = FollowUpCandidate & { out: HetSuggestionItem };
 
 const NONE: HetSuggestions = { condition: null, items: [] };
 
+const practiceItem = (p: PracticeSummary): HetSuggestionItem => ({
+  kind: 'practice',
+  id: p.id,
+  slug: null,
+  title: p.title,
+  description: p.description,
+});
+
 /**
- * One short, mixed set of suggestions from the whole content library for the
- * member's latest primary check-in: the guided practice already picked by
- * `getRecommendedPractices`, plus the best-matching PowerDrop and Somatic
- * Card (see `@tnsi/core`'s `pickHetSuggestions`). PowerDrops and Somatic
- * Cards are matched on the `hetConditions` set in Sanity; an item without
- * them is never suggested. A free-tier member (`freeOnly`) is only offered
- * free PowerDrops (an untagged item counts as paid). Somatic Cards are suggested to
- * everyone alike: a free member may open any Card the engine suggests to them, paid or
- * not (owner decision, 12 Dec 2026; enforced by `somaticCardAccessFor`). Never throws: if the CMS is unreachable this is simply
- * empty, and the guided-practice recommendation is unaffected.
+ * One short, mixed set of suggestions from the whole content library for the member's latest check-in.
+ *
+ * - "I'm okay" and above: the guided practice already picked by `getRecommendedPractices`, plus the
+ *   best-matching PowerDrop and Somatic Card (see `@tnsi/core`'s `pickHetSuggestions`).
+ * - "A lot is going on" and "I'm feeling unsettled": Today's Practice and the choices beside it come from
+ *   one pool of short practices, Somatic Cards and PowerDrops (see `pickLowStatePractices`); "unsettled"
+ *   also gets a gentle reflection or a longer recording.
+ *
+ * PowerDrops and Somatic Cards are matched on the `hetConditions` set in Sanity; an item without them is
+ * never suggested. A free-tier member (`freeOnly`) is only offered what is free (an untagged item counts
+ * as paid): a suggestion never opens paid content (Caroline, 28 Dec 2026, replacing the 12 Dec rule).
+ * Never throws: if the CMS is unreachable this is simply empty, and the guided-practice recommendation
+ * is unaffected.
  */
 export async function getHetSuggestions(
   userId: string,
@@ -104,13 +130,7 @@ export async function getHetSuggestions(
             {
               id: options.practice.id,
               tags: options.practice.tags,
-              out: {
-                kind: 'practice',
-                id: options.practice.id,
-                slug: null,
-                title: options.practice.title,
-                description: options.practice.description,
-              } satisfies HetSuggestionItem,
+              out: practiceItem(options.practice),
               isFree: options.practice.isFree,
             },
           ]
@@ -118,8 +138,9 @@ export async function getHetSuggestions(
       powerDrop: (drops ?? [])
         .map((d) => toItem('powerDrop', d))
         .filter((d) => !options.freeOnly || d.isFree),
-      // Not filtered for free members: a suggested Card opens for them (see the comment above).
-      somaticCard: (cards ?? []).map((c) => ({ ...toItem('somaticCard', c), isFree: true })),
+      somaticCard: (cards ?? [])
+        .map((c) => toItem('somaticCard', c))
+        .filter((c) => !options.freeOnly || c.isFree),
     };
 
     // The check-in follow-up (when the feature is on and the member answered it). A grow choice reorders
@@ -131,6 +152,103 @@ export async function getHetSuggestions(
       dayKey: drivingDayKey(latest, everyCheckInDrives()),
       preference: hetPreferenceForFollowUp(latest.capacityScore, followUp),
     };
+    /** Caroline's two for the feeling the member named (or "Not sure"); empty when they named none. */
+    const settleFor = async (): Promise<HetSuggestionItem[]> => {
+      if (!isSettleFollowUp(followUp) || !FOLLOW_UP_ROUTING) return [];
+      const rows = (await sanityFetch<FollowUpRaw[]>(CHECKIN_FOLLOW_UP_ITEMS_QUERY)) ?? [];
+      const candidates: SettleCandidate[] = rows.map((r) => ({
+        kind: r.kind,
+        slug: r.slug,
+        patterns: r.patterns ?? [],
+        patternConfidence: patternConfidenceOf(r.kind, r.slug),
+        isFree: r.isFree ?? false,
+        out: {
+          kind: r.kind,
+          id: r.id,
+          slug: r.slug,
+          title: r.title,
+          description: r.description ?? null,
+        },
+      }));
+      // Cards and PowerDrops for the answer alone, used only to fill a gap behind the named practices.
+      // Enough of them that a free member still gets two when both named ones are paid.
+      const brief = [...pools.somaticCard, ...(options.surface === 'web' ? [] : pools.powerDrop)];
+      const fresh = brief.filter((c) => !shown.has(c.id));
+      const fallback: SettleCandidate[] = [fresh, brief]
+        .flatMap((pool) => pickHetRecommendations(pool, pick, 4).picks)
+        .map(({ out, isFree }) => ({
+          kind: out.kind as 'somaticCard' | 'powerDrop',
+          slug: out.slug ?? out.id,
+          patterns: [],
+          isFree,
+          out,
+        }));
+      return pickSettleItems({
+        routing: FOLLOW_UP_ROUTING,
+        followUp,
+        candidates,
+        fallback,
+        freeOnly: options.freeOnly,
+        surface: options.surface,
+        userKey: pick.userKey,
+        dayKey: pick.dayKey,
+      }).map((c) => c.out);
+    };
+    const shown = await getShownEarlierToday(latest);
+
+    if (isLowAnswer(latest.capacityScore)) {
+      const onWeb = options.surface === 'web';
+      const [guided, recentlyCompletedIds] = await Promise.all([
+        getTodayCandidates({ freeOnly: options.freeOnly }),
+        getRecentlyDoneIds(userId, latest.completedAt),
+      ]);
+      const short = { isWritten: false, minutes: null };
+      const pool: LowCandidate[] = [
+        ...guided.map((g) => ({
+          ...g,
+          out: practiceItem(g.row),
+          isFree: g.row.isFree,
+          practice: g.row,
+        })),
+        ...pools.somaticCard.map((c) => ({
+          ...c,
+          ...short,
+          isPowerDrop: false,
+          isSomaticCard: true,
+          practice: null,
+        })),
+        ...(onWeb ? [] : pools.powerDrop).map((d) => ({
+          ...d,
+          ...short,
+          isPowerDrop: true,
+          practice: null,
+        })),
+      ];
+      const lowPick = { ...pick, recentlyCompletedIds };
+      const pickLow = (excludeIds?: ReadonlySet<string>) =>
+        pickLowStatePractices(pool, lowPick, { excludeIds, shownEarlierTodayIds: shown });
+
+      const plain = pickLow();
+      const settle = await settleFor();
+      // Today's Practice is never one of the two already shown for the feeling.
+      const low = settle.length > 0 ? pickLow(new Set(settle.map((i) => i.id))) : plain;
+      if (!low.primary) return { condition: null, items: settle };
+
+      const longer = low.longer ? [low.longer.out] : [];
+      const beside =
+        settle.length > 0
+          ? [...settle, ...longer]
+          : [...low.short.slice(0, 2 - longer.length).map((c) => c.out), ...longer];
+      // The app has one list and leads with its first item; the website shows Today's Practice on its own.
+      const leads = !onWeb && settle.length === 0;
+      return {
+        condition:
+          settle.length > 0 ? null : leads ? low.condition : (low.shortCondition ?? low.condition),
+        items: leads ? [low.primary.out, ...beside] : beside,
+        today: { item: low.primary.out, practice: low.primary.practice },
+      };
+    }
+
     // The website cannot open PowerDrops, so there the PowerDrop's place goes to a second Somatic Card
     // (same ranking, never the same card twice). The app keeps the usual one of each kind.
     const slots = options.surface === 'web' ? { powerDrop: 0, somaticCard: 2 } : {};
@@ -138,7 +256,6 @@ export async function getHetSuggestions(
     let { items, condition: firstItemCondition, conditionByKind } = whole;
     // A later check-in the same day (when every check-in drives) prefers what has not been shown yet today;
     // where nothing new is left for a slot, the earlier item is allowed to repeat.
-    const shown = await getShownEarlierToday(latest);
     if (shown.size > 0) {
       const freshPools = {
         practice: pools.practice,
@@ -153,46 +270,9 @@ export async function getHetSuggestions(
       }
     }
 
-    if (isSettleFollowUp(followUp) && FOLLOW_UP_ROUTING) {
-      const rows = (await sanityFetch<FollowUpRaw[]>(CHECKIN_FOLLOW_UP_ITEMS_QUERY)) ?? [];
-      const candidates: SettleCandidate[] = rows.map((r) => ({
-        kind: r.kind,
-        slug: r.slug,
-        patterns: r.patterns ?? [],
-        patternConfidence: patternConfidenceOf(r.kind, r.slug),
-        // A suggested Card opens for every member, so it never counts as locked here.
-        isFree: r.kind === 'somaticCard' || (r.isFree ?? false),
-        out: {
-          kind: r.kind,
-          id: r.id,
-          slug: r.slug,
-          title: r.title,
-          description: r.description ?? null,
-        },
-      }));
-      // The answer-only brief items, used only to fill a gap behind the named practices.
-      const fallback: SettleCandidate[] = items
-        .filter((s) => s.kind !== 'practice')
-        .map((s) => ({
-          kind: s.kind as 'somaticCard' | 'powerDrop',
-          slug: s.item.out.slug ?? s.item.id,
-          patterns: [],
-          isFree: s.kind === 'somaticCard' || s.item.isFree,
-          out: s.item.out,
-        }));
-      const settle = pickSettleItems({
-        routing: FOLLOW_UP_ROUTING,
-        followUp,
-        candidates,
-        fallback,
-        freeOnly: options.freeOnly,
-        surface: options.surface,
-        userKey: pick.userKey,
-        dayKey: pick.dayKey,
-      });
-      // No named practice is shown as "answering to" a condition: a feeling is not one.
-      if (settle.length > 0) return { condition: null, items: settle.map((c) => c.out) };
-    }
+    const settle = await settleFor();
+    // No named practice is shown as "answering to" a condition: a feeling is not one.
+    if (settle.length > 0) return { condition: null, items: settle };
     // The reason line describes the condition this list answers to. By default that is the first
     // suggestion's (the app's hero). On the website the guided practice is shown elsewhere as Today's
     // Practice and is not in this list, so the line takes its condition from the first CARD shown, which
