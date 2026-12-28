@@ -216,31 +216,6 @@ h2.hDisplay {
   font-size: 0.875rem;
   color: var(--muted);
 }
-.stores {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-.store {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border: 1px solid var(--line);
-  border-radius: 0.6rem;
-  padding: 0.45rem 0.8rem;
-  font-size: 0.75rem;
-  line-height: 1.15;
-}
-.store b {
-  display: block;
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-.store svg {
-  width: 18px;
-  height: 18px;
-}
 
 /* Waitlist form */
 .wlForm {

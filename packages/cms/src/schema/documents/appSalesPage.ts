@@ -104,17 +104,17 @@ export const appSalesPage = defineType({
         title: 'Page state',
         type: 'string',
         description:
-          'Waitlist: email sign-up form (before launch). Trial: free-trial buttons and store badges (from 15 December 2026). Takes effect on the live site within a few minutes.',
+          'Waitlist: email sign-up form (before launch). Trial: free-trial buttons (from 1 January 2027). Takes effect on the live site within a few minutes.',
         options: {
           list: [
             { title: 'Waitlist (email sign-up)', value: 'waitlist' },
-            { title: 'Trial (trial buttons and store badges)', value: 'trial' },
+            { title: 'Trial (free-trial buttons)', value: 'trial' },
           ],
           layout: 'radio',
         },
         initialValue: 'waitlist',
       }),
-      text('launchDate', 'Launch date (text)', 'Shown as written, e.g. 15 December 2026.'),
+      text('launchDate', 'Launch date (text)', 'Shown as written, e.g. 1 January 2027.'),
     ]),
     group('hero', 'Top of page', [
       text('eyebrow', 'Eyebrow'),
@@ -128,6 +128,7 @@ export const appSalesPage = defineType({
       text('trialPrimary', 'Trial button'),
       text('trialSecondary', 'Second button (see how it works)'),
       text('trialNote', 'Trial note'),
+      text('trialAppsNote', 'Trial note — where the app can be used'),
       text('thankYouHeading', 'Thank-you heading'),
       text('thankYouBody', 'Thank-you message', 'Shown in place of the form after sign-up.'),
       text('errorMessage', 'Sign-up problem message'),

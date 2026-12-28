@@ -40,6 +40,8 @@ export interface AppSalesContent {
     trialPrimary: string;
     trialSecondary: string;
     trialNote: string;
+    /** Trial state: where the app can be used now. Replaces store badges until the listings are live. */
+    trialAppsNote: string;
     thankYouHeading: string;
     thankYouBody: string;
     errorMessage: string;
@@ -123,10 +125,11 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
     joinButton: 'Join the launch list',
     joiningButton: 'Joining…',
     waitlistNote:
-      'Launching 1 January 2027 · iPhone, Android and web · We’ll email you once, on launch day.',
+      'Opening on the web 1 January 2027 · iPhone and Android apps coming soon · We’ll email you once, on launch day.',
     trialPrimary: 'Start your 30-day free trial',
     trialSecondary: 'See how it works',
     trialNote: 'Full access for 30 days · No card needed · Cancel anytime',
+    trialAppsNote: 'Use it on the web now. iPhone and Android apps coming soon.',
     thankYouHeading: 'You’re on the list.',
     thankYouBody: 'Thank you. We’ll email you once, on launch day.',
     errorMessage: 'We couldn’t add you just now. Please try again in a moment.',
@@ -160,7 +163,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       },
       {
         title: 'Practise and reflect',
-        body: 'The app suggests a practice matched to your check-in — from a brief PowerDrop to a longer somatic practice. Reflect afterwards and notice what changes over time.',
+        body: 'The app suggests a practice matched to your check-in — from a brief, body-based practice to a longer one. Reflect afterwards and notice what changes over time.',
       },
     ],
   },
@@ -201,7 +204,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       },
       {
         title: 'PowerDrops',
-        body: 'Brief interventions designed for moments of pressure or overwhelm — between meetings, before a difficult conversation, at the end of a long day.',
+        body: 'Brief interventions designed for moments of pressure or overwhelm — between meetings, before a difficult conversation, at the end of a long day. Coming with the iPhone and Android apps.',
         label: 'PowerDrops',
       },
       {
@@ -277,7 +280,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
         'The full practice library',
         'Check-in and matched suggestions',
         'Today’s Practice and My Reflections',
-        'iPhone, Android and web',
+        'On the web, with iPhone and Android apps coming soon',
       ],
     },
     annual: {
@@ -290,7 +293,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
         'Everything in Monthly',
         'One payment a year',
         'Full access, all year',
-        'iPhone, Android and web',
+        'On the web, with iPhone and Android apps coming soon',
       ],
     },
     trialCta: 'Start free trial',
@@ -305,7 +308,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       {
         question: 'What is the TNSI app?',
         answer:
-          'The TNSI app is The Nervous System Institute’s digital practice space. It helps you notice what’s happening in your nervous system and find an appropriate response in the moment — from brief PowerDrops to longer somatic practices, guided meditation and visualisation.',
+          'The TNSI app is The Nervous System Institute’s digital practice space. It helps you notice what’s happening in your nervous system and find an appropriate response in the moment — from brief, body-based practices to longer guided meditation and visualisation.',
       },
       {
         question: 'Do I need to understand nervous-system science first?',
@@ -315,7 +318,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       {
         question: 'How does the free trial work?',
         answer:
-          'You get 30 days of full access, once per person, and you don’t need a payment card to start. If you don’t subscribe by the end of the trial, your account returns to the free version and you won’t be charged.',
+          'Create an account, then press “Start my 30-day free trial”. You get 30 days of full access from that moment, once per person, and you don’t need a payment card to start. If you don’t subscribe by the end of the trial, your account returns to the free version and you won’t be charged.',
       },
       {
         question: 'Can I cancel at any time?',
@@ -330,7 +333,7 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
       {
         question: 'Which devices can I use it on?',
         answer:
-          'From 1 January 2027 the app is available on iPhone, Android and the web, using the same account.',
+          'From 1 January 2027 you can use it on the web, in the browser on your phone, tablet or computer. iPhone and Android apps are coming soon, and you’ll use the same account.',
       },
       {
         question: 'How is it different from the Life Beyond Trauma Method™?',
@@ -342,7 +345,8 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
   final: {
     eyebrow: 'The TNSI App',
     heading: 'Success shouldn’t cost your nervous system.',
-    waitlistLead: 'Launching 1 January 2027. Join the list and we’ll tell you the day it opens.',
+    waitlistLead:
+      'Opening on the web on 1 January 2027, with iPhone and Android apps coming soon. Join the list and we’ll tell you the day it opens.',
     trialLead: 'Try everything free for 30 days. No card needed.',
     trialButton: 'Start your free trial',
     callButton: 'Book a Discovery Call',
@@ -359,7 +363,11 @@ export const APP_SALES_DEFAULTS: AppSalesContent = {
     startHeading: 'Nervous-system support, in a few minutes.',
     startLead:
       'Check in, choose whether you need to settle or to grow, and get a practice matched to you.',
-    startPoints: ['30 days free, full access', 'No card needed', 'iPhone, Android and web'],
+    startPoints: [
+      '30 days free, full access',
+      'No card needed',
+      'On the web, with iPhone and Android apps coming soon',
+    ],
     startTrialButton: 'Start your 30-day free trial',
     startWaitlistButton: 'Join the launch list',
     startNote:
