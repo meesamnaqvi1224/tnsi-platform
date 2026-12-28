@@ -38,8 +38,7 @@ const COMBOS: { surface: SettleSurface; tier: SettleTier }[] = [
 ];
 
 /**
- * `candidates` are the published Somatic Cards and PowerDrops as the follow-up loads them, with
- * `isFree` as the follow-up treats it (a suggested Somatic Card opens for every member).
+ * `candidates` are the published Somatic Cards and PowerDrops as the follow-up loads them.
  */
 export function checkSettleRouting<T extends FollowUpCandidate>(
   routing: FollowUpRouting,
@@ -80,7 +79,7 @@ export function checkSettleRouting<T extends FollowUpCandidate>(
       else if (!item.isFree)
         problems.push({
           code: 'locked-for-free',
-          message: `PowerDrop "${pick.slug}" is paid, so free members get something else in its place.`,
+          message: `${pick.kind === 'powerDrop' ? 'PowerDrop' : 'Somatic Card'} "${pick.slug}" is paid, so free members get something else in its place.`,
         });
       if (pick.kind === 'powerDrop') {
         if (!pick.webFallback)
@@ -121,7 +120,8 @@ export function checkSettleRouting<T extends FollowUpCandidate>(
       const label = `${surface === 'app' ? 'App' : 'Website'}, ${tier} member`;
       if (items.length < 2)
         problems.push({
-          code: 'fewer-than-two',
+          // Paid cards stay closed to free members, so for them this is by design.
+          code: tier === 'free' ? 'not-as-chosen' : 'fewer-than-two',
           message: `${label}: only ${items.length} of Caroline's two (the rest is filled from the usual suggestions for the answer).`,
         });
       else if (items.some((i, n) => i.slug !== expected[n]))

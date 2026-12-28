@@ -13,7 +13,7 @@
  *   pnpm --filter @tnsi/cms content:check
  *
  * Exits 1 when something is broken (a published practice the recommendation cannot use properly, or a
- * settle pick that is not published); differences that are by design, such as a paid PowerDrop being
+ * settle pick that is not published); differences that are by design, such as a paid card or PowerDrop being
  * swapped for free members, are listed but do not fail.
  */
 import { readFileSync } from 'node:fs';
@@ -135,8 +135,7 @@ async function main() {
       slug: r.slug,
       patterns: r.patterns,
       patternConfidence: confidence(r.kind, r.slug),
-      // As in the follow-up: a suggested Somatic Card opens for every member.
-      isFree: r.kind === 'somaticCard' || r.isFree,
+      isFree: r.isFree,
     }));
     const results = checkSettleRouting(FOLLOW_UP_ROUTING, candidates);
     const hard = new Set(['missing', 'web-fallback-missing', 'fewer-than-two']);

@@ -65,17 +65,17 @@ const PUBLISHED_PRACTICES = `*[_type == "practice" && !(_id in path("drafts.**")
     && slug.current == string::split(^.interactiveKey, ":")[1]][0].kind
 } | order(title asc)`;
 
-async function fetchPractices(): Promise<SanityPractice[]> {
+async function query<T>(groq: string): Promise<T[]> {
   const projectId = envVar('NEXT_PUBLIC_SANITY_PROJECT_ID');
   const dataset = envVar('NEXT_PUBLIC_SANITY_DATASET');
-  const qs = new URLSearchParams({ query: PUBLISHED_PRACTICES });
+  const qs = new URLSearchParams({ query: groq });
   const res = await fetch(
     `https://${projectId}.api.sanity.io/v2024-10-01/data/query/${dataset}?${qs}`,
     {
       headers: { Authorization: `Bearer ${envVar('SANITY_API_READ_TOKEN')}` },
     },
   );
-  const body = (await res.json()) as { result?: SanityPractice[] };
+  const body = (await res.json()) as { result?: T[] };
   if (!res.ok || !body.result) throw new Error(`Sanity query failed (HTTP ${res.status}).`);
   return body.result;
 }
@@ -102,12 +102,38 @@ function toSimPractice(p: SanityPractice): SimPractice {
   };
 }
 
+type SanityBrief = {
+  _id: string;
+  _type: 'somaticCard' | 'powerDrop';
+  title: string;
+  hetConditions: string[] | null;
+  freeAccess: boolean | null;
+};
+
+/** The cards and PowerDrops the suggestions load (HET_SOMATIC_CARDS_QUERY and HET_POWER_DROPS_QUERY). */
+const SUGGESTED_BRIEF_ITEMS = `*[_type in ["somaticCard", "powerDrop"] && !(_id in path("drafts.**"))
+  && status == "published" && defined(slug.current) && count(hetConditions) > 0
+  && (!defined(series) || series->status == "published")]{
+  _id, _type, title, hetConditions, freeAccess
+} | order(title asc)`;
+
+const toSimBrief = (b: SanityBrief): SimPractice => ({
+  id: b._id,
+  title: b.title,
+  format: b._type === 'somaticCard' ? 'somatic-card' : 'powerdrop',
+  minutes: 0,
+  tags: b.hetConditions ?? [],
+  isFree: b.freeAccess ?? false,
+});
+
 const pct = (x: number) => `${Math.round(x * 100)}%`;
 const FORMAT_LABEL: Record<GuidanceFormat, string> = {
   'reflection-tool': 'reflection tool',
   'guided-exercise': 'guided exercise',
   audio: 'audio',
   interactive: 'interactive',
+  'somatic-card': 'Somatic Card',
+  powerdrop: 'PowerDrop',
 };
 
 function toMarkdown(r: GuidanceReport, today: string): string {
@@ -115,7 +141,7 @@ function toMarkdown(r: GuidanceReport, today: string): string {
   const lines: string[] = [];
   lines.push(`# What the guidance engine serves (${today})`, '');
   lines.push(
-    `${r.catalogueSize} published practices. ${r.members} simulated members, one check-in a day for ${r.days} days, doing Today's Practice each day.`,
+    `${r.catalogueSize} published practices, Somatic Cards and PowerDrops (the last two only for the two lowest answers). ${r.members} simulated members, one check-in a day for ${r.days} days, doing Today's Practice each day.`,
     '',
   );
 
@@ -164,13 +190,17 @@ async function main() {
   const outFile = outIndex > -1 ? process.argv[outIndex + 1] : undefined;
   const snapshotIndex = process.argv.indexOf('--snapshot');
   const snapshotFile = snapshotIndex > -1 ? process.argv[snapshotIndex + 1] : undefined;
-  const catalogue = (await fetchPractices()).map(toSimPractice);
+  const [practices, brief] = await Promise.all([
+    query<SanityPractice>(PUBLISHED_PRACTICES),
+    query<SanityBrief>(SUGGESTED_BRIEF_ITEMS),
+  ]);
+  const catalogue = [...practices.map(toSimPractice), ...brief.map(toSimBrief)];
   if (snapshotFile) {
     writeFileSync(
       path.resolve(process.cwd(), snapshotFile),
       `${JSON.stringify(catalogue, null, 2)}\n`,
     );
-    console.error(`Library snapshot written to ${snapshotFile} (${catalogue.length} practices).`);
+    console.error(`Library snapshot written to ${snapshotFile} (${catalogue.length} items).`);
   }
   const report = simulateGuidance(catalogue);
   const markdown = toMarkdown(report, new Date().toISOString().slice(0, 10));

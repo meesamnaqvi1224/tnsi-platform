@@ -22,6 +22,7 @@ import {
   Stack,
   Text,
 } from '@tnsi/ui';
+import { HET_KIND_LABEL } from '@tnsi/core';
 import { CheckInForm } from '@/components/dashboard/check-in-form';
 import { CheckInAgain } from '@/components/dashboard/check-in-again';
 import { isCheckInFollowUpEnabled } from '@/lib/check-in-follow-up-flag';
@@ -215,12 +216,6 @@ export default async function DashboardPage() {
   const recommendedPractice = recommended?.primary ?? null;
   // A free member gets a free practice as today's, plus one quiet line about the best members-only match (answers 3-5 only).
   const lockedMatch = todayCheckIn && freeOnly ? await getLockedMatch(user.id) : null;
-  const todayPractice = recommendedPractice
-    ? {
-        practice: recommendedPractice,
-        completed: await isPracticeCompleted(user.id, recommendedPractice.id),
-      }
-    : await getTodayPractice(user.id, { freeOnly });
   // Suggestions follow today's check-in, so none are fetched before the member has checked in. They are built
   // around the recommended practice, which is also what decides the reason line shown with them.
   const hetSuggestions = todayCheckIn
@@ -230,6 +225,24 @@ export default async function DashboardPage() {
         surface: 'web',
       })
     : null;
+  // For "A lot is going on" and "I'm feeling unsettled", today's practice may be a Somatic Card.
+  const lowAnswerToday = hetSuggestions?.today ?? null;
+  const todayCard =
+    lowAnswerToday?.item.kind === 'somaticCard' && lowAnswerToday.item.slug
+      ? {
+          ...lowAnswerToday.item,
+          href: `/dashboard/somatic-cards/card/${lowAnswerToday.item.slug}`,
+        }
+      : null;
+  const pickedPractice = lowAnswerToday?.practice ?? recommendedPractice;
+  const todayPractice = todayCard
+    ? null
+    : pickedPractice
+      ? {
+          practice: pickedPractice,
+          completed: await isPracticeCompleted(user.id, pickedPractice.id),
+        }
+      : await getTodayPractice(user.id, { freeOnly });
   const [
     inProgressPractices,
     inProgressCount,
@@ -303,9 +316,11 @@ export default async function DashboardPage() {
     ? { href: '#check-in', label: 'Check in today' }
     : continuePractice
       ? { href: `/dashboard/practices/${continuePractice.id}`, label: 'Resume practice' }
-      : todayPractice && !todayPractice.completed
-        ? { href: `/dashboard/practices/${todayPractice.practice.id}`, label: 'Begin practice' }
-        : null;
+      : todayCard
+        ? { href: todayCard.href, label: 'Begin practice' }
+        : todayPractice && !todayPractice.completed
+          ? { href: `/dashboard/practices/${todayPractice.practice.id}`, label: 'Begin practice' }
+          : null;
 
   return (
     <>
@@ -471,8 +486,10 @@ export default async function DashboardPage() {
                             TINT_CLASSES.sage.card,
                           )}
                         >
-                          {todayPractice ? (
-                            <PracticeArt contentType={todayPractice.practice.contentType} />
+                          {todayPractice || todayCard ? (
+                            <PracticeArt
+                              contentType={todayPractice?.practice.contentType ?? 'somaticCard'}
+                            />
                           ) : null}
                           <div className="p-5">
                             <Stack gap="md">
@@ -481,20 +498,41 @@ export default async function DashboardPage() {
                                   Today&rsquo;s Practice
                                 </SectionEyebrow>
                                 <h2 id="practice-heading" className={cardTitleClassName}>
-                                  {todayPractice
-                                    ? todayPractice.practice.title
-                                    : "Today's Practice"}
+                                  {todayCard?.title ??
+                                    todayPractice?.practice.title ??
+                                    "Today's Practice"}
                                 </h2>
-                                {todayPractice?.practice.description ? (
+                                {(todayCard ?? todayPractice?.practice)?.description ? (
                                   <Text
                                     tone="muted"
                                     className="line-clamp-4 text-base leading-[1.85]"
                                   >
-                                    {todayPractice.practice.description}
+                                    {(todayCard ?? todayPractice?.practice)?.description}
                                   </Text>
                                 ) : null}
                               </Stack>
-                              {todayPractice ? (
+                              {todayCard ? (
+                                <Stack gap="sm">
+                                  <Text tone="muted" size="sm">
+                                    {HET_KIND_LABEL.somaticCard}
+                                  </Text>
+                                  <NextLink
+                                    href={todayCard.href}
+                                    className={cn(
+                                      buttonVariants({ variant: 'primary', size: 'md' }),
+                                      'w-fit',
+                                    )}
+                                  >
+                                    Begin Practice
+                                  </NextLink>
+                                  <NextLink
+                                    href="/dashboard/practices"
+                                    className="interaction-text-link-underline w-fit"
+                                  >
+                                    View the Practice Library
+                                  </NextLink>
+                                </Stack>
+                              ) : todayPractice ? (
                                 <Stack gap="sm">
                                   <Text tone="muted" size="sm">
                                     {[

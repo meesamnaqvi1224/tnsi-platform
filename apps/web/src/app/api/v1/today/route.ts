@@ -113,7 +113,7 @@ export async function GET() {
   // among the first 10 practices in category/difficulty order, so this is
   // its own lookup, not a re-slice of `practicesWithProgress`.
   const {
-    primary: recommendedPractice,
+    primary: guidedPractice,
     alternative: alternativeRecommendation,
     condition: recommendedCondition,
   } = await getRecommendedPractices(user.id, { freeOnly });
@@ -121,7 +121,13 @@ export async function GET() {
   // A free member's real suggestion is free; this is the one members-only match, for a quiet line (answers 3-5 only).
   const lockedMatchPractice = freeOnly ? await getLockedMatch(user.id) : null;
   // The wider library for this moment: a PowerDrop and a Somatic Card alongside the guided practice (additive).
-  const suggestions = await getHetSuggestions(user.id, { freeOnly, practice: recommendedPractice });
+  const { today: lowAnswerToday, ...suggestions } = await getHetSuggestions(user.id, {
+    freeOnly,
+    practice: guidedPractice,
+  });
+  // For the two lowest answers Today's Practice comes from a wider pool. When that is a guided practice it
+  // is the one sent here, so the app can show its artwork and length; otherwise the app leads with `suggestions`.
+  const recommendedPractice = lowAnswerToday?.practice ?? guidedPractice;
   let todayPractice = null;
   if (recommendedPractice) {
     const existingCompletion = completionsMap.get(recommendedPractice.id);

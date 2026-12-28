@@ -119,7 +119,7 @@ export function mapSomaticSeriesListItem(row: SomaticSeries): ApiSomaticSeriesLi
 
 /** What a member may open; see `contentAccessFor` in `@/lib/membership`. */
 export type SomaticCardAccess = {
-  canOpen(card: { isFree: boolean; sanityId?: string }): boolean;
+  canOpen(card: { isFree: boolean }): boolean;
 };
 
 export function mapSomaticCardSummary(

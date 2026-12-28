@@ -336,6 +336,61 @@ describe('DashboardPage — the practice of the day follows the check-in', () =>
     expect(html).not.toContain('Shoreline Reset');
   });
 
+  it('for a low answer, shows the Somatic Card chosen as today’s practice, opening the card', async () => {
+    mockGetTodayCheckIn.mockResolvedValue({ id: 'c1' });
+    mockGetRecommendedPractices.mockResolvedValue({
+      primary: recommended,
+      alternative: null,
+      condition: 'Safety',
+    });
+    mockGetHetSuggestions.mockResolvedValue({
+      condition: 'Safety',
+      items: [],
+      today: {
+        item: {
+          kind: 'somaticCard',
+          id: 'card-1',
+          slug: 'the-wall-support-press',
+          title: 'The Wall Support Press',
+          description: 'Let the wall hold you.',
+        },
+        practice: null,
+      },
+    });
+    const html = renderToStaticMarkup(await DashboardPage());
+    expect(html).toContain('The Wall Support Press');
+    expect(html).toContain('Let the wall hold you.');
+    expect(html).toContain('href="/dashboard/somatic-cards/card/the-wall-support-press"');
+    expect(html).not.toContain('Future Self Integration');
+  });
+
+  it('for a low answer, a guided practice chosen from the wider pool replaces the usual pick', async () => {
+    mockGetTodayCheckIn.mockResolvedValue({ id: 'c1' });
+    mockGetRecommendedPractices.mockResolvedValue({
+      primary: recommended,
+      alternative: null,
+      condition: 'Safety',
+    });
+    const reset = { ...recommended, id: 'p-reset', title: '90-Second Reset' };
+    mockGetHetSuggestions.mockResolvedValue({
+      condition: 'Safety',
+      items: [],
+      today: {
+        item: {
+          kind: 'practice',
+          id: 'p-reset',
+          slug: null,
+          title: reset.title,
+          description: null,
+        },
+        practice: reset,
+      },
+    });
+    const html = renderToStaticMarkup(await DashboardPage());
+    expect(html).toContain('href="/dashboard/practices/p-reset"');
+    expect(html).not.toContain('Future Self Integration');
+  });
+
   it('builds the suggestions around the pick of the engine, not the display-order practice', async () => {
     mockGetTodayCheckIn.mockResolvedValue({ id: 'c1' });
     mockGetTodayPractice.mockResolvedValue(displayOrderPick);

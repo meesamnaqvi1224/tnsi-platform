@@ -143,4 +143,35 @@ describe('on the live library, for "A lot is going on" and "I\'m feeling unsettl
     expect(paid2.alternativeReflectionToolShare).toBeGreaterThan(0);
     expect(paid2.alternativeLongAudioShare).toBeGreaterThan(0);
   });
+
+  it("cards and PowerDrops share Today's Practice, so nobody is left with the same few", () => {
+    const removed = [
+      'Interrupt the Spiral',
+      'Feet First',
+      'Load Bearing Ground',
+      'Somatic Containment',
+      'Energetic Separation',
+      'Titrated Discharge',
+      'Boundary Field Activation',
+      'The Inner Compass',
+      'The Growing Edge',
+    ];
+    const without = live.filter((p) => !removed.includes(p.title));
+    for (const library of [live, without, without.filter((p) => p.format !== 'powerdrop')])
+      for (const s of simulateGuidance(library, { members: 20, days: 30 }).scenarios.filter(
+        (x) => x.answer <= 2,
+      ))
+        expect(s.distinctPrimaries).toBeGreaterThanOrEqual(s.tier === 'paid' ? 30 : 6);
+  });
+
+  it('the four food and fullness cards are not in the library the suggestions draw from', () => {
+    const titles = live.map((p) => p.title);
+    for (const t of [
+      'The Hunger Signal Pause',
+      'The Fullness Recognition Practice',
+      'The Post-Meal Support Position',
+      'The Nourishment Arrival Pause',
+    ])
+      expect(titles).not.toContain(t);
+  });
 });

@@ -10,6 +10,13 @@ vi.mock('./check-ins', () => ({
   getShownEarlierToday: () => shownEarlier(),
 }));
 
+const getTodayCandidates = vi.fn();
+const getRecentlyDoneIds = vi.fn();
+vi.mock('./practices', () => ({
+  getTodayCandidates: (o: unknown) => getTodayCandidates(o),
+  getRecentlyDoneIds: (...a: unknown[]) => getRecentlyDoneIds(...a),
+}));
+
 import { HET_WHY_FALLBACK, hetWhyLine } from '@tnsi/core';
 import { getHetSuggestions } from './het-suggestions';
 import type { PracticeSummary } from './practices';
@@ -44,34 +51,62 @@ const cards = [
   { id: 'c1', title: 'Heel Press', slug: 'heel-press', description: 'z', tags: ['Safety'] },
 ];
 
+/** What `getTodayCandidates` returns for one guided practice. */
+const guided = (
+  id: string,
+  tags: string[],
+  minutes: number,
+  isWritten = false,
+  isFree = false,
+) => ({
+  id,
+  tags,
+  minutes,
+  isWritten,
+  isPowerDrop: false,
+  row: { id, title: id, description: null, tags, isFree },
+});
+const GUIDED = [
+  guided('short-practice', ['Safety'], 2, false, true),
+  guided('recording', ['Safety'], 12, false, true),
+  guided('gentle-tool', ['Safety'], 4, true),
+  guided('long-tool', ['Safety'], 9, true),
+  guided('capacity-tool', ['Capacity'], 4, true),
+];
+const at = { completedAt: new Date('2026-11-18T09:00:00Z') };
+
 beforeEach(() => {
   sanityFetch.mockReset();
   getLatestCheckIn.mockReset();
   shownEarlier.mockReset();
   shownEarlier.mockResolvedValue(new Set<string>());
+  getTodayCandidates.mockReset();
+  getTodayCandidates.mockImplementation(async (o: { freeOnly?: boolean }) =>
+    o.freeOnly ? GUIDED.filter((g) => g.row.isFree) : GUIDED,
+  );
+  getRecentlyDoneIds.mockReset();
+  getRecentlyDoneIds.mockResolvedValue(new Set<string>());
   sanityFetch.mockImplementation(async (q: string) => (q.includes('powerDrop') ? drops : cards));
   getLatestCheckIn.mockResolvedValue({ capacityScore: 1, completedDate: new Date('2026-11-18') });
 });
 
 describe('getHetSuggestions', () => {
-  it('offers a PowerDrop, a card and the guided practice, brief items first, for a low answer', async () => {
-    const r = await getHetSuggestions('u1', { practice });
-    expect(r.items.map((i) => i.kind)).toEqual(['powerDrop', 'somaticCard', 'practice']);
-    expect(r.condition).toBe('Safety');
-    expect(r.items[1]).toMatchObject({ slug: 'heel-press', title: 'Heel Press' });
-    expect(r.items[2]).toMatchObject({ id: 'p1', slug: null });
-  });
-
   it('leads with the guided practice for a higher answer', async () => {
     getLatestCheckIn.mockResolvedValue({ capacityScore: 3, completedDate: new Date('2026-11-18') });
     const r = await getHetSuggestions('u1', { practice });
     expect(r.items[0]!.kind).toBe('practice');
   });
 
-  it('a free-tier member is only offered free PowerDrops', async () => {
-    const r = await getHetSuggestions('u1', { practice, freeOnly: true });
-    const drop = r.items.find((i) => i.kind === 'powerDrop');
-    expect(drop?.id).toBe('d-free');
+  it('a free member is offered free PowerDrops and free cards only', async () => {
+    getLatestCheckIn.mockResolvedValue({ capacityScore: 3, completedDate: new Date('2026-11-18') });
+    const withPaidCard = await getHetSuggestions('u1', { practice, freeOnly: true });
+    expect(withPaidCard.items.find((i) => i.kind === 'powerDrop')?.id).toBe('d-free');
+    expect(withPaidCard.items.some((i) => i.kind === 'somaticCard')).toBe(false);
+    sanityFetch.mockImplementation(async (q: string) =>
+      q.includes('powerDrop') ? drops : [...cards, { ...cards[0], id: 'c-free', isFree: true }],
+    );
+    const withFreeCard = await getHetSuggestions('u1', { practice, freeOnly: true });
+    expect(withFreeCard.items.find((i) => i.kind === 'somaticCard')?.id).toBe('c-free');
   });
 
   it('suggests nothing without a check-in, and never throws when the CMS fails', async () => {
@@ -84,6 +119,7 @@ describe('getHetSuggestions', () => {
   });
 
   it('still returns the practice when the CMS is unconfigured (null results)', async () => {
+    getLatestCheckIn.mockResolvedValue({ capacityScore: 3, completedDate: new Date('2026-11-18') });
     sanityFetch.mockResolvedValue(null);
     const r = await getHetSuggestions('u1', { practice });
     expect(r.items.map((i) => i.kind)).toEqual(['practice']);
@@ -141,12 +177,61 @@ describe('getHetSuggestions with the check-in follow-up', () => {
   it('does nothing different while the feature is off, even if an answer is stored', async () => {
     arrange(settle);
     const r = await getHetSuggestions('u1', { practice });
-    expect(r.items.map((i) => i.kind)).toEqual(['powerDrop', 'somaticCard', 'practice']);
+    expect(r.items.map((i) => i.slug)).not.toContain('the-physiological-sigh');
   });
 
-  it('a settle answer shows exactly the two named practices, in order', async () => {
+  it('"unsettled" shows the two named practices in order, then one gentle or longer option', async () => {
     vi.stubEnv('CHECKIN_FOLLOW_UP_ENABLED', 'true');
     arrange(settle);
+    for (const surface of ['app', 'web'] as const) {
+      const r = await getHetSuggestions('u1', { practice, surface });
+      expect(r.items.slice(0, 2).map((i) => i.slug)).toEqual([
+        'the-physiological-sigh',
+        'the-horizon-lock',
+      ]);
+      expect(r.items).toHaveLength(3);
+      expect(['recording', 'gentle-tool']).toContain(r.items[2]!.id);
+      expect(r.condition).toBeNull();
+    }
+  });
+
+  it("Today's Practice is never one of the two shown for the feeling", async () => {
+    vi.stubEnv('CHECKIN_FOLLOW_UP_ENABLED', 'true');
+    arrange(settle, 1);
+    getTodayCandidates.mockResolvedValue([]);
+    const pair = items.slice(0, 2).map(({ id, title, slug, description }) => ({
+      id,
+      title,
+      slug,
+      description,
+      tags: ['Safety'],
+      isFree: true,
+    }));
+    sanityFetch.mockImplementation(async (q: string) => {
+      if (q.includes('"kind": _type')) return items;
+      return q.includes('powerDrop') ? [] : [...pair, ...cards];
+    });
+    for (const u of ['u1', 'u2', 'u3', 'u4', 'u5']) {
+      const r = await getHetSuggestions(u, { practice, surface: 'web' });
+      expect(r.today!.item.id).toBe('c1');
+    }
+  });
+
+  it('a free member gets a free practice in place of a paid one for the feeling', async () => {
+    vi.stubEnv('CHECKIN_FOLLOW_UP_ENABLED', 'true');
+    arrange(settle, 1);
+    sanityFetch.mockImplementation(async (q: string) => {
+      if (q.includes('"kind": _type'))
+        return items.map((i) => (i.id === 'c-horizon' ? { ...i, isFree: false } : i));
+      return q.includes('powerDrop') ? drops : cards;
+    });
+    const r = await getHetSuggestions('u1', { practice, freeOnly: true });
+    expect(r.items.map((i) => i.id)).toEqual(['c-sigh', 'd-free']);
+  });
+
+  it('"A lot is going on" shows exactly the two named practices, in order', async () => {
+    vi.stubEnv('CHECKIN_FOLLOW_UP_ENABLED', 'true');
+    arrange(settle, 1);
     const r = await getHetSuggestions('u1', { practice });
     expect(r.items.map((i) => i.slug)).toEqual(['the-physiological-sigh', 'the-horizon-lock']);
     expect(r.items.every((i) => i.kind === 'somaticCard')).toBe(true);
@@ -168,7 +253,7 @@ describe('getHetSuggestions with the check-in follow-up', () => {
       return q.includes('powerDrop') ? drops : cards;
     });
     const r = await getHetSuggestions('u1', { practice });
-    expect(r.items).toHaveLength(2);
+    expect(r.items[1]!.kind).not.toBe('practice');
     expect(r.items[0]!.slug).toBe('the-physiological-sigh');
   });
 
@@ -247,18 +332,27 @@ describe('getHetSuggestions: website versus app for "I\'m irritated and on edge"
 
   it("the app gets Caroline's exact pair, including the PowerDrop", async () => {
     const r = await getHetSuggestions('u1', { practice, surface: 'app' });
-    expect(r.items.map((i) => i.title)).toEqual(['The Cool Contact Reset', 'The Exhale Drop']);
+    expect(r.items.slice(0, 2).map((i) => i.title)).toEqual([
+      'The Cool Contact Reset',
+      'The Exhale Drop',
+    ]);
   });
 
   it('the app is the default when no surface is given', async () => {
     const r = await getHetSuggestions('u1', { practice });
-    expect(r.items.map((i) => i.title)).toEqual(['The Cool Contact Reset', 'The Exhale Drop']);
+    expect(r.items.slice(0, 2).map((i) => i.title)).toEqual([
+      'The Cool Contact Reset',
+      'The Exhale Drop',
+    ]);
   });
 
   it('the website gets two cards: The Exhale-and-Drop fills the PowerDrop slot', async () => {
     const r = await getHetSuggestions('u1', { practice, surface: 'web' });
-    expect(r.items.map((i) => i.title)).toEqual(['The Cool Contact Reset', 'The Exhale-and-Drop']);
-    expect(r.items.every((i) => i.kind === 'somaticCard')).toBe(true);
+    expect(r.items.slice(0, 2).map((i) => i.title)).toEqual([
+      'The Cool Contact Reset',
+      'The Exhale-and-Drop',
+    ]);
+    expect(r.items.some((i) => i.kind === 'powerDrop')).toBe(false);
   });
 });
 
@@ -294,7 +388,7 @@ describe('getHetSuggestions: the website shows a second card instead of a PowerD
   });
 
   it('the website gets no PowerDrop and two different cards', async () => {
-    for (const capacityScore of [1, 2, 3, 4, 5]) {
+    for (const capacityScore of [3, 4, 5]) {
       getLatestCheckIn.mockResolvedValue({ capacityScore, completedDate: new Date('2026-11-25') });
       const r = await getHetSuggestions('u1', { practice, surface: 'web' });
       const cardRows = r.items.filter((i) => i.kind === 'somaticCard');
@@ -302,12 +396,6 @@ describe('getHetSuggestions: the website shows a second card instead of a PowerD
       expect(cardRows).toHaveLength(2);
       expect(cardRows[1]!.id).not.toBe(cardRows[0]!.id);
     }
-  });
-
-  it('for a low answer the website leads with the cards, as the app leads with the brief items', async () => {
-    getLatestCheckIn.mockResolvedValue({ capacityScore: 1, completedDate: new Date('2026-11-25') });
-    const r = await getHetSuggestions('u1', { practice, surface: 'web' });
-    expect(r.items.map((i) => i.kind)).toEqual(['somaticCard', 'somaticCard', 'practice']);
   });
 });
 
@@ -366,15 +454,6 @@ describe('getHetSuggestions: the reason line follows the card the website shows'
     expect(dflt.condition).toBe('Participation');
   });
 
-  it('for the low answers the app line follows its PowerDrop and the website line follows its card', async () => {
-    arrange(1);
-    const app = await getHetSuggestions('u1', { practice, surface: 'app' });
-    const web = await getHetSuggestions('u1', { practice, surface: 'web' });
-    expect(app.items[0]!.kind).toBe('powerDrop');
-    expect(web.items[0]!.kind).toBe('somaticCard');
-    expect(web.condition).toBe('Safety');
-  });
-
   it('when the member chose "Show up more fully in my life" the line is always the neutral one', async () => {
     vi.stubEnv('CHECKIN_FOLLOW_UP_ENABLED', 'true');
     const participation = { v: 1, path: 'grow', growArea: 'participation' };
@@ -414,24 +493,98 @@ describe('getHetSuggestions: a later check-in the same day', () => {
     id: 'later',
   };
 
-  it('prefers a card not shown earlier today', async () => {
-    sanityFetch.mockImplementation(async (q: string) =>
-      q.includes('powerDrop') ? drops : twoCards,
-    );
+  const arrange = () => {
+    getTodayCandidates.mockResolvedValue([]);
+    sanityFetch.mockImplementation(async (q: string) => (q.includes('powerDrop') ? [] : twoCards));
     getLatestCheckIn.mockResolvedValue(later);
-    const first = await getHetSuggestions('u1', { practice });
-    const shownCard = first.items.find((i) => i.kind === 'somaticCard')!.id;
-    shownEarlier.mockResolvedValue(new Set([shownCard]));
-    const again = await getHetSuggestions('u1', { practice });
-    const nextCard = again.items.find((i) => i.kind === 'somaticCard')!.id;
-    expect(nextCard).not.toBe(shownCard);
+  };
+
+  it('leads with something not shown earlier today', async () => {
+    arrange();
+    const first = (await getHetSuggestions('u1', { practice })).today!.item.id;
+    shownEarlier.mockResolvedValue(new Set([first]));
+    const again = (await getHetSuggestions('u1', { practice })).today!.item.id;
+    expect(again).not.toBe(first);
   });
 
   it('lets an earlier card repeat when nothing new is left', async () => {
-    getLatestCheckIn.mockResolvedValue(later);
-    shownEarlier.mockResolvedValue(new Set(['c1', 'd-free', 'd-paid']));
+    arrange();
+    shownEarlier.mockResolvedValue(new Set(['c1', 'c2']));
     const r = await getHetSuggestions('u1', { practice });
-    expect(r.items.map((i) => i.kind)).toEqual(['powerDrop', 'somaticCard', 'practice']);
-    expect(r.items.find((i) => i.kind === 'somaticCard')!.id).toBe('c1');
+    expect(r.items.map((i) => i.id).sort()).toEqual(['c1', 'c2']);
+  });
+});
+
+describe('getHetSuggestions for "A lot is going on" and "I\'m feeling unsettled"', () => {
+  const SHORT = ['short-practice', 'c1', 'd-free', 'd-paid'];
+  const users = Array.from({ length: 60 }, (_, i) => `u${i}`);
+  const run = (capacityScore: number, options: Record<string, unknown> = {}) => {
+    getLatestCheckIn.mockResolvedValue({
+      capacityScore,
+      completedDate: new Date('2026-11-18'),
+      ...at,
+    });
+    return Promise.all(users.map((u) => getHetSuggestions(u, { practice, ...options })));
+  };
+
+  it.each([1, 2])(
+    "answer %s: Today's Practice can be a short practice, a card or a PowerDrop, never anything else",
+    async (answer) => {
+      const seen = new Set((await run(answer)).map((r) => r.today!.item.id));
+      expect([...seen].sort()).toEqual([...SHORT].sort());
+    },
+  );
+
+  it('the app leads with it, and only a guided practice carries its details', async () => {
+    for (const r of await run(1)) {
+      expect(r.items[0]).toEqual(r.today!.item);
+      expect(r.today!.practice?.id ?? null).toBe(
+        r.today!.item.kind === 'practice' ? r.today!.item.id : null,
+      );
+    }
+  });
+
+  it('the website never gets a PowerDrop and does not repeat it in the list beside it', async () => {
+    for (const answer of [1, 2])
+      for (const r of await run(answer, { surface: 'web' })) {
+        const all = [r.today!.item, ...r.items];
+        expect(all.some((i) => i.kind === 'powerDrop')).toBe(false);
+        expect(new Set(all.map((i) => i.id)).size).toBe(all.length);
+      }
+  });
+
+  it('"A lot is going on" is offered short choices only', async () => {
+    for (const r of await run(1)) {
+      expect(r.items).toHaveLength(3);
+      for (const i of r.items) expect(SHORT).toContain(i.id);
+    }
+  });
+
+  it('"unsettled" also gets one gentle reflection or longer recording, last', async () => {
+    const last = new Set<string>();
+    for (const r of await run(2)) {
+      expect(r.items).toHaveLength(3);
+      last.add(r.items[2]!.id);
+      for (const i of r.items.slice(0, 2)) expect(SHORT).toContain(i.id);
+    }
+    expect([...last].sort()).toEqual(['gentle-tool', 'recording']);
+  });
+
+  it('a free member is only offered free items', async () => {
+    for (const answer of [1, 2])
+      for (const r of await run(answer, { freeOnly: true }))
+        for (const i of [r.today!.item, ...r.items])
+          expect(['short-practice', 'recording', 'd-free']).toContain(i.id);
+  });
+
+  it('what was finished in the last week comes after what was not', async () => {
+    getRecentlyDoneIds.mockResolvedValue(new Set(['short-practice', 'd-free', 'd-paid']));
+    for (const r of await run(1)) expect(r.today!.item.id).toBe('c1');
+    expect(getRecentlyDoneIds).toHaveBeenCalledWith('u0', at.completedAt);
+  });
+
+  it('still suggests a guided practice when the CMS returns nothing', async () => {
+    sanityFetch.mockResolvedValue(null);
+    for (const r of await run(1)) expect(r.today!.item.id).toBe('short-practice');
   });
 });
