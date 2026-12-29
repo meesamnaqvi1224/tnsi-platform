@@ -871,7 +871,7 @@ function Countdown({
   );
 }
 
-function Chips({
+export function Chips({
   layout,
   options,
   selected,
@@ -934,9 +934,9 @@ function Chips({
   );
 }
 
-/* ------------------------------------------------------------------- pieces */
+/* ------------------------------------------------- pieces (shared with SelfTalkScreens) */
 
-function Header({
+export function Header({
   onBack,
   label,
   onPause,
@@ -999,7 +999,7 @@ function Header({
   );
 }
 
-function Eyebrow({ text, style }: { text: string; style?: object }) {
+export function Eyebrow({ text, style }: { text: string; style?: object }) {
   return (
     <ThemedText variant="caption" color={colors.bronze} style={[styles.eyebrow, style]}>
       {text}
@@ -1007,7 +1007,7 @@ function Eyebrow({ text, style }: { text: string; style?: object }) {
   );
 }
 
-function Cue({
+export function Cue({
   icon,
   lead,
   text,
@@ -1039,7 +1039,7 @@ function Cue({
   );
 }
 
-function GoldButton({
+export function GoldButton({
   label,
   onPress,
   disabled = false,
@@ -1063,7 +1063,7 @@ function GoldButton({
   );
 }
 
-function OutlineButton({
+export function OutlineButton({
   label,
   onPress,
   icon,
@@ -1086,7 +1086,7 @@ function OutlineButton({
   );
 }
 
-function LinkText({
+export function LinkText({
   label,
   onPress,
   center = false,
@@ -1113,7 +1113,7 @@ function LinkText({
 const surface = () => getPalette().creamMuted;
 const tint = () => getPalette().home.bronzeTint;
 
-const styles = createStyles(() => ({
+export const styles = createStyles(() => ({
   safeArea: { flex: 1, backgroundColor: colors.cream },
   header: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },

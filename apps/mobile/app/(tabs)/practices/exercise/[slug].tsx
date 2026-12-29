@@ -5,6 +5,7 @@ import { isExerciseSlug } from '@tnsi/core';
 import { ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { ExerciseRunner } from '@/components/exercise/ExerciseRunner';
 import { ReflectionScreens } from '@/components/exercise/ReflectionScreens';
+import { SelfTalkScreens } from '@/components/exercise/SelfTalkScreens';
 import { useExercise } from '@/hooks/useExercise';
 import { MembershipLockedNotice } from '@/components/membership/MembershipLockedNotice';
 import { stepBack } from '@/lib/practices-back';
@@ -83,6 +84,7 @@ function ExerciseBody({ slug }: { slug: string }) {
   }
 
   const { exercise } = state.data;
+  if (exercise.selfTalk) return <SelfTalkScreens exercise={exercise} script={exercise.selfTalk} />;
   // Caroline's screen design when the tool has a valid one; otherwise the simple step-by-step screen.
   return exercise.design ? (
     <ReflectionScreens exercise={exercise} design={exercise.design} />

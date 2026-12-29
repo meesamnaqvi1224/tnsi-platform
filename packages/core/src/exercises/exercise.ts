@@ -49,6 +49,7 @@ export const REFLECTION_JOURNAL_TEXT = {
 } as const;
 
 import { parseReflectionDesign, type ReflectionDesign } from './screens';
+import { parseSelfTalkScript, SELF_TALK_TEXT, type SelfTalkScript } from './self-talk';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -122,7 +123,7 @@ export type ExerciseSummaryConfig = {
  * optional content note before the member begins, an optional "choose a place that feels safe" line, and
  * a modest "Why this works" panel. Approved by Caroline on 2 Dec 2026.
  */
-export type ExerciseKind = 'exercise' | 'reflection';
+export type ExerciseKind = 'exercise' | 'reflection' | 'self-talk';
 
 export type GuidedExercise = {
   slug: string;
@@ -142,6 +143,8 @@ export type GuidedExercise = {
   closing: { heading: string; message: string };
   /** Caroline's screen-by-screen design (see ./screens). `null`: the simple step-by-step screen. */
   design: ReflectionDesign | null;
+  /** A Self-Talk Script (see ./self-talk), on `kind: 'self-talk'` only. */
+  selfTalk: SelfTalkScript | null;
 };
 
 /* ------------------------------------------------------------------ parsing */
@@ -247,6 +250,7 @@ function parseStep(raw: unknown): ExerciseStep | null {
 export function parseGuidedExercise(raw: unknown): GuidedExercise | null {
   const e = asRecord(raw);
   if (!e) return null;
+  if (e.kind === 'self-talk') return parseSelfTalkExercise(e);
 
   const slug = isExerciseSlug(e.slug) ? e.slug : null;
   const title = text(e.title, 120);
@@ -309,6 +313,50 @@ export function parseGuidedExercise(raw: unknown): GuidedExercise | null {
     summary,
     closing: { heading: closingHeading, message: closingMessage },
     design: e.kind === 'reflection' ? parseReflectionDesign(e.design) : null,
+    selfTalk: null,
+  };
+}
+
+/**
+ * A Self-Talk Script is its own content (`selfTalk`), with no steps to write. An app installed before
+ * these existed draws `steps`, so it is given the words and the questions as simple ones.
+ */
+function parseSelfTalkExercise(e: Record<string, unknown>): GuidedExercise | null {
+  const slug = isExerciseSlug(e.slug) ? e.slug : null;
+  const title = text(e.title, 120);
+  const script = parseSelfTalkScript(e.selfTalk);
+  if (!slug || !title || !script) return null;
+  const T = SELF_TALK_TEXT;
+  return {
+    slug,
+    title,
+    subtitle: null,
+    intro: script.whenToUse,
+    durationLabel: script.meta.split(' · ')[0] ?? null,
+    kind: 'self-talk',
+    contentNote: false,
+    safePlace: false,
+    whyThisWorks: null,
+    steps: [
+      { id: 'settle', type: 'prompt', title: T.settle.heading, body: T.settle.cue },
+      {
+        id: 'words',
+        type: 'prompt',
+        title: T.words.title,
+        body: [...script.phrases.map((p) => `“${p.text}”`), script.wordsNote].join('\n\n'),
+      },
+      ...script.questions.map((question, i): ExerciseStep => ({
+        id: `reflect-${i + 1}`,
+        type: 'text',
+        question,
+        help: null,
+        placeholder: T.reflect.placeholder,
+      })),
+    ],
+    summary: null,
+    closing: { heading: T.finish.heading, message: `${T.finish.note} ${T.finish.support}` },
+    design: null,
+    selfTalk: script,
   };
 }
 

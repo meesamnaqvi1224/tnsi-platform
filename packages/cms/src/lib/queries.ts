@@ -264,7 +264,11 @@ export const GUIDED_EXERCISE_BY_SLUG_QUERY = groq`*[_type == "guidedExercise" &&
     "compare": compare[]{ label, beforeStepId, afterStepId }
   },
   closing{ heading, message },
-  "design": screensDesign
+  "design": screensDesign,
+  "selfTalk": selfTalk{
+    mode, eyebrow, meta, whenToUse, wordsHint, wordsNote, questions, wroteLabel,
+    "phrases": phrases[]{ id, text, you, gentler, instead }
+  }
 }`;
 
 /**

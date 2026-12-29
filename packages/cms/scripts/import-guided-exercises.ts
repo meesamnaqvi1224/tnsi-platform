@@ -47,6 +47,18 @@ const keyed = <T extends Json>(items: T[] | undefined, type: string, keyField = 
   (items ?? []).map((item) => ({ _type: type, _key: String(item[keyField]), ...item }));
 
 function exerciseDoc(e: Json): Json {
+  // A Self-Talk Script has its own fields instead of steps.
+  if (e.kind === 'self-talk') {
+    const script = e.selfTalk as Json;
+    return {
+      _id: `guidedExercise.${e.slug}`,
+      _type: 'guidedExercise',
+      slug: { _type: 'slug', current: e.slug },
+      title: e.title,
+      kind: e.kind,
+      selfTalk: { ...script, phrases: keyed(script.phrases as Json[], 'selfTalkPhrase') },
+    };
+  }
   const steps = keyed(e.steps as Json[], 'exerciseStep').map((step) => ({
     ...step,
     ...(Array.isArray(step.options)
@@ -93,6 +105,7 @@ function practiceDoc(p: Json): Json {
     description: p.description,
     contentType: 'interactive',
     interactiveKey: `exercise:${p.slug}`,
+    ...(p.librarySection ? { librarySection: p.librarySection } : {}),
     tags: p.tags,
     durationSeconds: p.durationSeconds,
     difficulty: 1,

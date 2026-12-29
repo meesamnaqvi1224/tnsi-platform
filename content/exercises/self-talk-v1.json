@@ -1,0 +1,442 @@
+{
+  "_note": "Self-Talk Scripts, from Caroline's document of 16 Dec 2026 and its screens. \"you\" (the I / You switch) is missing on every phrase until Caroline sends it. Free or paid is also still to be decided: the importer writes drafts as paid.",
+  "exercises": [
+    {
+      "slug": "power-phrases",
+      "title": "Power Phrases",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "choose",
+        "eyebrow": "Safety · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "To close a PowerDrop, or whenever you need to feel your strength and safety.",
+        "wordsHint": "Choose the phrase you need.",
+        "wordsNote": "Say it aloud or silently, and feel its truth settle in.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "I am safe enough to lead.",
+            "gentler": "I’m learning that I’m safe enough to lead."
+          },
+          {
+            "id": "phrase-2",
+            "text": "Power lives in my pause.",
+            "gentler": "I’m learning that power can live in a pause."
+          },
+          {
+            "id": "phrase-3",
+            "text": "I don’t need to rush. I need to return.",
+            "gentler": "I’m learning that I don’t need to rush."
+          },
+          {
+            "id": "phrase-4",
+            "text": "Calm is my superpower.",
+            "gentler": "I’m learning that calm can be a strength."
+          },
+          {
+            "id": "phrase-5",
+            "text": "I am grounded, I am strong.",
+            "gentler": "I’m learning to feel grounded and strong."
+          },
+          {
+            "id": "phrase-6",
+            "text": "Strength grows in stillness.",
+            "gentler": "I’m learning that strength can grow in stillness."
+          },
+          {
+            "id": "phrase-7",
+            "text": "Every breath reconnects me to my power.",
+            "gentler": "I’m learning that each breath can bring me back."
+          },
+          {
+            "id": "phrase-8",
+            "text": "My pause fuels my progress.",
+            "gentler": "I’m learning that pausing is allowed."
+          },
+          {
+            "id": "phrase-9",
+            "text": "I lead with presence and peace.",
+            "gentler": "I’m learning to lead with presence and peace."
+          },
+          {
+            "id": "phrase-10",
+            "text": "I am enough, exactly as I am.",
+            "gentler": "I’m learning that I might be enough as I am."
+          },
+          {
+            "id": "phrase-11",
+            "text": "I release overwhelm and claim clarity.",
+            "gentler": "I’m learning to let go of a little overwhelm."
+          },
+          {
+            "id": "phrase-12",
+            "text": "Power begins with peace.",
+            "gentler": "I’m learning that power can begin with peace."
+          },
+          {
+            "id": "phrase-13",
+            "text": "I am rooted, resilient, and ready.",
+            "gentler": "I’m learning to feel rooted and steady."
+          }
+        ],
+        "questions": ["Which phrase felt most true, and when could I use it this week?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "trauma-informed-language",
+      "title": "Practice Trauma-Informed Language (With Yourself)",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "pairs",
+        "eyebrow": "Safety · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you catch yourself being harsh about how you’re reacting.",
+        "wordsHint": "Kinder words to try.",
+        "wordsNote": "Say the kinder words slowly, aloud or silently.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "What part of me is trying to protect me right now?",
+            "instead": "What’s wrong with me?",
+            "gentler": "I’m open to the idea that part of me is trying to protect me."
+          },
+          {
+            "id": "phrase-2",
+            "text": "This reaction makes sense given what I’ve been through.",
+            "instead": "I’m so dramatic.",
+            "gentler": "I’m learning that this reaction might make sense given what I’ve been through."
+          }
+        ],
+        "questions": ["What would I say to a friend who was reacting this way?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "prove-nothing-post-it",
+      "title": "Prove Nothing Post-It",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "single",
+        "eyebrow": "Safety · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you feel you have to prove yourself again.",
+        "wordsHint": "Slowly, aloud or silently.",
+        "wordsNote": "Write it on a note and stick it on your laptop. Let it become your mantra in stressful moments.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "I was born worthy. I don’t need to prove, only to be.",
+            "gentler": "I’m learning that I don’t have to prove my worth."
+          }
+        ],
+        "questions": ["Where could I put this note so I see it when I need it?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "self-compassion-reminder",
+      "title": "Self-Compassion Reminder",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "single",
+        "eyebrow": "Safety · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you feel uneasy before a hard conversation or step.",
+        "wordsHint": "Slowly, aloud or silently.",
+        "wordsNote": "Say it slowly, aloud or silently. Let it land in your body.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "It’s okay to feel uneasy. Courage isn’t the absence of fear, it’s feeling the fear and moving forward anyway.",
+            "gentler": "It’s okay to feel uneasy. I’m learning that I can feel fear and still take a small step."
+          }
+        ],
+        "questions": ["What is one small step I could take, even while I feel uneasy?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "sacred-slowness-statement",
+      "title": "The Sacred Slowness Statement",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "single",
+        "eyebrow": "Capacity · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you’re rushing through everything.",
+        "wordsHint": "Slowly, aloud or silently.",
+        "wordsNote": "Place your feet on the ground and whisper it slowly. Let it land in your body.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "Rushing is a trauma rhythm. I reclaim my right to move slow and steady.",
+            "gentler": "I’m learning that I’m allowed to move slow and steady."
+          }
+        ],
+        "questions": ["Where in my day could I slow down, even a little?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "self-compassion-mantras",
+      "title": "Self-Compassion Mantras Page",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "choose",
+        "eyebrow": "Capacity · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you’re being hard on yourself.",
+        "wordsHint": "Choose the phrase you need.",
+        "wordsNote": "Read it slowly. Keep the one that lands.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "I am doing my best, and that is enough.",
+            "gentler": "I’m learning that doing my best is enough."
+          },
+          {
+            "id": "phrase-2",
+            "text": "I deserve kindness and care.",
+            "gentler": "I’m learning that I deserve kindness and care."
+          },
+          {
+            "id": "phrase-3",
+            "text": "It is okay to rest and recharge.",
+            "gentler": "I’m learning that it’s okay to rest and recharge."
+          },
+          {
+            "id": "phrase-4",
+            "text": "I release perfectionism and embrace progress.",
+            "gentler": "I’m learning to let go of perfectionism, one step at a time."
+          },
+          {
+            "id": "phrase-5",
+            "text": "I am worthy of love and respect.",
+            "gentler": "I’m learning that I’m worthy of love and respect."
+          }
+        ],
+        "questions": [
+          "When is self-criticism loudest in my day?",
+          "Where could I keep this phrase so I see it?"
+        ],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "switch-off-statement-cards",
+      "title": "Switch-Off Statement Cards",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "choose",
+        "eyebrow": "Capacity · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you can’t switch off from work.",
+        "wordsHint": "Choose the phrase you need.",
+        "wordsNote": "Read it slowly, as permission to rest.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "My inbox is not my worth.",
+            "gentler": "I’m learning that my inbox is not my worth."
+          },
+          {
+            "id": "phrase-2",
+            "text": "It’s okay to be unavailable.",
+            "gentler": "I’m learning that it’s okay to be unavailable."
+          },
+          {
+            "id": "phrase-3",
+            "text": "Power doesn’t require pressure.",
+            "gentler": "I’m learning that power doesn’t need pressure."
+          },
+          {
+            "id": "phrase-4",
+            "text": "Being present is productive.",
+            "gentler": "I’m learning that being present is enough."
+          }
+        ],
+        "questions": ["Where could I keep this card so I see it?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "avoiding-breaks",
+      "title": "When You’re Avoiding Breaks to Look Productive",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "single",
+        "eyebrow": "Capacity · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you skip breaks so you’ll look busy or committed.",
+        "wordsHint": "Slowly, aloud or silently.",
+        "wordsNote": "Say it slowly, aloud or silently. Let it land in your body.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "Breaks protect my clarity and focus. I work best when I’m nourished.",
+            "gentler": "I’m learning that I’m allowed to take a break."
+          }
+        ],
+        "questions": ["What belief do I hold about rest and worthiness at work?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "caught-in-perfectionism",
+      "title": "When You’re Caught in Perfectionism",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "single",
+        "eyebrow": "Capacity · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When nothing feels good enough to finish or hand over.",
+        "wordsHint": "Slowly, aloud or silently.",
+        "wordsNote": "Say it slowly, aloud or silently. Let it land in your body.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "Progress matters more than perfection. My effort is enough.",
+            "gentler": "I’m learning that my effort can be enough."
+          }
+        ],
+        "questions": ["What’s one thing I can release the pressure to perfect today?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "expected-to-be-always-on",
+      "title": "When You’re Expected to Be “Always On”",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "single",
+        "eyebrow": "Capacity · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When work expects you to be reachable all the time.",
+        "wordsHint": "Slowly, aloud or silently.",
+        "wordsNote": "Say it slowly, aloud or silently. Let it land in your body.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "I’m not a machine. I’m allowed to set limits and log off.",
+            "gentler": "I’m learning that I’m allowed to set limits."
+          }
+        ],
+        "questions": ["What does a sustainable workday look like for me?"],
+        "wroteLabel": "What I wrote"
+      }
+    },
+    {
+      "slug": "pushing-through-exhaustion",
+      "title": "When You’re Pushing Through Exhaustion",
+      "kind": "self-talk",
+      "selfTalk": {
+        "mode": "single",
+        "eyebrow": "Capacity · Self-talk",
+        "meta": "About 3 minutes · Any time of day",
+        "whenToUse": "When you keep going even though your body is asking you to stop.",
+        "wordsHint": "Slowly, aloud or silently.",
+        "wordsNote": "Say it slowly, aloud or silently. Let it land in your body.",
+        "phrases": [
+          {
+            "id": "phrase-1",
+            "text": "Rest is productive. I deserve care even when I’m not achieving.",
+            "gentler": "I’m learning that I deserve care even when I’m not achieving."
+          }
+        ],
+        "questions": ["What does my body need right now, and how can I honour it?"],
+        "wroteLabel": "What my body needs"
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "power-phrases",
+      "title": "Power Phrases",
+      "description": "To close a PowerDrop, or whenever you need to feel your strength and safety.",
+      "tags": ["Safety"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "trauma-informed-language",
+      "title": "Practice Trauma-Informed Language (With Yourself)",
+      "description": "When you catch yourself being harsh about how you’re reacting.",
+      "tags": ["Safety"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "prove-nothing-post-it",
+      "title": "Prove Nothing Post-It",
+      "description": "When you feel you have to prove yourself again.",
+      "tags": ["Safety"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "self-compassion-reminder",
+      "title": "Self-Compassion Reminder",
+      "description": "When you feel uneasy before a hard conversation or step.",
+      "tags": ["Safety"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "sacred-slowness-statement",
+      "title": "The Sacred Slowness Statement",
+      "description": "When you’re rushing through everything.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "self-compassion-mantras",
+      "title": "Self-Compassion Mantras Page",
+      "description": "When you’re being hard on yourself.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "switch-off-statement-cards",
+      "title": "Switch-Off Statement Cards",
+      "description": "When you can’t switch off from work.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "avoiding-breaks",
+      "title": "When You’re Avoiding Breaks to Look Productive",
+      "description": "When you skip breaks so you’ll look busy or committed.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "caught-in-perfectionism",
+      "title": "When You’re Caught in Perfectionism",
+      "description": "When nothing feels good enough to finish or hand over.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "expected-to-be-always-on",
+      "title": "When You’re Expected to Be “Always On”",
+      "description": "When work expects you to be reachable all the time.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    },
+    {
+      "slug": "pushing-through-exhaustion",
+      "title": "When You’re Pushing Through Exhaustion",
+      "description": "When you keep going even though your body is asking you to stop.",
+      "tags": ["Capacity"],
+      "durationSeconds": 180,
+      "librarySection": "self-talk-scripts"
+    }
+  ]
+}
