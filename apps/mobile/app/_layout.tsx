@@ -7,6 +7,7 @@ import { Slot, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { StartupAnimation } from '@/components/StartupAnimation';
+import { UpdatePrompt } from '@/components/UpdatePrompt';
 import { useRitualReminders } from '@/hooks/useRitualReminders';
 import { env } from '@/lib/env';
 import { tokenCache } from '@/lib/token-cache';
@@ -67,7 +68,7 @@ export default function RootLayout() {
         {/* Light status-bar icons over the dark start-up screen, dark over the app. */}
         <StatusBar style={introDone && !getPalette().isDark ? 'dark' : 'light'} />
         <AuthGate key={themeId} />
-        {introDone ? null : <StartupAnimation onDone={finishIntro} />}
+        {introDone ? <UpdatePrompt /> : <StartupAnimation onDone={finishIntro} />}
       </SafeAreaProvider>
     </ClerkProvider>
   );
