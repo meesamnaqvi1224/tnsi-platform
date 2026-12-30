@@ -30,6 +30,27 @@ const config: ExpoConfig = {
   plugins: [
     'expo-router',
     'expo-secure-store',
+    [
+      '@react-native-community/datetimepicker',
+      {
+        // Android's own time picker (reminders), in the colours of the rituals.
+        android: {
+          timePicker: {
+            headerBackground: { light: '#0F1B2D' },
+            numbersSelectorColor: { light: '#AD8A3C' },
+          },
+        },
+      },
+    ],
+    [
+      'expo-notifications',
+      {
+        // Reminders are set on the phone itself; no push service is used.
+        enableRemoteNotifications: false,
+        icon: './assets/images/notification-icon.png',
+        color: '#D9B56A',
+      },
+    ],
     'expo-web-browser',
     'expo-video',
     'expo-audio',

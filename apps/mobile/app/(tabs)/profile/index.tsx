@@ -23,6 +23,7 @@ import { membershipStateLabel, membershipSummaryLine, tierLabel } from '@/lib/me
 import { describeWhen } from '@/lib/my-learning';
 import { openTnsiPage } from '@/lib/open-web';
 import { hasActivity, profileActivity } from '@/lib/profile-activity';
+import { forgetAllRituals } from '@/lib/ritual-store';
 import type { TnsiPage } from '@/lib/web-links';
 import { colors, spacing, createStyles } from '@/theme';
 import type { Entitlements } from '@/api/types';
@@ -42,7 +43,7 @@ function initialsFor(
 export default function ProfileScreen() {
   const router = useRouter();
   const { user } = useUser();
-  const { signOut } = useAuth();
+  const { signOut, userId } = useAuth();
   const [signingOut, setSigningOut] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const api = useApiClient();
@@ -144,6 +145,7 @@ export default function ProfileScreen() {
         return;
       }
     }
+    if (userId) forgetAllRituals(userId);
     // The server finished (or is finishing) the deletion: tell the member exactly which, then sign out.
     const done = accountDeletionOutcomeMessage(outcome);
     Alert.alert(done.title, done.message);

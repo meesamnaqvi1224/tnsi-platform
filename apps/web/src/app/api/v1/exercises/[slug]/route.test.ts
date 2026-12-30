@@ -23,7 +23,10 @@ vi.mock('@/lib/auth-api', () => ({
       status: (err as Error).message === 'UNAUTHENTICATED' ? 401 : 403,
     }),
 }));
-vi.mock('@/lib/practices', () => ({ getPublishedExercisePractice: async () => state.practice }));
+vi.mock('@/lib/practices', () => ({
+  getPublishedExercisePractice: async () => state.practice,
+  withPublishedRitualLinks: async (ritual: object) => ({ ...ritual, linksChecked: true }),
+}));
 vi.mock('@/content/cms/loaders', () => ({ getGuidedExercise: async () => state.exercise }));
 
 const { GET } = await import('./route');
@@ -94,6 +97,12 @@ describe('GET /api/v1/exercises/[slug]', () => {
     const { data } = await res.json();
     expect(data.practiceId).toBe('practice-1');
     expect(data.exercise.title).toBe('Early Warning Signs');
+  });
+
+  it('checks which other rituals a ritual may link to before sending it', async () => {
+    state.exercise = { ...exercise, ritual: { tagline: 'x' } };
+    const { data } = await (await call('morning-ritual')).json();
+    expect(data.exercise.ritual).toEqual({ tagline: 'x', linksChecked: true });
   });
 
   it('refuses a free account once membership is open and the practice is paid, sending no content', async () => {

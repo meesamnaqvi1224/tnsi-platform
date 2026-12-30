@@ -5,6 +5,7 @@ import { isExerciseSlug } from '@tnsi/core';
 import { ErrorNotice, PrimaryButton, ThemedText } from '@/components';
 import { ExerciseRunner } from '@/components/exercise/ExerciseRunner';
 import { ReflectionScreens } from '@/components/exercise/ReflectionScreens';
+import { RitualScreens } from '@/components/exercise/RitualScreens';
 import { SelfTalkScreens } from '@/components/exercise/SelfTalkScreens';
 import { useExercise } from '@/hooks/useExercise';
 import { MembershipLockedNotice } from '@/components/membership/MembershipLockedNotice';
@@ -21,12 +22,14 @@ import { colors, spacing, createStyles } from '@/theme';
  * of keeping the previous exercise's content, step and answers on screen.
  */
 export default function ExerciseScreen() {
-  const { slug: rawSlug } = useLocalSearchParams<{ slug: string }>();
+  // `open` and `at` come from a ritual's reminder: the screen it opens, and when it was sent.
+  const params = useLocalSearchParams<{ slug: string; open?: string; at?: string }>();
+  const { slug: rawSlug, open, at } = params;
   const slug = isExerciseSlug(rawSlug) ? rawSlug : '';
-  return <ExerciseBody key={slug} slug={slug} />;
+  return <ExerciseBody key={`${slug}:${at ?? ''}`} slug={slug} open={open} />;
 }
 
-function ExerciseBody({ slug }: { slug: string }) {
+function ExerciseBody({ slug, open }: { slug: string; open?: string }) {
   const router = useRouter();
   const { state, reload } = useExercise(slug);
 
@@ -84,6 +87,9 @@ function ExerciseBody({ slug }: { slug: string }) {
   }
 
   const { exercise } = state.data;
+  if (exercise.ritual) {
+    return <RitualScreens exercise={exercise} ritual={exercise.ritual} open={open} />;
+  }
   if (exercise.selfTalk) return <SelfTalkScreens exercise={exercise} script={exercise.selfTalk} />;
   // Caroline's screen design when the tool has a valid one; otherwise the simple step-by-step screen.
   return exercise.design ? (

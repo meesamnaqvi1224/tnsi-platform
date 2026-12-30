@@ -1,0 +1,2365 @@
+{
+  "_note": "Four rituals from Caroline’s “Rituals for App Developer” (received 30 Dec 2026). Wording is exactly as on the screens. Imported as drafts.",
+  "exercises": [
+    {
+      "slug": "sigh-of-sovereignty",
+      "title": "Sigh of Sovereignty",
+      "kind": "ritual",
+      "durationLabel": "90 seconds",
+      "ritual": {
+        "eyebrow": "Safety · Ritual",
+        "tagline": "The breath that belongs to you",
+        "useWhen": "Use it between meetings, after a moment that stirred you up, or before you enter a room.",
+        "intro": "You may have learned to keep your sighs to yourself so that nobody would ask what was wrong. This ritual invites you to let one out, **let it be heard, and come back to yourself.**",
+        "outline": [
+          {
+            "title": "Arrive",
+            "time": "15 sec"
+          },
+          {
+            "title": "First sigh: let go",
+            "time": "15 sec"
+          },
+          {
+            "title": "Second sigh: be heard",
+            "time": "15 sec"
+          },
+          {
+            "title": "Third sigh: come home",
+            "time": "15 sec"
+          },
+          {
+            "title": "Claim the moment",
+            "time": "20 sec"
+          }
+        ],
+        "begin": "Begin, 90 seconds",
+        "short": "People are around, silent sigh",
+        "lookBack": "Later that day",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "Let it be heard",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "You may have learned to hold your sighs in so that nobody would ask what was wrong.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Letting one out slowly gives your body a moment to let go, and gives you a moment to be heard, even if only by you."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "notice when you’re holding your breath",
+                  "let a feeling out without explaining it",
+                  "start the next thing without carrying the last one in"
+                ]
+              }
+            ],
+            "next": "Arrive"
+          },
+          {
+            "id": "arrive",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Arrive",
+            "heading": "Sit or stand in a way that feels comfortable.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Let something hold you: the chair, the floor or the wall."
+              },
+              {
+                "type": "text",
+                "text": "Notice your breath without changing it."
+              },
+              {
+                "type": "line",
+                "text": "It has been looking after you all day."
+              }
+            ]
+          },
+          {
+            "id": "first-sigh",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "The first sigh",
+            "heading": "Let go.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Breathe in through your nose, as deeply as feels easy."
+              },
+              {
+                "type": "text",
+                "text": "Let it all out through your mouth with a long, audible sigh."
+              },
+              {
+                "type": "text",
+                "text": "Let your shoulders drop."
+              },
+              {
+                "type": "line",
+                "text": "This one is for whatever has just happened."
+              }
+            ],
+            "note": "Take one ordinary breath before you go on."
+          },
+          {
+            "id": "second-sigh",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "The second sigh",
+            "heading": "Be heard.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Breathe in again. This time, let your sigh have its real sound."
+              },
+              {
+                "type": "choice",
+                "id": "sound",
+                "text": "What does it sound like?",
+                "columns": 2,
+                "start": "You don’t need to explain it.",
+                "options": [
+                  {
+                    "id": "tired",
+                    "label": "Tired",
+                    "message": "You’ve been carrying a lot. Let it sound as tired as it is."
+                  },
+                  {
+                    "id": "sad",
+                    "label": "Sad",
+                    "message": "Let it be sad. You don’t have to say why."
+                  },
+                  {
+                    "id": "cross",
+                    "label": "Cross",
+                    "message": "Let it have some force. Nobody has to be blamed."
+                  },
+                  {
+                    "id": "relieved",
+                    "label": "Relieved",
+                    "message": "Let it be long. You can stop bracing now."
+                  },
+                  {
+                    "id": "im-not-sure",
+                    "label": "I’m not sure",
+                    "message": "That’s all right. Let it out and listen. It doesn’t need a name."
+                  },
+                  {
+                    "id": "nothing-comes",
+                    "label": "Nothing comes",
+                    "message": "That’s all right. An ordinary breath out is enough."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "This one is for whatever you’ve been holding in."
+              }
+            ],
+            "note": "Take one ordinary breath before you go on."
+          },
+          {
+            "id": "third-sigh",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "The third sigh",
+            "heading": "Come home.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Breathe in once more."
+              },
+              {
+                "type": "text",
+                "text": "As you sigh, let your weight settle, like someone sitting down in their own chair."
+              },
+              {
+                "type": "line",
+                "text": "This one is for you."
+              }
+            ],
+            "note": "Three sighs are enough. Let your breathing go back to normal."
+          },
+          {
+            "id": "claim",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Claim the moment",
+            "heading": "Rest a hand on your chest or your lap.",
+            "blocks": [
+              {
+                "type": "quote",
+                "lines": ["“I am safe in this breath.”", "“I belong in this moment.”"],
+                "when": "fit!=too-big-today"
+              },
+              {
+                "type": "quote",
+                "lines": ["“This breath is mine.”"],
+                "when": "fit=too-big-today"
+              },
+              {
+                "type": "choice",
+                "id": "fit",
+                "columns": 2,
+                "start": "Say them aloud or silently.",
+                "options": [
+                  {
+                    "id": "these-words-fit",
+                    "label": "These words fit",
+                    "message": "Say them slowly. Let the second line land before you move."
+                  },
+                  {
+                    "id": "too-big-today",
+                    "label": "Too big today",
+                    "message": "Then say this one. It’s true already."
+                  }
+                ]
+              }
+            ],
+            "note": "Stay for one quiet breath before you move."
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "You let yourself be heard",
+            "heading": "How do you feel now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 1,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "a-little-softer",
+                    "label": "A little softer",
+                    "message": "Take that with you. You can move slowly for the next minute."
+                  },
+                  {
+                    "id": "about-the-same",
+                    "label": "About the same",
+                    "message": "That’s all right. You stopped, and you listened. That counts."
+                  },
+                  {
+                    "id": "more-stirred-up",
+                    "label": "More stirred up",
+                    "message": "That can happen when a feeling is finally heard. Put your feet on the floor and look around. You don’t need to sigh again."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "A sigh is not a complaint. It’s your body telling the truth."
+              }
+            ],
+            "second": "Done"
+          },
+          {
+            "id": "silent-sigh",
+            "role": "quick",
+            "eyebrow": "The silent sigh",
+            "heading": "Nobody needs to know.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Breathe in through your nose."
+              },
+              {
+                "type": "text",
+                "text": "Let a long breath out through your nose, without a sound."
+              },
+              {
+                "type": "text",
+                "text": "Let your shoulders drop."
+              },
+              {
+                "type": "label",
+                "text": "Say silently:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“This breath is mine.”"]
+              }
+            ],
+            "next": "Done",
+            "second": "I have 90 seconds"
+          },
+          {
+            "id": "later",
+            "role": "look-back",
+            "eyebrow": "Later that day",
+            "heading": "What had you been holding in?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "how",
+                "columns": 2,
+                "options": [
+                  {
+                    "id": "sighed",
+                    "label": "I sighed"
+                  },
+                  {
+                    "id": "none",
+                    "label": "No sigh came"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "However it went, you’re welcome here.",
+                "size": "small",
+                "when": "how="
+              },
+              {
+                "type": "input",
+                "id": "about",
+                "text": "The sigh I’d been holding in was about…",
+                "placeholder": "e.g. saying yes when I meant no",
+                "when": "how=sighed"
+              },
+              {
+                "type": "input",
+                "id": "noticed",
+                "text": "When I let it out, I noticed…",
+                "placeholder": "e.g. my jaw let go",
+                "when": "how=sighed"
+              },
+              {
+                "type": "input",
+                "id": "stop",
+                "text": "Something I’d like to stop holding in is…",
+                "placeholder": "e.g. how tired I am",
+                "when": "how=sighed",
+                "answerLabel": "Something I’d like to stop holding in"
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:",
+                "when": "how=none"
+              },
+              {
+                "type": "quote",
+                "lines": ["“My body will sigh when it’s ready. I’m listening.”"],
+                "when": "how=none"
+              },
+              {
+                "type": "text",
+                "text": "There’s nothing you did wrong. Bodies take their time.",
+                "size": "small",
+                "when": "how=none"
+              }
+            ]
+          },
+          {
+            "id": "later-end",
+            "role": "look-back-end",
+            "eyebrow": "Later that day",
+            "heading": "You listened to yourself today.",
+            "blocks": [
+              {
+                "type": "answers",
+                "lines": ["about", "noticed", "stop"]
+              },
+              {
+                "type": "quote",
+                "lines": ["“I’m listening.”"],
+                "when": "how=none"
+              },
+              {
+                "type": "text",
+                "text": "You don’t have to act on it today. Knowing it is enough.",
+                "size": "small",
+                "when": "how!=none"
+              },
+              {
+                "type": "text",
+                "text": "That’s how trust begins. You can come back whenever you like.",
+                "size": "small",
+                "when": "how=none"
+              }
+            ]
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What do you need right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "i-feel-light-headed",
+                    "label": "I feel light-headed",
+                    "message": "Stop the big breaths. Sit down, and let your breathing go back to normal. It usually passes in a minute or two."
+                  },
+                  {
+                    "id": "i-feel-tearful",
+                    "label": "I feel tearful",
+                    "message": "You’re welcome to cry. Let something hold you, and look around the room when you’re ready."
+                  },
+                  {
+                    "id": "big-breaths-dont-suit-me",
+                    "label": "Big breaths don’t suit me",
+                    "message": "Use the silent sigh, or skip the breathing. You can say the words on their own."
+                  },
+                  {
+                    "id": "i-just-want-to-stop",
+                    "label": "I just want to stop",
+                    "message": "Then stop. This breath is still yours."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**If light-headedness doesn’t pass,** or you have chest pain or trouble breathing, get medical help. In an emergency, contact your local emergency services."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "A quiet breath in your day",
+            "start": "Choose what suits you.",
+            "opens": "quick",
+            "forDays": 7,
+            "heading": "In your day, for a week",
+            "title": "A breath for you",
+            "body": "Ten seconds, whenever you’re ready.",
+            "options": [
+              {
+                "id": "once-a-day",
+                "label": "Once a day",
+                "message": "One quiet breath, at a time you choose.",
+                "times": [
+                  {
+                    "label": "Once a day",
+                    "at": "11:00"
+                  }
+                ]
+              },
+              {
+                "id": "three-times-a-day",
+                "label": "Three times a day",
+                "message": "A little space between one thing and the next.",
+                "times": [
+                  {
+                    "label": "First",
+                    "at": "11:00"
+                  },
+                  {
+                    "label": "Second",
+                    "at": "14:00"
+                  },
+                  {
+                    "label": "Third",
+                    "at": "17:00"
+                  }
+                ]
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. The ritual is here whenever you want it."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To look back, later on",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "this-evening",
+                "label": "This evening",
+                "message": "One minute, three short lines.",
+                "timeLabel": "Evening",
+                "at": "19:30",
+                "day": "today",
+                "heading": "This evening",
+                "title": "One minute to look back",
+                "body": "However it went, you’re welcome here.",
+                "ifPassed": "tomorrow-morning"
+              },
+              {
+                "id": "tomorrow-morning",
+                "label": "Tomorrow morning",
+                "message": "Rest first. Look back when you’re fresh.",
+                "timeLabel": "Morning",
+                "at": "08:30",
+                "day": "tomorrow",
+                "heading": "Tomorrow morning",
+                "title": "A fresh look back",
+                "body": "One minute, whenever you’re ready."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. “Later that day” is always on the first screen."
+              }
+            ]
+          },
+          "missed": {
+            "heading": "If you’ve missed three days",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    },
+    {
+      "slug": "teaching-the-body-that-peace-is-safe",
+      "title": "Teaching the Body That Peace Is Safe",
+      "kind": "ritual",
+      "durationLabel": "5 minutes",
+      "ritual": {
+        "eyebrow": "Safety · Ritual",
+        "tagline": "One breath of peace at a time",
+        "useWhen": "Use it when life goes quiet and you can’t settle, or when rest makes you restless.",
+        "intro": "You may have spent years staying ready for the next thing. When you live that way for long enough, peace can feel strange, even when you’ve longed for it. This ritual doesn’t ask you to relax. **It invites your body to get to know peace, one breath at a time.**",
+        "outline": [
+          {
+            "title": "Arrive in your body",
+            "time": "1 min"
+          },
+          {
+            "title": "Feel what holds you",
+            "time": "1 min"
+          },
+          {
+            "title": "Meet the part that stays ready",
+            "time": "1 min"
+          },
+          {
+            "title": "Let in one breath of peace",
+            "time": "1 min"
+          },
+          {
+            "title": "Invite a new possibility",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 5 minutes",
+        "short": "Just one breath",
+        "lookBack": "Later that day",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "Getting to know peace",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "When you’ve spent years staying ready, quiet can feel like a warning.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Here, you visit peace for one breath at a time, so your body can get to know it without having to let its guard down all at once."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "stay with a quiet moment a little longer",
+                  "be kind to the part of you that stays ready",
+                  "rest without having to earn it"
+                ]
+              }
+            ],
+            "next": "Arrive in your body"
+          },
+          {
+            "id": "arrive",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Arrive in your body",
+            "heading": "Find a position that feels comfortable.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Sit, lie down, or lean against something that supports you."
+              },
+              {
+                "type": "text",
+                "text": "Keep your eyes open or let them close. Feel your feet. Feel your breath."
+              },
+              {
+                "type": "label",
+                "text": "Let your body know:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I am here. There is nothing you have to do for me right now.”"]
+              }
+            ]
+          },
+          {
+            "id": "holds",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Feel what holds you",
+            "heading": "Bring your attention to your feet.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Feel your soles touching the ground."
+              },
+              {
+                "type": "text",
+                "text": "If you can’t feel them, that’s okay. Imagine roots growing gently downward."
+              },
+              {
+                "type": "label",
+                "text": "Whisper to your body:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I am here.", "You are welcome.”"]
+              }
+            ]
+          },
+          {
+            "id": "ready",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Meet the part that stays ready",
+            "heading": "Peace may feel unfamiliar.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Part of you may not trust it yet. Notice where your body is still working. Don’t try to make it stop.",
+                "size": "small"
+              },
+              {
+                "type": "choice",
+                "id": "where",
+                "text": "Where is it still working?",
+                "columns": 2,
+                "start": "Any part of you is welcome here.",
+                "options": [
+                  {
+                    "id": "my-jaw",
+                    "label": "My jaw",
+                    "message": "Let it know you’ve noticed. It doesn’t have to let go."
+                  },
+                  {
+                    "id": "my-shoulders",
+                    "label": "My shoulders",
+                    "message": "They’ve carried a lot. You’re only saying hello."
+                  },
+                  {
+                    "id": "my-stomach",
+                    "label": "My stomach",
+                    "message": "It can stay as tight as it needs to. You’re just keeping it company."
+                  },
+                  {
+                    "id": "my-hands",
+                    "label": "My hands",
+                    "message": "Notice them holding on. They don’t have to open."
+                  },
+                  {
+                    "id": "somewhere-else",
+                    "label": "Somewhere else",
+                    "message": "You found it. That’s all you need to do."
+                  },
+                  {
+                    "id": "nowhere-i-notice",
+                    "label": "Nowhere I notice",
+                    "message": "That’s all right. You can still say the words. Some part of you may hear them."
+                  }
+                ]
+              },
+              {
+                "type": "label",
+                "text": "Say to it:"
+              },
+              {
+                "type": "quote",
+                "lines": [
+                  "“You’ve worked hard for me. You can stay. I’m only visiting peace for one breath.”"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "one-breath",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Let in one breath of peace",
+            "heading": "What does peace feel like in your body?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "peace",
+                "columns": 2,
+                "start": "It might be a small comfort. It might feel foreign, or even suspicious. All of it is welcome.",
+                "options": [
+                  {
+                    "id": "a-small-comfort",
+                    "label": "A small comfort",
+                    "message": "Let it be small. Warm hands, a softer jaw or a little more room to breathe all count."
+                  },
+                  {
+                    "id": "it-feels-foreign",
+                    "label": "It feels foreign",
+                    "message": "That makes sense. You’re meeting something new, and there’s no hurry."
+                  },
+                  {
+                    "id": "it-feels-suspicious",
+                    "label": "It feels suspicious",
+                    "message": "It may seem as if you’ve forgotten to do something. You’re welcome to feel that and still take one breath."
+                  },
+                  {
+                    "id": "i-cant-find-it",
+                    "label": "I can’t find it",
+                    "message": "That’s all right. Try the part of you that minds least, even if it’s only a fingertip."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Find the place that feels most at ease, even if it’s only a fingertip. Stay there for one breath.",
+                "size": "small"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“It’s safe enough now to feel peace… for just this breath.”"]
+              }
+            ]
+          },
+          {
+            "id": "let-go",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Let it go",
+            "heading": "Look around the room.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Let the feeling go."
+              },
+              {
+                "type": "text",
+                "text": "When you’re ready, visit it once more, for one breath."
+              },
+              {
+                "type": "line",
+                "text": "You’re showing your body that peace can come and go, and that you’re still here."
+              }
+            ],
+            "second": "Once was enough today"
+          },
+          {
+            "id": "invite",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Invite a new possibility",
+            "heading": "Invite new messages into your body.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Let them settle wherever there’s room. Then bring your attention back to the space around you. Gently stretch.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Open your eyes if they were closed, or place your palms over your heart. Take one last breath.",
+                "size": "small"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“Peace is possible.", "Peace is mine.", "And I don’t have to earn it.”"],
+                "when": "not-today="
+              },
+              {
+                "type": "quote",
+                "lines": ["“I made room for it.", "That’s enough for today.”"],
+                "when": "not-today=on"
+              },
+              {
+                "type": "toggle",
+                "id": "not-today",
+                "text": "Peace didn’t come today"
+              }
+            ]
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "You made room for peace",
+            "heading": "How do you feel now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 1,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "a-little-softer",
+                    "label": "A little softer",
+                    "message": "Let it be here. You don’t need to hold on to it."
+                  },
+                  {
+                    "id": "about-the-same",
+                    "label": "About the same",
+                    "message": "That’s all right. You made room, and that counts."
+                  },
+                  {
+                    "id": "more-restless",
+                    "label": "More restless",
+                    "message": "That can happen when things go quiet. Press your feet into the floor and name three things you can see."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "One breath is enough. You can visit again whenever you like."
+              }
+            ],
+            "second": "Done"
+          },
+          {
+            "id": "just-one-breath",
+            "role": "quick",
+            "eyebrow": "Just one breath",
+            "heading": "I am here. You are welcome.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Find the place in your body that feels most at ease, even if it’s only a fingertip."
+              },
+              {
+                "type": "text",
+                "text": "Stay there for one breath."
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“It’s safe enough now to feel peace… for just this breath.”"]
+              }
+            ],
+            "next": "Done",
+            "second": "I have 5 minutes"
+          },
+          {
+            "id": "later",
+            "role": "look-back",
+            "eyebrow": "Later that day",
+            "heading": "How was your visit to peace?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "how",
+                "columns": 2,
+                "options": [
+                  {
+                    "id": "some",
+                    "label": "I felt some peace"
+                  },
+                  {
+                    "id": "none",
+                    "label": "Peace didn’t come"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "However it went, you’re welcome here.",
+                "size": "small",
+                "when": "how="
+              },
+              {
+                "type": "input",
+                "id": "felt",
+                "text": "Peace felt like…",
+                "placeholder": "e.g. a little more room in my chest",
+                "when": "how=some"
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:",
+                "when": "how=none"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I made room for it. That’s enough for today.”"],
+                "when": "how=none"
+              },
+              {
+                "type": "text",
+                "text": "If you’d like to, finish this line:",
+                "size": "small",
+                "when": "how=none"
+              },
+              {
+                "type": "input",
+                "id": "part",
+                "text": "The part of me that stays ready wanted me to know…",
+                "placeholder": "e.g. it’s tired too",
+                "when": "how!="
+              },
+              {
+                "type": "input",
+                "id": "moment",
+                "text": "One small moment of peace I noticed today was…",
+                "placeholder": "e.g. the kettle boiling",
+                "when": "how=some",
+                "answerLabel": "One small moment of peace I noticed today"
+              }
+            ]
+          },
+          {
+            "id": "later-end",
+            "role": "look-back-end",
+            "eyebrow": "Later that day",
+            "heading": "Your body is getting to know peace.",
+            "blocks": [
+              {
+                "type": "answers",
+                "lines": ["felt", "part", "moment"]
+              },
+              {
+                "type": "text",
+                "text": "It doesn’t have to last to be real.",
+                "size": "small",
+                "when": "how!=none"
+              },
+              {
+                "type": "text",
+                "text": "You listened, even without peace. You can visit again whenever you like.",
+                "size": "small",
+                "when": "how=none"
+              }
+            ]
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What do you need right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "i-feel-restless",
+                    "label": "I feel restless",
+                    "message": "Keep your eyes open. Press your feet into the floor and name three things you can see."
+                  },
+                  {
+                    "id": "i-feel-tearful",
+                    "label": "I feel tearful",
+                    "message": "You’re welcome to cry. Let something hold you, and look around the room when you’re ready."
+                  },
+                  {
+                    "id": "i-feel-nothing",
+                    "label": "I feel nothing",
+                    "message": "That’s all right. You don’t have to feel anything for this to count."
+                  },
+                  {
+                    "id": "i-just-want-to-stop",
+                    "label": "I just want to stop",
+                    "message": "Then stop. One breath was enough."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**One breath is enough.** You don’t have to finish. If a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "A breath of peace in your day",
+            "start": "Choose what suits you.",
+            "opens": "quick",
+            "forDays": 7,
+            "heading": "In your day, for a week",
+            "title": "One breath for you",
+            "body": "Nothing to do. Nothing to fix.",
+            "options": [
+              {
+                "id": "once-a-day",
+                "label": "Once a day",
+                "message": "One breath, at a time you choose.",
+                "times": [
+                  {
+                    "label": "Once a day",
+                    "at": "11:00"
+                  }
+                ]
+              },
+              {
+                "id": "three-times-a-day",
+                "label": "Three times a day",
+                "message": "A small visit, three times over.",
+                "times": [
+                  {
+                    "label": "First",
+                    "at": "11:00"
+                  },
+                  {
+                    "label": "Second",
+                    "at": "14:00"
+                  },
+                  {
+                    "label": "Third",
+                    "at": "17:00"
+                  }
+                ]
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. The ritual is here whenever you want it."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To look back, later on",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "this-evening",
+                "label": "This evening",
+                "message": "One minute, three short lines.",
+                "timeLabel": "Evening",
+                "at": "19:30",
+                "day": "today",
+                "heading": "This evening",
+                "title": "One minute to look back",
+                "body": "However it went, you’re welcome here.",
+                "ifPassed": "tomorrow-morning"
+              },
+              {
+                "id": "tomorrow-morning",
+                "label": "Tomorrow morning",
+                "message": "Rest first. Look back when you’re fresh.",
+                "timeLabel": "Morning",
+                "at": "08:30",
+                "day": "tomorrow",
+                "heading": "Tomorrow morning",
+                "title": "A fresh look back",
+                "body": "One minute, whenever you’re ready."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. “Later that day” is always on the first screen."
+              }
+            ]
+          },
+          "missed": {
+            "heading": "If you’ve missed three days",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    },
+    {
+      "slug": "morning-ritual",
+      "title": "Morning Ritual",
+      "kind": "ritual",
+      "durationLabel": "10 minutes",
+      "ritual": {
+        "eyebrow": "Capacity · Ritual",
+        "tagline": "Coming home before the day begins",
+        "useWhen": "Use it first thing, before your phone and before anyone needs you.",
+        "intro": "Most mornings, the world asks who it needs you to be before you’ve felt who you are. **This ritual lets you arrive in yourself first.**",
+        "outline": [
+          {
+            "title": "Create your sacred space",
+            "time": "1 min"
+          },
+          {
+            "title": "Breath of belonging",
+            "time": "1 min"
+          },
+          {
+            "title": "Return to the temple",
+            "time": "3 min"
+          },
+          {
+            "title": "Call yourself back",
+            "time": "2 min"
+          },
+          {
+            "title": "Closing offering",
+            "time": "2 min"
+          },
+          {
+            "title": "Step into the day",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 10 minutes",
+        "short": "I only have two minutes",
+        "lookBack": "During the day",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "You, before everyone else",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "If the day starts with everyone else’s needs, your own can go unheard until night.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Here, you greet your body before the world does, including the parts that feel numb or tired."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "know how you are before you’re needed",
+                  "notice when you’ve started performing",
+                  "come back to yourself during the day"
+                ]
+              }
+            ],
+            "next": "Create your sacred space"
+          },
+          {
+            "id": "space",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Create your sacred space",
+            "heading": "What speaks of homecoming today?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "scent",
+                "columns": 2,
+                "start": "Light a candle, or diffuse an essential oil.",
+                "options": [
+                  {
+                    "id": "sandalwood",
+                    "label": "Sandalwood",
+                    "message": "For grounding."
+                  },
+                  {
+                    "id": "rose",
+                    "label": "Rose",
+                    "message": "For self-love."
+                  },
+                  {
+                    "id": "frankincense",
+                    "label": "Frankincense",
+                    "message": "For sacredness."
+                  },
+                  {
+                    "id": "myrrh",
+                    "label": "Myrrh",
+                    "message": "For ancestral support."
+                  },
+                  {
+                    "id": "just-a-candle",
+                    "label": "Just a candle",
+                    "message": "A single flame is enough."
+                  },
+                  {
+                    "id": "neither-today",
+                    "label": "Neither today",
+                    "message": "Open a curtain and let the light in."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Place a hand gently over your heart and the other over your tummy.",
+                "size": "small"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": [
+                  "“This is my space.",
+                  "This is my body.",
+                  "I am here, I am whole, I am home.”"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "breath",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Breath of belonging",
+            "heading": "Three slow breaths.",
+            "blocks": [
+              {
+                "type": "counts",
+                "counts": [
+                  {
+                    "label": "In",
+                    "number": "4",
+                    "note": "through the nose"
+                  },
+                  {
+                    "label": "Hold",
+                    "number": "4",
+                    "note": "gently",
+                    "when": "no-hold="
+                  },
+                  {
+                    "label": "Out",
+                    "number": "6",
+                    "note": "through the mouth"
+                  }
+                ]
+              },
+              {
+                "type": "toggle",
+                "id": "no-hold",
+                "text": "Leave out the hold",
+                "remember": true
+              },
+              {
+                "type": "label",
+                "text": "As you breathe out, softly whisper:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I soften, I land, I root.”"]
+              },
+              {
+                "type": "text",
+                "text": "Speak it into your body like an offering."
+              },
+              {
+                "type": "text",
+                "text": "With each breath, invite your body to feel more relaxed, supported by the earth below.",
+                "size": "small"
+              }
+            ]
+          },
+          {
+            "id": "temple",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Return to the temple",
+            "heading": "Greet your body, from head to toe.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Place your hands over each part, or simply bring your attention there.",
+                "size": "small"
+              },
+              {
+                "type": "choice",
+                "id": "part",
+                "columns": 3,
+                "options": [
+                  {
+                    "id": "crown",
+                    "label": "Crown"
+                  },
+                  {
+                    "id": "face",
+                    "label": "Face"
+                  },
+                  {
+                    "id": "throat",
+                    "label": "Throat"
+                  },
+                  {
+                    "id": "shoulders",
+                    "label": "Shoulders"
+                  },
+                  {
+                    "id": "chest",
+                    "label": "Chest"
+                  },
+                  {
+                    "id": "belly",
+                    "label": "Belly"
+                  },
+                  {
+                    "id": "pelvis",
+                    "label": "Pelvis"
+                  },
+                  {
+                    "id": "legs",
+                    "label": "Legs"
+                  },
+                  {
+                    "id": "feet",
+                    "label": "Feet"
+                  }
+                ],
+                "startWord": "body"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I greet you, {part}. Thank you for holding me.”"]
+              },
+              {
+                "type": "toggle",
+                "id": "numb",
+                "text": "This part feels numb",
+                "start": "Stay a little longer, without force. Numb is not empty. It may have been holding the most.",
+                "clearedBy": "part"
+              }
+            ]
+          },
+          {
+            "id": "verse-1",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Call yourself back · 1 of 4",
+            "heading": "Say this slowly.",
+            "blocks": [
+              {
+                "type": "quote",
+                "lines": [
+                  "“I call myself back from all the places I have scattered.",
+                  "From the memories, the wounds, the rushing, the striving.",
+                  "I gather the fragments of me — tender, tired, brilliant — and bring them home.”"
+                ]
+              }
+            ],
+            "note": "Pause wherever your body asks you to."
+          },
+          {
+            "id": "verse-2",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Call yourself back · 2 of 4",
+            "heading": "Speak to your body.",
+            "blocks": [
+              {
+                "type": "quote",
+                "lines": [
+                  "“This body is not a battlefield.",
+                  "It is my temple, my vessel, my compass.",
+                  "I honour the ache. I honour the numb.",
+                  "I honour the ways I’ve kept myself safe.”"
+                ]
+              }
+            ],
+            "note": "You don’t have to believe every line. Say the ones your body can stay with."
+          },
+          {
+            "id": "verse-3",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Call yourself back · 3 of 4",
+            "heading": "Speak to your worth.",
+            "blocks": [
+              {
+                "type": "quote",
+                "lines": [
+                  "“I do not need to perform to be worthy.",
+                  "I do not need to disappear to be loved.",
+                  "Right here, right now, I choose presence over perfection.",
+                  "I choose to meet myself with compassion.”"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "verse-4",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Call yourself back · 4 of 4",
+            "heading": "Come home.",
+            "blocks": [
+              {
+                "type": "quote",
+                "lines": ["“I soften the walls.", "I open the door.", "I return to me.”"]
+              }
+            ]
+          },
+          {
+            "id": "offering",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Closing offering of self-compassion",
+            "heading": "Gently shake your hands, as if you’re flicking off water.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Let it move to your shoulders, head, hips and legs, gently but freely. Then be still.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Place one hand over your heart and the other over your belly. Take in a deep breath, and let it go.",
+                "size": "small"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": [
+                  "“I meet myself with kindness.",
+                  "I forgive what I once had to do to survive.",
+                  "I remember I am worthy of care, now and always.”"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "day",
+            "role": "step",
+            "step": 6,
+            "eyebrow": "Step into the day",
+            "heading": "Wake your body up.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Rub your hands together briskly."
+              },
+              {
+                "type": "text",
+                "text": "Sweep them down your body, from crown to toes."
+              },
+              {
+                "type": "text",
+                "text": "Stamp your feet lightly on the floor."
+              },
+              {
+                "type": "input",
+                "id": "meet",
+                "text": "Today, I’d like to meet the world as someone who…",
+                "placeholder": "e.g. asks for help"
+              },
+              {
+                "type": "line",
+                "text": "If you lit a candle, blow it out. This seals the ritual and brings you fully into the day."
+              }
+            ]
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "You began with you",
+            "heading": "How do you feel now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 1,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "at-home-in-myself",
+                    "label": "At home in myself",
+                    "message": "Take that with you. You can come back to it all day."
+                  },
+                  {
+                    "id": "about-the-same",
+                    "label": "About the same",
+                    "message": "That’s all right. You began the day with yourself, and that counts."
+                  },
+                  {
+                    "id": "still-scattered",
+                    "label": "Still scattered",
+                    "message": "Some mornings take longer to gather. Feel your feet on the floor, and do one thing slowly."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "“I return to me.” You can say it at any point today."
+              }
+            ],
+            "second": "Done"
+          },
+          {
+            "id": "two-minutes",
+            "role": "quick",
+            "eyebrow": "Two minutes",
+            "heading": "Place your hands on your heart and tummy.",
+            "blocks": [
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I am here, I am whole, I am home.”"]
+              },
+              {
+                "type": "text",
+                "text": "Take one breath of belonging: in for 4, hold for 4, out for 6."
+              },
+              {
+                "type": "text",
+                "text": "You can leave out the hold.",
+                "size": "small"
+              },
+              {
+                "type": "label",
+                "text": "Then say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I return to me.”"]
+              }
+            ],
+            "next": "Done",
+            "second": "I have 10 minutes"
+          },
+          {
+            "id": "later",
+            "role": "look-back",
+            "eyebrow": "During the day",
+            "heading": "Where have you been today?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "how",
+                "columns": 2,
+                "options": [
+                  {
+                    "id": "home",
+                    "label": "I came home to myself"
+                  },
+                  {
+                    "id": "lost",
+                    "label": "I got lost in the day"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "However it’s going, you’re welcome here.",
+                "size": "small",
+                "when": "how="
+              },
+              {
+                "type": "label",
+                "text": "Say it now, wherever you are:",
+                "when": "how=lost"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I return to me.”"],
+                "when": "how=lost"
+              },
+              {
+                "type": "text",
+                "text": "If you’d like to, finish this line:",
+                "size": "small",
+                "when": "how=lost"
+              },
+              {
+                "type": "input",
+                "id": "scattered",
+                "text": "The place I scattered to today was…",
+                "placeholder": "e.g. everyone else’s inbox",
+                "when": "how!="
+              },
+              {
+                "type": "input",
+                "id": "performing",
+                "text": "I noticed I was performing when…",
+                "placeholder": "e.g. I said I was fine",
+                "when": "how=home"
+              },
+              {
+                "type": "input",
+                "id": "home",
+                "text": "One moment I came home to myself was…",
+                "placeholder": "e.g. drinking my tea by the window",
+                "when": "how=home"
+              }
+            ]
+          },
+          {
+            "id": "later-end",
+            "role": "look-back-end",
+            "eyebrow": "During the day",
+            "heading": "You came back to yourself.",
+            "blocks": [
+              {
+                "type": "answers",
+                "lines": ["scattered", "performing", "home"]
+              },
+              {
+                "type": "text",
+                "text": "You don’t have to fix any of it. You noticed, and you came home.",
+                "size": "small",
+                "when": "how!=lost"
+              },
+              {
+                "type": "text",
+                "text": "Getting lost isn’t failing. There’s always a way back in.",
+                "size": "small",
+                "when": "how=lost"
+              },
+              {
+                "type": "link",
+                "text": "This evening, The PowerDown Ritual can help you put the day down.",
+                "name": "The PowerDown Ritual",
+                "slug": "the-powerdown-ritual"
+              }
+            ]
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What do you need right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "i-feel-light-headed",
+                    "label": "I feel light-headed",
+                    "message": "Let your breathing go back to normal. Sit down until it passes."
+                  },
+                  {
+                    "id": "a-line-feels-untrue",
+                    "label": "A line feels untrue",
+                    "message": "Leave it out. Say the ones your body can stay with, and let the others wait."
+                  },
+                  {
+                    "id": "i-feel-tearful",
+                    "label": "I feel tearful",
+                    "message": "You’re welcome to cry. Let something hold you, and look around the room when you’re ready."
+                  },
+                  {
+                    "id": "ive-run-out-of-time",
+                    "label": "I’ve run out of time",
+                    "message": "Then stop here. Put your hand on your heart and say, “I return to me.”"
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**You don’t have to finish.** If you lit a candle, blow it out before you leave. If a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "To begin your morning",
+            "start": "Choose what suits you.",
+            "opens": "start",
+            "heading": "In the morning",
+            "title": "Before anyone needs you",
+            "body": "A few minutes to arrive in the day.",
+            "options": [
+              {
+                "id": "every-morning",
+                "label": "Every morning",
+                "message": "Before your phone, and before anyone needs you.",
+                "times": [
+                  {
+                    "label": "Each morning",
+                    "at": "07:00"
+                  }
+                ]
+              },
+              {
+                "id": "weekdays-only",
+                "label": "Weekdays only",
+                "message": "Monday to Friday. Your weekends stay free.",
+                "times": [
+                  {
+                    "label": "Each morning",
+                    "at": "07:00"
+                  }
+                ],
+                "weekdaysOnly": true
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. The ritual is here whenever you want it."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To look back, later today",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "this-afternoon",
+                "label": "This afternoon",
+                "message": "One minute, three short lines.",
+                "timeLabel": "Afternoon",
+                "at": "15:00",
+                "day": "today",
+                "heading": "Later today",
+                "title": "One minute to look back",
+                "body": "However it’s going, you’re welcome here."
+              },
+              {
+                "id": "this-evening",
+                "label": "This evening",
+                "message": "One minute, when the day is nearly done.",
+                "timeLabel": "Evening",
+                "at": "19:30",
+                "day": "today",
+                "heading": "Later today",
+                "title": "One minute to look back",
+                "body": "However it’s going, you’re welcome here."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. “During the day” is always on the first screen."
+              }
+            ]
+          },
+          "missed": {
+            "heading": "If you’ve missed three mornings",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    },
+    {
+      "slug": "the-powerdown-ritual",
+      "title": "The PowerDown Ritual",
+      "kind": "ritual",
+      "durationLabel": "5 minutes",
+      "ritual": {
+        "eyebrow": "Capacity · Ritual",
+        "tagline": "Putting the day down",
+        "useWhen": "Use it at the end of the day, when work, caring or being needed is over, or when you’ve decided it is.",
+        "intro": "All day you may have been somebody for someone. The day ends, but the performance often doesn’t. Part of you is still on stage, waiting for the next cue. **This ritual is how you leave the stage.**",
+        "outline": [
+          {
+            "title": "Turn off one light",
+            "time": "30 sec"
+          },
+          {
+            "title": "Take off your armour",
+            "time": "1 min"
+          },
+          {
+            "title": "Put down what isn’t finished",
+            "time": "1 min"
+          },
+          {
+            "title": "Let the light change",
+            "time": "1 min"
+          },
+          {
+            "title": "Hear that it’s enough",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 5 minutes",
+        "short": "I only have a moment",
+        "lookBack": "The next morning",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "Your day can end",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The work can end while your body is still on duty.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Doing the same small things each evening gives your body a clear sign that the day is over, even when the list isn’t finished."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "stop before everything is done",
+                  "leave the day’s role behind",
+                  "feel that you’re enough, whatever you got done"
+                ]
+              }
+            ],
+            "next": "Turn off one light"
+          },
+          {
+            "id": "light",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Turn off one light",
+            "heading": "Choose one light. Turn it off slowly, on purpose.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Make it the same light every evening, so it becomes your sign that the day is over."
+              },
+              {
+                "type": "label",
+                "text": "As the room softens, say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“The day is over.", "I am no longer performing.”"]
+              }
+            ],
+            "next": "It’s off"
+          },
+          {
+            "id": "armour",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Take off your armour",
+            "heading": "Remove one layer.",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "layer",
+                "columns": 2,
+                "start": "A jacket, a jumper, your shoes. Any one will do.",
+                "options": [
+                  {
+                    "id": "my-jacket",
+                    "label": "My jacket",
+                    "message": "Hang it up slowly. You won’t need it again tonight."
+                  },
+                  {
+                    "id": "my-jumper",
+                    "label": "My jumper",
+                    "message": "Feel the air on your arms as it comes off."
+                  },
+                  {
+                    "id": "my-shoes",
+                    "label": "My shoes",
+                    "message": "Feel your feet arrive on the floor."
+                  },
+                  {
+                    "id": "something-else",
+                    "label": "Something else",
+                    "message": "A watch, a lanyard, a tight waistband. Whatever has been holding you in."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "Do it slowly, like someone taking off armour after a long day."
+              }
+            ],
+            "shade": 1
+          },
+          {
+            "id": "who",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "As you put it down, ask",
+            "heading": "Who did I have to be today?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "who",
+                "columns": 2,
+                "start": "There’s no wrong answer.",
+                "options": [
+                  {
+                    "id": "the-strong-one",
+                    "label": "The strong one",
+                    "message": "You held a lot today. Nobody needs holding up right now."
+                  },
+                  {
+                    "id": "the-cheerful-one",
+                    "label": "The cheerful one",
+                    "message": "You kept things bright. You don’t have to smile now."
+                  },
+                  {
+                    "id": "the-one-who-coped",
+                    "label": "The one who coped",
+                    "message": "You got through it. There’s nothing left to get through tonight."
+                  },
+                  {
+                    "id": "the-helpful-one",
+                    "label": "The helpful one",
+                    "message": "You gave a lot away. You can keep the rest of the evening."
+                  },
+                  {
+                    "id": "someone-else",
+                    "label": "Someone else",
+                    "message": "You know who it was. You don’t have to explain it here."
+                  },
+                  {
+                    "id": "just-me",
+                    "label": "Just me",
+                    "message": "Then you were true to yourself today. That can rest too."
+                  }
+                ]
+              },
+              {
+                "type": "label",
+                "text": "Say to that part of you:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“Thank you.", "You can rest now.”"]
+              }
+            ],
+            "shade": 1
+          },
+          {
+            "id": "unfinished",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Put down what isn’t finished",
+            "heading": "Something will always be unfinished.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "That isn’t a failure. It’s what a day is like.",
+                "size": "small"
+              },
+              {
+                "type": "input",
+                "id": "asking",
+                "text": "One thing that’s still asking for me is…",
+                "placeholder": "e.g. the email I didn’t answer"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“This can wait.", "I don’t have to carry it to bed.”"]
+              }
+            ],
+            "note": "It will be here in the morning, if you want it back.",
+            "shade": 2
+          },
+          {
+            "id": "change",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Let the light change",
+            "heading": "Three deep breaths out.",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "flame",
+                "columns": 2,
+                "start": "Light a candle if you’d like to.",
+                "options": [
+                  {
+                    "id": "light-a-candle",
+                    "label": "Light a candle",
+                    "message": "Watch the flame settle before you breathe."
+                  },
+                  {
+                    "id": "just-breathe",
+                    "label": "Just breathe",
+                    "message": "Three deep breaths out are enough."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "With the first, let your face stop holding."
+              },
+              {
+                "type": "text",
+                "text": "With the second, your shoulders."
+              },
+              {
+                "type": "text",
+                "text": "With the third, your hands."
+              }
+            ],
+            "shade": 3
+          },
+          {
+            "id": "enough",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Hear that it’s enough",
+            "heading": "Place a hand wherever the day has landed in your body.",
+            "blocks": [
+              {
+                "type": "label",
+                "text": "Say this slowly:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I’ve done enough for today.", "I am enough.”"],
+                "when": "wont-go-in="
+              },
+              {
+                "type": "quote",
+                "lines": ["“I’m willing to stop for today.”"],
+                "when": "wont-go-in=on"
+              },
+              {
+                "type": "text",
+                "text": "These are two different sentences. The first is about what you did. The second was true before you did anything.",
+                "size": "small",
+                "when": "wont-go-in="
+              },
+              {
+                "type": "text",
+                "text": "That’s enough for tonight.",
+                "size": "small",
+                "when": "wont-go-in=on"
+              },
+              {
+                "type": "toggle",
+                "id": "wont-go-in",
+                "text": "The second line won’t go in"
+              }
+            ],
+            "note": "If you lit a candle, blow it out before you sleep.",
+            "shade": 4
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "The day is down",
+            "heading": "How do you feel now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 1,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "ready-to-rest",
+                    "label": "Ready to rest",
+                    "message": "Go gently. There’s nothing else to do."
+                  },
+                  {
+                    "id": "about-the-same",
+                    "label": "About the same",
+                    "message": "That’s all right. The day is over, even if it doesn’t feel like it yet."
+                  },
+                  {
+                    "id": "still-switched-on",
+                    "label": "Still switched on",
+                    "message": "Keep the light low and let your hands do something simple, like folding a towel or washing a cup."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "You don’t have to feel calm for the day to be over."
+              }
+            ],
+            "second": "Goodnight",
+            "shade": 4
+          },
+          {
+            "id": "one-moment",
+            "role": "quick",
+            "eyebrow": "One moment",
+            "heading": "Turn off your light.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Take one long breath out."
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I’ve done enough for today.", "I am enough.”"]
+              }
+            ],
+            "next": "Goodnight",
+            "second": "I have 5 minutes",
+            "shade": 3
+          },
+          {
+            "id": "later",
+            "role": "look-back",
+            "eyebrow": "The next morning",
+            "heading": "How was your evening?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "how",
+                "columns": 2,
+                "options": [
+                  {
+                    "id": "down",
+                    "label": "I put the day down"
+                  },
+                  {
+                    "id": "bed",
+                    "label": "I took it to bed with me"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "However it went, you’re welcome here.",
+                "size": "small",
+                "when": "how="
+              },
+              {
+                "type": "input",
+                "id": "put-down",
+                "text": "Last night, I put down…",
+                "placeholder": "e.g. the email I didn’t answer",
+                "when": "how=down",
+                "prefillFrom": "asking"
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:",
+                "when": "how=bed"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I can put it down again tonight.”"],
+                "when": "how=bed"
+              },
+              {
+                "type": "text",
+                "text": "If you’d like to, finish this line:",
+                "size": "small",
+                "when": "how=bed"
+              },
+              {
+                "type": "input",
+                "id": "hardest",
+                "text": "The part of me that found it hardest to stop was…",
+                "placeholder": "e.g. the one who plans everything",
+                "when": "how!="
+              },
+              {
+                "type": "input",
+                "id": "this-evening",
+                "text": "This evening, I’d like to finish the day by…",
+                "placeholder": "e.g. leaving my phone in the kitchen",
+                "when": "how=down"
+              }
+            ]
+          },
+          {
+            "id": "later-end",
+            "role": "look-back-end",
+            "eyebrow": "The next morning",
+            "heading": "You’re learning to finish a day.",
+            "blocks": [
+              {
+                "type": "answers",
+                "lines": ["put-down", "hardest", "this-evening"]
+              },
+              {
+                "type": "text",
+                "text": "You can pick it back up now, or leave it where it is.",
+                "size": "small",
+                "when": "how!=bed"
+              },
+              {
+                "type": "text",
+                "text": "That part has worked hard for a long time. It will take more than one evening.",
+                "size": "small",
+                "when": "how=bed"
+              },
+              {
+                "type": "link",
+                "text": "If you have a few minutes, the Morning Ritual can help you arrive in the day.",
+                "name": "Morning Ritual",
+                "slug": "morning-ritual"
+              }
+            ]
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What do you need right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "i-feel-restless",
+                    "label": "I feel restless",
+                    "message": "You don’t have to feel calm for the day to be over. Let your hands do something simple."
+                  },
+                  {
+                    "id": "someone-needs-me",
+                    "label": "Someone needs me",
+                    "message": "Go to them. You can come back, and the day can still end."
+                  },
+                  {
+                    "id": "i-feel-tearful",
+                    "label": "I feel tearful",
+                    "message": "You’re welcome to cry. The day may have been holding it for you."
+                  },
+                  {
+                    "id": "i-just-want-to-stop",
+                    "label": "I just want to stop",
+                    "message": "Then stop. That’s the whole point of this ritual."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**You don’t have to finish.** If you lit a candle, blow it out before you leave. If a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "To end your day",
+            "start": "Choose what suits you.",
+            "opens": "start",
+            "heading": "In the evening",
+            "title": "That’s enough for today",
+            "body": "A few minutes, whenever you’re ready.",
+            "options": [
+              {
+                "id": "every-evening",
+                "label": "Every evening",
+                "message": "The same time each day helps it become your sign.",
+                "times": [
+                  {
+                    "label": "Evening",
+                    "at": "20:30"
+                  }
+                ]
+              },
+              {
+                "id": "weekdays-only",
+                "label": "Weekdays only",
+                "message": "Monday to Friday. Your weekends stay free.",
+                "times": [
+                  {
+                    "label": "Evening",
+                    "at": "20:30"
+                  }
+                ],
+                "weekdaysOnly": true
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. The ritual is here whenever you want it."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To look back",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "tomorrow-morning",
+                "label": "Tomorrow morning",
+                "message": "One minute, three short lines.",
+                "timeLabel": "Morning",
+                "at": "08:30",
+                "day": "tomorrow",
+                "heading": "Tomorrow morning",
+                "title": "One minute to look back",
+                "body": "However it went, you’re welcome here."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. “The next morning” is always on the first screen."
+              }
+            ]
+          },
+          "missed": {
+            "heading": "If you’ve missed three evenings",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "sigh-of-sovereignty",
+      "title": "Sigh of Sovereignty",
+      "description": "Use it between meetings, after a moment that stirred you up, or before you enter a room.",
+      "tags": ["Safety"],
+      "durationSeconds": 90,
+      "librarySection": "rituals-practices",
+      "freeAccess": true
+    },
+    {
+      "slug": "teaching-the-body-that-peace-is-safe",
+      "title": "Teaching the Body That Peace Is Safe",
+      "description": "Use it when life goes quiet and you can’t settle, or when rest makes you restless.",
+      "tags": ["Safety"],
+      "durationSeconds": 300,
+      "librarySection": "rituals-practices"
+    },
+    {
+      "slug": "morning-ritual",
+      "title": "Morning Ritual",
+      "description": "Use it first thing, before your phone and before anyone needs you.",
+      "tags": ["Capacity"],
+      "durationSeconds": 600,
+      "librarySection": "rituals-practices"
+    },
+    {
+      "slug": "the-powerdown-ritual",
+      "title": "The PowerDown Ritual",
+      "description": "Use it at the end of the day, when work, caring or being needed is over, or when you’ve decided it is.",
+      "tags": ["Capacity"],
+      "durationSeconds": 300,
+      "librarySection": "rituals-practices"
+    }
+  ]
+}

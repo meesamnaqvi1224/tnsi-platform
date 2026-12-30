@@ -14,8 +14,10 @@ const source = readFileSync(
 );
 
 describe('exercise route: a new tool starts fresh', () => {
-  it('keys the exercise body by slug', () => {
-    expect(source).toMatch(/<ExerciseBody key=\{slug\} slug=\{slug\} \/>/);
+  it('keys the exercise body by slug, and by the reminder that opened it', () => {
+    expect(source).toContain(
+      "<ExerciseBody key={`${slug}:${at ?? ''}`} slug={slug} open={open} />",
+    );
   });
 
   it('fetches the exercise inside the keyed body, not in the route itself', () => {

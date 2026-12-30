@@ -268,7 +268,8 @@ export const GUIDED_EXERCISE_BY_SLUG_QUERY = groq`*[_type == "guidedExercise" &&
   "selfTalk": selfTalk{
     mode, eyebrow, meta, whenToUse, wordsHint, wordsNote, questions, wroteLabel,
     "phrases": phrases[]{ id, text, you, gentler, instead }
-  }
+  },
+  ritual
 }`;
 
 /**

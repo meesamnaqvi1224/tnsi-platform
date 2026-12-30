@@ -10,7 +10,7 @@ import { isExerciseSlug } from '@tnsi/core';
 import { requireMemberAccess, memberAccessErrorResponse } from '@/lib/auth-api';
 import { success, notFound, membershipRequired } from '@/lib/api-response';
 import { contentAccessFor } from '@/lib/membership';
-import { getPublishedExercisePractice } from '@/lib/practices';
+import { getPublishedExercisePractice, withPublishedRitualLinks } from '@/lib/practices';
 import { getGuidedExercise } from '@/content/cms/loaders';
 
 export const runtime = 'nodejs';
@@ -38,5 +38,6 @@ export async function GET(_request: Request, { params }: RouteParams) {
   const exercise = await getGuidedExercise(slug);
   if (!exercise) return notFound('Exercise not found');
 
-  return success({ practiceId: practice.id, exercise });
+  const ritual = exercise.ritual && (await withPublishedRitualLinks(exercise.ritual));
+  return success({ practiceId: practice.id, exercise: { ...exercise, ritual } });
 }

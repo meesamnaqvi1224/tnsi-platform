@@ -379,13 +379,276 @@ export const reflectionScreen = defineType({
   preview: { select: { title: 'heading', subtitle: 'id' } },
 });
 
-/** A Self-Talk Script is its own fields (`selfTalk`), so the step-by-step ones are not needed. */
-const isSelfTalk = (document: unknown) =>
-  (document as { kind?: string } | undefined)?.kind === 'self-talk';
-const requiredUnlessSelfTalk = (value: unknown, context: { document?: unknown }) =>
-  isSelfTalk(context.document) || (Array.isArray(value) ? value.length > 0 : !!value)
+const kindOf = (document: unknown) => (document as { kind?: string } | undefined)?.kind;
+const isSelfTalk = (document: unknown) => kindOf(document) === 'self-talk';
+const isRitual = (document: unknown) => kindOf(document) === 'ritual';
+/** Self-Talk Scripts and rituals are their own fields, so the step-by-step ones are not needed. */
+const hasOwnFields = (document: unknown) => isSelfTalk(document) || isRitual(document);
+const requiredUnlessOwnFields = (value: unknown, context: { document?: unknown }) =>
+  hasOwnFields(context.document) || (Array.isArray(value) ? value.length > 0 : !!value)
     ? true
     : 'Required';
+
+/** Without these a ritual does not open, so the Studio asks for them before publishing. */
+const NEEDED = new Set([
+  'eyebrow',
+  'heading',
+  'tagline',
+  'useWhen',
+  'intro',
+  'begin',
+  'lookBack',
+  'label',
+]);
+const words = (name: string, title: string, description?: string) =>
+  defineField({
+    name,
+    title,
+    type: 'text',
+    rows: 2,
+    description,
+    validation: (r) => (NEEDED.has(name) ? r.required() : r),
+  });
+const short = (name: string, title: string, description?: string) =>
+  defineField({
+    name,
+    title,
+    type: 'string',
+    description,
+    validation: (r) => (NEEDED.has(name) ? r.required() : r),
+  });
+const list = (
+  name: string,
+  title: string,
+  item: string,
+  fields: ReturnType<typeof defineField>[],
+) =>
+  defineField({
+    name,
+    title,
+    type: 'array',
+    of: [
+      defineArrayMember({
+        type: 'object',
+        name: item,
+        fields,
+        preview: { select: { title: 'label', subtitle: 'message' } },
+      }),
+    ],
+  });
+
+/** Everything a ritual says, screen by screen. See packages/core/src/exercises/ritual.ts. */
+const ritualField = defineField({
+  name: 'ritual',
+  title: 'Ritual',
+  type: 'object',
+  description:
+    "All of the ritual's wording. Change any words here; no new app version is needed. Put ** around words to make them bold.",
+  hidden: ({ document }) => !isRitual(document),
+  validation: (r) =>
+    r.custom((value, context) =>
+      isRitual(context.document) && !value ? 'A ritual needs its wording here.' : true,
+    ),
+  fields: [
+    short('eyebrow', 'Small heading', 'e.g. "Safety · Ritual".'),
+    short('tagline', 'Italic line under the title'),
+    words('useWhen', 'When to use it'),
+    words('intro', 'Opening box'),
+    list('outline', 'Numbered steps on the first screen', 'ritualOutlineRow', [
+      short('title', 'Step'),
+      short('time', 'Time'),
+    ]),
+    short('begin', 'Begin button'),
+    short('short', 'Short version button'),
+    short('lookBack', 'Look-back link', 'e.g. "Later that day".'),
+    defineField({
+      name: 'screens',
+      title: 'Screens',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'ritualScreen',
+          preview: { select: { title: 'heading', subtitle: 'eyebrow' } },
+          fields: [
+            short('id', 'Id', 'A short unique name. Do not change it.'),
+            defineField({
+              name: 'role',
+              type: 'string',
+              options: {
+                list: ['why', 'step', 'finish', 'quick', 'look-back', 'look-back-end', 'pause'],
+              },
+            }),
+            defineField({ name: 'step', title: 'Step number', type: 'number' }),
+            short('eyebrow', 'Small heading'),
+            words('heading', 'Heading'),
+            defineField({
+              name: 'blocks',
+              title: 'On the screen',
+              type: 'array',
+              of: [
+                defineArrayMember({
+                  type: 'object',
+                  name: 'ritualBlock',
+                  preview: {
+                    select: { title: 'text', subtitle: 'type', line: 'lines.0' },
+                    prepare: ({ title, subtitle, line }) => ({
+                      title: title ?? line ?? subtitle,
+                      subtitle,
+                    }),
+                  },
+                  fields: [
+                    defineField({
+                      name: 'type',
+                      type: 'string',
+                      options: {
+                        list: [
+                          'text',
+                          'label',
+                          'quote',
+                          'line',
+                          'link',
+                          'notice',
+                          'points',
+                          'choice',
+                          'toggle',
+                          'input',
+                          'counts',
+                          'answers',
+                        ],
+                      },
+                    }),
+                    short('id', 'Id', 'Choices and writing boxes only. Do not change it.'),
+                    words(
+                      'text',
+                      'Words',
+                      'The question over a choice, or the line before a writing box.',
+                    ),
+                    defineField({
+                      name: 'lines',
+                      title: 'Lines',
+                      type: 'array',
+                      of: [defineArrayMember({ type: 'string' })],
+                      description:
+                        'The words in the gold box, one line each, with their quotation marks.',
+                    }),
+                    short('when', 'Only show when', 'e.g. "fit=too-big-today". Leave as it is.'),
+                    defineField({
+                      name: 'size',
+                      type: 'string',
+                      options: { list: ['large', 'small'] },
+                    }),
+                    words('start', 'Words in the box before they choose'),
+                    short('startWord', 'Word used in the gold box before they choose'),
+                    defineField({ name: 'columns', type: 'number', options: { list: [1, 2, 3] } }),
+                    list('options', 'Choices', 'ritualOption', [
+                      short('id', 'Id', 'Do not change it.'),
+                      short('label', 'Choice'),
+                      words('message', 'Words shown when chosen'),
+                    ]),
+                    defineField({
+                      name: 'remember',
+                      title: 'Remember for next time',
+                      type: 'boolean',
+                    }),
+                    short('clearedBy', 'Switched off when this choice changes'),
+                    short('placeholder', 'Example in the empty box'),
+                    short('answerLabel', 'Name when shown back, if different'),
+                    short('prefillFrom', 'Starts with what they wrote in this box'),
+                    short('name', "Link: the ritual's name in the sentence"),
+                    short('slug', "Link: the ritual's slug"),
+                    list('counts', 'Breath counts', 'ritualCount', [
+                      short('label', 'Label'),
+                      short('number', 'Number'),
+                      short('note', 'Under it'),
+                      short('when', 'Only show when'),
+                    ]),
+                  ],
+                }),
+              ],
+            }),
+            words('note', 'Small line above the button'),
+            short('next', 'Main button, if different'),
+            short('second', 'Second button'),
+            defineField({ name: 'shade', title: 'Darkness (0 to 4)', type: 'number' }),
+          ],
+        }),
+      ],
+    }),
+    defineField({
+      name: 'reminders',
+      title: 'Reminders (phone app only)',
+      type: 'object',
+      description: 'Reminders must never name the ritual or say what it is for.',
+      fields: [
+        defineField({
+          name: 'daily',
+          title: 'Repeating reminder',
+          type: 'object',
+          fields: [
+            short('text', 'Heading over the choices'),
+            words('start', 'Words in the box before they choose'),
+            defineField({ name: 'opens', type: 'string', options: { list: ['start', 'quick'] } }),
+            defineField({
+              name: 'forDays',
+              title: 'Stop after this many days',
+              type: 'number',
+              description: 'Leave empty to carry on until they stop it.',
+            }),
+            short('heading', 'When it comes, on the "How you\'ll be invited back" screen'),
+            short('title', 'Reminder: first line'),
+            short('body', 'Reminder: second line'),
+            list('options', 'Choices', 'ritualDailyOption', [
+              short('id', 'Id', 'Do not change it.'),
+              short('label', 'Choice'),
+              words('message', 'Words shown when chosen'),
+              defineField({ name: 'weekdaysOnly', type: 'boolean' }),
+              list('times', 'Suggested times', 'ritualTime', [
+                short('label', 'Label'),
+                short('at', 'Time', '24-hour, e.g. "07:00".'),
+              ]),
+            ]),
+          ],
+        }),
+        defineField({
+          name: 'lookBack',
+          title: 'Look-back reminder',
+          type: 'object',
+          fields: [
+            short('text', 'Heading over the choices'),
+            words('start', 'Words in the box before they choose'),
+            list('options', 'Choices', 'ritualLookBackOption', [
+              short('id', 'Id', 'Do not change it.'),
+              short('label', 'Choice'),
+              words('message', 'Words shown when chosen'),
+              short('timeLabel', 'Label by the time'),
+              short('at', 'Suggested time', '24-hour, e.g. "19:30".'),
+              defineField({
+                name: 'day',
+                type: 'string',
+                options: { list: ['today', 'tomorrow'] },
+              }),
+              short('ifPassed', 'If that time has passed, use this choice instead'),
+              short('heading', 'When it comes'),
+              short('title', 'Reminder: first line'),
+              short('body', 'Reminder: second line'),
+            ]),
+          ],
+        }),
+        defineField({
+          name: 'missed',
+          title: 'After three missed in a row (sent once)',
+          type: 'object',
+          fields: [
+            short('heading', 'When it comes'),
+            short('title', 'Reminder: first line'),
+            short('body', 'Reminder: second line'),
+          ],
+        }),
+      ],
+    }),
+  ],
+});
 
 export const guidedExercise = defineType({
   name: 'guidedExercise',
@@ -408,8 +671,8 @@ export const guidedExercise = defineType({
       rows: 4,
       description:
         'The opening screen. Say what the exercise is for and that they can stop at any time.',
-      hidden: ({ document }) => isSelfTalk(document),
-      validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(1200)],
+      hidden: ({ document }) => hasOwnFields(document),
+      validation: (r) => [r.custom(requiredUnlessOwnFields), r.max(1200)],
     }),
     defineField({
       name: 'durationLabel',
@@ -427,6 +690,7 @@ export const guidedExercise = defineType({
           { title: 'Exercise', value: 'exercise' },
           { title: 'Reflection tool', value: 'reflection' },
           { title: 'Self-Talk Script', value: 'self-talk' },
+          { title: 'Ritual', value: 'ritual' },
         ],
         layout: 'radio',
       },
@@ -458,8 +722,8 @@ export const guidedExercise = defineType({
       name: 'steps',
       type: 'array',
       description: 'Shown in this order, one at a time.',
-      hidden: ({ document }) => isSelfTalk(document),
-      validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(40)],
+      hidden: ({ document }) => hasOwnFields(document),
+      validation: (r) => [r.custom(requiredUnlessOwnFields), r.max(40)],
       of: [
         defineArrayMember({
           type: 'object',
@@ -649,19 +913,19 @@ export const guidedExercise = defineType({
       name: 'closing',
       type: 'object',
       description: 'The quiet last screen. No scores or praise: just a settled close.',
-      hidden: ({ document }) => isSelfTalk(document),
-      validation: (r) => r.custom(requiredUnlessSelfTalk),
+      hidden: ({ document }) => hasOwnFields(document),
+      validation: (r) => r.custom(requiredUnlessOwnFields),
       fields: [
         defineField({
           name: 'heading',
           type: 'string',
-          validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(160)],
+          validation: (r) => [r.custom(requiredUnlessOwnFields), r.max(160)],
         }),
         defineField({
           name: 'message',
           type: 'text',
           rows: 3,
-          validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(1200)],
+          validation: (r) => [r.custom(requiredUnlessOwnFields), r.max(1200)],
         }),
       ],
     }),
@@ -766,6 +1030,7 @@ export const guidedExercise = defineType({
         }),
       ],
     }),
+    ritualField,
     defineField({
       name: 'screensDesign',
       title: 'Screen design (reflection tools)',
