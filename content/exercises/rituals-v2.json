@@ -1,0 +1,2487 @@
+{
+  "_note": "Four more rituals from Caroline’s “Rituals for App Developer” (received 30 Dec 2026). Wording is exactly as on the screens, except each picture’s `describe`, which only a screen reader says. Imported as drafts.",
+  "exercises": [
+    {
+      "slug": "mask-drop-mirror-ritual",
+      "title": "Mask Drop Mirror Ritual",
+      "kind": "ritual",
+      "durationLabel": "4 minutes",
+      "ritual": {
+        "eyebrow": "Availability · Ritual",
+        "tagline": "Release performance. Return to self.",
+        "useWhen": "Use it when you notice you’re performing. You’ll need a mirror and somewhere quiet.",
+        "intro": "You learned to wear this face for good reasons. But a mask can’t tell when it’s no longer needed. **It stays on until you take it off.**",
+        "outline": [
+          {
+            "title": "Put the mask on",
+            "time": "30 sec"
+          },
+          {
+            "title": "Let it drop, one layer at a time",
+            "time": "1 min"
+          },
+          {
+            "title": "Release it",
+            "time": "30 sec"
+          },
+          {
+            "title": "Meet who’s there",
+            "time": "1 min"
+          },
+          {
+            "title": "Choose what you take with you",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 4 minutes",
+        "short": "I only have a moment",
+        "lookBack": "Later that day",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "A face you can choose",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "The face you show the world may have protected you for years.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Here, you put it on and take it off on purpose, so your body can learn that you have a choice."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "feel when you’re performing",
+                  "let your face rest",
+                  "let one safe person see a little more of you"
+                ]
+              }
+            ],
+            "next": "Put the mask on"
+          },
+          {
+            "id": "mask-on",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Look in the mirror",
+            "heading": "On purpose, make the face you’ve been showing everyone today.",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "face",
+                "columns": 2,
+                "start": "Hold it for one breath.",
+                "options": [
+                  {
+                    "id": "the-smile",
+                    "label": "The smile",
+                    "message": "The one that says everything is lovely. Hold it for one breath."
+                  },
+                  {
+                    "id": "the-im-fine-face",
+                    "label": "The “I’m fine” face",
+                    "message": "You know this one well. Hold it for one breath."
+                  },
+                  {
+                    "id": "the-strong-one",
+                    "label": "The strong one",
+                    "message": "Chin up, jaw set. Hold it for one breath."
+                  },
+                  {
+                    "id": "the-calm-one",
+                    "label": "The calm one",
+                    "message": "Nothing shows. Hold it for one breath."
+                  },
+                  {
+                    "id": "the-helpful-one",
+                    "label": "The helpful one",
+                    "message": "Ready for whatever they need. Hold it for one breath."
+                  },
+                  {
+                    "id": "another-face",
+                    "label": "Another face",
+                    "message": "You don’t have to name it. Hold it for one breath."
+                  }
+                ]
+              },
+              {
+                "type": "label",
+                "text": "As you hold it, ask:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“Who is this face for?”"]
+              }
+            ]
+          },
+          {
+            "id": "let-drop",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Let it drop, one layer at a time",
+            "heading": "The smile",
+            "blocks": [
+              {
+                "type": "picture",
+                "id": "mask",
+                "scene": "mask",
+                "states": [
+                  {
+                    "id": "smile",
+                    "text": "Breathe in, and notice the smile. Then let your mouth do nothing.",
+                    "button": "Breathe out, then tap to let it go",
+                    "heading": "The smile",
+                    "describe": "A mask drawn in gold lines, with a smile."
+                  },
+                  {
+                    "id": "watching",
+                    "text": "Breathe in, and notice the watching. Then let your forehead and eyes soften.",
+                    "button": "Breathe out, then tap to let it go",
+                    "heading": "The watching",
+                    "describe": "The smile has gone. The eyes and the outline are left."
+                  },
+                  {
+                    "id": "holding",
+                    "text": "Breathe in, and notice the holding. Then let your jaw loosen and your shoulders come down.",
+                    "button": "Breathe out, then tap to let it go",
+                    "heading": "The holding",
+                    "describe": "The eyes have gone. Only the outline is left."
+                  },
+                  {
+                    "id": "no-mask",
+                    "text": "Don’t swap it for a calmer face. For a moment, let your face be for no one.",
+                    "button": "Start again",
+                    "heading": "No mask",
+                    "describe": "The mask has gone."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "mask"
+              }
+            ]
+          },
+          {
+            "id": "release",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Release it",
+            "heading": "Look gently into your own eyes.",
+            "blocks": [
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I release the need to perform.", "I honour who I am beneath the mask.”"]
+              }
+            ],
+            "note": "If your eyes feel like too much, look at your hands."
+          },
+          {
+            "id": "meet",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Meet who’s there",
+            "heading": "Touch your face, your hair or your hand, as you’d touch someone you love.",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "touch",
+                "columns": 3,
+                "start": "Choose whichever feels kindest.",
+                "options": [
+                  {
+                    "id": "my-cheek",
+                    "label": "My cheek",
+                    "message": "Let your palm rest there. Feel how warm it is."
+                  },
+                  {
+                    "id": "my-hair",
+                    "label": "My hair",
+                    "message": "Stroke it slowly, once or twice."
+                  },
+                  {
+                    "id": "my-hand",
+                    "label": "My hand",
+                    "message": "Let one hand hold the other."
+                  }
+                ]
+              },
+              {
+                "type": "label",
+                "text": "Say slowly to the person in the mirror:"
+              },
+              {
+                "type": "quote",
+                "lines": [
+                  "“You don’t have to be the strong one right now.",
+                  "You are loved without doing anything more.”"
+                ],
+                "when": "wont-go-in="
+              },
+              {
+                "type": "quote",
+                "lines": [
+                  "“You don’t have to be the strong one right now.",
+                  "I’m willing to meet you without the mask.”"
+                ],
+                "when": "wont-go-in=on"
+              },
+              {
+                "type": "toggle",
+                "id": "wont-go-in",
+                "text": "“You are loved” won’t go in"
+              }
+            ],
+            "note": "Stay for one more breath."
+          },
+          {
+            "id": "take",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Choose what you take with you",
+            "heading": "You may need the mask again today.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "That’s all right. Now you’re choosing it.",
+                "size": "small"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I can put it on. I can take it off.", "It isn’t me.”"]
+              },
+              {
+                "type": "text",
+                "text": "Think of someone you trust, and finish this line:",
+                "size": "small"
+              },
+              {
+                "type": "input",
+                "id": "true-thing",
+                "text": "One true thing I could let someone see is…",
+                "placeholder": "e.g. that I’m tired this week"
+              }
+            ]
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "The mask is in your hands",
+            "heading": "How does your face feel now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 1,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "softer",
+                    "label": "Softer",
+                    "message": "Stay there for a moment, if you can."
+                  },
+                  {
+                    "id": "about-the-same",
+                    "label": "About the same",
+                    "message": "That’s all right. You’ve seen the mask, and that’s where it starts."
+                  },
+                  {
+                    "id": "it-went-straight-back-on",
+                    "label": "It went straight back on",
+                    "message": "It’s had years of practice. You took it off once. You can do it again."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "It isn’t you. It’s something you wear."
+              }
+            ],
+            "second": "Done"
+          },
+          {
+            "id": "one-moment",
+            "role": "quick",
+            "eyebrow": "One moment",
+            "heading": "Touch your face.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Let your mouth do nothing."
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“You don’t have to be the strong one right now.”"]
+              },
+              {
+                "type": "text",
+                "text": "You don’t need a mirror.",
+                "size": "small"
+              }
+            ],
+            "next": "Done",
+            "second": "I have 4 minutes"
+          },
+          {
+            "id": "later",
+            "role": "look-back",
+            "eyebrow": "Later that day",
+            "heading": "Did you notice the mask today?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "how",
+                "columns": 2,
+                "options": [
+                  {
+                    "id": "noticed",
+                    "label": "I noticed it"
+                  },
+                  {
+                    "id": "stayed",
+                    "label": "It stayed on"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "However it went, you’re welcome here.",
+                "size": "small",
+                "when": "how="
+              },
+              {
+                "type": "input",
+                "id": "wearing",
+                "text": "The face I noticed myself wearing was…",
+                "placeholder": "e.g. the one that says “no problem”",
+                "when": "how=noticed"
+              },
+              {
+                "type": "input",
+                "id": "underneath",
+                "text": "Underneath it, I felt…",
+                "placeholder": "e.g. fed up, and a bit sad",
+                "when": "how=noticed"
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:",
+                "when": "how=stayed"
+              },
+              {
+                "type": "quote",
+                "lines": ["“It got me through today.", "I can take it off now.”"],
+                "when": "how=stayed"
+              },
+              {
+                "type": "text",
+                "text": "If you’d like to, finish this line:",
+                "size": "small",
+                "when": "how=stayed"
+              },
+              {
+                "type": "input",
+                "id": "someone",
+                "text": "Someone I could take it off with is…",
+                "placeholder": "e.g. my sister",
+                "when": "how!="
+              }
+            ]
+          },
+          {
+            "id": "later-end",
+            "role": "look-back-end",
+            "eyebrow": "Later that day",
+            "heading": "You saw it while you were wearing it.",
+            "blocks": [
+              {
+                "type": "answers",
+                "lines": ["wearing", "underneath", "someone"]
+              },
+              {
+                "type": "text",
+                "text": "You can’t take off a mask you haven’t noticed. You noticed.",
+                "size": "small",
+                "when": "how!=stayed"
+              },
+              {
+                "type": "text",
+                "text": "It’s done its work for today. Let your mouth do nothing for a moment.",
+                "size": "small",
+                "when": "how=stayed"
+              }
+            ],
+            "otherHeading": {
+              "when": "how=stayed",
+              "text": "It got you through the day."
+            }
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What’s happening right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 1,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "my-eyes-feel-like-too-much",
+                    "label": "My eyes feel like too much",
+                    "message": "Look at your hands instead, or turn away from the mirror. Your voice is enough."
+                  },
+                  {
+                    "id": "i-cant-find-anyone-under-it",
+                    "label": "I can’t find anyone under it",
+                    "message": "That doesn’t mean nobody’s there. You may have been wearing it for a very long time."
+                  },
+                  {
+                    "id": "i-feel-tearful",
+                    "label": "I feel tearful",
+                    "message": "You’re welcome to cry. You don’t have to do anything with your face."
+                  },
+                  {
+                    "id": "i-need-the-mask-back",
+                    "label": "I need the mask back",
+                    "message": "Then put it back on. This time, you’re choosing it."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**You don’t have to finish.** If a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "To take the mask off",
+            "start": "Choose what suits you.",
+            "opens": "start",
+            "heading": "During the day",
+            "title": "A quiet moment for you",
+            "body": "Find somewhere to be alone, if you can.",
+            "options": [
+              {
+                "id": "every-day",
+                "label": "Every day",
+                "message": "Choose a time when you can usually be alone.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "13:00"
+                  }
+                ]
+              },
+              {
+                "id": "weekdays-only",
+                "label": "Weekdays only",
+                "message": "Monday to Friday. Your weekends stay free.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "13:00"
+                  }
+                ],
+                "weekdaysOnly": true
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. The ritual is here whenever you want it."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To look back",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "this-evening",
+                "label": "This evening",
+                "message": "One minute, three short lines.",
+                "timeLabel": "Evening",
+                "at": "19:30",
+                "day": "today",
+                "heading": "This evening",
+                "title": "One minute to look back",
+                "body": "However it went, you’re welcome here."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. “Later that day” is always on the first screen."
+              }
+            ]
+          },
+          "missed": {
+            "heading": "If you’ve missed three in a row",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    },
+    {
+      "slug": "micro-connection-ritual",
+      "title": "Micro-Connection Ritual",
+      "kind": "ritual",
+      "durationLabel": "4 minutes",
+      "ritual": {
+        "eyebrow": "Availability · Ritual",
+        "tagline": "Let it in",
+        "useWhen": "Use it when someone has been kind and you brushed it off, or when you’ve given all day and feel empty.",
+        "intro": "You may be very good at giving. When something kind comes back, you may say “it was nothing”. **It wasn’t nothing. It was love, trying to reach you.**",
+        "outline": [
+          {
+            "title": "Find one small thing",
+            "time": "30 sec"
+          },
+          {
+            "title": "Notice what you did with it",
+            "time": "30 sec"
+          },
+          {
+            "title": "Let it come closer",
+            "time": "1 min"
+          },
+          {
+            "title": "Find what it was really saying",
+            "time": "1 min"
+          },
+          {
+            "title": "Keep it one breath longer",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 4 minutes",
+        "short": "Someone’s being kind right now",
+        "lookBack": "Later that day",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "One breath longer",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "If kindness has been rare, or has come at a price, your body may push it away before you’ve felt it.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Here, you let one small, kind moment stay for a breath longer."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "say thank you, and stop there",
+                  "feel kindness in your body, as well as hear it",
+                  "receive without giving something straight back"
+                ]
+              }
+            ],
+            "next": "Find one small thing"
+          },
+          {
+            "id": "find",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Find one small thing",
+            "heading": "Think of something kind that came towards you today, or this week.",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "kind",
+                "columns": 2,
+                "start": "What kind of thing was it?",
+                "options": [
+                  {
+                    "id": "something-they-said",
+                    "label": "Something they said",
+                    "message": "Even two words count."
+                  },
+                  {
+                    "id": "a-look-or-a-smile",
+                    "label": "A look or a smile",
+                    "message": "Even from someone you don’t know."
+                  },
+                  {
+                    "id": "a-touch",
+                    "label": "A touch",
+                    "message": "A hand on your arm, a hug, a pat on the back."
+                  },
+                  {
+                    "id": "something-they-did",
+                    "label": "Something they did",
+                    "message": "A held door, a cup of tea, a message back."
+                  },
+                  {
+                    "id": "an-animal",
+                    "label": "An animal",
+                    "message": "A dog who was glad to see you counts."
+                  },
+                  {
+                    "id": "nothing-comes-to-mind",
+                    "label": "Nothing comes to mind",
+                    "message": "Some days are thin. Go further back, to anyone who was ever glad you were there."
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "It can be very small."
+              }
+            ]
+          },
+          {
+            "id": "notice",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Notice what you did with it",
+            "heading": "What happened to it when it reached you?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "did",
+                "columns": 2,
+                "start": "You’re not in trouble.",
+                "options": [
+                  {
+                    "id": "i-made-a-joke",
+                    "label": "I made a joke",
+                    "message": "It’s a quick way to move something tender along."
+                  },
+                  {
+                    "id": "i-explained-it-away",
+                    "label": "I explained it away",
+                    "message": "“It was nothing.” It wasn’t nothing."
+                  },
+                  {
+                    "id": "i-gave-something-back",
+                    "label": "I gave something back",
+                    "message": "As if you owed them. You didn’t."
+                  },
+                  {
+                    "id": "i-wondered-what-they-wanted",
+                    "label": "I wondered what they wanted",
+                    "message": "Perhaps kindness has come with a price before."
+                  },
+                  {
+                    "id": "i-didnt-notice",
+                    "label": "I didn’t notice",
+                    "message": "You’ve noticed now."
+                  },
+                  {
+                    "id": "im-not-sure",
+                    "label": "I’m not sure",
+                    "message": "That’s fine. You don’t need to know."
+                  }
+                ]
+              },
+              {
+                "type": "label",
+                "text": "Say to that part of you:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“You’ve been careful.", "I understand why.”"]
+              }
+            ]
+          },
+          {
+            "id": "closer",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Let it come closer",
+            "heading": "Turn one hand palm up in your lap.",
+            "blocks": [
+              {
+                "type": "picture",
+                "id": "light",
+                "scene": "light",
+                "other": "near",
+                "states": [
+                  {
+                    "id": "far",
+                    "text": "Breathe in, and remember their face.",
+                    "button": "Breathe out, then tap to bring it closer",
+                    "describe": "A small gold light, far from an open circle."
+                  },
+                  {
+                    "id": "closer",
+                    "text": "Breathe in, and remember their voice or touch.",
+                    "button": "Breathe out, then tap to bring it closer",
+                    "describe": "The light has moved a little closer."
+                  },
+                  {
+                    "id": "beside",
+                    "text": "Breathe in, and remember what they said or did.",
+                    "button": "Breathe out, then tap to let it in",
+                    "otherButton": "Breathe out, then tap to rest it nearby",
+                    "describe": "The light is beside the circle."
+                  },
+                  {
+                    "id": "here",
+                    "text": "It’s here.",
+                    "button": "Start again",
+                    "otherText": "It’s near. That’s enough today.",
+                    "describe": "The light has come to rest."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "light"
+              },
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“This is for me.", "I can let it in.”"],
+                "when": "near="
+              },
+              {
+                "type": "quote",
+                "lines": ["“I can let it stand near me.”"],
+                "when": "near=on"
+              },
+              {
+                "type": "toggle",
+                "id": "near",
+                "text": "It won’t go in"
+              }
+            ]
+          },
+          {
+            "id": "saying",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Find what it was really saying",
+            "heading": "Go underneath the words.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "A held door might be saying “I see you.” A cup of tea might be saying “You matter to me.”",
+                "size": "small"
+              },
+              {
+                "type": "input",
+                "id": "telling",
+                "text": "What they were really telling me is…",
+                "placeholder": "e.g. they notice how hard I try"
+              }
+            ]
+          },
+          {
+            "id": "keep",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Keep it one breath longer",
+            "heading": "Place that hand on your chest.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "As if you’re putting something away safely."
+              },
+              {
+                "type": "text",
+                "text": "Stay for one more breath than you want to."
+              },
+              {
+                "type": "label",
+                "text": "Then say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I don’t have to earn this.", "I can keep it.”"]
+              }
+            ]
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "It’s yours now",
+            "heading": "How does that feel?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 1,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "a-little-warmer",
+                    "label": "A little warmer",
+                    "message": "You can take that with you."
+                  },
+                  {
+                    "id": "about-the-same",
+                    "label": "About the same",
+                    "message": "That’s all right. You stayed with it, and that’s new."
+                  },
+                  {
+                    "id": "uncomfortable",
+                    "label": "Uncomfortable",
+                    "message": "Letting something in can feel strange when you’re used to giving. You can stop here."
+                  }
+                ]
+              },
+              {
+                "type": "label",
+                "text": "Next time someone is kind"
+              },
+              {
+                "type": "text",
+                "text": "Take one breath. Say “Thank you.” Then stop there."
+              }
+            ],
+            "second": "Done"
+          },
+          {
+            "id": "in-the-moment",
+            "role": "quick",
+            "eyebrow": "In the moment",
+            "heading": "Take one breath.",
+            "blocks": [
+              {
+                "type": "label",
+                "text": "Say:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“Thank you.”"]
+              },
+              {
+                "type": "text",
+                "text": "Then stop there."
+              },
+              {
+                "type": "text",
+                "text": "You don’t have to explain it, or give anything back.",
+                "size": "small"
+              }
+            ],
+            "next": "Done",
+            "second": "I have 4 minutes"
+          },
+          {
+            "id": "later",
+            "role": "look-back",
+            "eyebrow": "Later that day",
+            "heading": "Did something kind come towards you?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "how",
+                "columns": 2,
+                "options": [
+                  {
+                    "id": "yes",
+                    "label": "Yes"
+                  },
+                  {
+                    "id": "no",
+                    "label": "Not that I noticed"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": "However it went, you’re welcome here.",
+                "size": "small",
+                "when": "how="
+              },
+              {
+                "type": "input",
+                "id": "came",
+                "text": "Something kind that came towards me was…",
+                "placeholder": "e.g. a neighbour asked how I was",
+                "when": "how=yes"
+              },
+              {
+                "type": "input",
+                "id": "wanted",
+                "text": "What I wanted to do with it was…",
+                "placeholder": "e.g. change the subject",
+                "when": "how=yes"
+              },
+              {
+                "type": "input",
+                "id": "felt",
+                "text": "Where I felt it in my body was…",
+                "placeholder": "e.g. my throat",
+                "when": "how=yes"
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:",
+                "when": "how=no"
+              },
+              {
+                "type": "quote",
+                "lines": ["“Today was thin.", "I still matter.”"],
+                "when": "how=no"
+              },
+              {
+                "type": "text",
+                "text": "If you’d like to, finish this line:",
+                "size": "small",
+                "when": "how=no"
+              },
+              {
+                "type": "input",
+                "id": "glad",
+                "text": "Someone who was once glad I was there is…",
+                "placeholder": "e.g. my grandad",
+                "when": "how=no"
+              }
+            ]
+          },
+          {
+            "id": "later-end",
+            "role": "look-back-end",
+            "eyebrow": "Later that day",
+            "heading": "It reached you.",
+            "blocks": [
+              {
+                "type": "answers",
+                "lines": ["came", "wanted", "felt", "glad"]
+              },
+              {
+                "type": "text",
+                "text": "You don’t have to pay it back.",
+                "size": "small",
+                "when": "how!=no"
+              },
+              {
+                "type": "text",
+                "text": "That says something about the day, not about your worth.",
+                "size": "small",
+                "when": "how=no"
+              }
+            ],
+            "otherHeading": {
+              "when": "how=no",
+              "text": "Some days are thin."
+            }
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What’s happening right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "i-dont-trust-it",
+                    "label": "I don’t trust it",
+                    "message": "Then leave it outside. You don’t have to let everything in."
+                  },
+                  {
+                    "id": "i-dont-deserve-it",
+                    "label": "I don’t deserve it",
+                    "message": "You don’t have to deserve it. It was given."
+                  },
+                  {
+                    "id": "i-feel-sad",
+                    "label": "I feel sad",
+                    "message": "Kindness can show you how long you’ve gone without it. You’re welcome to cry."
+                  },
+                  {
+                    "id": "i-want-to-stop",
+                    "label": "I want to stop",
+                    "message": "Then stop. It will still have happened."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**You don’t have to finish.** If a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "To find one small thing",
+            "start": "Choose what suits you.",
+            "opens": "start",
+            "heading": "Early evening",
+            "title": "One small thing from today",
+            "body": "A few minutes for you.",
+            "options": [
+              {
+                "id": "every-evening",
+                "label": "Every evening",
+                "message": "One small thing from each day.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "18:00"
+                  }
+                ]
+              },
+              {
+                "id": "weekdays-only",
+                "label": "Weekdays only",
+                "message": "Monday to Friday. Your weekends stay free.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "18:00"
+                  }
+                ],
+                "weekdaysOnly": true
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. The ritual is here whenever you want it."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To look back",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "this-evening",
+                "label": "This evening",
+                "message": "One minute, three short lines.",
+                "timeLabel": "Evening",
+                "at": "20:30",
+                "day": "today",
+                "heading": "Later this evening",
+                "title": "One minute to look back",
+                "body": "However it went, you’re welcome here."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. “Later that day” is always on the first screen."
+              }
+            ]
+          },
+          "missed": {
+            "heading": "If you’ve missed three in a row",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    },
+    {
+      "slug": "i-have-a-place-here",
+      "title": "I Have a Place Here",
+      "kind": "ritual",
+      "durationLabel": "6 minutes",
+      "ritual": {
+        "eyebrow": "Participation · Ritual",
+        "tagline": "You don’t have to earn your place",
+        "useWhen": "Use it when you feel on the outside looking in, even among people who like you, or before you walk into a room.",
+        "intro": "You may have learned to earn your place by being useful, easy or impressive. **This begins with a place that’s already yours.**",
+        "outline": [
+          {
+            "title": "Make your circle",
+            "time": "1 min"
+          },
+          {
+            "title": "Notice the outside",
+            "time": "1 min"
+          },
+          {
+            "title": "Find where you already belong",
+            "time": "1 min"
+          },
+          {
+            "title": "Come in",
+            "time": "1 min"
+          },
+          {
+            "title": "Stay",
+            "time": "1 min"
+          },
+          {
+            "title": "One small yes",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 6 minutes",
+        "short": "I feel outside again",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "A place, not a test",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Trying to be let in is hard work, and your body does most of it.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Here, your body can learn the difference between proving yourself and having a place."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "notice when you’re trying to earn your place",
+                  "walk into a room without rehearsing",
+                  "stay when you’d usually slip away",
+                  "say yes to being included"
+                ]
+              },
+              {
+                "type": "text",
+                "text": "You’ll only need your phone. You’ll make a circle on the screen with your finger. If that’s difficult, there’s a button for every step.",
+                "size": "small"
+              }
+            ],
+            "next": "Make your circle"
+          },
+          {
+            "id": "circle",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Make your circle",
+            "heading": "Trace your circle.",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "Seeing the edge helps you notice where you’ve been standing."
+              },
+              {
+                "type": "picture",
+                "id": "ring",
+                "scene": "circle-trace",
+                "states": [
+                  {
+                    "id": "open",
+                    "text": "Put your finger on a gold light, and trace the circle until every light is on.\n\nBreathe in, and breathe out, as you go.",
+                    "button": "Light it for me",
+                    "describe": "A circle of eleven dim gold lights with one empty space. Your cream light is outside it."
+                  },
+                  {
+                    "id": "lit",
+                    "describe": "Every gold light is on."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "ring"
+              },
+              {
+                "type": "choice",
+                "id": "where",
+                "text": "This is your circle. Where have you felt outside?",
+                "columns": 3,
+                "start": "The cream light outside the circle is you.",
+                "options": [
+                  {
+                    "id": "at-work",
+                    "label": "At work",
+                    "message": "You may have worked twice as hard to be there."
+                  },
+                  {
+                    "id": "with-family",
+                    "label": "With family",
+                    "message": "That can be one of the loneliest places to feel it."
+                  },
+                  {
+                    "id": "with-friends",
+                    "label": "With friends",
+                    "message": "You can be liked and still feel outside."
+                  },
+                  {
+                    "id": "in-a-new-group",
+                    "label": "In a new group",
+                    "message": "Many people feel this at first."
+                  },
+                  {
+                    "id": "online",
+                    "label": "Online",
+                    "message": "It’s easy to feel you’re watching from outside."
+                  },
+                  {
+                    "id": "not-sure",
+                    "label": "Not sure",
+                    "message": "That’s fine. You may just know the feeling."
+                  }
+                ],
+                "when": "ring=lit"
+              },
+              {
+                "type": "input",
+                "id": "outside-when",
+                "text": "I’ve felt outside when…",
+                "placeholder": "e.g. everyone already knew each other",
+                "when": "ring=lit"
+              }
+            ]
+          },
+          {
+            "id": "outside",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Notice the outside",
+            "heading": "Where do you feel the trying?",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "Your body has been working hard to be let in."
+              },
+              {
+                "type": "picture",
+                "id": "rest",
+                "scene": "circle-outside",
+                "states": [
+                  {
+                    "id": "waiting",
+                    "text": "Breathe in, and notice it. Breathe out, and tap your light.",
+                    "button": "Or breathe out, then tap here",
+                    "describe": "Your light is outside the circle."
+                  },
+                  {
+                    "id": "resting",
+                    "button": "Start again",
+                    "describe": "Your light is resting outside the circle."
+                  }
+                ]
+              },
+              {
+                "type": "choice",
+                "id": "trying",
+                "columns": 3,
+                "start": "The cream light is you, waiting outside.",
+                "options": [
+                  {
+                    "id": "my-smile",
+                    "label": "My smile",
+                    "message": "It may have been working for a long time."
+                  },
+                  {
+                    "id": "my-shoulders",
+                    "label": "My shoulders",
+                    "message": "They may be holding you ready."
+                  },
+                  {
+                    "id": "my-stomach",
+                    "label": "My stomach",
+                    "message": "It may be waiting for an answer."
+                  },
+                  {
+                    "id": "my-voice",
+                    "label": "My voice",
+                    "message": "It may have learned to sound easy."
+                  },
+                  {
+                    "id": "everywhere",
+                    "label": "Everywhere",
+                    "message": "That’s a lot of work."
+                  },
+                  {
+                    "id": "not-sure",
+                    "label": "Not sure",
+                    "message": "That’s fine. Notice your light, outside the circle."
+                  }
+                ],
+                "when": "rest="
+              },
+              {
+                "type": "guide",
+                "picture": "rest"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "rest=resting"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I’ve worked so hard to be let in.”"],
+                "when": "rest=resting"
+              },
+              {
+                "type": "text",
+                "text": "Your light can rest for a moment, even out here.",
+                "size": "small",
+                "when": "rest=resting"
+              }
+            ]
+          },
+          {
+            "id": "belong",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Find where you already belong",
+            "heading": "Who has never asked you to prove yourself?",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "Belonging may already be there, in small places."
+              },
+              {
+                "type": "picture",
+                "id": "lights",
+                "scene": "circle-belong",
+                "from": "belong",
+                "states": [
+                  {
+                    "id": "lights",
+                    "describe": "A circle of gold lights. Each thing you choose lights one."
+                  }
+                ]
+              },
+              {
+                "type": "choice",
+                "id": "belong",
+                "columns": 3,
+                "start": "Choose all that fit. Each one lights up.",
+                "options": [
+                  {
+                    "id": "a-person",
+                    "label": "A person",
+                    "message": "Picture their face when they see you."
+                  },
+                  {
+                    "id": "an-animal",
+                    "label": "An animal",
+                    "message": "They never asked what you’d achieved."
+                  },
+                  {
+                    "id": "a-place",
+                    "label": "A place",
+                    "message": "It has never asked you to explain yourself."
+                  },
+                  {
+                    "id": "someone-who-has-died",
+                    "label": "Someone who has died",
+                    "message": "What they gave you is still yours."
+                  },
+                  {
+                    "id": "with-myself",
+                    "label": "With myself",
+                    "message": "You can be the first to say yes to you."
+                  },
+                  {
+                    "id": "nobody-comes-to-mind",
+                    "label": "Nobody comes to mind",
+                    "message": "This one is for a tree, a bench or your bed."
+                  }
+                ],
+                "multiple": true,
+                "removed": "Each light is somewhere you already belong."
+              },
+              {
+                "type": "input",
+                "id": "belong-with",
+                "text": "I already belong with…",
+                "placeholder": "e.g. my dog, on the back step"
+              },
+              {
+                "type": "text",
+                "text": "Breathe in, and breathe out."
+              }
+            ]
+          },
+          {
+            "id": "come-in",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Come in",
+            "heading": "You can come in without earning it.",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "Nobody has to let you in. You’re choosing to come in."
+              },
+              {
+                "type": "picture",
+                "id": "light",
+                "scene": "circle-enter",
+                "states": [
+                  {
+                    "id": "outside",
+                    "text": "Breathe in. As you breathe out, slide your light into the empty space.",
+                    "button": "Bring it in for me",
+                    "early": "Nearly there. Bring it a little closer. There’s no rush.",
+                    "describe": "Your light is outside the circle."
+                  },
+                  {
+                    "id": "in",
+                    "button": "Start again",
+                    "describe": "Your light is in the empty space, and the circle glows."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "light"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "light=in"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I have a place here.”"],
+                "when": "light=in"
+              },
+              {
+                "type": "text",
+                "text": "Let your shoulders drop. You don’t have to do anything useful here.",
+                "size": "small",
+                "when": "light=in"
+              }
+            ]
+          },
+          {
+            "id": "stay",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Stay",
+            "heading": "Stay for three easy breaths.",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "Being let in is one thing. Letting yourself stay is another."
+              },
+              {
+                "type": "picture",
+                "id": "stay",
+                "scene": "circle-stay",
+                "states": [
+                  {
+                    "id": "first",
+                    "text": "Breathe in, and breathe out. Then tap your light.",
+                    "button": "Or tap here after your breath out",
+                    "describe": "Your light is in the circle."
+                  },
+                  {
+                    "id": "second",
+                    "text": "Breathe in, and breathe out. If you want to pull away, just notice that.",
+                    "button": "Or tap here after your breath out",
+                    "describe": "More gold lights glow."
+                  },
+                  {
+                    "id": "third",
+                    "text": "Breathe in, and breathe out. Stay only as long as you’d like to.",
+                    "button": "Or tap here after your breath out",
+                    "describe": "More gold lights glow."
+                  },
+                  {
+                    "id": "stayed",
+                    "button": "Start again",
+                    "describe": "Every light glows."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "stay"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "stay=stayed"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I don’t have to be useful to stay.”"],
+                "when": "stay=stayed"
+              }
+            ]
+          },
+          {
+            "id": "small-yes",
+            "role": "step",
+            "step": 6,
+            "eyebrow": "One small yes",
+            "heading": "How will you come in this week?",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "Belonging grows when you take part."
+              },
+              {
+                "type": "picture",
+                "id": "in-place",
+                "scene": "circle-in",
+                "states": [
+                  {
+                    "id": "in",
+                    "describe": "Your light is in the circle."
+                  }
+                ]
+              },
+              {
+                "type": "choice",
+                "id": "yes",
+                "columns": 2,
+                "start": "Choose one small way.",
+                "options": [
+                  {
+                    "id": "accept-an-invitation",
+                    "label": "Accept an invitation",
+                    "message": "You don’t have to know how it will go."
+                  },
+                  {
+                    "id": "sit-with-the-others",
+                    "label": "Sit with the others",
+                    "message": "You don’t have to say anything clever."
+                  },
+                  {
+                    "id": "speak-once",
+                    "label": "Speak once",
+                    "message": "One sentence is enough."
+                  },
+                  {
+                    "id": "ask-to-join-in",
+                    "label": "Ask to join in",
+                    "message": "They may be glad you did."
+                  },
+                  {
+                    "id": "stay-ten-more-minutes",
+                    "label": "Stay ten more minutes",
+                    "message": "Then you can leave, knowing you stayed."
+                  },
+                  {
+                    "id": "something-else",
+                    "label": "Something else",
+                    "message": "Choose something small enough to do."
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "id": "small-yes-is",
+                "text": "My small yes is…",
+                "placeholder": "e.g. saying yes to lunch"
+              }
+            ]
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "You came in",
+            "heading": "How do you feel?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 2,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "settled",
+                    "label": "Settled",
+                    "message": "You can take that with you."
+                  },
+                  {
+                    "id": "still-outside",
+                    "label": "Still outside",
+                    "message": "That’s all right. Coming in can take practice."
+                  },
+                  {
+                    "id": "sad",
+                    "label": "Sad",
+                    "message": "You may be feeling how long you’ve waited. Be gentle with yourself."
+                  },
+                  {
+                    "id": "unsure",
+                    "label": "Unsure",
+                    "message": "That’s fine. Your place doesn’t depend on it."
+                  }
+                ]
+              },
+              {
+                "type": "card",
+                "name": "What you just practised",
+                "text": "You stopped trying to be let in. You came in, and you stayed."
+              },
+              {
+                "type": "text",
+                "text": "Picture your light in the circle. Breathe in, breathe out, and say, “I bring my place with me.”"
+              },
+              {
+                "type": "label",
+                "text": "When you feel outside again"
+              },
+              {
+                "type": "text",
+                "text": "Tap “I feel outside again” on the first screen, and bring your light back in."
+              }
+            ],
+            "second": "Done"
+          },
+          {
+            "id": "one-breath",
+            "role": "quick",
+            "eyebrow": "One breath",
+            "heading": "You don’t have to earn this.",
+            "blocks": [
+              {
+                "type": "picture",
+                "id": "back-in",
+                "scene": "circle-enter",
+                "states": [
+                  {
+                    "id": "outside",
+                    "text": "Breathe in. As you breathe out, slide your light into the empty space.",
+                    "button": "Bring it in for me",
+                    "early": "Nearly there. Bring it a little closer. There’s no rush.",
+                    "describe": "Your light is outside the circle."
+                  },
+                  {
+                    "id": "in",
+                    "button": "Start again",
+                    "describe": "Your light is in the empty space, and the circle glows."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "back-in"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "back-in=in"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I have a place here.”"],
+                "when": "back-in=in"
+              }
+            ],
+            "next": "Done"
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What’s happening right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "its-bringing-up-a-lot",
+                    "label": "It’s bringing up a lot",
+                    "message": "Shake out your hands. Look around and name three things you can see."
+                  },
+                  {
+                    "id": "i-dont-belong-anywhere",
+                    "label": "I don’t belong anywhere",
+                    "message": "That’s a painful feeling. You don’t have to argue with it. Is there one person you could tell?"
+                  },
+                  {
+                    "id": "i-feel-nothing",
+                    "label": "I feel nothing",
+                    "message": "That’s allowed. You can still rest your finger on your light."
+                  },
+                  {
+                    "id": "i-want-to-stop",
+                    "label": "I want to stop",
+                    "message": "Then stop. Your place will still be here."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**You don’t have to finish.** You don’t have to belong everywhere. If a place only wants you when you make yourself small, you can leave it.\n\nIf a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "To do this ritual again",
+            "start": "Choose what suits you.",
+            "opens": "start",
+            "heading": "Once a week, or once a month",
+            "title": "A few minutes for you today",
+            "body": "There’s no rush.",
+            "options": [
+              {
+                "id": "once-a-week",
+                "label": "Once a week",
+                "message": "The same day each week.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "18:00"
+                  }
+                ],
+                "every": "week"
+              },
+              {
+                "id": "once-a-month",
+                "label": "Once a month",
+                "message": "The same date each month.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "18:00"
+                  }
+                ],
+                "every": "month"
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. You can come back whenever you like."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To practise my small yes",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "tomorrow",
+                "label": "Tomorrow",
+                "message": "Choose a time before you’ll be with people.",
+                "timeLabel": "Time",
+                "at": "10:00",
+                "day": "tomorrow",
+                "heading": "To practise my small yes",
+                "title": "You’re welcome here",
+                "body": "Whenever you’re ready."
+              },
+              {
+                "id": "on-a-day-i-choose",
+                "label": "On a day I choose",
+                "message": "Choose the day of your small yes.",
+                "timeLabel": "Time",
+                "at": "10:00",
+                "day": "chosen",
+                "heading": "To practise my small yes",
+                "title": "You’re welcome here",
+                "body": "Whenever you’re ready."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. You can choose one another time."
+              }
+            ],
+            "opens": "quick"
+          },
+          "missed": {
+            "heading": "If you’ve missed three in a row",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    },
+    {
+      "slug": "today-i-choose",
+      "title": "Today I Choose",
+      "kind": "ritual",
+      "durationLabel": "6 minutes",
+      "ritual": {
+        "eyebrow": "Participation · Ritual",
+        "tagline": "You don’t need the whole plan",
+        "useWhen": "Use it when your days are running you, or when you’ve drifted and want to come back.",
+        "intro": "You may have learned to say no before you’d had time to think, or yes before you’d checked. **This gives you a moment to choose for yourself.**",
+        "outline": [
+          {
+            "title": "Catch the autopilot",
+            "time": "1 min"
+          },
+          {
+            "title": "Feel the ground",
+            "time": "1 min"
+          },
+          {
+            "title": "Choose how you want to be",
+            "time": "1 min"
+          },
+          {
+            "title": "Give it a moment",
+            "time": "1 min"
+          },
+          {
+            "title": "Drift, and come back",
+            "time": "1 min"
+          },
+          {
+            "title": "Keep it with you",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 6 minutes",
+        "short": "I’ve drifted",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "Room to choose",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "When life felt uncertain, doing the familiar thing may have kept you safe. So your answers became automatic.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "Here, you slow down for long enough to choose, and practise coming back when you drift."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "catch an automatic yes or no",
+                  "choose without knowing how it will turn out",
+                  "come back after drifting, without telling yourself off"
+                ]
+              },
+              {
+                "type": "text",
+                "text": "You’ll only need your phone. If touching or sliding is difficult, there’s a button for every step.",
+                "size": "small"
+              }
+            ],
+            "next": "Catch the autopilot"
+          },
+          {
+            "id": "autopilot",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Catch the autopilot",
+            "heading": "If today ran itself, what would you do?",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "You can’t choose until you notice what’s choosing for you."
+              },
+              {
+                "type": "choice",
+                "id": "autopilot",
+                "columns": 2,
+                "start": "Choose the closest one.",
+                "options": [
+                  {
+                    "id": "say-yes-to-everyone",
+                    "label": "Say yes to everyone",
+                    "message": "You may have learned that yes keeps the peace."
+                  },
+                  {
+                    "id": "say-no-to-everything",
+                    "label": "Say no to everything",
+                    "message": "No may have kept you safe."
+                  },
+                  {
+                    "id": "keep-busy",
+                    "label": "Keep busy",
+                    "message": "Being busy can stop you noticing what you want."
+                  },
+                  {
+                    "id": "look-at-my-phone",
+                    "label": "Look at my phone",
+                    "message": "It can be a way to rest, or a way to disappear."
+                  },
+                  {
+                    "id": "wait-for-a-better-day",
+                    "label": "Wait for a better day",
+                    "message": "Waiting can feel safer than choosing."
+                  },
+                  {
+                    "id": "something-else",
+                    "label": "Something else",
+                    "message": "You know your own autopilot best."
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "id": "ran-itself",
+                "text": "If today ran itself, I would…",
+                "placeholder": "e.g. work straight through lunch"
+              },
+              {
+                "type": "text",
+                "text": "Breathe in, and breathe out."
+              }
+            ]
+          },
+          {
+            "id": "ground",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Feel the ground",
+            "heading": "Press your feet down.",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "A pause gives you room to choose."
+              },
+              {
+                "type": "picture",
+                "id": "feet",
+                "scene": "feet",
+                "states": [
+                  {
+                    "id": "open",
+                    "text": "Press your feet into the floor. Then press and hold the feet on the screen as you breathe in.",
+                    "button": "Or breathe in and out, then tap here",
+                    "during": "Keep holding as you breathe in. Let go as you breathe out.",
+                    "early": "Stay a little longer. Press and hold for the whole breath in.",
+                    "describe": "Two feet, drawn in outline."
+                  },
+                  {
+                    "id": "full",
+                    "button": "Start again",
+                    "describe": "The feet are filled with golden light."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "feet"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "feet=full"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I have a moment before I decide.”"],
+                "when": "feet=full"
+              },
+              {
+                "type": "text",
+                "text": "If you can’t feel your feet, press your hands together instead.",
+                "size": "small",
+                "when": "feet=full"
+              }
+            ]
+          },
+          {
+            "id": "choose",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Choose how you want to be",
+            "heading": "How would you like to be today?",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "You can choose this, even on a day you can’t change."
+              },
+              {
+                "type": "picture",
+                "id": "card",
+                "scene": "word",
+                "from": "word",
+                "label": "Today I choose to be",
+                "startWord": "my word",
+                "states": [
+                  {
+                    "id": "card",
+                    "describe": "Your word is on the card."
+                  }
+                ]
+              },
+              {
+                "type": "choice",
+                "id": "word",
+                "columns": 3,
+                "start": "Choose one, or use your own word.",
+                "options": [
+                  {
+                    "id": "kind",
+                    "label": "Kind",
+                    "message": "You’re included in that."
+                  },
+                  {
+                    "id": "brave",
+                    "label": "Brave",
+                    "message": "Being brave can be quiet."
+                  },
+                  {
+                    "id": "patient",
+                    "label": "Patient",
+                    "message": "Start with yourself."
+                  },
+                  {
+                    "id": "honest",
+                    "label": "Honest",
+                    "message": "That can include an honest no."
+                  },
+                  {
+                    "id": "rested",
+                    "label": "Rested",
+                    "message": "Rest is a real choice."
+                  },
+                  {
+                    "id": "playful",
+                    "label": "Playful",
+                    "message": "It doesn’t have to be useful."
+                  }
+                ],
+                "own": "own-word",
+                "today": true
+              },
+              {
+                "type": "input",
+                "id": "own-word",
+                "text": "Today I choose to be…",
+                "placeholder": "e.g. patient",
+                "max": 24
+              },
+              {
+                "type": "text",
+                "text": "Breathe in, and notice how it feels in your body. Breathe out."
+              }
+            ]
+          },
+          {
+            "id": "moment",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Give it a moment",
+            "heading": "When will you do it?",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "A choice is easier to keep when it has a time and place."
+              },
+              {
+                "type": "picture",
+                "id": "card-2",
+                "scene": "word",
+                "from": "word",
+                "label": "Today I choose to be",
+                "startWord": "my word",
+                "states": [
+                  {
+                    "id": "card",
+                    "describe": "Your word is on the card."
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "id": "when",
+                "text": "When…",
+                "placeholder": "e.g. I sit down to eat"
+              },
+              {
+                "type": "input",
+                "id": "i-will",
+                "text": "I’ll…",
+                "placeholder": "e.g. put my phone in another room"
+              },
+              {
+                "type": "text",
+                "text": "An honest no counts too, such as “When they ask, I’ll say not this week.”",
+                "size": "small"
+              }
+            ]
+          },
+          {
+            "id": "drift",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Drift, and come back",
+            "heading": "Practise coming back.",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "Coming back is part of choosing."
+              },
+              {
+                "type": "picture",
+                "id": "drift",
+                "scene": "word-drift",
+                "from": "word",
+                "label": "Today I choose to be",
+                "startWord": "my word",
+                "states": [
+                  {
+                    "id": "middle",
+                    "text": "Slide your word away, to the edge.",
+                    "button": "Let it drift for me",
+                    "describe": "Your word is in the middle."
+                  },
+                  {
+                    "id": "away",
+                    "text": "That’s drifting. It happens to everyone. Breathe in, and breathe out. Then slide your word back.",
+                    "button": "Bring it back for me",
+                    "describe": "Your word is at the edge."
+                  },
+                  {
+                    "id": "back",
+                    "button": "Start again",
+                    "describe": "Your word is back in the middle."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "drift"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "drift=back"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I can drift.", "I can choose again.”"],
+                "when": "drift=back"
+              }
+            ]
+          },
+          {
+            "id": "keep",
+            "role": "step",
+            "step": 6,
+            "eyebrow": "Keep it with you",
+            "heading": "This is your word for today.",
+            "blocks": [
+              {
+                "type": "reason",
+                "text": "You only need to choose today."
+              },
+              {
+                "type": "picture",
+                "id": "keep",
+                "scene": "word-keep",
+                "from": "word",
+                "label": "Today I choose to be",
+                "startWord": "my word",
+                "states": [
+                  {
+                    "id": "open",
+                    "text": "Breathe in, and feel your feet on the floor. Breathe out, and tap your word to keep it.",
+                    "button": "Or breathe out, then tap here",
+                    "describe": "Your word is on the card."
+                  },
+                  {
+                    "id": "kept",
+                    "button": "Start again",
+                    "describe": "A gold glow is behind the card."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "keep"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "keep=kept"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I choose how I take part.”"],
+                "when": "keep=kept"
+              },
+              {
+                "type": "text",
+                "text": "Your word will be here whenever you open this ritual today.",
+                "size": "small",
+                "when": "keep=kept"
+              }
+            ]
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "You chose",
+            "heading": "How do you feel?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 2,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "clearer",
+                    "label": "Clearer",
+                    "message": "You can take that with you."
+                  },
+                  {
+                    "id": "worried-ill-drift",
+                    "label": "Worried I’ll drift",
+                    "message": "You probably will. You’ve already practised coming back."
+                  },
+                  {
+                    "id": "tired",
+                    "label": "Tired",
+                    "message": "Then rest might be today’s choice."
+                  },
+                  {
+                    "id": "unsure",
+                    "label": "Unsure",
+                    "message": "That’s fine. You only need to choose today."
+                  }
+                ]
+              },
+              {
+                "type": "card",
+                "name": "What you just practised",
+                "text": "You noticed, you chose, and you came back."
+              },
+              {
+                "type": "label",
+                "text": "When you’ve drifted"
+              },
+              {
+                "type": "text",
+                "text": "Tap “I’ve drifted” on the first screen, and slide your word back to the middle."
+              }
+            ],
+            "second": "Done"
+          },
+          {
+            "id": "one-breath",
+            "role": "quick",
+            "eyebrow": "One breath",
+            "heading": "Drifting doesn’t undo anything.",
+            "blocks": [
+              {
+                "type": "picture",
+                "id": "return",
+                "scene": "word-return",
+                "from": "word",
+                "label": "Today I choose to be",
+                "startWord": "my word",
+                "states": [
+                  {
+                    "id": "away",
+                    "text": "Press your feet down. Breathe in. As you breathe out, slide your word back to the middle.",
+                    "button": "Bring it back for me",
+                    "early": "Nearly there. Bring it a little closer. There’s no rush.",
+                    "describe": "Your word is at the edge."
+                  },
+                  {
+                    "id": "back",
+                    "button": "Start again",
+                    "describe": "Your word is back in the middle."
+                  }
+                ]
+              },
+              {
+                "type": "guide",
+                "picture": "return"
+              },
+              {
+                "type": "label",
+                "text": "Say:",
+                "when": "return=back"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I can choose again.”"],
+                "when": "return=back"
+              }
+            ],
+            "next": "Done"
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What’s happening right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "its-bringing-up-a-lot",
+                    "label": "It’s bringing up a lot",
+                    "message": "Shake out your hands. Look around and name three things you can see."
+                  },
+                  {
+                    "id": "i-dont-have-a-choice",
+                    "label": "I don’t have a choice",
+                    "message": "That may be true about some things. You can still choose your next breath, and that’s enough for now."
+                  },
+                  {
+                    "id": "i-cant-decide",
+                    "label": "I can’t decide",
+                    "message": "Then not deciding yet can be your choice."
+                  },
+                  {
+                    "id": "i-want-to-stop",
+                    "label": "I want to stop",
+                    "message": "Then stop. You can choose again another day."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**You don’t have to finish.** Some things in your life may not be your choice. This isn’t about blaming yourself for them.\n\nIf a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "To do this ritual again",
+            "start": "Choose what suits you.",
+            "opens": "start",
+            "heading": "Once a week, or once a month",
+            "title": "A few minutes for you today",
+            "body": "There’s no rush.",
+            "options": [
+              {
+                "id": "once-a-week",
+                "label": "Once a week",
+                "message": "The same day each week.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "18:00"
+                  }
+                ],
+                "every": "week"
+              },
+              {
+                "id": "once-a-month",
+                "label": "Once a month",
+                "message": "The same date each month.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "18:00"
+                  }
+                ],
+                "every": "month"
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. You can come back whenever you like."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To choose again",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "tomorrow",
+                "label": "Tomorrow",
+                "message": "Morning may suit this one.",
+                "timeLabel": "Time",
+                "at": "10:00",
+                "day": "tomorrow",
+                "heading": "To choose again",
+                "title": "A moment to choose",
+                "body": "Whenever you’re ready."
+              },
+              {
+                "id": "on-a-day-i-choose",
+                "label": "On a day I choose",
+                "message": "Choose a day that tends to run you.",
+                "timeLabel": "Time",
+                "at": "10:00",
+                "day": "chosen",
+                "heading": "To choose again",
+                "title": "A moment to choose",
+                "body": "Whenever you’re ready."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. You can choose one another time."
+              }
+            ],
+            "opens": "quick"
+          },
+          "missed": {
+            "heading": "If you’ve missed three in a row",
+            "title": "Would another time help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "mask-drop-mirror-ritual",
+      "title": "Mask Drop Mirror Ritual",
+      "description": "Use it when you notice you’re performing. You’ll need a mirror and somewhere quiet.",
+      "tags": ["Availability"],
+      "durationSeconds": 240,
+      "librarySection": "rituals-practices"
+    },
+    {
+      "slug": "micro-connection-ritual",
+      "title": "Micro-Connection Ritual",
+      "description": "Use it when someone has been kind and you brushed it off, or when you’ve given all day and feel empty.",
+      "tags": ["Availability"],
+      "durationSeconds": 240,
+      "librarySection": "rituals-practices"
+    },
+    {
+      "slug": "i-have-a-place-here",
+      "title": "I Have a Place Here",
+      "description": "Use it when you feel on the outside looking in, even among people who like you, or before you walk into a room.",
+      "tags": ["Participation"],
+      "durationSeconds": 360,
+      "librarySection": "rituals-practices"
+    },
+    {
+      "slug": "today-i-choose",
+      "title": "Today I Choose",
+      "description": "Use it when your days are running you, or when you’ve drifted and want to come back.",
+      "tags": ["Participation"],
+      "durationSeconds": 360,
+      "librarySection": "rituals-practices",
+      "freeAccess": true
+    }
+  ]
+}

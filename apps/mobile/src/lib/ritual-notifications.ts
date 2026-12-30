@@ -4,9 +4,8 @@ import {
   isExerciseSlug,
   parseSavedReminders,
   plannedReminders,
+  withinLimit,
   type PlannedReminder,
-  type RitualReminders,
-  type SavedReminders,
 } from '@tnsi/core';
 import { storedRituals } from './ritual-store';
 
@@ -14,9 +13,10 @@ import { storedRituals } from './ritual-store';
  * A ritual's reminders as notifications the phone sends itself: nothing goes through a server, and no
  * push service is used. What to send and when is decided by `plannedReminders` in core.
  *
- * iPhones keep at most 64 waiting notifications per app. The four rituals use 60 at the very most;
- * check that total before adding another ritual with a seven-day reminder.
+ * iPhones keep at most 64 waiting notifications per app, so every ritual's reminders are put on the
+ * phone together: the soonest `MOST_WAITING`. The rest take their place as earlier ones are sent.
  */
+const MOST_WAITING = 60;
 const PREFIX = 'ritual:';
 const CHANNEL = 'reminders';
 
@@ -78,42 +78,30 @@ const inTurn = (run: () => Promise<void>): Promise<void> => {
   return next;
 };
 
-async function schedule(
-  slug: string,
-  reminders: RitualReminders,
-  saved: SavedReminders | null,
-): Promise<void> {
-  await cancelStartingWith(`${PREFIX}${slug}:`);
-  if (!saved) return;
-  for (const p of plannedReminders(reminders, saved, new Date())) {
-    await Notifications.scheduleNotificationAsync({
-      identifier: `${PREFIX}${slug}:${p.id}`,
-      content: { title: p.title, body: p.body, data: { ritual: slug, open: p.opens } },
-      trigger: triggerFor(p.trigger),
-    });
-  }
-}
-
-/** Makes what is waiting on the phone match these choices; `null` stops them all. */
-export const setRitualReminders = (
-  slug: string,
-  reminders: RitualReminders,
-  saved: SavedReminders | null,
-): Promise<void> => inTurn(() => schedule(slug, reminders, saved));
-
 /**
- * On every start and sign-in: this member's reminders, and nobody else's. Never asks for permission.
- * Signed out (`null`), the phone sends nothing.
+ * Makes what is waiting on the phone match what is stored: this member's reminders, and nobody else's.
+ * Runs on every start and sign-in, and whenever a choice changes. Never asks for permission. Signed
+ * out (`null`), the phone sends nothing.
  */
 export const syncAllRitualReminders = (userId: string | null): Promise<void> =>
   inTurn(async () => {
     await cancelStartingWith(PREFIX);
     if (!userId || !(await Notifications.getPermissionsAsync()).granted) return;
     await prepareChannel();
-    for (const { data, reminders } of storedRituals(userId)) {
-      const ritual = data.exercise.ritual;
+    const now = new Date();
+    const planned = storedRituals(userId).flatMap(({ data, reminders }) => {
+      const { slug, ritual } = data.exercise;
       const saved = ritual && parseSavedReminders(reminders, ritual.reminders);
-      if (ritual && saved) await schedule(data.exercise.slug, ritual.reminders, saved);
+      return ritual && saved
+        ? plannedReminders(ritual.reminders, saved, now).map((p) => ({ ...p, slug }))
+        : [];
+    });
+    for (const p of withinLimit(planned, MOST_WAITING)) {
+      await Notifications.scheduleNotificationAsync({
+        identifier: `${PREFIX}${p.slug}:${p.id}`,
+        content: { title: p.title, body: p.body, data: { ritual: p.slug, open: p.opens } },
+        trigger: triggerFor(p.trigger),
+      });
     }
   });
 

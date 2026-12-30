@@ -129,15 +129,15 @@ describe('moving through a ritual', () => {
   });
 
   it('Carry on returns to the same screen with everything still filled in', () => {
-    let visit = moveTo(newVisit(sigh, emptyRitualKept()), 'second-sigh');
+    let visit = moveTo(sigh, newVisit(sigh, emptyRitualKept()), 'second-sigh');
     visit = { ...visit, answers: { sound: 'tired', need: 'old' } };
     const paused = pauseVisit(sigh, visit);
     expect(paused).toMatchObject({ paused: true, answers: { sound: 'tired' } });
     expect(paused.answers.need).toBeUndefined();
-    expect(backFrom(paused)).toMatchObject({ place: 'second-sigh', paused: false });
-    expect(backFrom(backFrom(visit)!)).toBeNull();
+    expect(backFrom(sigh, paused)).toMatchObject({ place: 'second-sigh', paused: false });
+    expect(backFrom(sigh, backFrom(sigh, visit)!)).toBeNull();
     // From a reminder, Back goes to the first screen.
-    expect(backFrom(newVisit(sigh, emptyRitualKept(), 'silent-sigh'))!.place).toBe('start');
+    expect(backFrom(sigh, newVisit(sigh, emptyRitualKept(), 'silent-sigh'))!.place).toBe('start');
   });
 
   it('gets darker through The PowerDown Ritual only', () => {
@@ -246,7 +246,7 @@ describe('what stays on the device', () => {
       scent: 'rose',
     };
     for (const s of morning.screens) kept = keepFromScreen(morning, s, answers, kept, now);
-    expect(kept).toEqual({ seenWhy: false, toggles: ['no-hold'], written: {} });
+    expect(kept).toEqual({ seenWhy: false, toggles: ['no-hold'], written: {}, today: null });
     expect(ritualStartingAnswers(morning, kept)).toEqual({ 'no-hold': 'on' });
   });
 });
@@ -375,6 +375,7 @@ describe('reminders', () => {
       times: ['11:00'],
       lookBack: 'this-evening',
       lookBackAt: '19:30',
+      lookBackDay: null,
     });
     expect(choiceFromSaved(sigh.reminders, back, on(9, 12))).toEqual(emptyReminderChoice());
     expect(parseSavedReminders({ daily: { option: 'gone' } }, sigh.reminders)).toBeNull();

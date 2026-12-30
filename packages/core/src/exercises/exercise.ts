@@ -379,6 +379,7 @@ function parseRitualExercise(e: Record<string, unknown>): GuidedExercise | null 
         if (b.when && !/=$/.test(b.when)) return [];
         if (b.type === 'quote')
           return b.lines.some((l) => l.includes('{')) ? [] : [b.lines.join('\n')];
+        if (b.type === 'picture') return b.states[0]!.text ?? [];
         return b.type === 'text' || b.type === 'label' || b.type === 'line' ? [b.text] : [];
       })
       .concat(screen.note ?? [])
