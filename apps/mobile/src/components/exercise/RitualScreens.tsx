@@ -183,7 +183,7 @@ export function RitualScreens({
       recorded.current = false;
       return setVisit(newVisit(ritual, now));
     }
-    if (to === ritualScreen(ritual, 'finish').id) complete();
+    if (ritual.screens.find((s) => s.id === to)?.role === 'finish') complete();
     if (to === ritualScreen(ritual, 'quick').id) didItToday();
     if (saved?.lookBack && ritual.screens.find((s) => s.id === to)?.role === 'look-back-end') {
       void changeReminders(lookBackDone(saved));
@@ -319,6 +319,9 @@ export function RitualScreens({
           ) : (
             why
           )}
+          {ritual.link ? (
+            <TextLink label={ritual.link.text} onPress={() => follow(ritual.link!.to)} />
+          ) : null}
           <TextLink label={T.myReminders} onPress={() => follow('reminders')} />
         </View>
       </>
@@ -356,6 +359,7 @@ export function RitualScreens({
           answers={visit.answers}
           setAnswers={setAnswers}
           onTouching={onTouching}
+          onGo={follow}
           onLink={(to) =>
             router.push({ pathname: '/practices/exercise/[slug]', params: { slug: to } })
           }
@@ -685,6 +689,7 @@ function Blocks({
   answers,
   setAnswers,
   onTouching,
+  onGo,
   onLink,
 }: {
   ritual: Ritual;
@@ -693,6 +698,7 @@ function Blocks({
   answers: RitualAnswers;
   setAnswers: (change: (a: RitualAnswers) => RitualAnswers) => void;
   onTouching: (touching: boolean) => void;
+  onGo: (to: string) => void;
   onLink: (slug: string) => void;
 }) {
   const column = useColumns();
@@ -807,18 +813,30 @@ function Blocks({
         );
       case 'points':
         return (
-          <View style={[styles.box, styles.gapSmall, { backgroundColor: boxColour }]}>
-            <Words color={C.gold} style={styles.bold}>
-              {b.text}
-            </Words>
-            {b.lines.map((line) => (
-              <View key={line} style={styles.point}>
-                <Words>•</Words>
-                <Words style={styles.flex}>{line}</Words>
+          <View
+            style={
+              b.text ? [styles.box, styles.gapSmall, { backgroundColor: boxColour }] : styles.gap
+            }
+          >
+            {b.text ? (
+              <Words color={C.gold} style={styles.bold}>
+                {b.text}
+              </Words>
+            ) : null}
+            {b.lines.map((line, i) => (
+              <View key={line} style={styles.point} accessible>
+                <Words color={b.numbered ? C.gold : C.text} style={b.numbered && styles.number}>
+                  {b.numbered ? i + 1 : '•'}
+                </Words>
+                <View style={styles.flex}>
+                  <Bold text={line} />
+                </View>
               </View>
             ))}
           </View>
         );
+      case 'button':
+        return <SecondButton label={b.text} onPress={() => onGo(b.to)} />;
       case 'choice':
         return (
           <View style={styles.gap}>
@@ -1314,6 +1332,7 @@ const styles = StyleSheet.create({
   quote: { borderWidth: 1, borderColor: C.gold, borderRadius: 16, padding: 18, gap: 12 },
   line: { borderTopWidth: 2, borderTopColor: C.button, paddingTop: 14, marginTop: 4 },
   point: { flexDirection: 'row', gap: 10 },
+  number: { fontWeight: '700', minWidth: 14 },
   options: { flexDirection: 'row', flexWrap: 'wrap', gap: 9 },
   option: {
     flexGrow: 1,
@@ -1387,6 +1406,11 @@ const styles = StyleSheet.create({
     borderColor: C.border,
     paddingHorizontal: 18,
   },
-  links: { flexDirection: 'row', justifyContent: 'space-between' },
+  links: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
+    columnGap: 16,
+  },
   link: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
 });

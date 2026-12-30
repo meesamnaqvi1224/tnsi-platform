@@ -10,32 +10,39 @@ import {
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
-import Svg, { Circle, G, Path } from 'react-native-svg';
+import Svg, { Circle, Ellipse, G, Path } from 'react-native-svg';
 import {
   CIRCLE,
   circleLook,
-  circleScale,
   FEET,
   FEET_FILL_MS,
+  isLayeredScene,
+  isPictureDone,
   LIGHT,
   LIGHT_MOVE_MS,
   lightStop,
+  markWhenDone,
   MASK,
   MASK_FADE_MS,
   PICTURE_WIDTH,
+  pictureLayers,
   pictureMark,
   pictureStateIndex,
   restingAt,
   RITUAL_COLORS as C,
   RITUAL_LIGHT,
+  sceneBox,
+  sceneScale,
   sceneTouch,
   touchEnd,
   touchMove,
   touchStart,
+  warmthOf,
   WORD,
   wordSize,
   type RitualAnswers,
   type RitualHand,
+  type RitualLayer,
   type RitualPicture as Picture,
   type Touching,
 } from '@tnsi/core';
@@ -68,7 +75,7 @@ export function RitualPicture(props: Props) {
   const state = pictureStateIndex(picture, answers);
   const mark = answers[pictureMark(picture)];
   const [width, setWidth] = useState(0);
-  const scale = (width / PICTURE_WIDTH) * circleScale(scene);
+  const scale = (width / PICTURE_WIDTH) * sceneScale(scene);
   // The finger is followed in a ref, so no touch is lost between two drawings of the screen.
   const finger = useRef<Touching | null>(null);
   const [touching, setTouching] = useState<Touching | null>(null);
@@ -98,7 +105,7 @@ export function RitualPicture(props: Props) {
       onDone(end.mark);
     } else {
       onMark(end.mark);
-      onHand(t.touch === 'tap' ? null : 'early');
+      onHand(t.touch === 'tap' || t.touch === 'stir' ? null : 'early');
     }
   };
   const moved = (next: Touching) => {
@@ -107,33 +114,42 @@ export function RitualPicture(props: Props) {
       follow(null);
       onTouching(false);
       onHand(null);
-      onDone(undefined);
+      onDone(markWhenDone(next));
       return;
     }
     follow(next);
     if (next.touch === 'trace') onMark(next.mark);
+    if (next.touch === 'stir') onHand(next.fast ? 'early' : 'during');
   };
   const touch = sceneTouch(scene, state);
 
-  const drawing =
-    scene === 'mask' ? (
-      <Mask state={state} scale={scale} reduceMotion={reduceMotion} />
-    ) : scene === 'light' ? (
-      <Light
-        state={state}
-        staysNear={!!picture.other && !!answers[picture.other]}
-        scale={scale}
-        reduceMotion={reduceMotion}
-      />
-    ) : scene === 'feet' ? (
-      <Feet full={state > 0} held={!!touching} scale={scale} reduceMotion={reduceMotion} />
-    ) : scene.startsWith('word') ? (
-      <WordCard {...props} state={state} scale={scale} touching={touching} mark={mark} />
-    ) : (
-      <LightCircle {...props} state={state} scale={scale} touching={touching} mark={mark} />
-    );
-  const height =
-    scene === 'mask'
+  const layered = isLayeredScene(scene);
+  const drawing = layered ? (
+    pictureLayers(scene, state, isPictureDone(picture, answers), {
+      lit: props.lit,
+      at: touching?.at ?? restingAt(scene, state, mark),
+      warmth: warmthOf(touching?.mark ?? mark),
+      held: touching !== null,
+    }).map((l) => <Layer key={l.key} layer={l} scale={scale} reduceMotion={reduceMotion} />)
+  ) : scene === 'mask' ? (
+    <Mask state={state} scale={scale} reduceMotion={reduceMotion} />
+  ) : scene === 'light' ? (
+    <Light
+      state={state}
+      staysNear={!!picture.other && !!answers[picture.other]}
+      scale={scale}
+      reduceMotion={reduceMotion}
+    />
+  ) : scene === 'feet' ? (
+    <Feet full={state > 0} held={!!touching} scale={scale} reduceMotion={reduceMotion} />
+  ) : scene.startsWith('word') ? (
+    <WordCard {...props} state={state} scale={scale} touching={touching} mark={mark} />
+  ) : (
+    <LightCircle {...props} state={state} scale={scale} touching={touching} mark={mark} />
+  );
+  const height = layered
+    ? sceneBox(scene).height
+    : scene === 'mask'
       ? MASK.height
       : scene === 'light'
         ? LIGHT.height
@@ -265,6 +281,94 @@ const round = (x: number, y: number, r: number, scale: number): ViewStyle => ({
 });
 
 /* ----------------------------------------------------------------- drawings */
+
+function Layer({
+  layer: l,
+  scale,
+  reduceMotion,
+}: {
+  layer: RitualLayer;
+  scale: number;
+  reduceMotion: boolean;
+}) {
+  const [now] = useState(() => ({
+    at: new Animated.ValueXY(l.at),
+    size: new Animated.Value(l.scale),
+    opacity: new Animated.Value(l.opacity),
+  }));
+  const { x, y } = l.at;
+  const { scale: size, opacity, live = false, jumps = false, ms = SLOW, delay = 0 } = l;
+  useEffect(() => {
+    const atOnce = live || reduceMotion;
+    const to = (
+      value: Animated.Value | Animated.ValueXY,
+      toValue: number | { x: number; y: number },
+    ) =>
+      Animated.timing(value, {
+        toValue,
+        duration: ms,
+        delay,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      });
+    if (atOnce || jumps) now.at.setValue({ x, y });
+    if (atOnce) {
+      now.size.setValue(size);
+      now.opacity.setValue(opacity);
+      return;
+    }
+    const move = Animated.parallel([
+      ...(jumps ? [] : [to(now.at, { x, y })]),
+      to(now.size, size),
+      to(now.opacity, opacity),
+    ]);
+    move.start();
+    return () => move.stop();
+  }, [now, x, y, size, opacity, live, jumps, ms, delay, reduceMotion]);
+
+  const { shape } = l;
+  // Room for the line round the edge.
+  const room = l.strokeWidth ?? 0;
+  const w = (shape.type === 'ellipse' ? 2 * shape.rx : shape.w) + 2 * room;
+  const h = (shape.type === 'ellipse' ? 2 * shape.ry : shape.h) + 2 * room;
+  const paint = {
+    fill: l.fill ?? 'none',
+    stroke: l.stroke,
+    strokeWidth: l.strokeWidth,
+    strokeLinejoin: 'bevel' as const,
+  };
+  return (
+    <Animated.View
+      style={{
+        position: 'absolute',
+        left: (-w / 2) * scale,
+        top: (-h / 2) * scale,
+        opacity: now.opacity,
+        transform: [
+          { translateX: Animated.multiply(now.at.x, scale) },
+          { translateY: Animated.multiply(now.at.y, scale) },
+          { scale: now.size },
+        ],
+      }}
+    >
+      <Svg
+        width={w * scale}
+        height={h * scale}
+        viewBox={
+          shape.type === 'ellipse' ? `${-w / 2} ${-h / 2} ${w} ${h}` : `${-room} ${-room} ${w} ${h}`
+        }
+      >
+        {shape.type === 'ellipse' ? (
+          <Ellipse cx={0} cy={0} rx={shape.rx} ry={shape.ry} {...paint} />
+        ) : (
+          <G transform={l.mirror ? `translate(${shape.w} 0) scale(-1 1)` : undefined}>
+            <Path d={shape.d} {...paint} />
+          </G>
+        )}
+      </Svg>
+    </Animated.View>
+  );
+}
 
 type Drawn = { state: number; scale: number; reduceMotion: boolean };
 

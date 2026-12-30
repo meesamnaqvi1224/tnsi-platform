@@ -12,6 +12,7 @@
  */
 import {
   belongDot,
+  isLayeredScene,
   isRitualScene,
   litDots,
   RITUAL_SCENES,
@@ -108,7 +109,10 @@ export type RitualBlock = { when: string | null } & (
     }
   /** The words and the button that go with a picture. */
   | { type: 'guide'; picture: string }
-  | { type: 'points'; text: string; lines: string[] }
+  /** A list. With words over it, in a box; `numbered` for steps to follow, each "**name**" then words. */
+  | { type: 'points'; text: string | null; lines: string[]; numbered: boolean }
+  /** A button among the words, leading to another screen. */
+  | { type: 'button'; text: string; to: string }
   | {
       type: 'choice';
       id: string;
@@ -127,6 +131,8 @@ export type RitualBlock = { when: string | null } & (
       own: string | null;
       /** Kept on their device until midnight, with `own`. */
       today: boolean;
+      /** Kept on their device and chosen already next time. They can always change it. */
+      remember: boolean;
     }
   | {
       type: 'toggle';
@@ -160,7 +166,10 @@ export type RitualBlock = { when: string | null } & (
 );
 
 export type RitualRole =
-  'why' | 'step' | 'finish' | 'quick' | 'look-back' | 'look-back-end' | 'pause';
+  'why' | 'step' | 'finish' | 'quick' | 'look-back' | 'look-back-end' | 'pause' | 'extra';
+
+/** A button in place of the usual one, leading to a screen by its id, or to `start`. */
+export type RitualWay = { text: string; to: string; second: boolean; when: string | null };
 
 export type RitualScreen = {
   id: string;
@@ -178,6 +187,8 @@ export type RitualScreen = {
   next: string | null;
   /** The second button's words. */
   second: string | null;
+  /** Buttons that lead somewhere else. The first one that applies takes the usual one's place. */
+  ways: RitualWay[];
   /** How far the lights have gone down (an index into RITUAL_SHADES). */
   shade: number;
 };
@@ -192,6 +203,8 @@ export type Ritual = {
   short: string;
   /** The look-back link. Some rituals have no look-back. */
   lookBack: string | null;
+  /** Another link on the first screen, e.g. "Real water". */
+  link: { text: string; to: string } | null;
   screens: RitualScreen[];
   reminders: RitualReminders;
 };
@@ -229,7 +242,8 @@ const str = (v: unknown, max = 600): string | null => {
 };
 const ID = /^[a-z0-9-]{1,40}$/;
 const id = (v: unknown): string | null => (typeof v === 'string' && ID.test(v) ? v : null);
-const WHEN = /^([a-z0-9-]{1,40})(!?=)([a-z0-9-]{0,40})$/;
+/** `|` between two or more answers means any of them; an empty one means nothing chosen. */
+const WHEN = /^([a-z0-9-]{1,40})(!?=)([a-z0-9|-]{0,120})$/;
 
 /** Every entry parsed, or `null` when any is not valid: a screen is never shown with words missing. */
 function all<T>(v: unknown, parse: (x: unknown) => T | null): T[] | null {
@@ -296,7 +310,11 @@ function parseBlock(v: unknown): RitualBlock | null {
     case 'quote':
       return lines ? { type: 'quote', when, lines } : null;
     case 'points':
-      return text && lines ? { type: 'points', when, text, lines } : null;
+      return lines ? { type: 'points', when, text, lines, numbered: b.numbered === true } : null;
+    case 'button': {
+      const to = id(b.to);
+      return text && to ? { type: 'button', when, text, to } : null;
+    }
     case 'answers': {
       const ids = some(all(b.lines, id));
       return ids ? { type: 'answers', when, ids } : null;
@@ -351,6 +369,7 @@ function parseBlock(v: unknown): RitualBlock | null {
         removed: str(b.removed),
         own: id(b.own),
         today: b.today === true,
+        remember: b.remember === true,
       };
     }
     case 'toggle': {
@@ -410,7 +429,18 @@ const ROLES: readonly RitualRole[] = [
   'look-back',
   'look-back-end',
   'pause',
+  'extra',
 ];
+
+function parseWay(v: unknown): RitualWay | null {
+  const w = record(v);
+  const text = str(w?.text, 60);
+  const to = id(w?.to);
+  const when = parseWhen(w?.when);
+  return w && text && to && when !== undefined
+    ? { text, to, second: w.second === true, when }
+    : null;
+}
 
 function parseScreen(v: unknown): RitualScreen | null {
   const s = record(v);
@@ -419,7 +449,8 @@ function parseScreen(v: unknown): RitualScreen | null {
   const eyebrow = str(s?.eyebrow, 80);
   const heading = str(s?.heading, 200);
   const blocks = some(all(s?.blocks, parseBlock));
-  if (!s || !screenId || !role || !eyebrow || !heading || !blocks) return null;
+  const ways = all(s?.ways ?? [], parseWay);
+  if (!s || !screenId || !role || !eyebrow || !heading || !blocks || !ways) return null;
   const step = typeof s.step === 'number' && Number.isInteger(s.step) && s.step > 0 ? s.step : null;
   if (role === 'step' && step === null) return null;
   const other = record(s.otherHeading);
@@ -438,6 +469,7 @@ function parseScreen(v: unknown): RitualScreen | null {
     note: str(s.note, 300),
     next: str(s.next, 60),
     second: str(s.second, 60),
+    ways,
     shade,
   };
 }
@@ -466,19 +498,37 @@ export function parseRitual(raw: unknown): Ritual | null {
   if (!eyebrow || !tagline || !useWhen || !intro || !begin || !short) return null;
   if (!outline || !screens || !reminders) return null;
 
-  // Every kind of screen once, any number of steps in order, and names that are not used twice.
+  const rawLink = record(r.link);
+  const link = rawLink && parseWay(rawLink);
+  if (rawLink && !link) return null;
+
+  // Every kind of screen once, any number of steps in order, and names that are not used twice. There
+  // can be a second way to finish, and extra screens, as long as something leads to them.
   if (new Set(screens.map((s) => s.id)).size !== screens.length) return null;
   for (const role of ROLES) {
     const n = screens.filter((s) => s.role === role).length;
+    if (role === 'extra') continue;
     const needed = role === 'look-back' || role === 'look-back-end' ? (lookBack ? 1 : 0) : 1;
-    if (role === 'step' ? n === 0 : n !== needed) return null;
+    if (role === 'step' || role === 'finish' ? n === 0 : n !== needed) return null;
   }
   const steps = screens.filter((s) => s.role === 'step').map((s) => s.step!);
   if (steps.some((n, i) => n > outline.length || (i > 0 && n < steps[i - 1]!))) return null;
 
   // An answer named in a `when`, a quote or an "answers" box must exist, or words would go missing.
   const blocks = screens.flatMap((s) => s.blocks);
+  const ways = screens.flatMap((s) => s.ways);
+  const leadsTo = [
+    ...(link ? [link.to] : []),
+    ...ways.map((w) => w.to),
+    ...blocks.flatMap((b) => (b.type === 'button' ? [b.to] : [])),
+  ];
+  if (leadsTo.some((to) => to !== 'start' && !screens.some((s) => s.id === to))) return null;
+  // An extra screen with no main button of its own would be a dead end.
+  const isEnd = (s: RitualScreen) => !s.ways.some((w) => !w.second && !w.when);
+  if (screens.some((s) => s.role === 'extra' && isEnd(s))) return null;
+
   const known = new Set(blocks.flatMap((b) => ('id' in b ? [b.id] : [])));
+  if (ways.some((w) => w.when && !known.has(WHEN.exec(w.when)![1]!))) return null;
   const pictures = new Set(blocks.flatMap((b) => (b.type === 'picture' ? [b.id] : [])));
   if (screens.some((s) => s.otherHeading && !known.has(WHEN.exec(s.otherHeading.when)![1]!))) {
     return null;
@@ -494,7 +544,19 @@ export function parseRitual(raw: unknown): Ritual | null {
     if (b.type === 'guide' && !pictures.has(b.picture)) return null;
     if (b.type === 'picture' && [b.from, b.other].some((x) => x && !known.has(x))) return null;
   }
-  return { eyebrow, tagline, useWhen, intro, outline, begin, short, lookBack, screens, reminders };
+  return {
+    eyebrow,
+    tagline,
+    useWhen,
+    intro,
+    outline,
+    begin,
+    short,
+    lookBack,
+    link: link ? { text: link.text, to: link.to } : null,
+    screens,
+    reminders,
+  };
 }
 
 /** The other rituals this one names in a link. */
@@ -548,19 +610,35 @@ export function placeAfter(ritual: Ritual, screen: RitualScreen): RitualPlace {
 
 export type RitualButton = { label: string; to: RitualPlace | 'begin' | 'resume' };
 
+export type RitualButtons = {
+  main: RitualButton | null;
+  /** The main button is an outline until the picture on the screen is done. It always works. */
+  quiet: boolean;
+  second: RitualButton | null;
+  canStop: boolean;
+};
+
 /** The buttons under a screen. The website cannot send reminders, so it never offers them. */
 export function ritualButtons(
   ritual: Ritual,
   screen: RitualScreen,
   answers: RitualAnswers,
   canRemind: boolean,
-): {
-  main: RitualButton | null;
-  /** The main button is an outline until the picture on the screen is done. It always works. */
-  quiet: boolean;
-  second: RitualButton | null;
-  canStop: boolean;
-} {
+): RitualButtons {
+  const usual = usualButtons(ritual, screen, answers, canRemind);
+  const way = (second: boolean): RitualButton | undefined => {
+    const w = screen.ways.find((x) => x.second === second && isShown(x.when, answers));
+    return w && { label: w.text, to: w.to };
+  };
+  return { ...usual, main: way(false) ?? usual.main, second: way(true) ?? usual.second };
+}
+
+function usualButtons(
+  ritual: Ritual,
+  screen: RitualScreen,
+  answers: RitualAnswers,
+  canRemind: boolean,
+): RitualButtons {
   const T = RITUAL_TEXT;
   const to = placeAfter(ritual, screen);
   const button = (label: string, target: RitualButton['to'] = to) => ({ label, to: target });
@@ -595,6 +673,7 @@ export function ritualButtons(
         second: button(T.notNow, 'start'),
       };
     case 'look-back-end':
+    case 'extra':
       return { ...none, main: button(T.done) };
     case 'pause':
       return {
@@ -675,7 +754,7 @@ export function placeToOpen(ritual: Ritual, open: unknown): RitualPlace {
 export function isShown(when: string | null, answers: RitualAnswers): boolean {
   const m = when ? WHEN.exec(when) : null;
   if (!m) return true;
-  const matches = (answers[m[1]!] ?? '') === m[3]!;
+  const matches = m[3]!.split('|').includes(answers[m[1]!] ?? '');
   return m[2] === '=' ? matches : !matches;
 }
 
@@ -775,7 +854,10 @@ export function markPicture(
   return next;
 }
 
-/** The gold lights that are lit on a circle: the ones they touched, or one for each choice. */
+/**
+ * What their choices light. On a circle, the gold lights they touched or one for each choice; in the
+ * layered pictures, which options are chosen, by their place in the list.
+ */
 export function litLights(
   ritual: Ritual,
   picture: RitualPicture,
@@ -783,7 +865,8 @@ export function litLights(
 ): number[] {
   const choice = choiceBehind(ritual, picture);
   if (!choice) return litDots(answers[pictureMark(picture)]);
-  return chosenOptions(choice, answers).map((o) => belongDot(choice.options.indexOf(o)));
+  const places = chosenOptions(choice, answers).map((o) => choice.options.indexOf(o));
+  return isLayeredScene(picture.scene) ? places : places.map(belongDot);
 }
 
 /** The words and the button's words for a picture as it is now. */
@@ -893,6 +976,8 @@ export type RitualKept = {
   seenWhy: boolean;
   /** Toggles to start with (`remember`). */
   toggles: string[];
+  /** Choices to start with (`remember`), by the choice's id. */
+  chosen: Record<string, string>;
   /** Words a later screen fills in again, by the box they were written in. */
   written: Record<string, { text: string; at: number }>;
   /** What they chose for today, and the day it was. Gone the next day. */
@@ -902,6 +987,7 @@ export type RitualKept = {
 export const emptyRitualKept = (): RitualKept => ({
   seenWhy: false,
   toggles: [],
+  chosen: {},
   written: {},
   today: null,
 });
@@ -936,6 +1022,10 @@ export function parseRitualKept(raw: unknown, ritual: Ritual, now: number): Ritu
   const toggles = Array.isArray(r.toggles) ? r.toggles : [];
   for (const b of blocks) {
     if (b.type === 'toggle' && b.remember && toggles.includes(b.id)) kept.toggles.push(b.id);
+    if (b.type === 'choice' && b.remember) {
+      const option = b.options.find((o) => o.id === record(r.chosen)?.[b.id]);
+      if (option) kept.chosen[b.id] = option.id;
+    }
     if (b.type !== 'input' || !b.prefillFrom) continue;
     const w = record(record(r.written)?.[b.prefillFrom]);
     const text = str(w?.text, RITUAL_INPUT_MAX);
@@ -964,6 +1054,7 @@ export function ritualStartingAnswers(
 ): RitualAnswers {
   const answers: RitualAnswers = kept.today?.day === localDay(now) ? { ...kept.today.answers } : {};
   for (const toggle of kept.toggles) answers[toggle] = 'on';
+  Object.assign(answers, kept.chosen);
   for (const b of ritual.screens.flatMap((s) => s.blocks)) {
     if (b.type === 'input' && b.prefillFrom && kept.written[b.prefillFrom]) {
       answers[b.id] = kept.written[b.prefillFrom]!.text;
@@ -973,7 +1064,7 @@ export function ritualStartingAnswers(
 }
 
 /**
- * What to keep after leaving a screen: remembered toggles, and the words a later screen fills in.
+ * What to keep after leaving a screen: remembered toggles and choices, and the words a later screen fills in.
  * Emptying either box deletes them.
  */
 export function keepFromScreen(
@@ -993,6 +1084,9 @@ export function keepFromScreen(
     if (b.type === 'toggle' && b.remember) {
       next.toggles = next.toggles.filter((t) => t !== b.id);
       if (answers[b.id]) next.toggles.push(b.id);
+    }
+    if (b.type === 'choice' && b.remember && answers[b.id]) {
+      next.chosen = { ...next.chosen, [b.id]: answers[b.id]! };
     }
     if (b.type !== 'input') continue;
     const text = answers[b.id]?.trim() ?? '';

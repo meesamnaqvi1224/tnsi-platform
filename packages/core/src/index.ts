@@ -13,6 +13,7 @@ export * from './exercises/self-talk';
 export * from './exercises/ritual';
 export * from './exercises/ritual-reminders';
 export * from './exercises/ritual-pictures';
+export * from './exercises/ritual-layers';
 export * from './return-path/geometry';
 export * from './return-path/constants';
 export * from './reflections';

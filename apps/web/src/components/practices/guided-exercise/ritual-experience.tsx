@@ -157,7 +157,7 @@ export function RitualExperience({
       recorded.current = false;
       return setVisit(newVisit(ritual, latest));
     }
-    if (to === ritualScreen(ritual, 'finish').id) complete();
+    if (ritual.screens.find((s) => s.id === to)?.role === 'finish') complete();
     setVisit((v) => moveTo(ritual, v, to));
   };
   const back = () => {
@@ -293,15 +293,26 @@ export function RitualExperience({
               >
                 {ritual.short}
               </button>
-              <button
-                type="button"
-                className={linkButton}
-                onClick={() =>
-                  follow(ritualScreen(ritual, ritual.lookBack ? 'look-back' : 'why').id)
-                }
-              >
-                {ritual.lookBack ?? T.whyThisHelps}
-              </button>
+              <div className="flex flex-wrap justify-between gap-x-6">
+                <button
+                  type="button"
+                  className={linkButton}
+                  onClick={() =>
+                    follow(ritualScreen(ritual, ritual.lookBack ? 'look-back' : 'why').id)
+                  }
+                >
+                  {ritual.lookBack ?? T.whyThisHelps}
+                </button>
+                {ritual.link ? (
+                  <button
+                    type="button"
+                    className={linkButton}
+                    onClick={() => follow(ritual.link!.to)}
+                  >
+                    {ritual.link.text}
+                  </button>
+                ) : null}
+              </div>
             </div>
           </main>
         ) : (
@@ -316,6 +327,7 @@ export function RitualExperience({
               screen={screen}
               answers={visit.answers}
               setAnswers={setAnswers}
+              onGo={follow}
             />
             <div className="mt-auto flex flex-col gap-3 pt-6">
               {screen.note ? <p className="text-sm text-(--rt-soft)">{screen.note}</p> : null}
@@ -393,11 +405,13 @@ function Blocks({
   screen,
   answers,
   setAnswers,
+  onGo,
 }: {
   ritual: Ritual;
   screen: RitualScreen;
   answers: RitualAnswers;
   setAnswers: (change: (a: RitualAnswers) => RitualAnswers) => void;
+  onGo: (to: string) => void;
 }) {
   const uid = React.useId();
   // What a finger is doing to the picture just now, which can change the words under it.
@@ -520,16 +534,34 @@ function Blocks({
           </>
         );
       }
-      case 'points':
+      case 'points': {
+        const List = b.numbered ? 'ol' : 'ul';
         return (
-          <div className={box}>
-            <p className="font-semibold text-(--rt-gold)">{b.text}</p>
-            <ul className="mt-2 flex list-disc flex-col gap-1.5 pl-5">
+          <div className={b.text ? box : 'text-base leading-relaxed'}>
+            {b.text ? <p className="mb-2 font-semibold text-(--rt-gold)">{b.text}</p> : null}
+            <List
+              className={cn(
+                'flex flex-col pl-5',
+                b.text ? 'gap-1.5' : 'gap-3',
+                b.numbered
+                  ? 'list-decimal marker:font-semibold marker:text-(--rt-gold)'
+                  : 'list-disc',
+              )}
+            >
               {b.lines.map((line) => (
-                <li key={line}>{line}</li>
+                <li key={line} className="pl-1 whitespace-pre-line">
+                  <Bold text={line} />
+                </li>
               ))}
-            </ul>
+            </List>
           </div>
+        );
+      }
+      case 'button':
+        return (
+          <button type="button" className={outlineButton} onClick={() => onGo(b.to)}>
+            {b.text}
+          </button>
         );
       case 'choice':
         return (

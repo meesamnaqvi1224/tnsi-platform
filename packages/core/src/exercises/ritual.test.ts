@@ -246,7 +246,13 @@ describe('what stays on the device', () => {
       scent: 'rose',
     };
     for (const s of morning.screens) kept = keepFromScreen(morning, s, answers, kept, now);
-    expect(kept).toEqual({ seenWhy: false, toggles: ['no-hold'], written: {}, today: null });
+    expect(kept).toEqual({
+      seenWhy: false,
+      chosen: {},
+      toggles: ['no-hold'],
+      written: {},
+      today: null,
+    });
     expect(ritualStartingAnswers(morning, kept)).toEqual({ 'no-hold': 'on' });
   });
 });

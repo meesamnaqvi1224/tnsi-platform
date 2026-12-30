@@ -9,14 +9,19 @@ import { RitualExperience } from './ritual-experience';
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@/lib/record-exercise-completion', () => ({ recordExerciseCompletion: vi.fn() }));
 
-const manifest = JSON.parse(readFileSync('../../content/exercises/rituals-v2.json', 'utf8')) as {
-  exercises: { slug: string }[];
-};
+const exercises = ['rituals-v2.json', 'rituals-v3.json'].flatMap(
+  (file) =>
+    (
+      JSON.parse(readFileSync(`../../content/exercises/${file}`, 'utf8')) as {
+        exercises: { slug: string }[];
+      }
+    ).exercises,
+);
 let root: Root;
 let box: HTMLElement;
 /** Opens a ritual, and waits for what this browser has kept to be read. */
 const open = async (slug: string) => {
-  const exercise = parseGuidedExercise(manifest.exercises.find((e) => e.slug === slug))!;
+  const exercise = parseGuidedExercise(exercises.find((e) => e.slug === slug))!;
   box = document.body.appendChild(document.createElement('div'));
   root = createRoot(box);
   await act(async () => {
@@ -109,5 +114,83 @@ describe('RitualExperience', () => {
     expect(picture().textContent).toContain('curious');
     tap('Bring it back for me');
     expect(box.textContent).toContain('“I can choose again.”');
+  });
+
+  it('Let the Water Hold You: "Real water" leads through its own two screens to the finish', async () => {
+    await open('let-the-water-hold-you');
+    expect(button('Later that day')).toBeUndefined();
+    tap('Real water');
+    expect(heading()).toBe('Keep it warm, not hot');
+    tap('Read all six steps');
+    expect(box.querySelectorAll('ol > li')).toHaveLength(6);
+    tap('Back');
+    expect(heading()).toBe('Keep it warm, not hot');
+    tap('Read all six steps');
+    tap('I’m back');
+    expect(heading()).toBe('How do you feel?');
+    // The website cannot send reminders, so it does not offer them.
+    expect(button('Set my reminders')).toBeUndefined();
+    tap('Done');
+    tap('Real water');
+    tap('Use the water on the screen');
+    expect(heading()).toBe('What’s still not finished?');
+  });
+
+  it('Let the Water Hold You: Next always works, and is the main button once the picture is done', async () => {
+    await open('let-the-water-hold-you');
+    tap('Begin, 8 minutes');
+    tap('Give yourself permission');
+    expect(button('Work')).toBeDefined();
+    const quiet = button('Next')!.className;
+    tap('Or breathe out, then tap here');
+    expect(button('Work')).toBeUndefined();
+    expect(button('Next')!.className).not.toBe(quiet);
+    expect(box.textContent).toContain('“It isn’t all finished. I can still rest.”');
+    for (let i = 0; i < 6; i++) tap(button('Next') ? 'Next' : 'Finish');
+    expect(heading()).toBe('How do you feel?');
+  });
+
+  it('Open Hands: several things can be chosen and taken away again', async () => {
+    await open('open-hands');
+    tap('Begin, 6 minutes');
+    tap('See what’s in your hands');
+    const pressed = () =>
+      [...box.querySelectorAll('[aria-pressed="true"]')].map((b) => b.textContent);
+    tap('Time');
+    tap('Love');
+    expect(pressed()).toEqual(['Time', 'Love']);
+    tap('Time');
+    expect(pressed()).toEqual(['Love']);
+  });
+
+  it('Open Hands: "Keep it all today" has a finish of its own', async () => {
+    await open('open-hands');
+    tap('Begin, 6 minutes');
+    tap('See what’s in your hands');
+    for (let i = 0; i < 3; i++) tap('Next');
+    expect(heading()).toBe('Keep the light close.');
+    expect(button('Keep it all today')).toBeUndefined();
+    tap('Or breathe in and out, then tap here');
+    tap('Keep it all today');
+    expect(heading()).toBe('Keeping it all is allowed.');
+    tap('Done');
+    expect(heading()).toBe('Open Hands');
+  });
+
+  it('Circle Trace of Presence: remembers where they like to draw the circle', async () => {
+    await open('circle-trace-of-presence');
+    tap('Begin, 2 minutes');
+    tap('Catch the spiral');
+    tap('Next');
+    tap('My thigh');
+    tap('Next');
+    expect(picture().getAttribute('aria-label')).toBe('A small gold circle');
+    close();
+    await open('circle-trace-of-presence');
+    // "Why this helps" is only the first time.
+    tap('Begin, 2 minutes');
+    expect(heading()).toBe('You’ve been carried away.');
+    tap('Next');
+    expect(button('My thigh')!.getAttribute('aria-pressed')).toBe('true');
   });
 });

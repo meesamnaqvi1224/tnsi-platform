@@ -5,16 +5,22 @@
  * so the website and the app draw and behave the same. The words are content (see `picture` in ./ritual).
  *
  * Every movement also has a button that does the same thing. Nothing is timed, scored or an error.
+ *
+ * The later pictures (the hands, the water, the stone) are lists of layers: see ./ritual-layers.
  */
+import { onWater, PICTURE_WIDTH, sceneBox, sceneTrack, stirred, tapSpot } from './ritual-layers';
 
 /** What a finger does to the picture; `null` where only the button moves it on. */
-export type RitualTouch = 'tap' | 'hold' | 'trace' | 'slide-in' | 'slide-away' | 'slide-back';
+export type RitualTouch =
+  'tap' | 'hold' | 'trace' | 'slide-in' | 'slide-away' | 'slide-back' | 'slide' | 'stir';
 
 type Scene = {
   /** One per state, in order. The last state is "done". */
   touch: (RitualTouch | null)[];
   /** The button is the plain way to do it rather than the main one, so it is an outline. */
   softButton?: boolean;
+  /** Drawn from the layers in ./ritual-layers. */
+  layers?: boolean;
 };
 
 export const RITUAL_SCENES = {
@@ -35,6 +41,36 @@ export const RITUAL_SCENES = {
   'circle-stay': { touch: ['tap', 'tap', 'tap', null] },
   /** Their light in its place, just shown. */
   'circle-in': { touch: [null] },
+  /** An open hand, with and without the small circle on it, and the circle by itself. */
+  hand: { touch: [null], layers: true },
+  'hand-circle': { touch: [null], layers: true },
+  ring: { touch: [null], layers: true },
+  /** A bowl of water. It is a little warmer each time they touch, warm, hold or thank it. */
+  'water-first': { touch: ['tap', null], layers: true },
+  'water-warm': { touch: ['stir', null], softButton: true, layers: true },
+  'water-hold': { touch: ['hold', 'hold', 'hold', null], layers: true },
+  'water-thanks': { touch: ['tap', null], layers: true },
+  'water-drain': { touch: ['slide', null], softButton: true, layers: true },
+  'water-breath': { touch: ['tap', null], layers: true },
+  /** A small gold light that gains a ring with each breath. */
+  'water-light': { touch: ['tap', 'tap', 'tap', null], layers: true },
+  /** Two open hands and a light. In `collect`, one light for each thing they have chosen. */
+  'hands-collect': { touch: [null], layers: true },
+  'hands-tap': { touch: ['tap', null], layers: true },
+  'hands-away': { touch: ['slide', 'slide', null], softButton: true, layers: true },
+  'hands-hold': { touch: ['hold', null], layers: true },
+  /** A small light lifts once they have chosen what to give. */
+  'hands-offer': { touch: [null], layers: true },
+  'hands-give': { touch: ['slide', null], softButton: true, layers: true },
+  'hands-return': { touch: ['slide', null], softButton: true, layers: true },
+  'hands-still': { touch: [null], layers: true },
+  /** A stone. Grey until they choose, in `warm`; one ripple for each choice, in `ripples`. */
+  'stone-warm': { touch: [null], layers: true },
+  'stone-hold': { touch: ['hold', null], layers: true },
+  'stone-ripples': { touch: [null], layers: true },
+  'stone-away': { touch: ['slide', null], softButton: true, layers: true },
+  stone: { touch: [null], layers: true },
+  'stone-water': { touch: ['slide', null], softButton: true, layers: true },
 } as const satisfies Record<string, Scene>;
 
 export type RitualScene = keyof typeof RITUAL_SCENES;
@@ -44,11 +80,10 @@ export const sceneTouch = (scene: RitualScene, state: number): RitualTouch | nul
   RITUAL_SCENES[scene].touch[state] ?? null;
 export const sceneHasSoftButton = (scene: RitualScene): boolean =>
   'softButton' in RITUAL_SCENES[scene];
+export const isLayeredScene = (scene: RitualScene): boolean => 'layers' in RITUAL_SCENES[scene];
 
 /* ------------------------------------------------------------------- shapes */
 
-/** Every drawing is this wide: the width of the words on the screen. */
-export const PICTURE_WIDTH = 543;
 const MIDDLE = PICTURE_WIDTH / 2;
 
 export const RITUAL_LIGHT = '#F0D08A';
@@ -133,9 +168,15 @@ export const CIRCLE = {
 const BELONG_DOTS = [5, 2, 8, 10, 0, 6];
 export const belongDot = (option: number): number => BELONG_DOTS[option % BELONG_DOTS.length]!;
 
-/** How big the circle is drawn: smaller where there is more on the screen. */
-export const circleScale = (scene: RitualScene): number =>
-  scene === 'circle-belong' ? 0.8 : scene === 'circle-in' ? 0.64 : 1;
+/** How much of the width a picture takes: smaller where there is more on the screen. */
+export const sceneScale = (scene: RitualScene): number =>
+  scene === 'circle-belong'
+    ? 0.8
+    : scene === 'circle-in'
+      ? 0.64
+      : isLayeredScene(scene)
+        ? sceneBox(scene).size
+        : 1;
 
 export type CircleLight = 'dim' | 'on' | 'glow';
 /** How the circle looks: each gold light, the middle, the empty space and where their light is. */
@@ -222,12 +263,22 @@ export const litDots = numbers;
  */
 export function restingAt(scene: RitualScene, state: number, mark: string | undefined): Point {
   const [x, y] = numbers(mark);
+  if (isLayeredScene(scene)) {
+    const from = sceneTrack(scene, state)?.from ?? { x: MIDDLE, y: sceneBox(scene).height / 2 };
+    // The middle of the water, for ripples that nobody's finger started.
+    const start = scene.startsWith('water') && scene !== 'water-drain' ? onWater(WATER) : from;
+    return { x: x ?? start.x, y: y ?? start.y };
+  }
   if (isWord(scene)) {
     return { x: sceneTouch(scene, state) === 'slide-back' ? (x ?? WORD.edge) : 0, y: 0 };
   }
   if (circleLook(scene, state, []).inside) return { x: CIRCLE.space.x, y: CIRCLE.y };
   return { x: x ?? CIRCLE.self.x, y: y ?? CIRCLE.y };
 }
+
+const WATER = { x: MIDDLE, y: 84 };
+/** How warm they have made the water, from 0 to 1. */
+export const warmthOf = (mark: string | undefined): number => numbers(mark)[2] ?? 0;
 
 /** A finger on the picture. `null` from `touchStart` means it was not on anything that moves. */
 export type Touching = {
@@ -242,6 +293,11 @@ export type Touching = {
   mark: string | undefined;
   /** This part is finished without waiting for them to let go. */
   done: boolean;
+  /** Which moment of the picture this is. */
+  state: number;
+  /** When and where the finger was last, and whether it is going faster than the words ask. */
+  last: { at: Point; when: number; speed: number };
+  fast: boolean;
 };
 
 export function touchStart(
@@ -254,6 +310,25 @@ export function touchStart(
   const touch = sceneTouch(scene, state);
   if (!touch) return null;
   const rest = restingAt(scene, state, mark);
+  const started = {
+    touch,
+    scene,
+    state,
+    from: p,
+    rest,
+    since: now,
+    mark,
+    done: false,
+    fast: false,
+  };
+  const last = { at: p, when: now, speed: 0 };
+  if (isLayeredScene(scene)) {
+    const spot = tapSpot(scene, touch);
+    const track = sceneTrack(scene, state);
+    if (spot && apart(p, spot.at) > spot.r) return null;
+    if (track && !track.anywhere && apart(p, rest) > 75) return null;
+    return { ...started, at: track ? rest : onWater(p), last };
+  }
   if (touch !== 'hold' && touch !== 'trace') {
     const onIt = isWord(scene)
       ? Math.abs(p.x - MIDDLE - rest.x) < WORD.width / 2 + 20 &&
@@ -261,10 +336,10 @@ export function touchStart(
       : apart(p, rest) < 60;
     if (!onIt) return null;
   }
-  return touchMove({ touch, scene, from: p, rest, at: rest, since: now, mark, done: false }, p);
+  return touchMove({ ...started, at: rest, last }, p, now);
 }
 
-export function touchMove(t: Touching, p: Point): Touching {
+export function touchMove(t: Touching, p: Point, now = Date.now()): Touching {
   if (t.done) return t;
   switch (t.touch) {
     case 'trace': {
@@ -287,10 +362,26 @@ export function touchMove(t: Touching, p: Point): Touching {
       const past = t.touch === 'slide-back' && x * t.rest.x < 0;
       return { ...t, at: { x: past ? 0 : x, y: 0 } };
     }
+    case 'slide': {
+      const track = sceneTrack(t.scene, t.state)!;
+      const at = track.keep({ x: t.rest.x + p.x - t.from.x, y: t.rest.y + p.y - t.from.y });
+      return { ...t, at, done: !track.onRelease && track.arrived(at) };
+    }
+    case 'stir': {
+      const before = { warmth: warmthOf(t.mark), speed: t.last.speed, fast: t.fast };
+      const { warmth, speed, fast } = stirred(before, apart(t.last.at, p), now - t.last.when);
+      const at = onWater(p);
+      const mark = [at.x, at.y, warmth].map((n) => +n.toFixed(3)).join(',');
+      return { ...t, at, mark, fast, last: { at: p, when: now, speed }, done: warmth === 1 };
+    }
     default:
       return t;
   }
 }
+
+/** What to keep when a picture moves on by itself: where the water was touched last. */
+export const markWhenDone = (t: Touching): string | undefined =>
+  t.touch === 'stir' ? t.mark : undefined;
 
 /**
  * They let go. `done`: on to the next moment, keeping `mark` for it. Otherwise nothing is wrong: with
@@ -303,7 +394,18 @@ export function touchEnd(
 ): { done: boolean; mark: string | undefined } {
   switch (t.touch) {
     case 'tap':
-      return { done: true, mark: undefined };
+      return {
+        done: true,
+        mark: t.scene.startsWith('water') ? `${t.at.x},${t.at.y}` : undefined,
+      };
+    case 'stir':
+      return { done: false, mark: t.mark };
+    case 'slide': {
+      // Waits where they left it, unless it was going away and hardly moved.
+      const track = sceneTrack(t.scene, t.state)!;
+      const done = !!track.onRelease && track.arrived(t.at);
+      return { done, mark: track.onRelease && !done ? undefined : `${t.at.x},${t.at.y}` };
+    }
     case 'hold':
       return { done: now - t.since >= FEET_ENOUGH_MS, mark: undefined };
     case 'trace':
