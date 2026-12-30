@@ -1,6 +1,7 @@
 import { Image, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { colors, imageHeight, imageOverlayGradient, radius, spacing, createStyles } from '@/theme';
 import { env } from '@/lib/env';
@@ -39,9 +40,7 @@ export function ClosingStatementCard() {
             <ThemedText variant="caption" color={colors.bronzeMuted} style={styles.brand}>
               THE NERVOUS SYSTEM INSTITUTE
             </ThemedText>
-            <ThemedText variant="label" color={colors.onDark}>
-              →
-            </ThemedText>
+            <Icon name="chevronRight" size={16} color={colors.onDark} />
           </View>
         </View>
       </Pressable>

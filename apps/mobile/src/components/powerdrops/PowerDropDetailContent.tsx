@@ -9,8 +9,8 @@ import { home } from '@/components/home/homeTheme';
 function Section({ heading, children }: PropsWithChildren<{ heading: string }>) {
   return (
     <View style={styles.section}>
-      <ThemedText variant="label" color={home.bronze} style={styles.sectionHeading}>
-        {heading.toUpperCase()}
+      <ThemedText variant="label" color={home.bronzeText} style={styles.sectionHeading}>
+        {heading}
       </ThemedText>
       {children}
     </View>
@@ -42,7 +42,7 @@ export function PowerDropDetailContent({ powerDrop }: { powerDrop: PowerDrop }) 
         style={styles.artwork}
       />
 
-      <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+      <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
         {eyebrow}
       </ThemedText>
       <ThemedText
@@ -76,7 +76,7 @@ export function PowerDropDetailContent({ powerDrop }: { powerDrop: PowerDrop }) 
           <View accessibilityRole="list">
             {powerDrop.instructions.map((step, index) => (
               <View key={`${index}-${step}`} style={styles.stepRow}>
-                <ThemedText variant="body" color={home.bronze} style={styles.stepNumber}>
+                <ThemedText variant="body" color={home.bronzeText} style={styles.stepNumber}>
                   {index + 1}
                 </ThemedText>
                 <ThemedText variant="body" style={styles.stepText}>
@@ -112,15 +112,12 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
   title: {
     marginBottom: spacing.xs,
   },
   meta: {
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
     marginBottom: spacing.lg,
   },
   section: {

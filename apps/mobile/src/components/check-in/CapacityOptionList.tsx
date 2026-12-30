@@ -1,9 +1,9 @@
 import { Pressable, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { home } from '@/components/home/homeTheme';
-import { radius, spacing, createStyles, colors } from '@/theme';
+import { radius, spacing, createStyles } from '@/theme';
 
 /**
  * The five capacity-oriented options a check-in can report, in low-to-high
@@ -16,15 +16,15 @@ import { radius, spacing, createStyles, colors } from '@/theme';
  * diagnosis, just a gentle visual echo of the same plain-language label.
  */
 export const CAPACITY_OPTIONS = [
-  { label: 'A lot is going on', value: 1, icon: 'rainy-outline' },
-  { label: 'I’m feeling unsettled', value: 2, icon: 'cloud-outline' },
-  { label: 'I’m okay', value: 3, icon: 'partly-sunny-outline' },
-  { label: 'I’m feeling good', value: 4, icon: 'sunny-outline' },
-  { label: 'I’m feeling really well', value: 5, icon: 'sunny' },
+  { label: 'A lot is going on', value: 1, icon: 'rain' },
+  { label: 'I’m feeling unsettled', value: 2, icon: 'cloud' },
+  { label: 'I’m okay', value: 3, icon: 'cloudSun' },
+  { label: 'I’m feeling good', value: 4, icon: 'sun' },
+  { label: 'I’m feeling really well', value: 5, icon: 'sunBright' },
 ] as const satisfies readonly {
   label: string;
   value: number;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
 }[];
 
 /** The option's label for a given 1-5 score, or null if the score is out of range. */
@@ -48,11 +48,12 @@ interface CapacityOptionListProps {
  */
 export function CapacityOptionList({ value, onChange, disabled = false }: CapacityOptionListProps) {
   return (
-    <View style={styles.container} accessibilityRole="radiogroup">
-      {CAPACITY_OPTIONS.map((option) => (
+    <View accessibilityRole="radiogroup">
+      {CAPACITY_OPTIONS.map((option, index) => (
         <CapacityOption
           key={option.value}
           option={option}
+          first={index === 0}
           selected={value === option.value}
           disabled={disabled}
           onPress={() => onChange(option.value)}
@@ -64,13 +65,15 @@ export function CapacityOptionList({ value, onChange, disabled = false }: Capaci
 
 interface CapacityOptionProps {
   option: (typeof CAPACITY_OPTIONS)[number];
+  /** The top row has no line above it. */
+  first: boolean;
   selected: boolean;
   disabled: boolean;
   onPress: () => void;
 }
 
 /** One option row, its own component so the selection spring only ever animates the row that actually changed. */
-function CapacityOption({ option, selected, disabled, onPress }: CapacityOptionProps) {
+function CapacityOption({ option, first, selected, disabled, onPress }: CapacityOptionProps) {
   const scale = useSharedValue(1);
   const animatedStyle = useAnimatedStyle(() => ({
     transform: [{ scale: scale.value }],
@@ -103,14 +106,13 @@ function CapacityOption({ option, selected, disabled, onPress }: CapacityOptionP
         accessibilityLabel={option.label}
         style={({ pressed }) => [
           styles.option,
+          !first && styles.optionRuled,
           selected && styles.optionSelected,
           pressed && !disabled && styles.optionPressed,
           disabled && styles.optionDisabled,
         ]}
       >
-        <View style={[styles.iconBadge, selected && styles.iconBadgeSelected]}>
-          <Ionicons name={option.icon} size={20} color={selected ? colors.onFill : home.bronze} />
-        </View>
+        <Icon name={option.icon} size={24} color={home.bronze} />
         <ThemedText
           variant="body"
           color={home.navy}
@@ -119,12 +121,7 @@ function CapacityOption({ option, selected, disabled, onPress }: CapacityOptionP
           {option.label}
         </ThemedText>
         {selected ? (
-          <Ionicons
-            name="checkmark-circle"
-            size={20}
-            color={home.bronze}
-            style={styles.checkmark}
-          />
+          <Icon name="checkCircle" size={20} color={home.bronze} style={styles.checkmark} />
         ) : null}
       </Pressable>
     </Animated.View>
@@ -132,42 +129,34 @@ function CapacityOption({ option, selected, disabled, onPress }: CapacityOptionP
 }
 
 const styles = createStyles(() => ({
-  container: {
-    gap: spacing.sm,
-  },
+  // Rows split by a fine line. The side padding reaches past the text, so the selected wash has room.
   option: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: spacing.sm + 2,
+    gap: spacing.md,
     paddingVertical: spacing.sm,
-    paddingHorizontal: spacing.sm + 2,
-    borderRadius: radius.lg - 2,
-    borderWidth: 1,
-    borderColor: home.border,
-    backgroundColor: home.page,
+    paddingHorizontal: spacing.sm + 4,
+    marginHorizontal: -(spacing.sm + 4),
     minHeight: 56,
+    borderRadius: radius.lg,
   },
-  // Selected: a bronze border and a faint bronze wash, with no shadow.
+  optionRuled: {
+    borderTopWidth: 1,
+    borderTopColor: home.border,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
+  },
   optionSelected: {
-    borderColor: home.bronze,
     backgroundColor: home.bronzeTint,
+    borderTopColor: 'transparent',
+    borderTopLeftRadius: radius.lg,
+    borderTopRightRadius: radius.lg,
   },
   optionPressed: {
     opacity: 0.85,
   },
   optionDisabled: {
     opacity: 0.6,
-  },
-  iconBadge: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: home.bronzeTint,
-  },
-  iconBadgeSelected: {
-    backgroundColor: home.bronze,
   },
   labelSelected: {
     fontWeight: '600',

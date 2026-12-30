@@ -3,6 +3,7 @@ import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Card } from '@/components/Card';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { useCheckInHistory } from '@/hooks/useCheckInHistory';
 import { colors, spacing, linkHitSlop, createStyles } from '@/theme';
@@ -66,9 +67,7 @@ export function WeekAtAGlance() {
           hitSlop={linkHitSlop}
           accessibilityLabel="View Progress"
         >
-          <ThemedText variant="label" color={colors.bronze}>
-            View Progress →
-          </ThemedText>
+          <LinkText>View Progress</LinkText>
         </Pressable>
       </View>
 

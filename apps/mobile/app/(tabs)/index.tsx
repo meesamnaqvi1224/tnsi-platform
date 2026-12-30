@@ -4,7 +4,7 @@ import { useUser } from '@clerk/clerk-expo';
 import { useFocusEffect } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { ScreenContainer, ErrorNotice, ThemedText, Card } from '@/components';
-import { WelcomeHeader } from '@/components/home/WelcomeHeader';
+import { HOME_CARD_OVERLAP, WelcomeHeader } from '@/components/home/WelcomeHeader';
 import { ForThisMomentCard } from '@/components/home/ForThisMomentCard';
 import { QuoteBlock } from '@/components/home/QuoteBlock';
 import { ClosingStatementCard } from '@/components/home/ClosingStatementCard';
@@ -81,7 +81,7 @@ export default function HomeScreen() {
       ? suggestionsViewForToday(state.data.checkIn, state.data.suggestions)
       : null;
   return (
-    <ScreenContainer scroll inTabs background={home.page}>
+    <ScreenContainer scroll inTabs photoTop background={home.ground}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <WelcomeHeader firstName={user?.firstName} />
 
@@ -145,7 +145,7 @@ export default function HomeScreen() {
           style={styles.instituteSection}
         >
           <ThemedText variant="caption" color={colors.charcoal} style={styles.instituteLabel}>
-            FROM THE INSTITUTE
+            From the Institute
           </ThemedText>
           <Card style={{ ...styles.instituteCard, ...homeCardStyle }}>
             <LifeBeyondTraumaCard />
@@ -160,7 +160,7 @@ export default function HomeScreen() {
 
 const styles = createStyles(() => ({
   checkInSection: {
-    marginBottom: spacing.xl,
+    marginTop: -HOME_CARD_OVERLAP,
   },
   instituteSection: {
     marginTop: spacing.md,
@@ -169,8 +169,6 @@ const styles = createStyles(() => ({
     padding: 0,
   },
   instituteLabel: {
-    textTransform: 'uppercase',
-    letterSpacing: 1,
     marginBottom: spacing.md,
   },
 }));

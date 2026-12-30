@@ -87,7 +87,7 @@ const styles = createStyles(() => ({
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 52,
-    borderRadius: radius.md,
+    borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
     backgroundColor: colors.cream,

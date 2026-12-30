@@ -1,6 +1,6 @@
 import { Pressable } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { stepBack } from '@/lib/practices-back';
 import { colors } from '@/theme';
 
@@ -14,7 +14,7 @@ export function StepBackButton() {
       accessibilityRole="button"
       accessibilityLabel="Back"
     >
-      <Ionicons name="chevron-back" size={26} color={colors.navy} />
+      <Icon name="chevronLeft" size={26} color={colors.navy} />
     </Pressable>
   );
 }

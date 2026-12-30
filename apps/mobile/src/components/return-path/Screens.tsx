@@ -65,7 +65,7 @@ export function IntroScreen({
       <View style={styles.list}>
         {intro.instructions.map((instruction) => (
           <View key={instruction} style={styles.listRow}>
-            <ThemedText variant="body" color={colors.bronze}>
+            <ThemedText variant="body" color={colors.bronzeText}>
               ·
             </ThemedText>
             <ThemedText variant="body" style={styles.listText}>
@@ -216,7 +216,7 @@ export function EndScreen({
         : '';
   return (
     <View style={styles.stack}>
-      <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
+      <ThemedText variant="label" color={colors.bronzeText} style={styles.eyebrow}>
         {ending.eyebrow}
         {status}
       </ThemedText>

@@ -85,17 +85,15 @@ const styles = createStyles(() => ({
     marginBottom: spacing.md,
   },
   heading: {
-    textTransform: 'uppercase',
-    letterSpacing: 1,
     marginBottom: spacing.xs,
   },
   row: {
     gap: spacing.sm,
   },
   chip: {
-    paddingHorizontal: spacing.md,
+    paddingHorizontal: spacing.lg,
     minHeight: 48,
-    borderRadius: radius.lg,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1,

@@ -16,7 +16,7 @@ export function GuidedPracticeComplete({ practice }: { practice: GuidedPractice 
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
       <View style={styles.content}>
-        <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={colors.bronzeText} style={styles.eyebrow}>
           Practice completed · {formatDurationLabel(practice.durationSeconds)}
         </ThemedText>
         <ThemedText variant="display" style={styles.title} accessibilityLiveRegion="polite">
@@ -27,7 +27,7 @@ export function GuidedPracticeComplete({ practice }: { practice: GuidedPractice 
         </ThemedText>
         {practice.complete.prompt ? (
           <View style={styles.prompt}>
-            <ThemedText variant="label" color={colors.bronze} style={styles.promptLabel}>
+            <ThemedText variant="label" color={colors.bronzeText} style={styles.promptLabel}>
               If you’d like to
             </ThemedText>
             <ThemedText variant="heading" style={styles.promptText}>
@@ -55,7 +55,7 @@ const styles = createStyles(() => ({
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
   },
-  eyebrow: { textTransform: 'uppercase', textAlign: 'center', marginBottom: spacing.md },
+  eyebrow: { textAlign: 'center', marginBottom: spacing.md },
   title: { textAlign: 'center', marginBottom: spacing.md },
   message: { textAlign: 'center', maxWidth: 340 },
   prompt: {
@@ -66,7 +66,7 @@ const styles = createStyles(() => ({
     borderTopColor: colors.border,
     maxWidth: 340,
   },
-  promptLabel: { textTransform: 'uppercase', marginBottom: spacing.sm },
+  promptLabel: { marginBottom: spacing.sm },
   promptText: { textAlign: 'center' },
   footer: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.md },
 }));

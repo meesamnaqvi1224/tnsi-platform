@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Pressable, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { JOURNAL_CONSENT_COPY } from '@tnsi/core';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { ThemedText } from '@/components/ThemedText';
@@ -54,12 +54,7 @@ export function ConsentNotice({ onAgree, onNotNow, busy }: ConsentNoticeProps) {
         onPress={() => setAgreed((v) => !v)}
         style={styles.checkRow}
       >
-        <Ionicons
-          name={agreed ? 'checkbox' : 'square-outline'}
-          size={26}
-          color={home.navy}
-          accessible={false}
-        />
+        <Icon name={agreed ? 'boxChecked' : 'box'} size={26} color={home.navy} />
         <ThemedText variant="body" color={home.ink} style={styles.checkLabel}>
           {copy.checkboxLabel}
         </ThemedText>

@@ -18,7 +18,7 @@ export function WhatToNoticeList({ items }: WhatToNoticeListProps) {
     <View accessibilityRole="list">
       {ordered.map((item, i) => (
         <View key={`${item.order}-${i}`} style={styles.row}>
-          <ThemedText variant="body" color={home.bronze} style={styles.bullet}>
+          <ThemedText variant="body" color={home.bronzeText} style={styles.bullet}>
             •
           </ThemedText>
           <ThemedText variant="body" style={styles.text}>

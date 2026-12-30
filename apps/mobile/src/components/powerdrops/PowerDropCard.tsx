@@ -47,7 +47,7 @@ export function PowerDropCard({ powerDrop }: PowerDropCardProps) {
         style={styles.artwork}
       />
       <View>
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
           {eyebrow}
         </ThemedText>
         <ThemedText variant="heading" color={home.navy} style={styles.title}>
@@ -77,14 +77,10 @@ const styles = createStyles(() => ({
     marginBottom: spacing.md,
   },
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
   title: {
     marginBottom: spacing.xs,
   },
-  meta: {
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
-  },
+  meta: {},
 }));

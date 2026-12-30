@@ -16,6 +16,7 @@ const keys: ColorKey[] = [
   'creamMuted',
   'charcoal',
   'bronze',
+  'bronzeText',
   'bronzeMuted',
   'white',
   'error',

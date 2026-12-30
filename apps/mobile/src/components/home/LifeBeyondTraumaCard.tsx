@@ -1,4 +1,5 @@
 import { Image, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { colors, radius, spacing, createStyles } from '@/theme';
 import { env } from '@/lib/env';
@@ -33,9 +34,7 @@ export function LifeBeyondTraumaCard() {
         The Life Beyond Trauma Method™ — the Institute's flagship pathway.
       </ThemedText>
       <View style={styles.arrow}>
-        <ThemedText variant="label" color={colors.bronze}>
-          →
-        </ThemedText>
+        <Icon name="chevronRight" size={16} color={colors.bronze} />
       </View>
     </Pressable>
   );
@@ -57,7 +56,7 @@ const styles = createStyles(() => ({
   thumbnail: {
     width: 56,
     height: 56,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
   },
   // A fixed-width slot, so the text column's width does not depend on the arrow glyph's own measured width.
   arrow: {

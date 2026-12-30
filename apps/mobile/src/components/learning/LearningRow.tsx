@@ -60,7 +60,7 @@ export function LearningRow({
           />
         </View>
         <View style={styles.text}>
-          <ThemedText variant="label" color={home.bronze} style={styles.meta}>
+          <ThemedText variant="label" color={home.bronzeText} style={styles.meta}>
             {meta}
           </ThemedText>
           <ThemedText variant="heading" color={home.navy} style={styles.title}>
@@ -110,9 +110,7 @@ const styles = createStyles(() => ({
     minWidth: 0,
   },
   meta: {
-    textTransform: 'uppercase',
-    fontSize: 10,
-    letterSpacing: 1.2,
+    fontSize: 12,
     marginBottom: 2,
   },
   title: {

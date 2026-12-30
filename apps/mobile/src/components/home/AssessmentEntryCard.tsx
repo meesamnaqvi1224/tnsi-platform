@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { spacing, createStyles } from '@/theme';
@@ -20,7 +20,7 @@ export function AssessmentEntryCard() {
       style={({ pressed }) => [styles.card, pressed && styles.pressed]}
     >
       <View style={styles.text}>
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
           Capacity Assessment
         </ThemedText>
         <ThemedText variant="heading" color={home.navy}>
@@ -31,7 +31,7 @@ export function AssessmentEntryCard() {
         </ThemedText>
       </View>
       <View style={styles.chevron}>
-        <Ionicons name="chevron-forward" size={20} color={home.page} />
+        <Icon name="chevronRight" size={20} color={home.page} />
       </View>
     </Pressable>
   );
@@ -49,7 +49,7 @@ const styles = createStyles(() => ({
   },
   pressed: { opacity: 0.85 },
   text: { flex: 1 },
-  eyebrow: { textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: spacing.xs },
+  eyebrow: { marginBottom: spacing.xs },
   body: { marginTop: spacing.xs },
   chevron: {
     width: 36,

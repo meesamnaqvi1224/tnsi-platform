@@ -1,5 +1,6 @@
 /**
- * A guided exercise for the native app: the practice it is recorded against and the exercise's
+ * A guided exercise for the native app: the practice it is recorded against (with its own photo, or
+ * null when it has none) and the exercise's
  * content (steps, summary and closing from the Sanity `guidedExercise` document, validated).
  *
  * Same access rule as the website page: a member who cannot open the practice gets 403
@@ -39,5 +40,9 @@ export async function GET(_request: Request, { params }: RouteParams) {
   if (!exercise) return notFound('Exercise not found');
 
   const ritual = exercise.ritual && (await withPublishedRitualLinks(exercise.ritual));
-  return success({ practiceId: practice.id, exercise: { ...exercise, ritual } });
+  return success({
+    practiceId: practice.id,
+    thumbnailUrl: practice.thumbnailUrl,
+    exercise: { ...exercise, ritual },
+  });
 }

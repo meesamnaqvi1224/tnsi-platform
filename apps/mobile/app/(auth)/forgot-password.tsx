@@ -120,7 +120,7 @@ export default function ForgotPasswordScreen() {
 
         <View style={styles.footer}>
           <Link href="/(auth)/sign-in">
-            <ThemedText variant="body" color={colors.bronze}>
+            <ThemedText variant="body" color={colors.bronzeText}>
               Back to sign in
             </ThemedText>
           </Link>

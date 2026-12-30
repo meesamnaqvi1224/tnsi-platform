@@ -1,4 +1,5 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { openTnsiPage } from '@/lib/open-web';
 import { home } from '@/components/home/homeTheme';
@@ -25,9 +26,7 @@ export function ResourcesOnWebsiteCard() {
         Articles and resources, on the Institute's website.
       </ThemedText>
       <View style={styles.arrow}>
-        <ThemedText variant="label" color={colors.bronze}>
-          →
-        </ThemedText>
+        <Icon name="chevronRight" size={16} color={colors.bronze} />
       </View>
     </Pressable>
   );

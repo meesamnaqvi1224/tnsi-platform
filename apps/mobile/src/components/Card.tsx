@@ -1,6 +1,7 @@
 import type { PropsWithChildren } from 'react';
-import { Platform, View, type ViewStyle } from 'react-native';
-import { colors, radius, spacing, createStyles } from '@/theme';
+import { View, type ViewStyle } from 'react-native';
+import { homeCardStyle } from './home/homeTheme';
+import { colors, spacing, createStyles } from '@/theme';
 
 interface CardProps extends PropsWithChildren {
   style?: ViewStyle;
@@ -37,19 +38,8 @@ export function Card({ children, style, variant = 'default' }: CardProps) {
 const styles = createStyles(() => ({
   card: {
     backgroundColor: colors.white,
-    borderRadius: radius.xl,
     padding: spacing.lg,
-    ...Platform.select({
-      ios: {
-        shadowColor: colors.navyDark,
-        shadowOffset: { width: 0, height: 6 },
-        shadowOpacity: 0.08,
-        shadowRadius: 16,
-      },
-      android: {
-        elevation: 3,
-      },
-    }),
+    ...homeCardStyle,
   },
   cardInverted: {
     backgroundColor: colors.navy,
@@ -62,9 +52,7 @@ const styles = createStyles(() => ({
   },
   cardWarm: {
     backgroundColor: colors.creamMuted,
-    ...Platform.select({
-      ios: { shadowOpacity: 0, shadowRadius: 0 },
-      android: { elevation: 0 },
-    }),
+    borderWidth: 0,
+    boxShadow: 'none',
   },
 }));

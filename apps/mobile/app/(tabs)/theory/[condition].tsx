@@ -34,14 +34,14 @@ export default function ConditionScreen() {
 
   if (!condition) {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ThemedText variant="heading">This page isn&apos;t available.</ThemedText>
       </ScreenContainer>
     );
   }
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle eyebrow="Developmental Condition" title={condition} />
 
       <SectionHeading>Understand</SectionHeading>

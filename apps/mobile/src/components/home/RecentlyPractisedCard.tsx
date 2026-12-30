@@ -2,6 +2,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { Card } from '@/components/Card';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { PracticeThumbnail } from '@/components/practices/PracticeThumbnail';
 import { colors, spacing, createStyles } from '@/theme';
@@ -38,9 +39,7 @@ export function RecentlyPractisedCard({ practices }: RecentlyPractisedCardProps)
           accessibilityRole="link"
           accessibilityLabel="View all recently practised"
         >
-          <ThemedText variant="label" color={colors.bronze}>
-            View All →
-          </ThemedText>
+          <LinkText>View All</LinkText>
         </Pressable>
       </View>
 
@@ -76,7 +75,7 @@ export function RecentlyPractisedCard({ practices }: RecentlyPractisedCardProps)
                   </ThemedText>
                 ) : null}
               </View>
-              <ThemedText variant="label" color={colors.bronze}>
+              <ThemedText variant="label" color={colors.bronzeText}>
                 ›
               </ThemedText>
             </Pressable>

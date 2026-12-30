@@ -15,7 +15,7 @@ export function PowerDropsSkeleton() {
 const styles = createStyles(() => ({
   block: {
     height: 220,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     backgroundColor: colors.creamMuted,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,

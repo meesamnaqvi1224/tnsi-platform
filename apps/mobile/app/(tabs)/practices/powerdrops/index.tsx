@@ -46,7 +46,7 @@ export default function PowerDropsLibraryScreen() {
   const filtered = category ? browsable.filter((p) => p.category === category) : browsable;
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle title="PowerDrops" subtitle="Small practices for real moments." />
 
       {state.status === 'loading' && <PowerDropsSkeleton />}
@@ -100,7 +100,6 @@ export default function PowerDropsLibraryScreen() {
 
 const styles = createStyles(() => ({
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.sm,
   },
   heading: {

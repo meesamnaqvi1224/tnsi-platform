@@ -135,8 +135,6 @@ const styles = createStyles(() => ({
     position: 'absolute',
     left: 12,
     bottom: 12,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
   },
   stockImage: {
     position: 'absolute',
@@ -150,8 +148,5 @@ const styles = createStyles(() => ({
     justifyContent: 'flex-end',
     padding: 12,
   },
-  surfaceLabel: {
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-  },
+  surfaceLabel: {},
 }));

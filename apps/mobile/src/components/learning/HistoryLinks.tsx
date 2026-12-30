@@ -1,6 +1,6 @@
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { spacing, createStyles } from '@/theme';
@@ -26,8 +26,8 @@ export function HistoryLinks() {
 
   return (
     <View style={styles.wrap}>
-      <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
-        THE FULL RECORD
+      <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
+        The full record
       </ThemedText>
       <View style={styles.card}>
         {links.map((link, index) => (
@@ -51,7 +51,7 @@ export function HistoryLinks() {
               </ThemedText>
             </View>
             <View style={styles.chevron} accessibilityElementsHidden importantForAccessibility="no">
-              <Ionicons name="chevron-forward" size={14} color={home.bronze} />
+              <Icon name="chevronRight" size={14} color={home.bronze} />
             </View>
           </Pressable>
         ))}
@@ -66,7 +66,6 @@ const styles = createStyles(() => ({
   },
   eyebrow: {
     marginBottom: spacing.sm,
-    letterSpacing: 1.4,
   },
   card: {
     ...homeCardStyle,

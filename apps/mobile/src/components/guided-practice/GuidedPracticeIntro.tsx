@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton, ThemedText } from '@/components';
 import {
@@ -25,25 +25,25 @@ export function GuidedPracticeIntro({ practice }: { practice: GuidedPractice }) 
           hitSlop={12}
           style={styles.headerButton}
         >
-          <Ionicons name="chevron-back" size={26} color={colors.charcoal} />
+          <Icon name="chevronLeft" size={26} color={colors.charcoal} />
         </Pressable>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
-        <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={colors.bronzeText} style={styles.eyebrow}>
           {practice.condition} · {practice.format}
         </ThemedText>
         <ThemedText variant="display" style={styles.title}>
           {practice.title}
         </ThemedText>
-        <ThemedText variant="heading" color={colors.bronze} style={styles.subtitle}>
+        <ThemedText variant="heading" color={colors.bronzeText} style={styles.subtitle}>
           {practice.subtitle}
         </ThemedText>
         <ThemedText variant="body" color={colors.charcoal} style={styles.description}>
           {practice.description}
         </ThemedText>
         <View style={styles.durationRow}>
-          <Ionicons name="time-outline" size={18} color={colors.bronze} />
+          <Icon name="clock" size={18} color={colors.bronze} />
           <ThemedText variant="body" color={colors.charcoal}>
             {formatDurationLabel(practice.durationSeconds)}
           </ThemedText>
@@ -73,7 +73,7 @@ const styles = createStyles(() => ({
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.lg,
   },
-  eyebrow: { textTransform: 'uppercase', marginBottom: spacing.sm },
+  eyebrow: { marginBottom: spacing.sm },
   title: { marginBottom: spacing.sm },
   subtitle: { marginBottom: spacing.lg },
   description: { marginBottom: spacing.lg, maxWidth: 420 },

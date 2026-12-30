@@ -2,7 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { FOLLOW_UP_ROUTING, type FollowUp } from '@tnsi/core';
-import { Ionicons } from '@expo/vector-icons';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { CapacityOptionList, capacityOptionLabel } from './CapacityOptionList';
@@ -11,8 +11,8 @@ import { useApiClient } from '@/hooks/useApiClient';
 import { humanizeApiError } from '@/lib/api-errors';
 import { buildCheckInPayload, deviceTimeZone } from '@/lib/check-in-payload';
 import { canCheckInAgain, savedCheckInKind } from '@/lib/additional-check-in';
-import { home } from '@/components/home/homeTheme';
-import { colors, fontFamily, spacing, linkHitSlop, linkTouchTarget, createStyles } from '@/theme';
+import { home, homeCardStyle } from '@/components/home/homeTheme';
+import { colors, spacing, linkHitSlop, linkTouchTarget, createStyles } from '@/theme';
 import { ApiRequestError, type CheckIn } from '@/api/types';
 
 type Phase =
@@ -233,7 +233,7 @@ export function CheckInCard({
                 hitSlop={linkHitSlop}
                 style={linkTouchTarget}
               >
-                <ThemedText variant="label" color={home.bronze}>
+                <ThemedText variant="label" color={home.bronzeText}>
                   Cancel
                 </ThemedText>
               </Pressable>
@@ -281,7 +281,7 @@ export function CheckInCard({
         {recorded.notice ? (
           <ThemedText
             variant="body"
-            color={home.bronze}
+            color={home.bronzeText}
             style={styles.notice}
             accessibilityLiveRegion="polite"
           >
@@ -296,9 +296,7 @@ export function CheckInCard({
             style={linkTouchTarget}
             accessibilityLabel="View check-in history"
           >
-            <ThemedText variant="label" color={home.bronze}>
-              View History →
-            </ThemedText>
+            <LinkText>View History</LinkText>
           </Pressable>
           {canCheckInAgain(recorded.checkIn, followUpEnabled) ? (
             <Pressable
@@ -316,9 +314,7 @@ export function CheckInCard({
               hitSlop={linkHitSlop}
               style={linkTouchTarget}
             >
-              <ThemedText variant="label" color={home.bronze}>
-                Check in again
-              </ThemedText>
+              <LinkText>Check in again</LinkText>
             </Pressable>
           ) : null}
         </View>
@@ -331,17 +327,10 @@ export function CheckInCard({
 
   return (
     <Surface>
-      <View style={styles.promptRow}>
-        <View style={styles.ring} accessibilityElementsHidden importantForAccessibility="no">
-          <Ionicons name="checkmark" size={20} color={home.bronze} />
-        </View>
-        <View style={styles.promptText}>
-          <Eyebrow />
-          <ThemedText variant="heading" color={home.navy} style={styles.title}>
-            How are you feeling right now?
-          </ThemedText>
-        </View>
-      </View>
+      <Eyebrow />
+      <ThemedText variant="heading" color={home.navy} style={styles.title}>
+        How are you feeling right now?
+      </ThemedText>
       <ThemedText variant="body" color={home.ink} style={styles.support}>
         A quick check-in helps us offer practices that meet you where you are.
       </ThemedText>
@@ -384,9 +373,7 @@ export function CheckInCard({
               style={linkTouchTarget}
               accessibilityLabel="View check-in history"
             >
-              <ThemedText variant="label" color={home.bronze}>
-                View History
-              </ThemedText>
+              <LinkText>View History</LinkText>
             </Pressable>
           </View>
         </>
@@ -397,7 +384,7 @@ export function CheckInCard({
 
 function Eyebrow() {
   return (
-    <ThemedText variant="label" color={home.bronze} style={styles.label}>
+    <ThemedText variant="label" color={home.bronzeText} style={styles.label}>
       Daily Check-In
     </ThemedText>
   );
@@ -405,46 +392,19 @@ function Eyebrow() {
 
 const styles = createStyles(() => ({
   surface: {
+    ...homeCardStyle,
     backgroundColor: home.page,
-    borderWidth: 1,
-    borderColor: home.border,
-    borderRadius: 14,
     padding: spacing.lg,
     marginBottom: spacing.xl,
-    shadowColor: home.navy,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 1,
-  },
-  promptRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.md,
-    marginBottom: spacing.sm,
-  },
-  ring: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    borderWidth: 1.5,
-    borderColor: home.bronze,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  promptText: {
-    flex: 1,
   },
   label: {
-    textTransform: 'uppercase',
-    letterSpacing: 2,
-    fontSize: 11,
+    fontSize: 12,
     marginBottom: 2,
   },
   title: {
-    fontFamily: fontFamily.serif,
-    fontSize: 21,
-    lineHeight: 27,
+    fontSize: 20,
+    lineHeight: 26,
+    marginBottom: spacing.xs,
   },
   support: {
     fontSize: 14,
@@ -478,6 +438,7 @@ const styles = createStyles(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.lg,
+    marginTop: spacing.md,
   },
   saveButton: {
     flex: 1,

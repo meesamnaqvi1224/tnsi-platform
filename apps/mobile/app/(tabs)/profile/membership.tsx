@@ -22,7 +22,7 @@ export default function MembershipScreen() {
   const { signOut } = useAuth();
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle title="Membership & Access" subtitle="Your current access and how to manage it." />
 
       {state.status === 'loading' ? <MembershipSkeleton /> : null}

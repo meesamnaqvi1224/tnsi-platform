@@ -708,6 +708,8 @@ export interface ReturnPathResponse {
 /** Response shape of GET /api/v1/exercises/[slug]: the practice a guided exercise is recorded against, and its content. */
 export interface ExerciseResponse {
   practiceId: string;
+  /** The practice's own photo. Null when it has none; missing from servers older than this field. */
+  thumbnailUrl?: string | null;
   exercise: GuidedExercise;
 }
 

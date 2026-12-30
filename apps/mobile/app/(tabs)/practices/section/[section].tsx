@@ -44,7 +44,7 @@ function SectionList({ section }: { section: LibrarySection }) {
   );
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle title={title} />
 
       {state.status === 'loading' && <PracticesSkeleton />}

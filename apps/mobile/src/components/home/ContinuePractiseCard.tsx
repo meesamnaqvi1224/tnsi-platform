@@ -1,6 +1,6 @@
 import { Image, Pressable, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 import { ThemedText } from '@/components/ThemedText';
@@ -71,7 +71,7 @@ export function ContinuePractiseCard({ practice }: ContinuePractiseCardProps) {
             </View>
           </View>
           <View style={styles.playButton}>
-            <Ionicons name="play" size={20} color={colors.navy} />
+            <Icon name="play" size={20} color={colors.navy} />
           </View>
         </View>
       </Pressable>

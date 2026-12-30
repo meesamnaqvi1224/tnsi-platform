@@ -175,7 +175,7 @@ export default function SignInScreen() {
             <PrimaryButton label="Sign In" onPress={handleSignIn} loading={submitting} />
 
             <Link href="/(auth)/forgot-password" style={styles.link}>
-              <ThemedText variant="label" color={colors.bronze}>
+              <ThemedText variant="label" color={colors.bronzeText}>
                 Forgot password?
               </ThemedText>
             </Link>
@@ -183,7 +183,7 @@ export default function SignInScreen() {
             <View style={styles.footer}>
               <ThemedText variant="body">Don&apos;t have an account? </ThemedText>
               <Link href="/(auth)/sign-up">
-                <ThemedText variant="body" color={colors.bronze}>
+                <ThemedText variant="body" color={colors.bronzeText}>
                   Sign up
                 </ThemedText>
               </Link>

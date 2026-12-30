@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, View } from 'react-native';
 import { useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { colors, spacing, createStyles } from '@/theme';
@@ -128,7 +128,7 @@ export function AudioPlayer({
               ···
             </ThemedText>
           ) : (
-            <Ionicons name={status.playing ? 'pause' : 'play'} size={24} color={colors.onFill} />
+            <Icon name={status.playing ? 'pause' : 'play'} size={24} color={colors.onFill} />
           )}
         </Pressable>
 

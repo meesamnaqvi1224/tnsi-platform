@@ -18,12 +18,12 @@ import {
   type StyleProp,
   type TextStyle,
 } from 'react-native';
-import { useFocusEffect, useRouter } from 'expo-router';
+import { useIsFocused, useFocusEffect, useRouter } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useAuth } from '@clerk/clerk-expo';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as SecureStore from 'expo-secure-store';
-import { Feather } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import {
   backFrom,
@@ -70,7 +70,7 @@ import { stepBack } from '@/lib/practices-back';
 import { allowReminders, setRitualReminders } from '@/lib/ritual-notifications';
 import { keepRitualReminders, readRitual, ritualKeptKey } from '@/lib/ritual-store';
 import { useHideTabBar } from '@/lib/tab-bar-hidden';
-import { fontFamily, spacing } from '@/theme';
+import { brandFont, fontFamily, spacing } from '@/theme';
 
 /**
  * A ritual, screen by screen as in Caroline's design. The wording, the order of the screens, what an
@@ -303,7 +303,7 @@ export function RitualScreens({
             accessibilityLabel={T.pause}
             style={({ pressed }) => [styles.pause, pressed && styles.pressed]}
           >
-            <Feather name="pause" size={13} color={C.gold} />
+            <Icon name="pause" size={13} color={C.gold} />
             <Words size={14}>{T.pause}</Words>
           </Pressable>
         </View>
@@ -386,9 +386,10 @@ function Shell({
   background?: string;
   children: { body: React.ReactNode; footer: React.ReactNode };
 }) {
+  const focused = useIsFocused();
   return (
     <SafeAreaView style={[styles.flex, { backgroundColor: background }]}>
-      <StatusBar style="light" />
+      {focused ? <StatusBar style="light" /> : null}
       <KeyboardAvoidingView
         style={styles.flex}
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
@@ -401,7 +402,7 @@ function Shell({
             accessibilityLabel={T.back}
             style={({ pressed }) => [styles.back, pressed && styles.pressed]}
           >
-            <Feather name="chevron-left" size={20} color={C.text} />
+            <Icon name="chevronLeft" size={20} color={C.text} />
             <Words>{T.back}</Words>
           </Pressable>
           {right}
@@ -455,7 +456,12 @@ function Words({
       ref={innerRef}
       accessibilityRole={accessibilityRole}
       accessibilityLiveRegion={live ? 'polite' : 'none'}
-      style={[{ fontFamily: fontFamily.system, fontSize: size, lineHeight, color }, style]}
+      style={brandFont(
+        StyleSheet.flatten([
+          { fontFamily: fontFamily.system, fontSize: size, lineHeight, color },
+          style,
+        ]),
+      )}
     >
       {children}
     </Text>
@@ -468,10 +474,18 @@ const Eyebrow = ({ children }: { children: string }) => (
   </Words>
 );
 
+/** The bold face of whichever typeface the words around it are in. */
+const strongFace = (style: StyleProp<TextStyle>) => ({
+  fontFamily:
+    StyleSheet.flatten(style)?.fontFamily === fontFamily.serif
+      ? fontFamily.serifStrong
+      : fontFamily.systemStrong,
+});
+
 const Bold = ({ text, ...rest }: { text: string } & Partial<Parameters<typeof Words>[0]>) => (
   <Words {...rest}>
     {boldParts(text).map((p) => (
-      <Text key={p.text} style={p.bold && styles.bold}>
+      <Text key={p.text} style={p.bold && strongFace(rest.style)}>
         {p.text}
       </Text>
     ))}
@@ -911,7 +925,7 @@ function TimeBox({
         }
       >
         <Words size={16}>{value}</Words>
-        <Feather name="clock" size={14} color={C.text} />
+        <Icon name="clock" size={14} color={C.text} />
       </Pressable>
     );
   return (
@@ -1064,6 +1078,7 @@ const styles = StyleSheet.create({
     borderRadius: 14,
     paddingHorizontal: 14,
     paddingVertical: 12,
+    fontFamily: fontFamily.system,
     fontSize: 16,
     color: C.text,
     textAlignVertical: 'top',

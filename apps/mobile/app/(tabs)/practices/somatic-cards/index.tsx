@@ -15,7 +15,7 @@ export default function SomaticCardsScreen() {
   const { state, reload } = useSomaticSeriesList();
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle
         title="Somatic Tools"
         subtitle="A library of somatic practice cards from The Nervous System Institute."

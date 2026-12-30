@@ -233,8 +233,8 @@ const styles = createStyles(() => ({
   },
   wordmark: {
     fontFamily: fontFamily.serif,
-    fontSize: 17,
-    lineHeight: 26,
+    fontSize: 20,
+    lineHeight: 28,
     letterSpacing: 3.2,
     color: GOLD,
     textAlign: 'center',

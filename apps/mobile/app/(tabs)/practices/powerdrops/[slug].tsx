@@ -41,7 +41,7 @@ export default function PowerDropDetailScreen() {
 
   if (state.status === 'loading') {
     return (
-      <ScreenContainer scroll underHeader inTabs background={home.page}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <PowerDropsSkeleton />
       </ScreenContainer>
     );
@@ -49,7 +49,7 @@ export default function PowerDropDetailScreen() {
 
   if (state.status === 'not-found') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ThemedText variant="heading">This PowerDrop isn&apos;t available.</ThemedText>
         <ThemedText variant="body" color={home.ink} style={styles.notFoundBody}>
           It may have been removed or is no longer published.
@@ -63,7 +63,7 @@ export default function PowerDropDetailScreen() {
   // go there, so there is no automatic redirect.
   if (state.status === 'locked') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ThemedText variant="heading">This PowerDrop is for members.</ThemedText>
         <MembershipLockedNotice message="This PowerDrop is part of the full PowerDrops library, available with a membership." />
       </ScreenContainer>
@@ -72,7 +72,7 @@ export default function PowerDropDetailScreen() {
 
   if (state.status === 'error') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ErrorNotice message={state.message} onRetry={reload} />
       </ScreenContainer>
     );
@@ -81,7 +81,7 @@ export default function PowerDropDetailScreen() {
   const { powerDrop } = state;
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PowerDropDetailContent powerDrop={powerDrop} />
 
       {justCompleted && !inUse ? (
@@ -94,7 +94,7 @@ export default function PowerDropDetailScreen() {
         <PrimaryButton label="DONE" onPress={handleDone} loading={submitting} style={styles.cta} />
       ) : (
         <PrimaryButton
-          label={justCompleted ? 'USE THIS DROP AGAIN' : 'USE THIS DROP'}
+          label={justCompleted ? 'Use this drop again' : 'Use this drop'}
           onPress={() => {
             setJustCompleted(false);
             setInUse(true);

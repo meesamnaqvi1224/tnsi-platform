@@ -53,8 +53,9 @@ export function PrimaryButton({
 
 const styles = createStyles(() => ({
   base: {
-    minHeight: 52,
-    borderRadius: radius.md,
+    minHeight: 54,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.pill,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: spacing.lg,
@@ -74,8 +75,8 @@ const styles = createStyles(() => ({
     opacity: 0.85,
   },
   label: {
-    textTransform: 'uppercase',
     textAlign: 'center',
-    fontSize: typography.label.fontSize,
+    fontSize: typography.body.fontSize,
+    lineHeight: typography.body.lineHeight,
   },
 }));

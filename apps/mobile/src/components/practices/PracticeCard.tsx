@@ -77,11 +77,11 @@ export function PracticeCard({ practice, onSavedChange }: PracticeCardProps) {
           />
           {category || locked ? (
             <View style={styles.eyebrowRow}>
-              <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+              <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
                 {category ?? ''}
               </ThemedText>
               {locked ? (
-                <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+                <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
                   Members
                 </ThemedText>
               ) : null}
@@ -105,7 +105,7 @@ export function PracticeCard({ practice, onSavedChange }: PracticeCardProps) {
               {meta.join(' · ')}
             </ThemedText>
             {startedPct ? (
-              <ThemedText variant="caption" color={home.bronze}>
+              <ThemedText variant="caption" color={home.bronzeText}>
                 {startedPct} complete
               </ThemedText>
             ) : null}
@@ -143,10 +143,7 @@ const styles = createStyles(() => ({
     alignItems: 'center',
     marginBottom: spacing.xs,
   },
-  eyebrow: {
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-  },
+  eyebrow: {},
   title: {
     marginBottom: spacing.xs,
   },

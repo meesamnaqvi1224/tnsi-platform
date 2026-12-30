@@ -29,6 +29,8 @@ export interface Palette {
   creamMuted: string;
   charcoal: string;
   bronze: string;
+  /** Bronze for words: deep enough to read at small sizes (WCAG AA) where `bronze` is not. */
+  bronzeText: string;
   bronzeMuted: string;
   white: string;
   error: string;
@@ -42,10 +44,13 @@ export interface Palette {
   onDarkMuted: string;
   /** Home's own aliases (components/home/homeTheme). */
   home: {
+    /** The page behind the cards: a breath off `page`, so white cards lift from it. */
+    ground: string;
     page: string;
     navy: string;
     ink: string;
     bronze: string;
+    bronzeText: string;
     bronzeTint: string;
     border: string;
     cool: string;
@@ -57,10 +62,11 @@ export const palettes: Record<ThemeId, Palette> = {
   evergreen: {
     navy: '#1F4D3A',
     navyDark: '#0B1526',
-    cream: '#FFFFFF',
+    cream: '#FDFCFA',
     creamMuted: '#F9F8F5',
     charcoal: '#5B6B7A',
     bronze: '#A9843A',
+    bronzeText: '#8A6826',
     bronzeMuted: '#C9AE78',
     white: '#FFFFFF',
     error: '#B3432B',
@@ -73,10 +79,12 @@ export const palettes: Record<ThemeId, Palette> = {
     onDark: '#FFFFFF',
     onDarkMuted: '#F7F9FB',
     home: {
+      ground: '#FDFCFA',
       page: '#FFFFFF',
       navy: '#1F4D3A',
       ink: '#5B6B7A',
       bronze: '#A9843A',
+      bronzeText: '#8A6826',
       bronzeTint: '#F6EFE1',
       border: '#E4E0D8',
       cool: '#F9F8F5',
@@ -90,6 +98,7 @@ export const palettes: Record<ThemeId, Palette> = {
     creamMuted: '#162447',
     charcoal: '#B4C0D0',
     bronze: '#C9A452',
+    bronzeText: '#C9A452',
     bronzeMuted: '#8F7536',
     white: '#162447',
     error: '#E8826F',
@@ -102,10 +111,12 @@ export const palettes: Record<ThemeId, Palette> = {
     onDark: '#FFFFFF',
     onDarkMuted: '#F7F9FB',
     home: {
+      ground: '#0F1C2E',
       page: '#0F1C2E',
       navy: '#F2EFEA',
       ink: '#B4C0D0',
       bronze: '#C9A452',
+      bronzeText: '#C9A452',
       bronzeTint: '#1E2D4D',
       border: '#2A3C60',
       cool: '#162447',

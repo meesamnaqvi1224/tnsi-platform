@@ -22,7 +22,7 @@ export default function SomaticSeriesDetailScreen() {
 
   if (state.status === 'loading') {
     return (
-      <ScreenContainer scroll underHeader inTabs background={home.page}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <SomaticCardsSkeleton />
       </ScreenContainer>
     );
@@ -30,7 +30,7 @@ export default function SomaticSeriesDetailScreen() {
 
   if (state.status === 'not-found') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ThemedText variant="heading">This series isn&apos;t available.</ThemedText>
         <ThemedText variant="body" color={home.ink} style={styles.notFoundBody}>
           It may have been removed or is no longer published.
@@ -41,7 +41,7 @@ export default function SomaticSeriesDetailScreen() {
 
   if (state.status === 'error') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ErrorNotice message={state.message} onRetry={reload} />
       </ScreenContainer>
     );
@@ -50,7 +50,7 @@ export default function SomaticSeriesDetailScreen() {
   const { series } = state;
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle
         eyebrow={`Series ${series.seriesNumber}`}
         title={series.title}

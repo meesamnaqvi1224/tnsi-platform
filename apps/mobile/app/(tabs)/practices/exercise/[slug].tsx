@@ -95,7 +95,7 @@ function ExerciseBody({ slug, open }: { slug: string; open?: string }) {
   return exercise.design ? (
     <ReflectionScreens exercise={exercise} design={exercise.design} />
   ) : (
-    <ExerciseRunner exercise={exercise} />
+    <ExerciseRunner exercise={exercise} photoUrl={state.data.thumbnailUrl ?? null} />
   );
 }
 

@@ -1,6 +1,6 @@
 import { Image, Pressable, View, useWindowDimensions } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { fontFamily, spacing, createStyles } from '@/theme';
 import { home } from './homeTheme';
@@ -117,7 +117,7 @@ export function ExploreGrid() {
                 accessibilityElementsHidden
                 importantForAccessibility="no"
               >
-                <Ionicons name="chevron-forward" size={14} color={home.bronze} />
+                <Icon name="chevronRight" size={14} color={home.bronze} />
               </View>
             </View>
           </Pressable>

@@ -1,5 +1,5 @@
 import { Pressable, Switch, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { home } from '@/components/home/homeTheme';
 import {
@@ -54,8 +54,8 @@ export function AppearancePicker() {
                 <View style={[styles.previewBerry, { backgroundColor: p.seasonal }]} />
               </View>
               <View style={styles.label}>
-                <Ionicons
-                  name={selected ? 'radio-button-on' : 'radio-button-off'}
+                <Icon
+                  name={selected ? 'radioOn' : 'circle'}
                   size={18}
                   color={selected ? home.bronze : home.ink}
                 />

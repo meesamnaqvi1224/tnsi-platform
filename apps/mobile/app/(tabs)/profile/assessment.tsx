@@ -7,7 +7,7 @@ import { useAssessment } from '@/hooks/useAssessment';
 import { useAssessmentSubmission } from '@/hooks/useAssessmentSubmission';
 import { PageTitle } from '@/components/PageTitle';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
-import { colors, spacing, createStyles } from '@/theme';
+import { radius, colors, spacing, createStyles } from '@/theme';
 import type { AssessmentQuestion } from '@/api/types';
 
 /**
@@ -89,7 +89,7 @@ export default function CapacityAssessmentScreen() {
 
   if (state.status === 'loading') {
     return (
-      <ScreenContainer scroll underHeader inTabs background={home.page}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <AssessmentSkeleton />
       </ScreenContainer>
     );
@@ -97,7 +97,7 @@ export default function CapacityAssessmentScreen() {
 
   if (state.status === 'not-found') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ThemedText variant="heading">This assessment isn&apos;t available.</ThemedText>
         <ThemedText variant="body" color={colors.charcoal} style={styles.notFoundBody}>
           It may have been removed or is no longer published.
@@ -114,7 +114,7 @@ export default function CapacityAssessmentScreen() {
 
   if (state.status === 'error') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ErrorNotice message={state.message} onRetry={reload} />
       </ScreenContainer>
     );
@@ -130,7 +130,7 @@ export default function CapacityAssessmentScreen() {
   const submitting = submission.status === 'submitting';
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <PageTitle title={assessment.title} subtitle={ASSESSMENT_DESCRIPTION} />
 
@@ -165,8 +165,8 @@ export default function CapacityAssessmentScreen() {
           />
         ))}
 
-        <ThemedText variant="label" color={home.bronze} style={styles.emailSectionLabel}>
-          YOUR EMAIL
+        <ThemedText variant="label" color={home.bronzeText} style={styles.emailSectionLabel}>
+          Your email
         </ThemedText>
         <TextField
           label="Email"
@@ -214,8 +214,8 @@ function QuestionBlock({
 }) {
   return (
     <View style={styles.questionBlock}>
-      <ThemedText variant="label" color={home.bronze} style={styles.questionNumber}>
-        QUESTION {index + 1}
+      <ThemedText variant="label" color={home.bronzeText} style={styles.questionNumber}>
+        Question {index + 1}
       </ThemedText>
       <ThemedText variant="heading" style={styles.questionText}>
         {question.text}
@@ -259,9 +259,9 @@ function AssessmentResultView({
   const router = useRouter();
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
-      <ThemedText variant="label" color={home.bronze} style={styles.resultEyebrow}>
-        {title.toUpperCase()} — YOUR RESULT
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
+      <ThemedText variant="label" color={home.bronzeText} style={styles.resultEyebrow}>
+        {title} — Your result
       </ThemedText>
 
       {result ? (
@@ -313,7 +313,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   questionNumber: {
-    letterSpacing: 1.2,
     marginBottom: spacing.xs,
   },
   questionText: {
@@ -325,7 +324,8 @@ const styles = createStyles(() => ({
     minHeight: 48,
     marginBottom: spacing.sm,
     paddingHorizontal: spacing.md,
-    borderRadius: 10,
+    paddingVertical: spacing.sm + 4,
+    borderRadius: radius.lg,
     borderWidth: 1,
     borderColor: home.border,
   },
@@ -360,7 +360,6 @@ const styles = createStyles(() => ({
   },
   emailSectionLabel: {
     marginBottom: spacing.sm,
-    letterSpacing: 1,
   },
   emailNote: {
     marginTop: -spacing.sm,
@@ -378,7 +377,6 @@ const styles = createStyles(() => ({
   },
   resultEyebrow: {
     marginBottom: spacing.md,
-    letterSpacing: 1,
   },
   resultTitle: {
     marginBottom: spacing.md,

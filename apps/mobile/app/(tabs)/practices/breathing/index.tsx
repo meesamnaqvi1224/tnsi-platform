@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText, PrimaryButton } from '@/components';
 import {
@@ -57,7 +57,7 @@ export default function BreathingSetupScreen() {
           hitSlop={12}
           style={styles.headerButton}
         >
-          <Ionicons name="chevron-back" size={26} color={colors.charcoal} />
+          <Icon name="chevronLeft" size={26} color={colors.charcoal} />
         </Pressable>
       </View>
 
@@ -108,7 +108,7 @@ export default function BreathingSetupScreen() {
                   </ThemedText>
                 </View>
                 {selected ? (
-                  <Ionicons name="checkmark" size={22} color={colors.bronze} />
+                  <Icon name="check" size={22} color={colors.bronze} />
                 ) : (
                   <View style={styles.checkmarkSpacer} />
                 )}

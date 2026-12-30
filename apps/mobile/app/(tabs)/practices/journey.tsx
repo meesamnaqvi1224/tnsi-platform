@@ -22,7 +22,7 @@ export default function JourneyScreen() {
   const groups = state.status === 'success' ? groupJourneyEntriesByDate(state.entries) : [];
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle
         title="My Journey"
         subtitle="A record of the practices and moments you've chosen to spend time with."
@@ -58,8 +58,8 @@ export default function JourneyScreen() {
         <>
           {groups.map((group) => (
             <View key={`${group.label}-${group.entries[0]?.id}`} style={styles.group}>
-              <ThemedText variant="label" color={home.bronze} style={styles.groupLabel}>
-                {group.label.toUpperCase()}
+              <ThemedText variant="label" color={home.bronzeText} style={styles.groupLabel}>
+                {group.label}
               </ThemedText>
               {group.entries.map((entry) => (
                 <JourneyEntryRow key={`${entry.kind}-${entry.id}`} entry={entry} />

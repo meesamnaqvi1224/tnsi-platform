@@ -15,7 +15,7 @@ export function PracticeDetailSkeleton() {
 const styles = createStyles(() => ({
   hero: {
     height: 220,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     backgroundColor: colors.creamMuted,
     marginBottom: spacing.lg,
   },

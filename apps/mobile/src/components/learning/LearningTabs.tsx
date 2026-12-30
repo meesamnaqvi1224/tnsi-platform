@@ -85,9 +85,7 @@ const styles = createStyles(() => ({
     borderBottomColor: home.bronze,
   },
   label: {
-    textTransform: 'uppercase',
-    fontSize: 11,
-    letterSpacing: 0.3,
+    fontSize: 12,
     textAlign: 'center',
   },
   count: {

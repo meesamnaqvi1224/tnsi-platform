@@ -34,8 +34,8 @@ export function SomaticSeriesCard({ series }: SomaticSeriesCardProps) {
       style={({ pressed }) => pressed && styles.pressed}
     >
       <Card style={{ ...styles.card, ...homeCardStyle }}>
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
-          SERIES {series.seriesNumber}
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
+          Series {series.seriesNumber}
         </ThemedText>
         <ThemedText variant="heading" color={home.navy} style={styles.title}>
           {title}
@@ -68,7 +68,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
   title: {

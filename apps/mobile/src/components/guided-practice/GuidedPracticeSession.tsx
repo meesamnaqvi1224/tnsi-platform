@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Animated, AppState, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { setAudioModeAsync, useAudioPlayer, useAudioPlayerStatus } from 'expo-audio';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Svg, { Circle } from 'react-native-svg';
@@ -142,7 +142,7 @@ export function GuidedPracticeSession({ practice }: { practice: GuidedPractice }
           hitSlop={8}
           style={styles.exit}
         >
-          <Ionicons name="close" size={20} color={colors.charcoal} />
+          <Icon name="close" size={20} color={colors.charcoal} />
           <ThemedText variant="body" color={colors.charcoal}>
             Exit practice
           </ThemedText>
@@ -220,7 +220,7 @@ export function GuidedPracticeSession({ practice }: { practice: GuidedPractice }
           disabled={!status.isLoaded && !failed}
           style={({ pressed }) => [styles.playButton, pressed && styles.pressed]}
         >
-          <Ionicons
+          <Icon
             name={status.playing ? 'pause' : 'play'}
             size={32}
             color={colors.onFill}
@@ -285,7 +285,7 @@ const styles = createStyles(() => ({
     alignItems: 'center',
     paddingHorizontal: spacing.xl,
   },
-  stageCount: { textTransform: 'uppercase', textAlign: 'center', marginBottom: spacing.xs },
+  stageCount: { textAlign: 'center', marginBottom: spacing.xs },
   stageName: { textAlign: 'center' },
   times: {
     width: RING.size,
