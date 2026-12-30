@@ -22,6 +22,8 @@ import { fileURLToPath } from 'node:url';
 import {
   FOLLOW_UP_ROUTING,
   checkSettleRouting,
+  missingSelfTalkWording,
+  parseSelfTalkScript,
   type FollowUpCandidate,
   type PatternConfidence,
 } from '@tnsi/core';
@@ -61,6 +63,7 @@ type PracticeRow = {
   freeAccess: boolean | null;
   interactiveKey: string | null;
   exerciseFound: boolean | null;
+  selfTalk: { kind: string | null; selfTalk: unknown } | null;
 };
 
 // Not drafts: a draft document is not what members see. `exerciseFound` is only set for exercise keys.
@@ -70,7 +73,9 @@ const PRACTICES = `*[_type == "practice" && !(_id in path("drafts.**"))]{
     interactiveKey match "exercise:*" =>
       count(*[_type == "guidedExercise" && !(_id in path("drafts.**"))
         && slug.current == string::split(^.interactiveKey, ":")[1]]) > 0
-  )
+  ),
+  "selfTalk": *[_type == "guidedExercise" && kind == "self-talk" && !(_id in path("drafts.**"))
+    && "exercise:" + slug.current == ^.interactiveKey][0]{ kind, selfTalk }
 } | order(title asc)`;
 
 // The same items, and the same "published", as the check-in follow-up loads (CHECKIN_FOLLOW_UP_ITEMS_QUERY).
@@ -110,6 +115,13 @@ async function main() {
       const problems = practicePublishProblems(p);
       if (p.status === 'published' && p.exerciseFound === false)
         problems.push(`Its exercise "${p.interactiveKey}" is not published, so it cannot open.`);
+      // A Self-Talk Script stays unpublished until Caroline has given all of its wording.
+      if (p.selfTalk) {
+        const script = parseSelfTalkScript(p.selfTalk.selfTalk);
+        const missing = script ? missingSelfTalkWording(script) : [];
+        if (!script) problems.push('Its self-talk script is incomplete, so it cannot open.');
+        if (missing.length > 0) problems.push(`Wording still to come: ${missing.join('; ')}.`);
+      }
       return { p, problems };
     })
     .filter((r) => r.problems.length > 0);

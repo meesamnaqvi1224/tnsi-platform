@@ -198,7 +198,11 @@ export async function getTodayCandidates(options: { freeOnly?: boolean } = {}) {
         ...(options.freeOnly ? [eq(practices.isFree, true)] : []),
       ),
     );
-  return rows.map((r) => toTodayCandidate(r.practice, r.librarySection));
+  // Self-Talk Scripts are opened from the Practices page only: whether a check-in may suggest one is
+  // Caroline's decision, still to come.
+  return rows
+    .filter((r) => r.librarySection !== 'self-talk-scripts')
+    .map((r) => toTodayCandidate(r.practice, r.librarySection));
 }
 
 /**

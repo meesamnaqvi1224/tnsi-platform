@@ -9,6 +9,7 @@ export * from './practices/standalone-guided';
 export * from './practices/library-section';
 export * from './exercises/exercise';
 export * from './exercises/screens';
+export * from './exercises/self-talk';
 export * from './return-path/geometry';
 export * from './return-path/constants';
 export * from './reflections';

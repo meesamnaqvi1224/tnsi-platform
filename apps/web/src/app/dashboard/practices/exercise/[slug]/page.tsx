@@ -2,6 +2,7 @@ import NextLink from 'next/link';
 import { notFound } from 'next/navigation';
 import { isExerciseSlug } from '@tnsi/core';
 import { ExerciseExperience } from '@/components/practices/guided-exercise/exercise-experience';
+import { SelfTalkExperience } from '@/components/practices/guided-exercise/self-talk-experience';
 import { ResetBrand, ResetShell } from '@/components/practices/ninety-second-reset/reset-shell';
 import { LockedPracticeNotice } from '@/components/dashboard/locked-practice-notice';
 import { getGuidedExercise } from '@/content/cms/loaders';
@@ -54,7 +55,18 @@ export default async function GuidedExercisePage({ params }: ExercisePageProps) 
   const exercise = await getGuidedExercise(slug);
   if (!exercise) notFound();
 
-  // Only reflection tools offer "Save to my journal", and only while My Reflections is on.
-  const journal = exercise.kind === 'reflection' ? await getExerciseJournalState() : 'off';
+  // Only reflection tools and Self-Talk Scripts can be saved to the journal, and only while My
+  // Reflections is on.
+  const journal = exercise.kind === 'exercise' ? 'off' : await getExerciseJournalState();
+  if (exercise.selfTalk) {
+    return (
+      <SelfTalkExperience
+        exercise={exercise}
+        script={exercise.selfTalk}
+        journal={journal}
+        memberId={user.id}
+      />
+    );
+  }
   return <ExerciseExperience exercise={exercise} journal={journal} />;
 }

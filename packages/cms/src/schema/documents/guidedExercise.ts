@@ -379,6 +379,14 @@ export const reflectionScreen = defineType({
   preview: { select: { title: 'heading', subtitle: 'id' } },
 });
 
+/** A Self-Talk Script is its own fields (`selfTalk`), so the step-by-step ones are not needed. */
+const isSelfTalk = (document: unknown) =>
+  (document as { kind?: string } | undefined)?.kind === 'self-talk';
+const requiredUnlessSelfTalk = (value: unknown, context: { document?: unknown }) =>
+  isSelfTalk(context.document) || (Array.isArray(value) ? value.length > 0 : !!value)
+    ? true
+    : 'Required';
+
 export const guidedExercise = defineType({
   name: 'guidedExercise',
   title: 'Guided Exercise',
@@ -400,7 +408,8 @@ export const guidedExercise = defineType({
       rows: 4,
       description:
         'The opening screen. Say what the exercise is for and that they can stop at any time.',
-      validation: (r) => r.required().max(1200),
+      hidden: ({ document }) => isSelfTalk(document),
+      validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(1200)],
     }),
     defineField({
       name: 'durationLabel',
@@ -417,6 +426,7 @@ export const guidedExercise = defineType({
         list: [
           { title: 'Exercise', value: 'exercise' },
           { title: 'Reflection tool', value: 'reflection' },
+          { title: 'Self-Talk Script', value: 'self-talk' },
         ],
         layout: 'radio',
       },
@@ -448,7 +458,8 @@ export const guidedExercise = defineType({
       name: 'steps',
       type: 'array',
       description: 'Shown in this order, one at a time.',
-      validation: (r) => r.required().min(1).max(40),
+      hidden: ({ document }) => isSelfTalk(document),
+      validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(40)],
       of: [
         defineArrayMember({
           type: 'object',
@@ -638,18 +649,120 @@ export const guidedExercise = defineType({
       name: 'closing',
       type: 'object',
       description: 'The quiet last screen. No scores or praise: just a settled close.',
-      validation: (r) => r.required(),
+      hidden: ({ document }) => isSelfTalk(document),
+      validation: (r) => r.custom(requiredUnlessSelfTalk),
       fields: [
         defineField({
           name: 'heading',
           type: 'string',
-          validation: (r) => r.required().max(160),
+          validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(160)],
         }),
         defineField({
           name: 'message',
           type: 'text',
           rows: 3,
-          validation: (r) => r.required().max(1200),
+          validation: (r) => [r.custom(requiredUnlessSelfTalk), r.max(1200)],
+        }),
+      ],
+    }),
+    defineField({
+      name: 'selfTalk',
+      title: 'Self-Talk Script',
+      type: 'object',
+      description:
+        'Only what differs between scripts. The wording every script shares (Arrive, Settle, Pause, the shorter version, Finish) is in packages/core/src/exercises/self-talk.ts.',
+      hidden: ({ document }) => !isSelfTalk(document),
+      validation: (r) =>
+        r.custom((value, context) =>
+          isSelfTalk(context.document) && !value ? 'Add the script.' : true,
+        ),
+      fields: [
+        defineField({
+          name: 'mode',
+          type: 'string',
+          options: {
+            list: [
+              { title: 'One set of words', value: 'single' },
+              { title: 'Choose a phrase, or write your own', value: 'choose' },
+              { title: 'Pairs: "Instead of" / "Try"', value: 'pairs' },
+            ],
+            layout: 'radio',
+          },
+        }),
+        defineField({
+          name: 'eyebrow',
+          type: 'string',
+          description: 'e.g. "Safety · Self-talk".',
+        }),
+        defineField({
+          name: 'meta',
+          type: 'string',
+          description: 'e.g. "About 3 minutes · Any time of day".',
+        }),
+        defineField({ name: 'whenToUse', type: 'text', rows: 2 }),
+        defineField({
+          name: 'wordsHint',
+          type: 'string',
+          description: 'Under "The words" on the start screen, e.g. "Slowly, aloud or silently."',
+        }),
+        defineField({
+          name: 'wordsNote',
+          type: 'text',
+          rows: 2,
+          description: 'Under the words themselves, e.g. "Say it slowly, aloud or silently."',
+        }),
+        defineField({
+          name: 'phrases',
+          type: 'array',
+          of: [
+            defineArrayMember({
+              type: 'object',
+              name: 'selfTalkPhrase',
+              fields: [
+                defineField({
+                  name: 'id',
+                  type: 'string',
+                  description: 'A short unique name, e.g. "phrase-1".',
+                }),
+                defineField({
+                  name: 'instead',
+                  type: 'string',
+                  description: 'Pairs only: the words after "Instead of:".',
+                }),
+                defineField({
+                  name: 'text',
+                  type: 'text',
+                  rows: 2,
+                  description: 'The words as "I", without quotation marks.',
+                }),
+                defineField({
+                  name: 'you',
+                  type: 'text',
+                  rows: 2,
+                  description:
+                    'The same words as "You". The I / You switch shows once every phrase has these.',
+                }),
+                defineField({
+                  name: 'gentler',
+                  type: 'text',
+                  rows: 2,
+                  description: 'Shown when they answer "Not yet".',
+                }),
+              ],
+              preview: { select: { title: 'text', subtitle: 'gentler' } },
+            }),
+          ],
+        }),
+        defineField({
+          name: 'questions',
+          type: 'array',
+          description: 'The Reflect question, or questions.',
+          of: [defineArrayMember({ type: 'string' })],
+        }),
+        defineField({
+          name: 'wroteLabel',
+          type: 'string',
+          description: 'Over what they wrote, on the last screen, e.g. "What I wrote".',
         }),
       ],
     }),
