@@ -37,7 +37,8 @@ describe('ExerciseRunner: save to my journal', () => {
   it('saves one guided entry with a stable id, only when the member chooses', () => {
     expect(source).toContain("entryType: 'guided'");
     expect(source).toContain('entryId.current ??= uuidV4()');
-    expect(source).toContain('REFLECTION_JOURNAL_TEXT.save');
+    expect(source).toContain('labels = REFLECTION_JOURNAL_TEXT');
+    expect(source).toContain('labels.save');
   });
 
   it('shows the journal notice first when it has not been acknowledged', () => {

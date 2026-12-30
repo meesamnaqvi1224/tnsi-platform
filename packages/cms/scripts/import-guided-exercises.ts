@@ -46,6 +46,40 @@ function loadEnv(): Record<string, string> {
 const keyed = <T extends Json>(items: T[] | undefined, type: string, keyField = 'id') =>
   (items ?? []).map((item) => ({ _type: type, _key: String(item[keyField]), ...item }));
 
+/** The schema's name for the entries of each list in a ritual (see `ritualField` in the schema). */
+const RITUAL_LISTS: Record<string, string> = {
+  outline: 'ritualOutlineRow',
+  screens: 'ritualScreen',
+  blocks: 'ritualBlock',
+  counts: 'ritualCount',
+  times: 'ritualTime',
+  'blocks.options': 'ritualOption',
+  'daily.options': 'ritualDailyOption',
+  'lookBack.options': 'ritualLookBackOption',
+};
+
+/** Sanity needs a `_key` and a `_type` on every object in a list, at any depth. */
+function ritualValue(value: unknown, name = '', parent = ''): unknown {
+  if (Array.isArray(value)) {
+    const type = RITUAL_LISTS[`${parent}.${name}`] ?? RITUAL_LISTS[name];
+    return value.map((item, i) =>
+      item !== null && typeof item === 'object'
+        ? {
+            _key: String((item as Json).id ?? `item-${i + 1}`),
+            _type: type,
+            ...(ritualValue(item, name) as Json),
+          }
+        : item,
+    );
+  }
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, v]) => [key, ritualValue(v, key, name)]),
+    );
+  }
+  return value;
+}
+
 function exerciseDoc(e: Json): Json {
   // A Self-Talk Script has its own fields instead of steps.
   if (e.kind === 'self-talk') {
@@ -57,6 +91,18 @@ function exerciseDoc(e: Json): Json {
       title: e.title,
       kind: e.kind,
       selfTalk: { ...script, phrases: keyed(script.phrases as Json[], 'selfTalkPhrase') },
+    };
+  }
+  // So does a ritual: its screens, and the blocks on them.
+  if (e.kind === 'ritual') {
+    return {
+      _id: `guidedExercise.${e.slug}`,
+      _type: 'guidedExercise',
+      slug: { _type: 'slug', current: e.slug },
+      title: e.title,
+      kind: e.kind,
+      durationLabel: e.durationLabel,
+      ritual: ritualValue(e.ritual),
     };
   }
   const steps = keyed(e.steps as Json[], 'exerciseStep').map((step) => ({
@@ -109,7 +155,8 @@ function practiceDoc(p: Json): Json {
     tags: p.tags,
     durationSeconds: p.durationSeconds,
     difficulty: 1,
-    freeAccess: false,
+    // Free only where the manifest says so; everything else is for members.
+    freeAccess: p.freeAccess === true,
     status: 'draft',
   };
 }

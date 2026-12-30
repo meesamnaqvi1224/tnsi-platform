@@ -14,8 +14,11 @@ import {
   hetPreferenceForFollowUp,
   librarySectionOf,
   pickTodaysPractices,
+  linkedRituals,
+  withLiveLinks,
   type HetCondition,
   type LibrarySection,
+  type Ritual,
 } from '@tnsi/core';
 import { everyCheckInDrives, getLatestCheckIn, getShownEarlierToday } from './check-ins';
 import { followUpOfCheckIn } from './check-in-follow-up';
@@ -124,6 +127,15 @@ export async function getPublishedExercisePractice(slug: string): Promise<Practi
     )
     .limit(1);
   return result[0] ?? null;
+}
+
+/** A ritual that names another one only does so once members can open that other ritual. */
+export async function withPublishedRitualLinks(ritual: Ritual): Promise<Ritual> {
+  const live: string[] = [];
+  for (const slug of new Set(linkedRituals(ritual))) {
+    if (await getPublishedExercisePractice(slug)) live.push(slug);
+  }
+  return withLiveLinks(ritual, live);
 }
 
 /**

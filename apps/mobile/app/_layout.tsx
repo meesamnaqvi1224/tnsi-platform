@@ -2,10 +2,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ClerkProvider, useAuth } from '@clerk/clerk-expo';
+import { resourceCache } from '@clerk/clerk-expo/resource-cache';
 import { Slot, useRouter, useSegments } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { StartupAnimation } from '@/components/StartupAnimation';
+import { useRitualReminders } from '@/hooks/useRitualReminders';
 import { env } from '@/lib/env';
 import { tokenCache } from '@/lib/token-cache';
 import { colors, createStyles, getPalette, useThemeId } from '@/theme';
@@ -20,6 +22,7 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
  */
 function AuthGate() {
   const { isLoaded, isSignedIn } = useAuth();
+  useRitualReminders();
   const segments = useSegments();
   const router = useRouter();
 
@@ -53,7 +56,13 @@ export default function RootLayout() {
   const themeId = useThemeId();
 
   return (
-    <ClerkProvider publishableKey={env.clerkPublishableKey} tokenCache={tokenCache}>
+    <ClerkProvider
+      publishableKey={env.clerkPublishableKey}
+      tokenCache={tokenCache}
+      // Remembers who is signed in, in secure storage, so the app opens without a connection: a
+      // ritual's reminder must open its short version offline. Without it the app waits for Clerk.
+      __experimental_resourceCache={resourceCache}
+    >
       <SafeAreaProvider>
         {/* Light status-bar icons over the dark start-up screen, dark over the app. */}
         <StatusBar style={introDone && !getPalette().isDark ? 'dark' : 'light'} />

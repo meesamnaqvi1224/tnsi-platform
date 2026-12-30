@@ -49,6 +49,7 @@ export const REFLECTION_JOURNAL_TEXT = {
 } as const;
 
 import { parseReflectionDesign, type ReflectionDesign } from './screens';
+import { parseRitual, ritualScreen, ritualSteps, type Ritual } from './ritual';
 import { parseSelfTalkScript, SELF_TALK_TEXT, type SelfTalkScript } from './self-talk';
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -123,7 +124,7 @@ export type ExerciseSummaryConfig = {
  * optional content note before the member begins, an optional "choose a place that feels safe" line, and
  * a modest "Why this works" panel. Approved by Caroline on 2 Dec 2026.
  */
-export type ExerciseKind = 'exercise' | 'reflection' | 'self-talk';
+export type ExerciseKind = 'exercise' | 'reflection' | 'self-talk' | 'ritual';
 
 export type GuidedExercise = {
   slug: string;
@@ -145,6 +146,8 @@ export type GuidedExercise = {
   design: ReflectionDesign | null;
   /** A Self-Talk Script (see ./self-talk), on `kind: 'self-talk'` only. */
   selfTalk: SelfTalkScript | null;
+  /** A ritual (see ./ritual), on `kind: 'ritual'` only. */
+  ritual: Ritual | null;
 };
 
 /* ------------------------------------------------------------------ parsing */
@@ -251,6 +254,7 @@ export function parseGuidedExercise(raw: unknown): GuidedExercise | null {
   const e = asRecord(raw);
   if (!e) return null;
   if (e.kind === 'self-talk') return parseSelfTalkExercise(e);
+  if (e.kind === 'ritual') return parseRitualExercise(e);
 
   const slug = isExerciseSlug(e.slug) ? e.slug : null;
   const title = text(e.title, 120);
@@ -314,6 +318,7 @@ export function parseGuidedExercise(raw: unknown): GuidedExercise | null {
     closing: { heading: closingHeading, message: closingMessage },
     design: e.kind === 'reflection' ? parseReflectionDesign(e.design) : null,
     selfTalk: null,
+    ritual: null,
   };
 }
 
@@ -357,6 +362,49 @@ function parseSelfTalkExercise(e: Record<string, unknown>): GuidedExercise | nul
     closing: { heading: T.finish.heading, message: `${T.finish.note} ${T.finish.support}` },
     design: null,
     selfTalk: script,
+    ritual: null,
+  };
+}
+
+/** The same for a ritual: an older app shows each step's own words as a simple prompt. */
+function parseRitualExercise(e: Record<string, unknown>): GuidedExercise | null {
+  const slug = isExerciseSlug(e.slug) ? e.slug : null;
+  const title = text(e.title, 120);
+  const ritual = parseRitual(e.ritual);
+  if (!slug || !title || !ritual) return null;
+  const words = (screen: Ritual['screens'][number]) =>
+    screen.blocks
+      .flatMap((b) => {
+        // Only what shows before anything is chosen.
+        if (b.when && !/=$/.test(b.when)) return [];
+        if (b.type === 'quote')
+          return b.lines.some((l) => l.includes('{')) ? [] : [b.lines.join('\n')];
+        return b.type === 'text' || b.type === 'label' || b.type === 'line' ? [b.text] : [];
+      })
+      .concat(screen.note ?? [])
+      .join('\n\n');
+  const finish = ritualScreen(ritual, 'finish');
+  return {
+    slug,
+    title,
+    subtitle: ritual.tagline,
+    intro: ritual.intro.replaceAll('**', ''),
+    durationLabel: optionalText(e.durationLabel, 40),
+    kind: 'ritual',
+    contentNote: false,
+    safePlace: false,
+    whyThisWorks: null,
+    steps: ritualSteps(ritual).map((s) => ({
+      id: s.id,
+      type: 'prompt',
+      title: s.heading,
+      body: words(s) || s.eyebrow,
+    })),
+    summary: null,
+    closing: { heading: finish.eyebrow, message: words(finish) || finish.heading },
+    design: null,
+    selfTalk: null,
+    ritual,
   };
 }
 

@@ -23,6 +23,7 @@ import {
   FOLLOW_UP_ROUTING,
   checkSettleRouting,
   missingSelfTalkWording,
+  parseRitual,
   parseSelfTalkScript,
   type FollowUpCandidate,
   type PatternConfidence,
@@ -64,6 +65,7 @@ type PracticeRow = {
   interactiveKey: string | null;
   exerciseFound: boolean | null;
   selfTalk: { kind: string | null; selfTalk: unknown } | null;
+  ritual: { ritual: unknown } | null;
 };
 
 // Not drafts: a draft document is not what members see. `exerciseFound` is only set for exercise keys.
@@ -75,7 +77,9 @@ const PRACTICES = `*[_type == "practice" && !(_id in path("drafts.**"))]{
         && slug.current == string::split(^.interactiveKey, ":")[1]]) > 0
   ),
   "selfTalk": *[_type == "guidedExercise" && kind == "self-talk" && !(_id in path("drafts.**"))
-    && "exercise:" + slug.current == ^.interactiveKey][0]{ kind, selfTalk }
+    && "exercise:" + slug.current == ^.interactiveKey][0]{ kind, selfTalk },
+  "ritual": *[_type == "guidedExercise" && kind == "ritual" && !(_id in path("drafts.**"))
+    && "exercise:" + slug.current == ^.interactiveKey][0]{ ritual }
 } | order(title asc)`;
 
 // The same items, and the same "published", as the check-in follow-up loads (CHECKIN_FOLLOW_UP_ITEMS_QUERY).
@@ -121,6 +125,9 @@ async function main() {
         const missing = script ? missingSelfTalkWording(script) : [];
         if (!script) problems.push('Its self-talk script is incomplete, so it cannot open.');
         if (missing.length > 0) problems.push(`Wording still to come: ${missing.join('; ')}.`);
+      }
+      if (p.ritual && !parseRitual(p.ritual.ritual)) {
+        problems.push('Its ritual is incomplete, so it cannot open.');
       }
       return { p, problems };
     })

@@ -5,6 +5,7 @@ import { Tabs, usePathname } from 'expo-router';
 import { Image } from 'react-native';
 import type { ColorValue } from 'react-native';
 import { BackButton } from '@/components';
+import { useTabBarHidden } from '@/lib/tab-bar-hidden';
 import { colors, typography, createStyles } from '@/theme';
 
 /** The one route that should feel like a dedicated full-screen experience
@@ -76,7 +77,8 @@ const styles = createStyles(() => ({
 
 export default function TabsLayout() {
   const pathname = usePathname();
-  const hideTabBar = TAB_BAR_HIDDEN_ROUTES.has(pathname);
+  const hiddenByScreen = useTabBarHidden();
+  const hideTabBar = TAB_BAR_HIDDEN_ROUTES.has(pathname) || hiddenByScreen;
 
   return (
     <Tabs
