@@ -1,0 +1,634 @@
+{
+  "_note": "The fourth set of rituals from Caroline’s “Rituals for App Developer” (received 30 Dec 2026). Wording is exactly as on the screens, except each picture’s `describe`, which only a screen reader says. Imported as drafts.",
+  "exercises": [
+    {
+      "slug": "unsubscribe-ritual",
+      "title": "Unsubscribe Ritual",
+      "kind": "ritual",
+      "durationLabel": "6 minutes",
+      "ritual": {
+        "eyebrow": "Safety · Ritual",
+        "tagline": "Letting go of what you never chose to carry",
+        "useWhen": "Use it once a week, at a time when nobody needs you.",
+        "intro": "Some things in your life you chose. Others signed you up without asking: the guilt, the group chat, the job of keeping everyone happy. You may have carried them for so long that they feel like part of you. This ritual invites you to choose one, thank it, and take your name off the list.",
+        "outline": [
+          {
+            "title": "Notice what’s asking for you",
+            "time": "1 min"
+          },
+          {
+            "title": "Choose one thing",
+            "time": "1 min"
+          },
+          {
+            "title": "Ask what it was doing for you",
+            "time": "1 min"
+          },
+          {
+            "title": "Unsubscribe",
+            "time": "2 min"
+          },
+          {
+            "title": "Feel the space",
+            "time": "1 min"
+          }
+        ],
+        "begin": "Begin, 6 minutes",
+        "lookBack": "Later that week",
+        "screens": [
+          {
+            "id": "why",
+            "role": "why",
+            "eyebrow": "Why this helps",
+            "heading": "What you never agreed to",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "You may be carrying things you never agreed to, because they once helped you belong or keep the peace.",
+                "size": "small"
+              },
+              {
+                "type": "text",
+                "text": "When you understand why you held on, it can be easier to let go kindly."
+              },
+              {
+                "type": "points",
+                "text": "With practice, you may find it easier to:",
+                "lines": [
+                  "see what takes from you and gives nothing back",
+                  "feel guilty without picking it all up again",
+                  "leave some space empty for a while"
+                ]
+              }
+            ],
+            "next": "Notice what’s asking for you"
+          },
+          {
+            "id": "notice",
+            "role": "step",
+            "step": 1,
+            "eyebrow": "Notice what’s asking for you",
+            "heading": "Let your hands rest open.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Sit comfortably. Think back over your week and ask:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“What have I been giving myself to that gives nothing back?”"]
+              },
+              {
+                "type": "text",
+                "text": "Let your body answer before your mind does."
+              },
+              {
+                "type": "text",
+                "text": "You may notice a sigh, a tight stomach, or a tiredness that arrives with a name.",
+                "size": "small"
+              }
+            ]
+          },
+          {
+            "id": "choose",
+            "role": "step",
+            "step": 2,
+            "eyebrow": "Choose one thing",
+            "heading": "What no longer serves your healing or your values?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "what",
+                "columns": 2,
+                "start": "Small is good.",
+                "options": [
+                  {
+                    "id": "a-social-account",
+                    "label": "A social account",
+                    "message": "One that leaves you comparing yourself with others."
+                  },
+                  {
+                    "id": "a-task",
+                    "label": "A task",
+                    "message": "One you do only to avoid guilt."
+                  },
+                  {
+                    "id": "a-group-chat",
+                    "label": "A group chat",
+                    "message": "One that drains you."
+                  },
+                  {
+                    "id": "a-subscription",
+                    "label": "A subscription",
+                    "message": "One you forgot you had."
+                  },
+                  {
+                    "id": "an-expectation",
+                    "label": "An expectation",
+                    "message": "A person’s expectations that aren’t yours to carry. You’re putting down the expectation, not the person."
+                  },
+                  {
+                    "id": "something-else",
+                    "label": "Something else",
+                    "message": "You know what it is. You don’t have to name it here."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "You can love someone and still hand back what was never yours."
+              }
+            ],
+            "note": "One thing is enough for this week."
+          },
+          {
+            "id": "ask",
+            "role": "step",
+            "step": 3,
+            "eyebrow": "Ask what it was doing for you",
+            "heading": "You had a reason for holding on.",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "did",
+                "columns": 2,
+                "start": "Perhaps it helped you belong, stay needed or keep the peace.",
+                "options": [
+                  {
+                    "id": "it-helped-me-belong",
+                    "label": "It helped me belong",
+                    "message": "Belonging matters. You can still belong without this."
+                  },
+                  {
+                    "id": "it-kept-me-needed",
+                    "label": "It kept me needed",
+                    "message": "Being needed can feel like being loved. You’re allowed to be loved without the work."
+                  },
+                  {
+                    "id": "it-kept-the-peace",
+                    "label": "It kept the peace",
+                    "message": "You learned to keep things calm. That took care and skill."
+                  },
+                  {
+                    "id": "im-not-sure",
+                    "label": "I’m not sure",
+                    "message": "That’s all right. You can thank it without knowing why."
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "id": "kept",
+                "text": "I kept this because…",
+                "placeholder": "e.g. it was easier than saying no"
+              },
+              {
+                "type": "label",
+                "text": "Say to it:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“Thank you. I don’t need you to do that any more.”"]
+              }
+            ]
+          },
+          {
+            "id": "unsubscribe",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Unsubscribe",
+            "heading": "Do one small thing that makes it real.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Unfollow it. Cross it out. Cancel it. Or write it on the paper, and send it out of the room.",
+                "when": "what="
+              },
+              {
+                "type": "label",
+                "text": "A social account",
+                "when": "what=a-social-account"
+              },
+              {
+                "type": "text",
+                "text": "Unfollow it, or mute it.",
+                "when": "what=a-social-account"
+              },
+              {
+                "type": "label",
+                "text": "A task",
+                "when": "what=a-task"
+              },
+              {
+                "type": "text",
+                "text": "Cross it out, or decide not to do it this week.",
+                "when": "what=a-task"
+              },
+              {
+                "type": "label",
+                "text": "A group chat",
+                "when": "what=a-group-chat"
+              },
+              {
+                "type": "text",
+                "text": "Mute it, or leave.",
+                "when": "what=a-group-chat"
+              },
+              {
+                "type": "label",
+                "text": "A subscription",
+                "when": "what=a-subscription"
+              },
+              {
+                "type": "text",
+                "text": "Cancel it.",
+                "when": "what=a-subscription"
+              },
+              {
+                "type": "label",
+                "text": "An expectation",
+                "when": "what=an-expectation"
+              },
+              {
+                "type": "text",
+                "text": "Write it on the paper. Then send the paper out of the room.",
+                "when": "what=an-expectation"
+              },
+              {
+                "type": "label",
+                "text": "Something else",
+                "when": "what=something-else"
+              },
+              {
+                "type": "text",
+                "text": "Do it in your own way. Or write it on the paper, and send it out.",
+                "when": "what=something-else"
+              },
+              {
+                "type": "line",
+                "text": "It can be done in a moment. It still counts.",
+                "when": "what=a-social-account|a-task|a-group-chat|a-subscription"
+              },
+              {
+                "type": "picture",
+                "id": "paper",
+                "scene": "paper-door",
+                "from": "handing",
+                "states": [
+                  {
+                    "id": "in",
+                    "text": "Breathe in. As you breathe out, slide the paper out of the door.",
+                    "button": "Slide it out for me",
+                    "early": "Nearly there. Slide it a little further. There’s no rush.",
+                    "describe": "A piece of paper is on the left, inside the room. On the right is an open door."
+                  },
+                  {
+                    "id": "out",
+                    "text": "It’s out of the room now. You can leave it there.",
+                    "button": "Start again",
+                    "describe": "The paper is small now, outside the open door."
+                  }
+                ],
+                "when": "what=|an-expectation|something-else"
+              },
+              {
+                "type": "input",
+                "id": "handing",
+                "text": "What I’m handing back is…",
+                "placeholder": "e.g. keeping everyone happy",
+                "when": "what=|an-expectation|something-else&paper!=out",
+                "max": 400
+              },
+              {
+                "type": "guide",
+                "picture": "paper",
+                "when": "what=|an-expectation|something-else"
+              }
+            ],
+            "next": "I’ve done it",
+            "ways": [
+              {
+                "text": "I can’t let go yet",
+                "to": "not-yet",
+                "second": true
+              }
+            ]
+          },
+          {
+            "id": "let-go",
+            "role": "step",
+            "step": 4,
+            "eyebrow": "Let it go",
+            "heading": "Open your hands. Breathe out.",
+            "blocks": [
+              {
+                "type": "label",
+                "text": "Say aloud:"
+              },
+              {
+                "type": "quote",
+                "lines": [
+                  "“I release what no longer aligns with the healed version of me I am becoming.”"
+                ]
+              }
+            ]
+          },
+          {
+            "id": "space",
+            "role": "step",
+            "step": 5,
+            "eyebrow": "Feel the space",
+            "heading": "Don’t fill it yet.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "Notice what your body does with a little more room."
+              },
+              {
+                "type": "text",
+                "text": "Healing isn’t just about what you add. It’s about what you release to make room for safety and joy.",
+                "size": "small"
+              },
+              {
+                "type": "input",
+                "id": "room",
+                "text": "Now there’s room for…",
+                "placeholder": "e.g. a slow Sunday morning"
+              }
+            ]
+          },
+          {
+            "id": "finish",
+            "role": "finish",
+            "eyebrow": "You listened to yourself",
+            "heading": "How do you feel now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "feel",
+                "columns": 2,
+                "start": "Any answer is welcome.",
+                "options": [
+                  {
+                    "id": "a-little-lighter",
+                    "label": "A little lighter",
+                    "message": "Let it stay light. You don’t have to fill the space."
+                  },
+                  {
+                    "id": "about-the-same",
+                    "label": "About the same",
+                    "message": "That’s all right. Your body may notice later in the week."
+                  },
+                  {
+                    "id": "guilty",
+                    "label": "Guilty",
+                    "message": "This is the feeling of doing something new. It doesn’t mean you’ve done something wrong."
+                  },
+                  {
+                    "id": "a-bit-sad",
+                    "label": "A bit sad",
+                    "message": "You can miss something and still be glad to put it down."
+                  }
+                ]
+              },
+              {
+                "type": "line",
+                "text": "One thing a week is enough."
+              }
+            ]
+          },
+          {
+            "id": "not-yet",
+            "role": "extra",
+            "eyebrow": "Not yet",
+            "heading": "That’s an honest answer.",
+            "blocks": [
+              {
+                "type": "text",
+                "text": "You don’t have to let go of it today."
+              },
+              {
+                "type": "label",
+                "text": "Say, aloud or silently:"
+              },
+              {
+                "type": "quote",
+                "lines": ["“I’ve seen it clearly. That’s where letting go begins.”"]
+              }
+            ],
+            "ways": [
+              {
+                "text": "Choose something smaller",
+                "to": "choose",
+                "clears": "what"
+              },
+              {
+                "text": "Finish for today",
+                "to": "finish",
+                "second": true
+              }
+            ]
+          },
+          {
+            "id": "look-back",
+            "role": "look-back",
+            "eyebrow": "Later that week",
+            "heading": "How has it been without it?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "went",
+                "columns": 2,
+                "start": "However it went, you’re welcome here.",
+                "options": [
+                  {
+                    "id": "i-left-it-alone",
+                    "label": "I left it alone"
+                  },
+                  {
+                    "id": "i-picked-it-up-again",
+                    "label": "I picked it up again"
+                  }
+                ]
+              },
+              {
+                "type": "input",
+                "id": "noticed",
+                "text": "Without it, I noticed…",
+                "placeholder": "e.g. I checked my phone less",
+                "when": "went=i-left-it-alone"
+              },
+              {
+                "type": "quote",
+                "lines": ["“Some lists take more than one try to leave.”"],
+                "when": "went=i-picked-it-up-again"
+              },
+              {
+                "type": "text",
+                "text": "You haven’t failed. If you’d like to, finish this line:",
+                "size": "small",
+                "when": "went=i-picked-it-up-again"
+              },
+              {
+                "type": "input",
+                "id": "pull",
+                "text": "The pull to pick it back up came when…",
+                "placeholder": "e.g. I felt left out",
+                "when": "went=i-left-it-alone|i-picked-it-up-again"
+              },
+              {
+                "type": "input",
+                "id": "used",
+                "text": "I used the space for…",
+                "placeholder": "e.g. an early night",
+                "when": "went=i-left-it-alone"
+              }
+            ]
+          },
+          {
+            "id": "look-back-end",
+            "role": "look-back-end",
+            "eyebrow": "Later that week",
+            "heading": "You’re learning what’s yours.",
+            "blocks": [
+              {
+                "type": "answers",
+                "lines": ["noticed", "pull", "used"]
+              },
+              {
+                "type": "text",
+                "text": "The space is yours now. You don’t have to explain it to anyone.",
+                "size": "small",
+                "when": "went=i-left-it-alone"
+              },
+              {
+                "type": "text",
+                "text": "Now you know what pulls you back. You can unsubscribe again whenever you’re ready.",
+                "size": "small",
+                "when": "went=i-picked-it-up-again"
+              }
+            ]
+          },
+          {
+            "id": "pause",
+            "role": "pause",
+            "eyebrow": "Paused",
+            "heading": "What do you need right now?",
+            "blocks": [
+              {
+                "type": "choice",
+                "id": "need",
+                "columns": 2,
+                "start": "You can stop at any point.",
+                "options": [
+                  {
+                    "id": "it-feels-too-big",
+                    "label": "It feels too big",
+                    "message": "Choose something smaller today. A subscription you forgot about is a good place to start."
+                  },
+                  {
+                    "id": "i-feel-guilty",
+                    "label": "I feel guilty",
+                    "message": "This is the feeling of doing something new. It doesn’t mean you’ve done something wrong."
+                  },
+                  {
+                    "id": "i-feel-tearful",
+                    "label": "I feel tearful",
+                    "message": "You’re welcome to cry. Let something hold you, and take your time."
+                  },
+                  {
+                    "id": "i-just-want-to-stop",
+                    "label": "I just want to stop",
+                    "message": "Then stop. Noticing was enough for today."
+                  }
+                ]
+              },
+              {
+                "type": "notice",
+                "text": "**You don’t have to finish.** If a hard feeling stays with you, talk to someone you trust or to your practitioner."
+              }
+            ]
+          }
+        ],
+        "reminders": {
+          "daily": {
+            "text": "To choose your next one thing",
+            "start": "Choose what suits you.",
+            "opens": "start",
+            "heading": "Once a week, on your day",
+            "title": "Six minutes for you",
+            "body": "What’s ready to be put down this week?",
+            "options": [
+              {
+                "id": "once-a-week",
+                "label": "Once a week",
+                "message": "One thing to let go of, on a day you choose.",
+                "times": [
+                  {
+                    "label": "Time",
+                    "at": "18:00"
+                  }
+                ],
+                "every": "week",
+                "weekday": 0
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. The ritual is here whenever you want it."
+              }
+            ]
+          },
+          "lookBack": {
+            "text": "To look back, later this week",
+            "start": "Reminders never say what they’re for.",
+            "options": [
+              {
+                "id": "in-three-days",
+                "label": "In three days",
+                "message": "One minute, three short lines.",
+                "timeLabel": "Time",
+                "at": "19:30",
+                "inDays": 3,
+                "heading": "Later this week",
+                "title": "One minute to look back",
+                "body": "However it went, you’re welcome here."
+              },
+              {
+                "id": "in-six-days",
+                "label": "In six days",
+                "message": "Look back just before you choose again.",
+                "timeLabel": "Time",
+                "at": "19:30",
+                "inDays": 6,
+                "heading": "Later this week",
+                "title": "One minute to look back",
+                "body": "However it went, you’re welcome here."
+              },
+              {
+                "id": "no-thank-you",
+                "label": "No thank you",
+                "message": "That’s fine. “Later that week” is always on the first screen."
+              }
+            ]
+          },
+          "missed": {
+            "heading": "If you’ve missed three weeks",
+            "title": "Would another day help?",
+            "body": "Change or stop reminders here."
+          }
+        }
+      }
+    }
+  ],
+  "practices": [
+    {
+      "slug": "unsubscribe-ritual",
+      "title": "Unsubscribe Ritual",
+      "description": "Use it once a week, at a time when nobody needs you.",
+      "tags": ["Safety"],
+      "durationSeconds": 360,
+      "librarySection": "rituals-practices"
+    }
+  ]
+}

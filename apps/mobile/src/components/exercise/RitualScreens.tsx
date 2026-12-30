@@ -169,7 +169,7 @@ export function RitualScreens({
     setSaved(parseSavedReminders(readRitual(member, slug)?.reminders, ritual.reminders));
   };
 
-  const follow = (to: RitualButton['to']) => {
+  const follow = (to: RitualButton['to'], clears?: string) => {
     if (to === 'resume') return setVisit((v) => ({ ...v, paused: false }));
     if (to === 'begin') {
       const next = placeAfterBegin(ritual, kept.seenWhy);
@@ -184,11 +184,11 @@ export function RitualScreens({
       return setVisit(newVisit(ritual, now));
     }
     if (ritual.screens.find((s) => s.id === to)?.role === 'finish') complete();
-    if (to === ritualScreen(ritual, 'quick').id) didItToday();
+    if (ritual.screens.find((s) => s.id === to)?.role === 'quick') didItToday();
     if (saved?.lookBack && ritual.screens.find((s) => s.id === to)?.role === 'look-back-end') {
       void changeReminders(lookBackDone(saved));
     }
-    setVisit((v) => moveTo(ritual, v, to));
+    setVisit((v) => moveTo(ritual, v, to, clears));
   };
   const back = () => {
     if (!visit.paused) keep();
@@ -306,10 +306,12 @@ export function RitualScreens({
     footer = (
       <>
         <MainButton label={ritual.begin} onPress={() => follow('begin')} />
-        <SecondButton
-          label={ritual.short}
-          onPress={() => follow(ritualScreen(ritual, 'quick').id)}
-        />
+        {ritual.short ? (
+          <SecondButton
+            label={ritual.short}
+            onPress={() => follow(ritualScreen(ritual, 'quick').id)}
+          />
+        ) : null}
         <View style={styles.links}>
           {ritual.lookBack ? (
             <TextLink
@@ -359,7 +361,7 @@ export function RitualScreens({
           answers={visit.answers}
           setAnswers={setAnswers}
           onTouching={onTouching}
-          onGo={follow}
+          onGo={(to) => follow(to)}
           onLink={(to) =>
             router.push({ pathname: '/practices/exercise/[slug]', params: { slug: to } })
           }
@@ -377,11 +379,14 @@ export function RitualScreens({
           <MainButton
             label={buttons.main.label}
             quiet={buttons.quiet}
-            onPress={() => follow(buttons.main!.to)}
+            onPress={() => follow(buttons.main!.to, buttons.main!.clears)}
           />
         ) : null}
         {buttons.second ? (
-          <SecondButton label={buttons.second.label} onPress={() => follow(buttons.second!.to)} />
+          <SecondButton
+            label={buttons.second.label}
+            onPress={() => follow(buttons.second!.to, buttons.second!.clears)}
+          />
         ) : null}
         {buttons.canStop ? <TextLink label={T.needToStop} onPress={pause} /> : null}
       </>
@@ -636,8 +641,11 @@ function Option({
   boxColour,
   style,
   toggle = false,
+  name,
 }: {
   label: string;
+  /** What a screen reader says, where the button has only a short form. */
+  name?: string;
   on: boolean;
   onPress: () => void;
   boxColour: string;
@@ -648,6 +656,7 @@ function Option({
     <Pressable
       onPress={onPress}
       accessibilityRole={toggle ? 'togglebutton' : 'button'}
+      accessibilityLabel={name}
       accessibilityState={toggle ? { checked: on } : { selected: on }}
       style={[styles.option, on && [styles.optionOn, { backgroundColor: boxColour }], style]}
     >
@@ -986,12 +995,27 @@ function ReminderScreen({
             label={o.label}
             on={choice.daily === o.id}
             boxColour={box}
-            style={column(3)}
+            style={column(r.daily.options.length === 2 ? 2 : 3)}
             onPress={() => setChoice((c) => chooseDaily(r, c, o.id))}
           />
         ))}
       </View>
       <Message text={daily ? daily.message : r.daily.start} boxColour={box} />
+      {daily && daily.weekday !== null ? (
+        <View style={styles.days}>
+          {[1, 2, 3, 4, 5, 6, 0].map((day) => (
+            <Option
+              key={day}
+              label={T.reminders.days[day]!}
+              name={T.reminders.dayNames[day]}
+              on={choice.weekday === day}
+              boxColour={box}
+              style={largeText ? styles.dayWide : styles.day}
+              onPress={() => setChoice((c) => ({ ...c, weekday: day }))}
+            />
+          ))}
+        </View>
+      ) : null}
       {daily && daily.times.length > 0 ? (
         <View style={largeText || daily.times.length === 1 ? styles.gap : styles.counts}>
           {daily.times.map((t, i) => (
@@ -1344,6 +1368,9 @@ const styles = StyleSheet.create({
     // One less when selected, so the heavier border moves nothing.
     padding: 9,
   },
+  days: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  day: { flexBasis: '11%', paddingHorizontal: 0 },
+  dayWide: { flexBasis: '29%' },
   optionOn: { borderWidth: 2, borderColor: C.gold, padding: 8 },
   input: {
     minHeight: 72,

@@ -50,6 +50,7 @@ const layers = (scene: RitualScene, state: number, done: boolean, lit: number[] 
     at: restingAt(scene, state, undefined),
     warmth: 0,
     held: false,
+    word: '',
   });
 const layer = (scene: RitualScene, state: number, done: boolean, key: string, lit?: number[]) =>
   layers(scene, state, done, lit).find((l) => l.key === key)!;

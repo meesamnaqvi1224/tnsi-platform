@@ -1,5 +1,5 @@
 /**
- * The hands, the bowl of water and the stone, traced from the screens in Caroline's "Rituals for App
+ * The hands, the bowl of water, the stone and the paper, traced from the screens in Caroline's "Rituals for App
  * Developer". Each picture is a list of layers from back to front: a shape, where it is, how big and
  * how bright. The website and the app each have one small drawing of a layer that moves slowly to
  * whatever this says next, so a new picture needs no code of its own in either.
@@ -21,7 +21,10 @@ const PALM = '#162447';
 
 /** Drawn round its own middle, which is where `at` puts it. */
 export type RitualShape =
-  { type: 'ellipse'; rx: number; ry: number } | { type: 'path'; w: number; h: number; d: string };
+  | { type: 'ellipse'; rx: number; ry: number }
+  | { type: 'path'; w: number; h: number; d: string }
+  /** Their own words, in the heading's italic letters. */
+  | { type: 'words'; w: number; h: number; lines: string[]; size: number };
 
 export type RitualLayer = {
   key: string;
@@ -77,6 +80,8 @@ export type RitualLook = {
   /** How warm the water is, for the picture where they warm it. */
   warmth: number;
   held: boolean;
+  /** What they have written, for the paper. */
+  word: string;
 };
 
 const layer = (
@@ -377,6 +382,79 @@ function drawnCircle(at: Point, r: number, width: number, dot: number): RitualLa
   ];
 }
 
+/* A piece of paper beside an open door. */
+
+const DOOR = { left: 378, hinge: 416.5, right: 499, top: 26.5, floor: 189 };
+const PAPER = { w: 173, h: 100, from: { x: 127, y: 109.5 }, to: { x: 457.5, y: 119 } };
+const PAPER_SHEET = path(PAPER.w, PAPER.h, 'M0 0H145L173 28V100H0Z');
+const PAPER_FOLD = path(PAPER.w, PAPER.h, 'M145 0V28H173');
+/** About as many letters as fit across the paper. */
+const PAPER_LINE = 15;
+
+/** Two short lines for the paper, ending in "…" when they wrote more. All of it stays in the box. */
+export function paperLines(text: string): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let used = 0;
+  while (lines.length < 2 && used < words.length) {
+    let line = words[used++]!;
+    while (used < words.length && `${line} ${words[used]}`.length <= PAPER_LINE) {
+      line += ` ${words[used++]}`;
+    }
+    const cut = line.length > PAPER_LINE || (lines.length === 1 && used < words.length);
+    lines.push(
+      cut
+        ? `${[...line]
+            .slice(0, PAPER_LINE - 1)
+            .join('')
+            .trimEnd()}…`
+        : line,
+    );
+  }
+  return lines;
+}
+
+function paperAndDoor(done: boolean, look: RitualLook): RitualLayer[] {
+  const { left, hinge, right, top, floor } = DOOR;
+  const edge = { stroke: GOLD, strokeWidth: 3.6 };
+  const at = done ? PAPER.to : look.at;
+  const paper = {
+    scale: done ? 0.34 : 1,
+    opacity: done ? 0.8 : 1,
+    live: look.held,
+    ms: SPREAD_MS,
+  };
+  return [
+    layer(
+      'floor',
+      path(502, 0.1, 'M0 0H502'),
+      { x: 275, y: floor },
+      { stroke: '#2C3C5E', strokeWidth: 3 },
+    ),
+    layer(
+      'opening',
+      path(right - hinge, floor - top, `M0 0H${right - hinge}V${floor - top}H0Z`),
+      { x: (hinge + right) / 2, y: (top + floor) / 2 },
+      { fill: '#4A3519', ...edge },
+    ),
+    layer(
+      'door',
+      path(hinge - left, 195, 'M0 0L38.5 16.5V179L0 195Z'),
+      { x: (left + hinge) / 2, y: 107.5 },
+      { fill: '#1D2B5A', ...edge },
+    ),
+    layer('handle', oval(4), { x: left + 8, y: 112.5 }, { fill: GOLD }),
+    layer('paper', PAPER_SHEET, at, { fill: '#F2EFEA', ...edge, strokeWidth: 3, ...paper }),
+    layer('fold', PAPER_FOLD, at, { ...edge, strokeWidth: 3, ...paper }),
+    layer(
+      'words',
+      { type: 'words', w: PAPER.w, h: PAPER.h, lines: paperLines(look.word), size: 26 },
+      at,
+      { fill: '#0F1C2E', ...paper },
+    ),
+  ];
+}
+
 /** How tall the picture is, and how much of the width it takes. */
 export function sceneBox(scene: RitualScene): { height: number; size: number } {
   const box = (height: number, size = 1) => ({ height, size });
@@ -400,6 +478,8 @@ export function sceneBox(scene: RitualScene): { height: number; size: number } {
       return box(140);
     case 'stone-water':
       return box(POOL.height);
+    case 'paper-door':
+      return box(210);
     default:
       return box(scene.startsWith('hands') ? handsHeight(scene) : BOWL.height);
   }
@@ -435,6 +515,7 @@ export function pictureLayers(
       layer('light', oval(26), at, { fill: GOLD }),
     ];
   }
+  if (scene === 'paper-door') return paperAndDoor(done, look);
   if (scene.startsWith('hands')) return hands(scene, state, done, look);
   if (scene.startsWith('stone')) return stones(scene, done, look);
   return bowl(scene, state, done, look);
@@ -452,6 +533,8 @@ export type RitualTrack = {
   onRelease?: boolean;
   /** They can slide from anywhere on the picture. */
   anywhere?: boolean;
+  /** How near its middle a finger has to be, where that is not the usual. */
+  reach?: number;
 };
 
 const inHands = (p: Point): Point => ({
@@ -500,6 +583,19 @@ export function sceneTrack(scene: RitualScene, state: number): RitualTrack | nul
         keep: downTo(POOL.from, POOL.to),
         arrived: (p) => p.y >= POOL.to - 12,
       };
+    case 'paper-door': {
+      const { from, to } = PAPER;
+      return {
+        from,
+        keep: (p) => {
+          const x = between(p.x, from.x, to.x);
+          return { x, y: from.y + ((to.y - from.y) * (x - from.x)) / (to.x - from.x) };
+        },
+        // Most of the paper is over the doorway.
+        arrived: (p) => p.x >= DOOR.hinge - 10,
+        reach: 105,
+      };
+    }
     default:
       return null;
   }

@@ -51,6 +51,9 @@ export const RITUAL_TEXT = {
     date: 'Date',
     pickDate: 'Choose a date first, then save.',
     pickLater: 'That time has already passed today. Choose a later time or another day.',
+    /** From Sunday, as `weekday` counts. The screens start the row at Monday. */
+    days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+    dayNames: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   },
 } as const;
 
@@ -75,7 +78,7 @@ export type RitualPictureState = {
 
 /**
  * One piece of a screen. `when` shows it only for some answers: `fit=too-big`, `fit!=too-big`, or
- * `fit=` for "nothing chosen yet". A switched-on toggle has the value `on`.
+ * `fit=` for "nothing chosen yet". A switched-on toggle has the value `on`. `&` asks for both.
  * `{choice id}` inside a quote is replaced by the chosen option's name in lower case.
  */
 export type RitualBlock = { when: string | null } & (
@@ -99,7 +102,7 @@ export type RitualBlock = { when: string | null } & (
       id: string;
       scene: RitualScene;
       states: RitualPictureState[];
-      /** The choice it shows: their word, or a light for each. */
+      /** The choice it shows (their word, or a light for each), or the box whose words are on it. */
       from: string | null;
       /** The toggle that changes its words and where it stops. */
       other: string | null;
@@ -169,7 +172,14 @@ export type RitualRole =
   'why' | 'step' | 'finish' | 'quick' | 'look-back' | 'look-back-end' | 'pause' | 'extra';
 
 /** A button in place of the usual one, leading to a screen by its id, or to `start`. */
-export type RitualWay = { text: string; to: string; second: boolean; when: string | null };
+export type RitualWay = {
+  text: string;
+  to: string;
+  second: boolean;
+  when: string | null;
+  /** The choice it opens again with nothing chosen. */
+  clears: string | null;
+};
 
 export type RitualScreen = {
   id: string;
@@ -200,7 +210,8 @@ export type Ritual = {
   intro: string;
   outline: { title: string; time: string }[];
   begin: string;
-  short: string;
+  /** The short version's button. Some rituals have no short version. */
+  short: string | null;
   /** The look-back link. Some rituals have no look-back. */
   lookBack: string | null;
   /** Another link on the first screen, e.g. "Real water". */
@@ -244,6 +255,8 @@ const ID = /^[a-z0-9-]{1,40}$/;
 const id = (v: unknown): string | null => (typeof v === 'string' && ID.test(v) ? v : null);
 /** `|` between two or more answers means any of them; an empty one means nothing chosen. */
 const WHEN = /^([a-z0-9-]{1,40})(!?=)([a-z0-9|-]{0,120})$/;
+/** The answers a `when` asks about. */
+const whenIds = (when: string): string[] => when.split('&').map((part) => WHEN.exec(part)![1]!);
 
 /** Every entry parsed, or `null` when any is not valid: a screen is never shown with words missing. */
 function all<T>(v: unknown, parse: (x: unknown) => T | null): T[] | null {
@@ -262,7 +275,7 @@ const some = <T>(v: T[] | null): T[] | null => (v && v.length > 0 ? v : null);
 const parseWhen = (v: unknown): string | null | undefined =>
   v === null || v === undefined || v === ''
     ? null
-    : typeof v === 'string' && WHEN.test(v)
+    : typeof v === 'string' && v.split('&').every((part) => WHEN.test(part))
       ? v
       : undefined;
 
@@ -438,7 +451,7 @@ function parseWay(v: unknown): RitualWay | null {
   const to = id(w?.to);
   const when = parseWhen(w?.when);
   return w && text && to && when !== undefined
-    ? { text, to, second: w.second === true, when }
+    ? { text, to, second: w.second === true, when, clears: id(w.clears) }
     : null;
 }
 
@@ -495,7 +508,7 @@ export function parseRitual(raw: unknown): Ritual | null {
   );
   const screens = all(r.screens, parseScreen);
   const reminders = parseRitualReminders(r.reminders);
-  if (!eyebrow || !tagline || !useWhen || !intro || !begin || !short) return null;
+  if (!eyebrow || !tagline || !useWhen || !intro || !begin) return null;
   if (!outline || !screens || !reminders) return null;
 
   const rawLink = record(r.link);
@@ -508,7 +521,8 @@ export function parseRitual(raw: unknown): Ritual | null {
   for (const role of ROLES) {
     const n = screens.filter((s) => s.role === role).length;
     if (role === 'extra') continue;
-    const needed = role === 'look-back' || role === 'look-back-end' ? (lookBack ? 1 : 0) : 1;
+    const optional = role === 'quick' ? short : role.startsWith('look-back') ? lookBack : role;
+    const needed = optional ? 1 : 0;
     if (role === 'step' || role === 'finish' ? n === 0 : n !== needed) return null;
   }
   const steps = screens.filter((s) => s.role === 'step').map((s) => s.step!);
@@ -528,15 +542,14 @@ export function parseRitual(raw: unknown): Ritual | null {
   if (screens.some((s) => s.role === 'extra' && isEnd(s))) return null;
 
   const known = new Set(blocks.flatMap((b) => ('id' in b ? [b.id] : [])));
-  if (ways.some((w) => w.when && !known.has(WHEN.exec(w.when)![1]!))) return null;
+  const asks = (when: string | null) => !when || whenIds(when).every((x) => known.has(x));
+  if (ways.some((w) => !asks(w.when) || (w.clears && !known.has(w.clears)))) return null;
   const pictures = new Set(blocks.flatMap((b) => (b.type === 'picture' ? [b.id] : [])));
-  if (screens.some((s) => s.otherHeading && !known.has(WHEN.exec(s.otherHeading.when)![1]!))) {
-    return null;
-  }
+  if (screens.some((s) => s.otherHeading && !asks(s.otherHeading.when))) return null;
   const inputs = new Set(blocks.flatMap((b) => (b.type === 'input' ? [b.id] : [])));
   for (const b of blocks) {
     const whens = [b.when, ...(b.type === 'counts' ? b.items.map((i) => i.when) : [])];
-    if (whens.some((w) => w !== null && !known.has(WHEN.exec(w)![1]!))) return null;
+    if (!whens.every(asks)) return null;
     if (b.type === 'answers' && !b.ids.every((x) => inputs.has(x))) return null;
     if (b.type === 'input' && b.prefillFrom && !inputs.has(b.prefillFrom)) return null;
     if (b.type === 'toggle' && b.clearedBy && !known.has(b.clearedBy)) return null;
@@ -608,7 +621,12 @@ export function placeAfter(ritual: Ritual, screen: RitualScreen): RitualPlace {
   }
 }
 
-export type RitualButton = { label: string; to: RitualPlace | 'begin' | 'resume' };
+export type RitualButton = {
+  label: string;
+  to: RitualPlace | 'begin' | 'resume';
+  /** An answer to empty on the way. */
+  clears?: string;
+};
 
 export type RitualButtons = {
   main: RitualButton | null;
@@ -628,7 +646,7 @@ export function ritualButtons(
   const usual = usualButtons(ritual, screen, answers, canRemind);
   const way = (second: boolean): RitualButton | undefined => {
     const w = screen.ways.find((x) => x.second === second && isShown(x.when, answers));
-    return w && { label: w.text, to: w.to };
+    return w && { label: w.text, to: w.to, ...(w.clears ? { clears: w.clears } : {}) };
   };
   return { ...usual, main: way(false) ?? usual.main, second: way(true) ?? usual.second };
 }
@@ -650,7 +668,9 @@ function usualButtons(
       const last = ritualSteps(ritual).at(-1) === screen;
       const main = button(screen.next ?? (last ? T.finish : T.next));
       // "Once was enough today" goes on to the same place as Next.
-      const quiet = screen.blocks.some((b) => b.type === 'picture' && !isPictureDone(b, answers));
+      const quiet = screen.blocks.some(
+        (b) => b.type === 'picture' && isShown(b.when, answers) && !isPictureDone(b, answers),
+      );
       return { ...none, quiet, main, second: screen.second ? button(screen.second) : null };
     }
     case 'finish': {
@@ -719,12 +739,16 @@ function freshPictures(ritual: Ritual, place: RitualPlace, answers: RitualAnswer
   return next;
 }
 
-export const moveTo = (ritual: Ritual, visit: RitualVisit, place: RitualPlace): RitualVisit => ({
-  place,
-  history: [...visit.history, visit.place],
-  paused: false,
-  answers: freshPictures(ritual, place, visit.answers),
-});
+export function moveTo(
+  ritual: Ritual,
+  visit: RitualVisit,
+  place: RitualPlace,
+  clears?: string,
+): RitualVisit {
+  const answers = freshPictures(ritual, place, visit.answers);
+  if (clears) delete answers[clears];
+  return { place, history: [...visit.history, visit.place], paused: false, answers };
+}
 
 /** Back closes Pause first. From the first screen there is nowhere to go: `null` leaves the ritual. */
 export function backFrom(ritual: Ritual, visit: RitualVisit): RitualVisit | null {
@@ -745,17 +769,19 @@ export function pauseVisit(ritual: Ritual, visit: RitualVisit): RitualVisit {
 /** What a reminder or a link may open. Anything else opens the first screen. */
 export function placeToOpen(ritual: Ritual, open: unknown): RitualPlace {
   if (open === 'reminders') return 'reminders';
-  if (open === 'quick' || (open === 'look-back' && ritual.lookBack)) {
+  if ((open === 'quick' && ritual.short) || (open === 'look-back' && ritual.lookBack)) {
     return ritualScreen(ritual, open).id;
   }
   return 'start';
 }
 
 export function isShown(when: string | null, answers: RitualAnswers): boolean {
-  const m = when ? WHEN.exec(when) : null;
-  if (!m) return true;
-  const matches = m[3]!.split('|').includes(answers[m[1]!] ?? '');
-  return m[2] === '=' ? matches : !matches;
+  return (when ? when.split('&') : []).every((part) => {
+    const m = WHEN.exec(part);
+    if (!m) return true;
+    const matches = m[3]!.split('|').includes(answers[m[1]!] ?? '');
+    return m[2] === '=' ? matches : !matches;
+  });
 }
 
 /** The look-back shows "Finish" only once they have chosen; every other screen always goes on. */
@@ -895,7 +921,8 @@ const choiceBehind = (ritual: Ritual, picture: RitualPicture) =>
 /** Their word for the card: what they wrote, else what they chose, else the card's own. */
 export function wordOnCard(ritual: Ritual, picture: RitualPicture, answers: RitualAnswers): string {
   const choice = choiceBehind(ritual, picture);
-  if (!choice) return picture.word ?? '';
+  // A writing box: the picture shows the words as they type them.
+  if (!choice) return (picture.from && answers[picture.from]?.trim()) || (picture.word ?? '');
   const own = choice.own ? answers[choice.own]?.trim() : '';
   return own || chosenOptions(choice, answers)[0]?.label.toLowerCase() || (picture.word ?? '');
 }
@@ -903,7 +930,10 @@ export function wordOnCard(ritual: Ritual, picture: RitualPicture, answers: Ritu
 /** The heading, which can change with a picture or an answer. */
 export function screenHeading(screen: RitualScreen, answers: RitualAnswers): string {
   for (const b of screen.blocks) {
-    const heading = b.type === 'picture' && b.states[pictureStateIndex(b, answers)]!.heading;
+    const heading =
+      b.type === 'picture' &&
+      isShown(b.when, answers) &&
+      b.states[pictureStateIndex(b, answers)]!.heading;
     if (heading) return heading;
   }
   const other = screen.otherHeading;

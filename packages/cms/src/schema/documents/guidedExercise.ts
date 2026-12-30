@@ -476,6 +476,7 @@ export const RITUAL_PICTURE_SCENES = [
   'stone-away',
   'stone',
   'stone-water',
+  'paper-door',
 ] as const;
 
 /** Everything a ritual says, screen by screen. See packages/core/src/exercises/ritual.ts. */
@@ -500,7 +501,7 @@ const ritualField = defineField({
       short('time', 'Time'),
     ]),
     short('begin', 'Begin button'),
-    short('short', 'Short version button'),
+    short('short', 'Short version button', 'Empty if there is no short version.'),
     short('lookBack', 'Look-back link', 'e.g. "Later that day". Empty if there is no look-back.'),
     defineField({
       name: 'link',
@@ -695,6 +696,7 @@ const ritualField = defineField({
               short('to', 'The screen it opens', 'Leave as it is.'),
               defineField({ name: 'second', title: 'The second button', type: 'boolean' }),
               short('when', 'Only show when', 'Leave as it is.'),
+              short('clears', 'Opens this choice again, empty', 'Leave as it is.'),
             ]),
             defineField({ name: 'shade', title: 'Darkness (0 to 4)', type: 'number' }),
           ],
@@ -735,6 +737,12 @@ const ritualField = defineField({
                 type: 'string',
                 options: { list: ['day', 'week', 'month'] },
               }),
+              defineField({
+                name: 'weekday',
+                title: 'Suggested day, if they choose the day of the week',
+                type: 'number',
+                description: '0 is Sunday, 6 is Saturday.',
+              }),
               list('times', 'Suggested times', 'ritualTime', [
                 short('label', 'Label'),
                 short('at', 'Time', '24-hour, e.g. "07:00".'),
@@ -765,6 +773,7 @@ const ritualField = defineField({
                 type: 'string',
                 options: { list: ['today', 'tomorrow', 'chosen'] },
               }),
+              defineField({ name: 'inDays', title: 'Or this many days later', type: 'number' }),
               short('ifPassed', 'If that time has passed, use this choice instead'),
               short('heading', 'When it comes'),
               short('title', 'Reminder: first line'),

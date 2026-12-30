@@ -163,6 +163,7 @@ export function RitualPicture({ picture, answers, lit, word, onHand, onMark, onD
               at,
               warmth: warmthOf(touching?.mark ?? mark),
               held: touching !== null,
+              word,
             }).map((l) => <Layer key={l.key} layer={l} />)
           ) : scene === 'mask' ? (
             <Mask state={state} />
@@ -215,6 +216,23 @@ function Layer({ layer: l }: { layer: RitualLayer }) {
       >
         {shape.type === 'ellipse' ? (
           <ellipse rx={shape.rx} ry={shape.ry} {...paint} />
+        ) : shape.type === 'words' ? (
+          <text
+            className="font-heading italic"
+            textAnchor="middle"
+            fontSize={shape.size}
+            fill={l.fill}
+          >
+            {shape.lines.map((line, i) => (
+              <tspan
+                key={i}
+                x={0}
+                y={shape.size * (0.28 + 1.08 * (i - (shape.lines.length - 1) / 2))}
+              >
+                {line}
+              </tspan>
+            ))}
+          </text>
         ) : (
           <path d={shape.d} transform={`translate(${-shape.w / 2} ${-shape.h / 2})`} {...paint} />
         )}

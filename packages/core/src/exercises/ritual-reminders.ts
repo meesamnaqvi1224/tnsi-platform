@@ -17,6 +17,8 @@ export type RitualDailyOption = {
   weekdaysOnly: boolean;
   /** How often: every day, or the day of the week or month they saved it on. */
   every: 'day' | 'week' | 'month';
+  /** Weekly, on a day they choose, starting with this one (0 is Sunday). `null`: the day they saved it. */
+  weekday: number | null;
 };
 
 export type RitualLookBackOption = {
@@ -25,8 +27,9 @@ export type RitualLookBackOption = {
   message: string | null;
   /** `null`: "No thank you". */
   time: RitualReminderTime | null;
-  /** `chosen`: they pick the date. */
-  day: 'today' | 'tomorrow' | 'chosen';
+  /** `chosen`: they pick the date. `later`: `inDays` after the day they save it. */
+  day: 'today' | 'tomorrow' | 'chosen' | 'later';
+  inDays: number | null;
   /** "Today" when that time has gone: another option (its time, the next morning), or the same time the next day. */
   ifPassed: string | null;
   heading: string | null;
@@ -67,6 +70,9 @@ const str = (v: unknown, max = 300): string | null => {
 };
 const TIME = /^([01]\d|2[0-3]):[0-5]\d$/;
 export const isReminderTime = (v: unknown): v is string => typeof v === 'string' && TIME.test(v);
+
+const isWeekday = (v: unknown): v is number =>
+  typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= 6;
 
 function parseTime(v: unknown): RitualReminderTime | null {
   const t = record(v);
@@ -115,6 +121,7 @@ export function parseRitualReminders(raw: unknown): RitualReminders | null {
       times,
       weekdaysOnly: o.weekdaysOnly === true,
       every: o.every === 'week' || o.every === 'month' ? o.every : 'day',
+      weekday: o.every === 'week' && isWeekday(o.weekday) ? o.weekday : null,
     });
   }
 
@@ -127,12 +134,14 @@ export function parseRitualReminders(raw: unknown): RitualReminders | null {
     const time = o.at ? parseTime({ label: o.timeLabel, at: o.at }) : null;
     const words = time ? parseWords(o) : null;
     if (o.at && (!time || !words)) return null;
+    const inDays = typeof o.inDays === 'number' && o.inDays >= 1 ? Math.floor(o.inDays) : null;
     lookOptions.push({
       id,
       label,
       message: str(o.message),
       time,
-      day: o.day === 'tomorrow' || o.day === 'chosen' ? o.day : 'today',
+      day: inDays ? 'later' : o.day === 'tomorrow' || o.day === 'chosen' ? o.day : 'today',
+      inDays,
       ifPassed: str(o.ifPassed, 40),
       heading: words?.heading ?? null,
       title: words?.title ?? null,
@@ -169,6 +178,8 @@ export type RitualReminderChoice = {
   daily: string | null;
   /** The daily times, in the order of the option's boxes. */
   times: string[];
+  /** The day of the week, where they choose one. */
+  weekday: number | null;
   lookBack: string | null;
   lookBackAt: string | null;
   /** The date they picked (YYYY-MM-DD), for a day of their own choosing. */
@@ -178,6 +189,7 @@ export type RitualReminderChoice = {
 export const emptyReminderChoice = (): RitualReminderChoice => ({
   daily: null,
   times: [],
+  weekday: null,
   lookBack: null,
   lookBackAt: null,
   lookBackDay: null,
@@ -190,7 +202,8 @@ export function chooseDaily(
 ): RitualReminderChoice {
   const option = reminders.daily.options.find((o) => o.id === id);
   if (!option || choice.daily === id) return choice;
-  return { ...choice, daily: id, times: option.times.map((t) => t.at) };
+  const { times, weekday } = option;
+  return { ...choice, daily: id, times: times.map((t) => t.at), weekday };
 }
 
 export function chooseLookBack(
@@ -273,6 +286,11 @@ export function saveReminders(
     ) {
       first++;
     }
+    if (dailyOption.weekday !== null) {
+      // The next such day after today is the first, so it counts from a week before that.
+      const day = choice.weekday ?? dailyOption.weekday;
+      first = ((day - now.getDay() + 6) % 7) + 1 - 7;
+    }
     daily = { option: dailyOption.id, times, from: localDay(at(now, first, times[0]!)) };
   }
 
@@ -288,6 +306,8 @@ export function saveReminders(
     } else if (option.day === 'tomorrow') {
       const tonight = reminders.lookBack.opens === 'look-back' && now.getHours() < NIGHT_ENDS;
       if (!(tonight && when > now)) when = at(now, 1, time);
+    } else if (option.inDays) {
+      when = at(now, option.inDays, time);
     } else if (when <= now) {
       const next = reminders.lookBack.options.find((o) => o.id === option.ifPassed);
       if (next?.time) shown = next;
@@ -338,7 +358,7 @@ function reminderDays(
   const option = reminders.daily.options.find((o) => o.id === daily.option);
   const weekdaysOnly = option?.weekdaysOnly ?? false;
   const from = dayFrom(daily.from);
-  // `from` is the day they saved it.
+  // `from` is the day they saved it, or a week before the first of the days they chose.
   if (option?.every === 'week' || option?.every === 'month') {
     return Array.from({ length: limit }, (_, i) =>
       option.every === 'week' ? at(from, 7 * (i + 1), '00:00') : monthsAfter(from, i + 1),
@@ -499,6 +519,8 @@ export function choiceFromSaved(
   if (saved.daily && planned.some((p) => p.id.startsWith('daily-'))) {
     choice.daily = saved.daily.option;
     choice.times = [...saved.daily.times];
+    const option = reminders.daily.options.find((o) => o.id === saved.daily!.option);
+    if (option && option.weekday !== null) choice.weekday = dayFrom(saved.daily.from).getDay();
   }
   if (planned.some((p) => p.id === 'look-back')) {
     const when = new Date(saved.lookBack!.at);

@@ -144,7 +144,7 @@ export function RitualExperience({
     recorded.current = true;
     recordExerciseCompletion(exercise.slug);
   };
-  const follow = (to: RitualButton['to']) => {
+  const follow = (to: RitualButton['to'], clears?: string) => {
     if (to === 'resume') return setVisit((v) => ({ ...v, paused: false }));
     if (to === 'begin') {
       const next = placeAfterBegin(ritual, kept.seenWhy);
@@ -158,7 +158,7 @@ export function RitualExperience({
       return setVisit(newVisit(ritual, latest));
     }
     if (ritual.screens.find((s) => s.id === to)?.role === 'finish') complete();
-    setVisit((v) => moveTo(ritual, v, to));
+    setVisit((v) => moveTo(ritual, v, to, clears));
   };
   const back = () => {
     if (!visit.paused) keep();
@@ -286,13 +286,15 @@ export function RitualExperience({
               <button type="button" className={primaryButton} onClick={() => follow('begin')}>
                 {ritual.begin}
               </button>
-              <button
-                type="button"
-                className={outlineButton}
-                onClick={() => follow(ritualScreen(ritual, 'quick').id)}
-              >
-                {ritual.short}
-              </button>
+              {ritual.short ? (
+                <button
+                  type="button"
+                  className={outlineButton}
+                  onClick={() => follow(ritualScreen(ritual, 'quick').id)}
+                >
+                  {ritual.short}
+                </button>
+              ) : null}
               <div className="flex flex-wrap justify-between gap-x-6">
                 <button
                   type="button"
@@ -327,7 +329,7 @@ export function RitualExperience({
               screen={screen}
               answers={visit.answers}
               setAnswers={setAnswers}
-              onGo={follow}
+              onGo={(to) => follow(to)}
             />
             <div className="mt-auto flex flex-col gap-3 pt-6">
               {screen.note ? <p className="text-sm text-(--rt-soft)">{screen.note}</p> : null}
@@ -335,7 +337,7 @@ export function RitualExperience({
                 <button
                   type="button"
                   className={buttons.quiet ? quietButton : primaryButton}
-                  onClick={() => follow(buttons.main!.to)}
+                  onClick={() => follow(buttons.main!.to, buttons.main!.clears)}
                 >
                   {buttons.main.label}
                 </button>
@@ -344,7 +346,7 @@ export function RitualExperience({
                 <button
                   type="button"
                   className={outlineButton}
-                  onClick={() => follow(buttons.second!.to)}
+                  onClick={() => follow(buttons.second!.to, buttons.second!.clears)}
                 >
                   {buttons.second.label}
                 </button>

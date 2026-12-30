@@ -130,6 +130,7 @@ export function RitualPicture(props: Props) {
       at: touching?.at ?? restingAt(scene, state, mark),
       warmth: warmthOf(touching?.mark ?? mark),
       held: touching !== null,
+      word: props.word,
     }).map((l) => <Layer key={l.key} layer={l} scale={scale} reduceMotion={reduceMotion} />)
   ) : scene === 'mask' ? (
     <Mask state={state} scale={scale} reduceMotion={reduceMotion} />
@@ -351,21 +352,45 @@ function Layer({
         ],
       }}
     >
-      <Svg
-        width={w * scale}
-        height={h * scale}
-        viewBox={
-          shape.type === 'ellipse' ? `${-w / 2} ${-h / 2} ${w} ${h}` : `${-room} ${-room} ${w} ${h}`
-        }
-      >
-        {shape.type === 'ellipse' ? (
-          <Ellipse cx={0} cy={0} rx={shape.rx} ry={shape.ry} {...paint} />
-        ) : (
-          <G transform={l.mirror ? `translate(${shape.w} 0) scale(-1 1)` : undefined}>
-            <Path d={shape.d} {...paint} />
-          </G>
-        )}
-      </Svg>
+      {shape.type === 'words' ? (
+        <View style={[styles.words, { width: w * scale, height: h * scale }]}>
+          {shape.lines.map((line, i) => (
+            <Text
+              key={i}
+              numberOfLines={1}
+              // Part of the drawing: the box under it has the same words at the phone's text size.
+              allowFontScaling={false}
+              style={brandFont({
+                fontFamily: fontFamily.serif,
+                fontStyle: 'italic',
+                fontSize: shape.size * scale,
+                lineHeight: 1.08 * shape.size * scale,
+                color: l.fill,
+              })}
+            >
+              {line}
+            </Text>
+          ))}
+        </View>
+      ) : (
+        <Svg
+          width={w * scale}
+          height={h * scale}
+          viewBox={
+            shape.type === 'ellipse'
+              ? `${-w / 2} ${-h / 2} ${w} ${h}`
+              : `${-room} ${-room} ${w} ${h}`
+          }
+        >
+          {shape.type === 'ellipse' ? (
+            <Ellipse cx={0} cy={0} rx={shape.rx} ry={shape.ry} {...paint} />
+          ) : (
+            <G transform={l.mirror ? `translate(${shape.w} 0) scale(-1 1)` : undefined}>
+              <Path d={shape.d} {...paint} />
+            </G>
+          )}
+        </Svg>
+      )}
     </Animated.View>
   );
 }
@@ -624,6 +649,7 @@ function LightCircle({ picture, state, scale, touching, mark, lit, reduceMotion 
 const DIM = '#7A6B4B';
 
 const styles = StyleSheet.create({
+  words: { alignItems: 'center', justifyContent: 'center' },
   across: { alignItems: 'center' },
   picture: { overflow: 'hidden' },
   fill: { flexGrow: 1 },

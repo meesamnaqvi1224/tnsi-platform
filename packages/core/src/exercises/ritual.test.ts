@@ -379,6 +379,7 @@ describe('reminders', () => {
     expect(choiceFromSaved(sigh.reminders, back, on(1, 12))).toEqual({
       daily: 'once-a-day',
       times: ['11:00'],
+      weekday: null,
       lookBack: 'this-evening',
       lookBackAt: '19:30',
       lookBackDay: null,

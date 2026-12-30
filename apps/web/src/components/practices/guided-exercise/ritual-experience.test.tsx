@@ -9,7 +9,7 @@ import { RitualExperience } from './ritual-experience';
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
 vi.mock('@/lib/record-exercise-completion', () => ({ recordExerciseCompletion: vi.fn() }));
 
-const exercises = ['rituals-v2.json', 'rituals-v3.json'].flatMap(
+const exercises = ['rituals-v2.json', 'rituals-v3.json', 'rituals-v4.json'].flatMap(
   (file) =>
     (
       JSON.parse(readFileSync(`../../content/exercises/${file}`, 'utf8')) as {
@@ -192,5 +192,35 @@ describe('RitualExperience', () => {
     expect(heading()).toBe('You’ve been carried away.');
     tap('Next');
     expect(button('My thigh')!.getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('Unsubscribe: their words go on the paper, and the paper out of the door', async () => {
+    await open('unsubscribe-ritual');
+    expect([...box.querySelectorAll('main button')].map((b) => b.textContent)).toEqual([
+      'Begin, 6 minutes',
+      'Later that week',
+    ]);
+    tap('Begin, 6 minutes');
+    tap('Notice what’s asking for you');
+    tap('Next');
+    tap('An expectation');
+    tap('Next');
+    tap('Next');
+    expect(heading()).toBe('Do one small thing that makes it real.');
+    type(box.querySelector('input')!, 'always being the strong one');
+    expect([...picture().querySelectorAll('tspan')].map((t) => t.textContent)).toEqual([
+      'always being',
+      'the strong one',
+    ]);
+    tap('Slide it out for me');
+    expect(box.textContent).toContain('It’s out of the room now. You can leave it there.');
+    expect(box.querySelector('input')).toBeNull();
+    tap('Start again');
+    expect(box.querySelector('input')!.value).toBe('always being the strong one');
+    tap('I can’t let go yet');
+    expect(heading()).toBe('That’s an honest answer.');
+    tap('Choose something smaller');
+    expect(button('An expectation')!.getAttribute('aria-pressed')).toBe('false');
+    expect(box.textContent).toContain('Small is good.');
   });
 });
