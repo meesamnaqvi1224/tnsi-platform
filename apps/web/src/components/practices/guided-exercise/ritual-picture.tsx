@@ -5,28 +5,35 @@ import { cn } from '@tnsi/ui';
 import {
   CIRCLE,
   circleLook,
-  circleScale,
   FEET,
   FEET_FILL_MS,
+  isLayeredScene,
+  isPictureDone,
   LIGHT,
   LIGHT_MOVE_MS,
   lightStop,
+  markWhenDone,
   MASK,
   MASK_FADE_MS,
   PICTURE_WIDTH,
+  pictureLayers,
   pictureMark,
   pictureStateIndex,
   restingAt,
   RITUAL_COLORS as C,
   RITUAL_LIGHT,
+  sceneBox,
+  sceneScale,
   sceneTouch,
   touchEnd,
   touchMove,
   touchStart,
+  warmthOf,
   WORD,
   wordSize,
   type RitualAnswers,
   type RitualHand,
+  type RitualLayer,
   type RitualPicture as Picture,
   type Touching,
 } from '@tnsi/core';
@@ -70,8 +77,10 @@ export function RitualPicture({ picture, answers, lit, word, onHand, onMark, onD
     setTouching(next);
   };
 
-  const height =
-    scene === 'mask'
+  const layered = isLayeredScene(scene);
+  const height = layered
+    ? sceneBox(scene).height
+    : scene === 'mask'
       ? MASK.height
       : scene === 'light'
         ? LIGHT.height
@@ -90,11 +99,12 @@ export function RitualPicture({ picture, answers, lit, word, onHand, onMark, onD
     if (next.done) {
       follow(null);
       onHand(null);
-      onDone(undefined);
+      onDone(markWhenDone(next));
       return;
     }
     follow(next);
     if (next.touch === 'trace') onMark(next.mark);
+    if (next.touch === 'stir') onHand(next.fast ? 'early' : 'during');
   };
   const letGo = (cancelled: boolean) => {
     const t = finger.current;
@@ -106,7 +116,7 @@ export function RitualPicture({ picture, answers, lit, word, onHand, onMark, onD
       onDone(end.mark);
     } else {
       onMark(end.mark);
-      onHand(t.touch === 'tap' ? null : 'early');
+      onHand(t.touch === 'tap' || t.touch === 'stir' ? null : 'early');
     }
   };
 
@@ -121,7 +131,7 @@ export function RitualPicture({ picture, answers, lit, word, onHand, onMark, onD
         'relative mx-auto w-full max-w-md overflow-hidden select-none',
         touch && 'cursor-pointer touch-none',
       )}
-      style={{ width: `${100 * circleScale(scene)}%`, WebkitTouchCallout: 'none' }}
+      style={{ width: `${100 * sceneScale(scene)}%`, WebkitTouchCallout: 'none' }}
       onContextMenu={(e) => touch && e.preventDefault()}
       onPointerDown={(e) => {
         const next = touchStart(scene, state, mark, point(e), now());
@@ -147,7 +157,14 @@ export function RitualPicture({ picture, answers, lit, word, onHand, onMark, onD
         />
       ) : (
         <svg aria-hidden viewBox={`0 0 ${PICTURE_WIDTH} ${height}`} className="block w-full">
-          {scene === 'mask' ? (
+          {layered ? (
+            pictureLayers(scene, state, isPictureDone(picture, answers), {
+              lit,
+              at,
+              warmth: warmthOf(touching?.mark ?? mark),
+              held: touching !== null,
+            }).map((l) => <Layer key={l.key} layer={l} />)
+          ) : scene === 'mask' ? (
             <Mask state={state} />
           ) : scene === 'light' ? (
             <Light stop={lightStop(state, !!picture.other && !!answers[picture.other])} />
@@ -168,6 +185,43 @@ export function RitualPicture({ picture, answers, lit, word, onHand, onMark, onD
 }
 
 const now = () => Date.now();
+
+function Layer({ layer: l }: { layer: RitualLayer }) {
+  const { shape } = l;
+  const time = `${l.ms ?? SLOW}ms ease-in-out ${l.delay ?? 0}ms`;
+  const paint = {
+    fill: l.fill ?? 'none',
+    stroke: l.stroke,
+    strokeWidth: l.strokeWidth,
+    strokeLinejoin: 'bevel' as const,
+  };
+  return (
+    <g
+      data-layer={l.key}
+      className={slowly}
+      style={{
+        // Two parts, so a shape can appear in a new place without travelling there.
+        transition: l.live || l.jumps ? 'none' : `transform ${time}`,
+        transform: `translate(${l.at.x}px, ${l.at.y}px)`,
+      }}
+    >
+      <g
+        className={slowly}
+        style={{
+          transition: l.live ? 'none' : `transform ${time}, opacity ${time}`,
+          transform: `scale(${l.mirror ? -l.scale : l.scale}, ${l.scale})`,
+          opacity: l.opacity,
+        }}
+      >
+        {shape.type === 'ellipse' ? (
+          <ellipse rx={shape.rx} ry={shape.ry} {...paint} />
+        ) : (
+          <path d={shape.d} transform={`translate(${-shape.w / 2} ${-shape.h / 2})`} {...paint} />
+        )}
+      </g>
+    </g>
+  );
+}
 
 const Mask = ({ state }: { state: number }) => (
   <g
