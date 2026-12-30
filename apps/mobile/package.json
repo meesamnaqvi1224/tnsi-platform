@@ -8,7 +8,8 @@
     "ios": "expo run:ios",
     "android": "expo run:android",
     "lint": "eslint .",
-    "type-check": "tsc --noEmit"
+    "type-check": "tsc --noEmit",
+    "publish-update": "node scripts/publish-update.mjs"
   },
   "dependencies": {
     "@clerk/clerk-expo": "^2.20.0",
@@ -30,6 +31,7 @@
     "expo-secure-store": "^57.0.3",
     "expo-splash-screen": "^57.0.8",
     "expo-status-bar": "^57.0.1",
+    "expo-updates": "~57.0.29",
     "expo-video": "~57.0.3",
     "expo-web-browser": "~57.0.3",
     "react": "19.2.3",
