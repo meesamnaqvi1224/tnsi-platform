@@ -15,6 +15,8 @@ export type RitualDailyOption = {
   /** None: "No thank you". */
   times: RitualReminderTime[];
   weekdaysOnly: boolean;
+  /** How often: every day, or the day of the week or month they saved it on. */
+  every: 'day' | 'week' | 'month';
 };
 
 export type RitualLookBackOption = {
@@ -23,7 +25,8 @@ export type RitualLookBackOption = {
   message: string | null;
   /** `null`: "No thank you". */
   time: RitualReminderTime | null;
-  day: 'today' | 'tomorrow';
+  /** `chosen`: they pick the date. */
+  day: 'today' | 'tomorrow' | 'chosen';
   /** "Today" when that time has gone: another option (its time, the next morning), or the same time the next day. */
   ifPassed: string | null;
   heading: string | null;
@@ -42,7 +45,13 @@ export type RitualReminders = {
     forDays: number | null;
     options: RitualDailyOption[];
   };
-  lookBack: { text: string; start: string; options: RitualLookBackOption[] };
+  /** The reminder that is sent once. It opens the look-back, or the short version of the ritual. */
+  lookBack: {
+    text: string;
+    start: string;
+    opens: 'look-back' | 'quick';
+    options: RitualLookBackOption[];
+  };
   missed: Words;
 };
 
@@ -105,6 +114,7 @@ export function parseRitualReminders(raw: unknown): RitualReminders | null {
       message: str(o.message),
       times,
       weekdaysOnly: o.weekdaysOnly === true,
+      every: o.every === 'week' || o.every === 'month' ? o.every : 'day',
     });
   }
 
@@ -122,7 +132,7 @@ export function parseRitualReminders(raw: unknown): RitualReminders | null {
       label,
       message: str(o.message),
       time,
-      day: o.day === 'tomorrow' ? 'tomorrow' : 'today',
+      day: o.day === 'tomorrow' || o.day === 'chosen' ? o.day : 'today',
       ifPassed: str(o.ifPassed, 40),
       heading: words?.heading ?? null,
       title: words?.title ?? null,
@@ -142,7 +152,12 @@ export function parseRitualReminders(raw: unknown): RitualReminders | null {
       forDays,
       options: dailyOptions,
     },
-    lookBack: { text: lookText, start: lookStart, options: lookOptions },
+    lookBack: {
+      text: lookText,
+      start: lookStart,
+      opens: l.opens === 'quick' ? 'quick' : 'look-back',
+      options: lookOptions,
+    },
     missed,
   };
 }
@@ -156,6 +171,8 @@ export type RitualReminderChoice = {
   times: string[];
   lookBack: string | null;
   lookBackAt: string | null;
+  /** The date they picked (YYYY-MM-DD), for a day of their own choosing. */
+  lookBackDay: string | null;
 };
 
 export const emptyReminderChoice = (): RitualReminderChoice => ({
@@ -163,6 +180,7 @@ export const emptyReminderChoice = (): RitualReminderChoice => ({
   times: [],
   lookBack: null,
   lookBackAt: null,
+  lookBackDay: null,
 });
 
 export function chooseDaily(
@@ -182,7 +200,20 @@ export function chooseLookBack(
 ): RitualReminderChoice {
   const option = reminders.lookBack.options.find((o) => o.id === id);
   if (!option || choice.lookBack === id) return choice;
-  return { ...choice, lookBack: id, lookBackAt: option.time?.at ?? null };
+  return { ...choice, lookBack: id, lookBackAt: option.time?.at ?? null, lookBackDay: null };
+}
+
+/** What has to be put right before saving: no date picked yet, or a time that has gone. */
+export function reminderProblem(
+  reminders: RitualReminders,
+  choice: RitualReminderChoice,
+  now: Date,
+): 'pickDate' | 'pickLater' | null {
+  const option = reminders.lookBack.options.find((o) => o.id === choice.lookBack);
+  if (option?.day !== 'chosen' || !option.time) return null;
+  if (!choice.lookBackDay) return 'pickDate';
+  const when = at(dayFrom(choice.lookBackDay), 0, choice.lookBackAt ?? option.time.at);
+  return when > now ? null : 'pickLater';
 }
 
 /** What is kept on the phone once they tap "Save my reminders". No words of theirs are in it. */
@@ -214,6 +245,12 @@ const NIGHT_ENDS = 5;
 
 const isWeekend = (d: Date) => d.getDay() === 0 || d.getDay() === 6;
 
+/** The same date `months` later, or the last day of a shorter month. */
+function monthsAfter(day: Date, months: number): Date {
+  const last = new Date(day.getFullYear(), day.getMonth() + months + 1, 0).getDate();
+  return new Date(day.getFullYear(), day.getMonth() + months, Math.min(day.getDate(), last));
+}
+
 /** Turns the choices into what to keep, or `null` when they chose no reminders at all. */
 export function saveReminders(
   reminders: RitualReminders,
@@ -228,9 +265,11 @@ export function saveReminders(
     const times = [...new Set(dailyOption.times.map((t, i) => choice.times[i] ?? t.at))].sort();
     // The first day is the first one that still has a reminder to come.
     let first = 0;
+    // Weekly and monthly ones start next week or month: they have just done it today.
     while (
-      times.every((t) => at(now, first, t) <= now) ||
-      (dailyOption.weekdaysOnly && isWeekend(at(now, first, times[0]!)))
+      dailyOption.every === 'day' &&
+      (times.every((t) => at(now, first, t) <= now) ||
+        (dailyOption.weekdaysOnly && isWeekend(at(now, first, times[0]!))))
     ) {
       first++;
     }
@@ -243,8 +282,12 @@ export function saveReminders(
     const time = choice.lookBackAt ?? option.time.at;
     let shown = option;
     let when = at(now, 0, time);
-    if (option.day === 'tomorrow') {
-      if (!(now.getHours() < NIGHT_ENDS && when > now)) when = at(now, 1, time);
+    if (option.day === 'chosen') {
+      if (!choice.lookBackDay) return null;
+      when = at(dayFrom(choice.lookBackDay), 0, time);
+    } else if (option.day === 'tomorrow') {
+      const tonight = reminders.lookBack.opens === 'look-back' && now.getHours() < NIGHT_ENDS;
+      if (!(tonight && when > now)) when = at(now, 1, time);
     } else if (when <= now) {
       const next = reminders.lookBack.options.find((o) => o.id === option.ifPassed);
       if (next?.time) shown = next;
@@ -292,9 +335,15 @@ function reminderDays(
   daily: NonNullable<SavedReminders['daily']>,
   limit: number,
 ): Date[] {
-  const weekdaysOnly =
-    reminders.daily.options.find((o) => o.id === daily.option)?.weekdaysOnly ?? false;
+  const option = reminders.daily.options.find((o) => o.id === daily.option);
+  const weekdaysOnly = option?.weekdaysOnly ?? false;
   const from = dayFrom(daily.from);
+  // `from` is the day they saved it.
+  if (option?.every === 'week' || option?.every === 'month') {
+    return Array.from({ length: limit }, (_, i) =>
+      option.every === 'week' ? at(from, 7 * (i + 1), '00:00') : monthsAfter(from, i + 1),
+    );
+  }
   const days: Date[] = [];
   const max = reminders.daily.forDays;
   for (let i = 0; days.length < limit && (max === null || i < max); i++) {
@@ -339,6 +388,9 @@ export const lookBackDone = (saved: SavedReminders): SavedReminders => ({
   lookBack: null,
 });
 
+/** Weekly and monthly ones are put on the phone one by one, this many ahead, whenever the app opens. */
+const AHEAD = { day: 0, week: 26, month: 12 };
+
 /** Everything the phone should have waiting for this ritual now. */
 export function plannedReminders(
   reminders: RitualReminders,
@@ -349,8 +401,18 @@ export function plannedReminders(
   const option = reminders.daily.options.find((o) => o.id === saved.daily?.option);
   if (saved.daily && option) {
     const { title, body, opens, forDays } = reminders.daily;
-    if (forDays !== null) {
-      for (const day of reminderDays(reminders, saved.daily, forDays)) {
+    if (forDays !== null || option.every !== 'day') {
+      const elapsed = Math.max(
+        0,
+        Math.floor((now.getTime() - dayFrom(saved.daily.from).getTime()) / 864e5),
+      );
+      const gone =
+        option.every === 'day' ? 0 : Math.floor(elapsed / (option.every === 'week' ? 7 : 28));
+      for (const day of reminderDays(
+        reminders,
+        saved.daily,
+        forDays ?? gone + AHEAD[option.every],
+      )) {
         for (const time of saved.daily.times) {
           const when = at(day, 0, time);
           if (when <= now) continue;
@@ -386,6 +448,14 @@ export function plannedReminders(
     const due = missedWasSent(reminders, saved, now) ? null : missedAt(reminders, saved);
     if (due) {
       const { title: t, body: b } = reminders.missed;
+      // Weekly or monthly, it takes the place of the one due at that moment: never two at once.
+      const same =
+        option.every === 'day'
+          ? -1
+          : planned.findIndex(
+              (p) => p.trigger.type === 'date' && p.trigger.at.getTime() === due.getTime(),
+            );
+      if (same >= 0) planned.splice(same, 1);
       planned.push({
         id: 'missed',
         title: t,
@@ -401,11 +471,20 @@ export function plannedReminders(
       id: 'look-back',
       title: shown.title,
       body: shown.body,
-      opens: 'look-back',
+      opens: reminders.lookBack.opens,
       trigger: { type: 'date', at: new Date(saved.lookBack.at) },
     });
   }
   return planned;
+}
+
+/**
+ * A phone keeps only so many reminders waiting. The ones that repeat by themselves always stay; of the
+ * rest, the soonest. Whatever is left out is put back as earlier ones are sent, when the app opens.
+ */
+export function withinLimit<T extends PlannedReminder>(planned: T[], limit: number): T[] {
+  const when = (p: T) => (p.trigger.type === 'date' ? p.trigger.at.getTime() : 0);
+  return [...planned].sort((a, b) => when(a) - when(b)).slice(0, limit);
 }
 
 /** Whether anything is still to come, so "My reminders" shows the choices as they are. */
@@ -425,6 +504,14 @@ export function choiceFromSaved(
     const when = new Date(saved.lookBack!.at);
     choice.lookBack = saved.lookBack!.shown;
     choice.lookBackAt = `${pad(when.getHours())}:${pad(when.getMinutes())}`;
+    // "Tomorrow", looked at again on the day itself, is that date: saving again must not move it.
+    const { options } = reminders.lookBack;
+    const chosen = options.find((o) => o.day === 'chosen');
+    const shown = options.find((o) => o.id === choice.lookBack);
+    if (shown?.day === 'chosen' || (chosen && localDay(when) !== localDay(at(now, 1, '00:00')))) {
+      choice.lookBack = chosen?.id ?? choice.lookBack;
+      choice.lookBackDay = localDay(when);
+    }
   }
   return choice;
 }

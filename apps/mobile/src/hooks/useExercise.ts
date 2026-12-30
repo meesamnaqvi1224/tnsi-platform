@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useAuth } from '@clerk/clerk-expo';
 import { useApiClient } from './useApiClient';
 import { humanizeApiError, isMembershipRequiredError } from '@/lib/api-errors';
-import { setRitualReminders } from '@/lib/ritual-notifications';
+import { syncAllRitualReminders } from '@/lib/ritual-notifications';
 import { forgetRitual, keepRitualContent, readRitual } from '@/lib/ritual-store';
 import { ApiRequestError, type ExerciseResponse } from '@/api/types';
 
@@ -42,9 +42,8 @@ export function useExercise(slug: string) {
       const gone = err instanceof ApiRequestError && err.status === 404;
       if (stored && userId && (locked || gone)) {
         // They can no longer open it, so it must not go on inviting them back.
-        const ritual = stored.data.exercise.ritual!;
         forgetRitual(userId, slug);
-        setRitualReminders(slug, ritual.reminders, null).catch(() => undefined);
+        syncAllRitualReminders(userId).catch(() => undefined);
       } else if (stored) return;
       setState(locked ? { status: 'locked' } : { status: 'error', message: humanizeApiError(err) });
     }

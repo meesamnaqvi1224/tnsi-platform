@@ -6,10 +6,18 @@
  * website and the app. The reminder rules are in ./ritual-reminders.
  *
  * Privacy: what a member chooses and writes stays in memory and is gone when they leave the ritual.
- * The only thing kept on their own device is a writing box that a later screen fills in again
- * (`prefillFrom`), and the choices marked `remember`. Neither is ever sent anywhere.
+ * The only things kept on their own device are a writing box that a later screen fills in again
+ * (`prefillFrom`), the choices marked `remember`, and a word chosen for today (`today`), which is
+ * cleared at midnight. None of it is ever sent anywhere.
  */
-import { parseRitualReminders, type RitualReminders } from './ritual-reminders';
+import {
+  belongDot,
+  isRitualScene,
+  litDots,
+  RITUAL_SCENES,
+  type RitualScene,
+} from './ritual-pictures';
+import { localDay, parseRitualReminders, type RitualReminders } from './ritual-reminders';
 
 /** The words every ritual shares, exactly as on Caroline's screens. */
 export const RITUAL_TEXT = {
@@ -17,6 +25,7 @@ export const RITUAL_TEXT = {
   pause: 'Pause',
   stepOf: (n: number, total: number) => `Step ${n} of ${total}`,
   whyThisHelps: 'Why this helps',
+  whyThisStep: 'Why this step:',
   myReminders: 'My reminders',
   setReminders: 'Set my reminders',
   next: 'Next',
@@ -38,10 +47,30 @@ export const RITUAL_TEXT = {
     tomorrow: 'Tomorrow',
     off: 'Notifications are turned off for TNSI, so reminders can’t reach you. You can turn them on in your phone’s settings.',
     openSettings: 'Open settings',
+    date: 'Date',
+    pickDate: 'Choose a date first, then save.',
+    pickLater: 'That time has already passed today. Choose a later time or another day.',
   },
 } as const;
 
 export type RitualOption = { id: string; label: string; message: string | null };
+
+/** One moment of a picture: what the screen says and what the button says until it moves on. */
+export type RitualPictureState = {
+  id: string;
+  /** Takes the place of the screen's heading. */
+  heading: string | null;
+  text: string | null;
+  button: string | null;
+  /** The words while they are holding it, and when they let go too soon. None: the same words. */
+  during: string | null;
+  early: string | null;
+  /** The words while the toggle named in `other` is on. */
+  otherText: string | null;
+  otherButton: string | null;
+  /** What the picture is doing, for a screen reader. */
+  describe: string;
+};
 
 /**
  * One piece of a screen. `when` shows it only for some answers: `fit=too-big`, `fit!=too-big`, or
@@ -59,6 +88,26 @@ export type RitualBlock = { when: string | null } & (
   | { type: 'link'; text: string; name: string; slug: string }
   /** A gold-outlined message that always shows. */
   | { type: 'notice'; text: string }
+  /** "Why this step", in gold. */
+  | { type: 'reason'; text: string }
+  /** A gold-outlined box with a small gold name, e.g. "What you just practised". */
+  | { type: 'card'; name: string; text: string }
+  /** A picture they touch. Which moment it is at is an answer: its state's id, or nothing at first. */
+  | {
+      type: 'picture';
+      id: string;
+      scene: RitualScene;
+      states: RitualPictureState[];
+      /** The choice it shows: their word, or a light for each. */
+      from: string | null;
+      /** The toggle that changes its words and where it stops. */
+      other: string | null;
+      /** The small words on the card, and its word until they choose. */
+      label: string | null;
+      word: string | null;
+    }
+  /** The words and the button that go with a picture. */
+  | { type: 'guide'; picture: string }
   | { type: 'points'; text: string; lines: string[] }
   | {
       type: 'choice';
@@ -70,6 +119,14 @@ export type RitualBlock = { when: string | null } & (
       /** What `{id}` says in a quote until something is chosen. */
       startWord: string | null;
       options: RitualOption[];
+      /** They can choose as many as they like. */
+      multiple: boolean;
+      /** With `multiple`: the words after they take one away and others are left. */
+      removed: string | null;
+      /** A writing box that is used instead of the choice when it is filled in. */
+      own: string | null;
+      /** Kept on their device until midnight, with `own`. */
+      today: boolean;
     }
   | {
       type: 'toggle';
@@ -91,6 +148,8 @@ export type RitualBlock = { when: string | null } & (
       answerLabel: string | null;
       /** Starts with what was written in this other box, kept on the device. */
       prefillFrom: string | null;
+      /** The most letters, for a box that is one word on one line. */
+      max: number | null;
     }
   | {
       type: 'counts';
@@ -110,6 +169,8 @@ export type RitualScreen = {
   step: number | null;
   eyebrow: string;
   heading: string;
+  /** The heading for one of the answers, where it is different. */
+  otherHeading: { when: string; text: string } | null;
   blocks: RitualBlock[];
   /** The small line above the button. */
   note: string | null;
@@ -129,7 +190,8 @@ export type Ritual = {
   outline: { title: string; time: string }[];
   begin: string;
   short: string;
-  lookBack: string;
+  /** The look-back link. Some rituals have no look-back. */
+  lookBack: string | null;
   screens: RitualScreen[];
   reminders: RitualReminders;
 };
@@ -197,6 +259,24 @@ function parseOption(v: unknown): RitualOption | null {
   return o && optionId && label ? { id: optionId, label, message: str(o.message) } : null;
 }
 
+function parsePictureState(v: unknown): RitualPictureState | null {
+  const s = record(v);
+  const stateId = id(s?.id);
+  const describe = str(s?.describe, 300);
+  if (!s || !stateId || !describe) return null;
+  return {
+    id: stateId,
+    heading: str(s.heading, 200),
+    text: str(s.text),
+    button: str(s.button, 80),
+    during: str(s.during),
+    early: str(s.early),
+    otherText: str(s.otherText),
+    otherButton: str(s.otherButton, 80),
+    describe,
+  };
+}
+
 function parseBlock(v: unknown): RitualBlock | null {
   const b = record(v);
   const when = parseWhen(b?.when);
@@ -211,6 +291,7 @@ function parseBlock(v: unknown): RitualBlock | null {
     case 'label':
     case 'line':
     case 'notice':
+    case 'reason':
       return text ? { type: b.type, when, text } : null;
     case 'quote':
       return lines ? { type: 'quote', when, lines } : null;
@@ -227,6 +308,32 @@ function parseBlock(v: unknown): RitualBlock | null {
         ? { type: 'link', when, text, name, slug }
         : null;
     }
+    case 'card': {
+      const name = str(b.name, 120);
+      return text && name ? { type: 'card', when, name, text } : null;
+    }
+    case 'picture': {
+      const blockId = id(b.id);
+      const states = some(all(b.states, parsePictureState));
+      if (!blockId || !isRitualScene(b.scene) || !states) return null;
+      // A picture with a moment missing could not be finished.
+      if (states.length !== RITUAL_SCENES[b.scene].touch.length) return null;
+      return {
+        type: 'picture',
+        when,
+        id: blockId,
+        scene: b.scene,
+        states,
+        from: id(b.from),
+        other: id(b.other),
+        label: str(b.label, 80),
+        word: str(b.startWord, 40),
+      };
+    }
+    case 'guide': {
+      const picture = id(b.picture);
+      return picture ? { type: 'guide', when, picture } : null;
+    }
     case 'choice': {
       const blockId = id(b.id);
       const options = some(all(b.options, parseOption));
@@ -240,6 +347,10 @@ function parseBlock(v: unknown): RitualBlock | null {
         start: str(b.start),
         startWord: str(b.startWord, 40),
         options,
+        multiple: b.multiple === true,
+        removed: str(b.removed),
+        own: id(b.own),
+        today: b.today === true,
       };
     }
     case 'toggle': {
@@ -267,6 +378,7 @@ function parseBlock(v: unknown): RitualBlock | null {
             placeholder: str(b.placeholder, 120),
             answerLabel: str(b.answerLabel, 160),
             prefillFrom: id(b.prefillFrom),
+            max: typeof b.max === 'number' && b.max > 0 ? Math.floor(b.max) : null,
           }
         : null;
     }
@@ -310,6 +422,10 @@ function parseScreen(v: unknown): RitualScreen | null {
   if (!s || !screenId || !role || !eyebrow || !heading || !blocks) return null;
   const step = typeof s.step === 'number' && Number.isInteger(s.step) && s.step > 0 ? s.step : null;
   if (role === 'step' && step === null) return null;
+  const other = record(s.otherHeading);
+  const otherWhen = parseWhen(other?.when);
+  const otherText = str(other?.text, 200);
+  if (other && (!otherWhen || !otherText)) return null;
   const shade = typeof s.shade === 'number' && RITUAL_SHADES[s.shade] ? s.shade : 0;
   return {
     id: screenId,
@@ -317,6 +433,7 @@ function parseScreen(v: unknown): RitualScreen | null {
     step,
     eyebrow,
     heading,
+    otherHeading: otherWhen && otherText ? { when: otherWhen, text: otherText } : null,
     blocks,
     note: str(s.note, 300),
     next: str(s.next, 60),
@@ -346,14 +463,15 @@ export function parseRitual(raw: unknown): Ritual | null {
   );
   const screens = all(r.screens, parseScreen);
   const reminders = parseRitualReminders(r.reminders);
-  if (!eyebrow || !tagline || !useWhen || !intro || !begin || !short || !lookBack) return null;
+  if (!eyebrow || !tagline || !useWhen || !intro || !begin || !short) return null;
   if (!outline || !screens || !reminders) return null;
 
   // Every kind of screen once, any number of steps in order, and names that are not used twice.
   if (new Set(screens.map((s) => s.id)).size !== screens.length) return null;
   for (const role of ROLES) {
     const n = screens.filter((s) => s.role === role).length;
-    if (role === 'step' ? n === 0 : n !== 1) return null;
+    const needed = role === 'look-back' || role === 'look-back-end' ? (lookBack ? 1 : 0) : 1;
+    if (role === 'step' ? n === 0 : n !== needed) return null;
   }
   const steps = screens.filter((s) => s.role === 'step').map((s) => s.step!);
   if (steps.some((n, i) => n > outline.length || (i > 0 && n < steps[i - 1]!))) return null;
@@ -361,6 +479,10 @@ export function parseRitual(raw: unknown): Ritual | null {
   // An answer named in a `when`, a quote or an "answers" box must exist, or words would go missing.
   const blocks = screens.flatMap((s) => s.blocks);
   const known = new Set(blocks.flatMap((b) => ('id' in b ? [b.id] : [])));
+  const pictures = new Set(blocks.flatMap((b) => (b.type === 'picture' ? [b.id] : [])));
+  if (screens.some((s) => s.otherHeading && !known.has(WHEN.exec(s.otherHeading.when)![1]!))) {
+    return null;
+  }
   const inputs = new Set(blocks.flatMap((b) => (b.type === 'input' ? [b.id] : [])));
   for (const b of blocks) {
     const whens = [b.when, ...(b.type === 'counts' ? b.items.map((i) => i.when) : [])];
@@ -368,6 +490,9 @@ export function parseRitual(raw: unknown): Ritual | null {
     if (b.type === 'answers' && !b.ids.every((x) => inputs.has(x))) return null;
     if (b.type === 'input' && b.prefillFrom && !inputs.has(b.prefillFrom)) return null;
     if (b.type === 'toggle' && b.clearedBy && !known.has(b.clearedBy)) return null;
+    if (b.type === 'choice' && b.own && !inputs.has(b.own)) return null;
+    if (b.type === 'guide' && !pictures.has(b.picture)) return null;
+    if (b.type === 'picture' && [b.from, b.other].some((x) => x && !known.has(x))) return null;
   }
   return { eyebrow, tagline, useWhen, intro, outline, begin, short, lookBack, screens, reminders };
 }
@@ -429,11 +554,17 @@ export function ritualButtons(
   screen: RitualScreen,
   answers: RitualAnswers,
   canRemind: boolean,
-): { main: RitualButton | null; second: RitualButton | null; canStop: boolean } {
+): {
+  main: RitualButton | null;
+  /** The main button is an outline until the picture on the screen is done. It always works. */
+  quiet: boolean;
+  second: RitualButton | null;
+  canStop: boolean;
+} {
   const T = RITUAL_TEXT;
   const to = placeAfter(ritual, screen);
   const button = (label: string, target: RitualButton['to'] = to) => ({ label, to: target });
-  const none = { second: null, canStop: false };
+  const none = { quiet: false, second: null, canStop: false };
   switch (screen.role) {
     case 'why':
       return { ...none, main: button(screen.next ?? T.next) };
@@ -441,7 +572,8 @@ export function ritualButtons(
       const last = ritualSteps(ritual).at(-1) === screen;
       const main = button(screen.next ?? (last ? T.finish : T.next));
       // "Once was enough today" goes on to the same place as Next.
-      return { ...none, main, second: screen.second ? button(screen.second) : null };
+      const quiet = screen.blocks.some((b) => b.type === 'picture' && !isPictureDone(b, answers));
+      return { ...none, quiet, main, second: screen.second ? button(screen.second) : null };
     }
     case 'finish': {
       const done = button(screen.second ?? T.done, 'start');
@@ -451,6 +583,7 @@ export function ritualButtons(
     }
     case 'quick':
       return {
+        ...none,
         main: button(screen.next ?? T.done),
         second: screen.second ? button(screen.second, 'begin') : null,
         canStop: true,
@@ -484,25 +617,43 @@ export const newVisit = (
   ritual: Ritual,
   kept: RitualKept,
   place: RitualPlace = 'start',
+  now: Date = new Date(),
 ): RitualVisit => ({
   place,
   history: place === 'start' ? [] : ['start'],
   paused: false,
-  answers: ritualStartingAnswers(ritual, kept),
+  answers: ritualStartingAnswers(ritual, kept, now),
 });
 
-export const moveTo = (visit: RitualVisit, place: RitualPlace): RitualVisit => ({
-  ...visit,
+/** Where the answers keep how far they have got with a picture (see `Touching`). Never kept longer. */
+export const pictureMark = (picture: { id: string }): string => `${picture.id}.mark`;
+
+/** A screen's picture starts from the beginning every time the screen opens. */
+function freshPictures(ritual: Ritual, place: RitualPlace, answers: RitualAnswers): RitualAnswers {
+  const next = { ...answers };
+  for (const b of ritual.screens.find((s) => s.id === place)?.blocks ?? []) {
+    if (b.type !== 'picture') continue;
+    delete next[b.id];
+    delete next[pictureMark(b)];
+    if (b.other) delete next[b.other];
+  }
+  return next;
+}
+
+export const moveTo = (ritual: Ritual, visit: RitualVisit, place: RitualPlace): RitualVisit => ({
   place,
   history: [...visit.history, visit.place],
   paused: false,
+  answers: freshPictures(ritual, place, visit.answers),
 });
 
 /** Back closes Pause first. From the first screen there is nowhere to go: `null` leaves the ritual. */
-export function backFrom(visit: RitualVisit): RitualVisit | null {
+export function backFrom(ritual: Ritual, visit: RitualVisit): RitualVisit | null {
   if (visit.paused) return { ...visit, paused: false };
   const place = visit.history.at(-1);
-  return place === undefined ? null : { ...visit, place, history: visit.history.slice(0, -1) };
+  if (place === undefined) return null;
+  const answers = freshPictures(ritual, place, visit.answers);
+  return { ...visit, place, history: visit.history.slice(0, -1), answers };
 }
 
 /** Pause keeps everything else filled in, and always asks its own question afresh. */
@@ -515,7 +666,9 @@ export function pauseVisit(ritual: Ritual, visit: RitualVisit): RitualVisit {
 /** What a reminder or a link may open. Anything else opens the first screen. */
 export function placeToOpen(ritual: Ritual, open: unknown): RitualPlace {
   if (open === 'reminders') return 'reminders';
-  if (open === 'quick' || open === 'look-back') return ritualScreen(ritual, open).id;
+  if (open === 'quick' || (open === 'look-back' && ritual.lookBack)) {
+    return ritualScreen(ritual, open).id;
+  }
   return 'start';
 }
 
@@ -530,7 +683,19 @@ export function isShown(when: string | null, answers: RitualAnswers): boolean {
 export const canFinishLookBack = (screen: RitualScreen, answers: RitualAnswers): boolean =>
   screen.blocks.some((b) => b.type === 'choice' && !!answers[b.id]);
 
-/** Chooses an option, switching off any toggle that starts again with each new choice. */
+/** What is chosen, in the order they chose. After one is taken away the answer ends in a comma. */
+export const chosenOptions = (
+  block: Extract<RitualBlock, { type: 'choice' }>,
+  answers: RitualAnswers,
+): RitualOption[] =>
+  (answers[block.id] ?? '')
+    .split(',')
+    .flatMap((optionId) => block.options.find((o) => o.id === optionId) ?? []);
+
+/**
+ * Chooses an option, switching off any toggle that starts again with each new choice and emptying a
+ * box that would be used instead of it. With `multiple`, choosing it again takes it away.
+ */
 export function chooseOption(
   screen: RitualScreen,
   answers: RitualAnswers,
@@ -538,6 +703,15 @@ export function chooseOption(
   optionId: string,
 ): RitualAnswers {
   const next = { ...answers, [choiceId]: optionId };
+  const choice = screen.blocks.find((b) => b.type === 'choice' && b.id === choiceId);
+  if (choice?.type === 'choice' && choice.multiple) {
+    const ids = chosenOptions(choice, answers).map((o) => o.id);
+    const left = ids.filter((x) => x !== optionId);
+    if (left.length === ids.length) next[choiceId] = [...ids, optionId].join(',');
+    else if (left.length > 0) next[choiceId] = `${left.join(',')},`;
+    else delete next[choiceId];
+  }
+  if (choice?.type === 'choice' && choice.own) delete next[choice.own];
   for (const b of screen.blocks) {
     if (b.type === 'toggle' && b.clearedBy === choiceId) delete next[b.id];
   }
@@ -556,9 +730,120 @@ export const choiceMessage = (
   block: Extract<RitualBlock, { type: 'choice' }>,
   answers: RitualAnswers,
 ): string | null => {
-  const chosen = block.options.find((o) => o.id === answers[block.id]);
+  if (block.multiple && answers[block.id]?.endsWith(',')) return block.removed;
+  const chosen = chosenOptions(block, answers).at(-1);
   return chosen ? chosen.message : block.start;
 };
+
+/* ----------------------------------------------------------------- pictures */
+
+export type RitualPicture = Extract<RitualBlock, { type: 'picture' }>;
+/** What a finger is doing to the picture just now. Never kept. */
+export type RitualHand = 'during' | 'early' | null;
+
+export const pictureStateIndex = (picture: RitualPicture, answers: RitualAnswers): number =>
+  Math.max(
+    0,
+    picture.states.findIndex((s) => s.id === answers[picture.id]),
+  );
+
+export const isPictureDone = (picture: RitualPicture, answers: RitualAnswers): boolean =>
+  pictureStateIndex(picture, answers) === picture.states.length - 1;
+
+/** On to the next moment. From the last one, "Start again" goes back to how the screen opened. */
+export function movePicture(
+  picture: RitualPicture,
+  answers: RitualAnswers,
+  mark?: string,
+): RitualAnswers {
+  const state = picture.states[pictureStateIndex(picture, answers) + 1];
+  const next = markPicture(picture, answers, mark);
+  if (state) next[picture.id] = state.id;
+  else delete next[picture.id];
+  return next;
+}
+
+/** Keeps how far they have got while they pause or lift their finger. */
+export function markPicture(
+  picture: RitualPicture,
+  answers: RitualAnswers,
+  mark: string | undefined,
+): RitualAnswers {
+  const next = { ...answers };
+  if (mark === undefined) delete next[pictureMark(picture)];
+  else next[pictureMark(picture)] = mark;
+  return next;
+}
+
+/** The gold lights that are lit on a circle: the ones they touched, or one for each choice. */
+export function litLights(
+  ritual: Ritual,
+  picture: RitualPicture,
+  answers: RitualAnswers,
+): number[] {
+  const choice = choiceBehind(ritual, picture);
+  if (!choice) return litDots(answers[pictureMark(picture)]);
+  return chosenOptions(choice, answers).map((o) => belongDot(choice.options.indexOf(o)));
+}
+
+/** The words and the button's words for a picture as it is now. */
+export function pictureWords(
+  picture: RitualPicture,
+  answers: RitualAnswers,
+  hand: RitualHand = null,
+): { text: string | null; button: string | null } {
+  const state = picture.states[pictureStateIndex(picture, answers)]!;
+  const other = !!picture.other && !!answers[picture.other];
+  const text = (other && state.otherText) || state.text;
+  return {
+    text: (hand && state[hand]) || text,
+    button: (other && state.otherButton) || state.button,
+  };
+}
+
+const choiceBehind = (ritual: Ritual, picture: RitualPicture) =>
+  ritual.screens
+    .flatMap((s) => s.blocks)
+    .find(
+      (b): b is Extract<RitualBlock, { type: 'choice' }> =>
+        b.type === 'choice' && b.id === picture.from,
+    );
+
+/** Their word for the card: what they wrote, else what they chose, else the card's own. */
+export function wordOnCard(ritual: Ritual, picture: RitualPicture, answers: RitualAnswers): string {
+  const choice = choiceBehind(ritual, picture);
+  if (!choice) return picture.word ?? '';
+  const own = choice.own ? answers[choice.own]?.trim() : '';
+  return own || chosenOptions(choice, answers)[0]?.label.toLowerCase() || (picture.word ?? '');
+}
+
+/** The heading, which can change with a picture or an answer. */
+export function screenHeading(screen: RitualScreen, answers: RitualAnswers): string {
+  for (const b of screen.blocks) {
+    const heading = b.type === 'picture' && b.states[pictureStateIndex(b, answers)]!.heading;
+    if (heading) return heading;
+  }
+  const other = screen.otherHeading;
+  return other && isShown(other.when, answers) ? other.text : screen.heading;
+}
+
+/** What a screen reader says after a picture moves on: what it is doing, then the new words. */
+export function pictureSpoken(
+  ritual: Ritual,
+  screen: RitualScreen,
+  picture: RitualPicture,
+  answers: RitualAnswers,
+): string {
+  const state = picture.states[pictureStateIndex(picture, answers)]!;
+  const shown = screen.blocks.flatMap((b) => {
+    if (!b.when?.startsWith(`${picture.id}=`) || !isShown(b.when, answers)) return [];
+    if (b.type === 'quote') return quoteLines(ritual, b.lines, answers);
+    return b.type === 'text' || b.type === 'label' || b.type === 'choice' ? [b.text ?? ''] : [];
+  });
+  return [state.describe, state.heading, pictureWords(picture, answers).text, ...shown]
+    .filter(Boolean)
+    .join(' ');
+}
 
 /** The lines of a quote, with `{choice id}` filled in from what was chosen. */
 export function quoteLines(ritual: Ritual, lines: string[], answers: RitualAnswers): string[] {
@@ -610,9 +895,36 @@ export type RitualKept = {
   toggles: string[];
   /** Words a later screen fills in again, by the box they were written in. */
   written: Record<string, { text: string; at: number }>;
+  /** What they chose for today, and the day it was. Gone the next day. */
+  today: { day: string; answers: RitualAnswers } | null;
 };
 
-export const emptyRitualKept = (): RitualKept => ({ seenWhy: false, toggles: [], written: {} });
+export const emptyRitualKept = (): RitualKept => ({
+  seenWhy: false,
+  toggles: [],
+  written: {},
+  today: null,
+});
+
+/** The choices kept until midnight, and the boxes used instead of them. */
+const todayIds = (ritual: Ritual): string[] =>
+  ritual.screens
+    .flatMap((s) => s.blocks)
+    .flatMap((b) => (b.type === 'choice' && b.today ? [b.id, ...(b.own ? [b.own] : [])] : []));
+
+/** What to keep as soon as they choose or write today's word, or `null` when nothing changed. */
+export function keepToday(
+  ritual: Ritual,
+  answers: RitualAnswers,
+  kept: RitualKept,
+  now: Date,
+): RitualKept | null {
+  const ids = todayIds(ritual);
+  const before = kept.today?.day === localDay(now) ? kept.today.answers : {};
+  if (ids.every((x) => (answers[x] ?? '') === (before[x] ?? ''))) return null;
+  const today = Object.fromEntries(ids.flatMap((x) => (answers[x] ? [[x, answers[x]]] : [])));
+  return { ...kept, today: { day: localDay(now), answers: today } };
+}
 
 /** What was kept, checked against the ritual as it is now, with anything out of date dropped. */
 export function parseRitualKept(raw: unknown, ritual: Ritual, now: number): RitualKept {
@@ -630,12 +942,27 @@ export function parseRitualKept(raw: unknown, ritual: Ritual, now: number): Ritu
     const at = typeof w?.at === 'number' ? w.at : 0;
     if (text && at <= now && now - at < KEEP_MS) kept.written[b.prefillFrom] = { text, at };
   }
+  const today = record(r.today);
+  const chosen = record(today?.answers);
+  if (chosen && today?.day === localDay(new Date(now))) {
+    const answers = Object.fromEntries(
+      todayIds(ritual).flatMap((x) => {
+        const value = str(chosen[x], RITUAL_INPUT_MAX);
+        return value ? [[x, value]] : [];
+      }),
+    );
+    kept.today = { day: today.day, answers };
+  }
   return kept;
 }
 
 /** The answers a visit starts with: nothing chosen, apart from what they asked to be remembered. */
-export function ritualStartingAnswers(ritual: Ritual, kept: RitualKept): RitualAnswers {
-  const answers: RitualAnswers = {};
+export function ritualStartingAnswers(
+  ritual: Ritual,
+  kept: RitualKept,
+  now: Date = new Date(),
+): RitualAnswers {
+  const answers: RitualAnswers = kept.today?.day === localDay(now) ? { ...kept.today.answers } : {};
   for (const toggle of kept.toggles) answers[toggle] = 'on';
   for (const b of ritual.screens.flatMap((s) => s.blocks)) {
     if (b.type === 'input' && b.prefillFrom && kept.written[b.prefillFrom]) {

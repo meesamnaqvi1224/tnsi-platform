@@ -53,6 +53,7 @@ const RITUAL_LISTS: Record<string, string> = {
   blocks: 'ritualBlock',
   counts: 'ritualCount',
   times: 'ritualTime',
+  states: 'ritualPictureState',
   'blocks.options': 'ritualOption',
   'daily.options': 'ritualDailyOption',
   'lookBack.options': 'ritualLookBackOption',

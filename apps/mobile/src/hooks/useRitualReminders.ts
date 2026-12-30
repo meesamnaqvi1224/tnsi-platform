@@ -3,11 +3,7 @@ import { useAuth } from '@clerk/clerk-expo';
 import * as Notifications from 'expo-notifications';
 import { useRouter } from 'expo-router';
 import { localDay, parseSavedReminders, reminderOpened } from '@tnsi/core';
-import {
-  openedReminder,
-  setRitualReminders,
-  syncAllRitualReminders,
-} from '@/lib/ritual-notifications';
+import { openedReminder, syncAllRitualReminders } from '@/lib/ritual-notifications';
 import { keepRitualReminders, readRitual } from '@/lib/ritual-store';
 
 /** Notes that this day's reminder was opened, so it does not count as missed. */
@@ -19,7 +15,7 @@ export function markReminderOpened(userId: string, slug: string, day: Date): voi
   const next = reminderOpened(ritual.reminders, saved, localDay(day), new Date());
   if (next === saved) return;
   keepRitualReminders(userId, slug, next);
-  setRitualReminders(slug, ritual.reminders, next).catch(() => undefined);
+  syncAllRitualReminders(userId).catch(() => undefined);
 }
 
 /**

@@ -8,15 +8,23 @@ import { cn, Heading } from '@tnsi/ui';
 import {
   backFrom,
   boldParts,
+  chosenOptions,
   choiceMessage,
   chooseOption,
   emptyRitualKept,
+  isPictureDone,
   isShown,
   keepFromScreen,
+  keepToday,
+  litLights,
+  markPicture,
+  movePicture,
   moveTo,
   newVisit,
   parseRitualKept,
   pauseVisit,
+  pictureSpoken,
+  pictureWords,
   placeAfterBegin,
   quoteLines,
   RITUAL_COLORS as C,
@@ -25,16 +33,22 @@ import {
   RITUAL_TEXT as T,
   ritualButtons,
   ritualScreen,
+  sceneHasSoftButton,
+  screenHeading,
   switchToggle,
+  wordOnCard,
   writtenAnswers,
   type GuidedExercise,
   type Ritual,
   type RitualAnswers,
   type RitualBlock,
   type RitualButton,
+  type RitualHand,
   type RitualKept,
+  type RitualPicture as Picture,
   type RitualScreen,
 } from '@tnsi/core';
+import { RitualPicture } from './ritual-picture';
 import { recordExerciseCompletion } from '@/lib/record-exercise-completion';
 
 const PRACTICES_HREF = '/dashboard/practices';
@@ -49,6 +63,8 @@ const outlineButton = cn(
   'flex min-h-13 w-full items-center justify-center rounded-2xl border border-(--rt-border) px-6 text-base hover:border-(--rt-gold)',
   focusRing,
 );
+/** The main button as an outline, until it is the next thing to do. The same size: nothing moves. */
+const quietButton = cn(outlineButton, 'min-h-14 text-lg font-semibold');
 const linkButton = cn(
   'inline-flex min-h-11 w-fit items-center rounded-sm text-base text-(--rt-gold) underline underline-offset-4',
   focusRing,
@@ -110,14 +126,17 @@ export function RitualExperience({
     ? ritualScreen(ritual, 'pause')
     : (ritual.screens.find((s) => s.id === visit.place) ?? null);
 
+  const store = (next: RitualKept) => {
+    setKept(next);
+    storage((s) => s.setItem(storageKey, JSON.stringify(next)));
+  };
   /** Keeps what this screen may keep, before leaving it. */
   const keep = (change: Partial<RitualKept> = {}): RitualKept => {
     const next = {
       ...(screen ? keepFromScreen(ritual, screen, visit.answers, kept, now()) : kept),
       ...change,
     };
-    setKept(next);
-    storage((s) => s.setItem(storageKey, JSON.stringify(next)));
+    store(next);
     return next;
   };
   const complete = () => {
@@ -130,7 +149,7 @@ export function RitualExperience({
     if (to === 'begin') {
       const next = placeAfterBegin(ritual, kept.seenWhy);
       keep({ seenWhy: true });
-      return setVisit((v) => moveTo(v, next));
+      return setVisit((v) => moveTo(ritual, v, next));
     }
     const latest = keep();
     if (to === 'start') {
@@ -139,17 +158,21 @@ export function RitualExperience({
       return setVisit(newVisit(ritual, latest));
     }
     if (to === ritualScreen(ritual, 'finish').id) complete();
-    setVisit((v) => moveTo(v, to));
+    setVisit((v) => moveTo(ritual, v, to));
   };
   const back = () => {
     if (!visit.paused) keep();
-    const before = backFrom(visit);
+    const before = backFrom(ritual, visit);
     if (before) setVisit(before);
     else router.push(PRACTICES_HREF);
   };
   const pause = () => setVisit((v) => pauseVisit(ritual, v));
-  const setAnswers = (change: (a: RitualAnswers) => RitualAnswers) =>
+  const setAnswers = (change: (a: RitualAnswers) => RitualAnswers) => {
     setVisit((v) => ({ ...v, answers: change(v.answers) }));
+    // Today's word is kept as soon as they choose or type it.
+    const today = keepToday(ritual, change(visit.answers), kept, new Date());
+    if (today) store(today);
+  };
 
   const shade = RITUAL_SHADES[screen?.shade ?? 0] ?? RITUAL_SHADES[0];
   const colours = {
@@ -189,7 +212,7 @@ export function RitualExperience({
             <ChevronLeft aria-hidden className="size-5" />
             {T.back}
           </button>
-          {screen === null ? (
+          {screen === null && ritual.lookBack ? (
             <button
               type="button"
               className={linkButton}
@@ -197,7 +220,7 @@ export function RitualExperience({
             >
               {T.whyThisHelps}
             </button>
-          ) : screen.role === 'step' ? (
+          ) : screen?.role === 'step' ? (
             <div className="flex items-center gap-3">
               <span className="text-sm text-(--rt-soft)">
                 {T.stepOf(screen.step!, ritual.outline.length)}
@@ -273,9 +296,11 @@ export function RitualExperience({
               <button
                 type="button"
                 className={linkButton}
-                onClick={() => follow(ritualScreen(ritual, 'look-back').id)}
+                onClick={() =>
+                  follow(ritualScreen(ritual, ritual.lookBack ? 'look-back' : 'why').id)
+                }
               >
-                {ritual.lookBack}
+                {ritual.lookBack ?? T.whyThisHelps}
               </button>
             </div>
           </main>
@@ -283,7 +308,7 @@ export function RitualExperience({
           <main className="flex flex-1 flex-col gap-5 pt-6">
             <div>
               <p className={eyebrow}>{screen.eyebrow}</p>
-              {heading(screen.heading)}
+              {heading(screenHeading(screen, visit.answers))}
             </div>
             <Blocks
               key={screen.id}
@@ -297,7 +322,7 @@ export function RitualExperience({
               {buttons?.main ? (
                 <button
                   type="button"
-                  className={primaryButton}
+                  className={buttons.quiet ? quietButton : primaryButton}
                   onClick={() => follow(buttons.main!.to)}
                 >
                   {buttons.main.label}
@@ -375,6 +400,28 @@ function Blocks({
   setAnswers: (change: (a: RitualAnswers) => RitualAnswers) => void;
 }) {
   const uid = React.useId();
+  // What a finger is doing to the picture just now, which can change the words under it.
+  const [hand, setHand] = React.useState<RitualHand>(null);
+  const [spoken, setSpoken] = React.useState('');
+  const move = (picture: Picture, mark?: string) => {
+    setHand(null);
+    setAnswers((a) => movePicture(picture, a, mark));
+    setSpoken(pictureSpoken(ritual, screen, picture, movePicture(picture, answers, mark)));
+  };
+  const field = (b: Extract<RitualBlock, { type: 'input' }>) => ({
+    id: `${uid}-${b.id}`,
+    autoComplete: 'off',
+    placeholder: b.placeholder ?? undefined,
+    value: answers[b.id] ?? '',
+    onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+      const { value } = e.target;
+      setAnswers((a) => ({ ...a, [b.id]: value }));
+    },
+    className: cn(
+      'mt-2 w-full rounded-2xl border border-(--rt-border) bg-(--rt-box) p-4 text-base text-(--rt-text) placeholder:text-(--rt-placeholder)',
+      focusRing,
+    ),
+  });
   const draw = (b: RitualBlock) => {
     switch (b.type) {
       case 'text':
@@ -415,10 +462,64 @@ function Blocks({
       }
       case 'notice':
         return (
-          <p className="rounded-2xl border border-(--rt-gold) px-4 py-3.5 text-base leading-relaxed">
+          <p className="rounded-2xl border border-(--rt-gold) px-4 py-3.5 text-base leading-relaxed whitespace-pre-line">
             <Bold text={b.text} />
           </p>
         );
+      case 'reason':
+        return (
+          <p className="text-base leading-relaxed text-(--rt-gold)">
+            <strong className="font-semibold">{T.whyThisStep}</strong> {b.text}
+          </p>
+        );
+      case 'card':
+        return (
+          <div className="rounded-2xl border border-(--rt-gold) px-4 py-3.5">
+            <p className="text-sm font-semibold text-(--rt-gold)">{b.name}</p>
+            <p className={serif}>
+              <Bold text={b.text} />
+            </p>
+          </div>
+        );
+      case 'picture':
+        return (
+          <>
+            <RitualPicture
+              picture={b}
+              answers={answers}
+              lit={litLights(ritual, b, answers)}
+              word={wordOnCard(ritual, b, answers)}
+              onHand={setHand}
+              onMark={(mark) => setAnswers((a) => markPicture(b, a, mark))}
+              onDone={(mark) => move(b, mark)}
+            />
+            <p aria-live="polite" className="sr-only">
+              {spoken}
+            </p>
+          </>
+        );
+      case 'guide': {
+        const picture = screen.blocks.find(
+          (x): x is Picture => x.type === 'picture' && x.id === b.picture,
+        );
+        if (!picture) return null;
+        const { text, button } = pictureWords(picture, answers, hand);
+        const plain = isPictureDone(picture, answers) || sceneHasSoftButton(picture.scene);
+        return (
+          <>
+            {text ? <p className={cn(serif, 'whitespace-pre-line')}>{text}</p> : null}
+            {button ? (
+              <button
+                type="button"
+                className={cn(plain ? outlineButton : primaryButton, 'min-h-14 text-base')}
+                onClick={() => move(picture)}
+              >
+                {button}
+              </button>
+            ) : null}
+          </>
+        );
+      }
       case 'points':
         return (
           <div className={box}>
@@ -443,7 +544,7 @@ function Blocks({
               )}
             >
               {b.options.map((o) => {
-                const on = answers[b.id] === o.id;
+                const on = chosenOptions(b, answers).includes(o);
                 return (
                   <button
                     key={o.id}
@@ -482,22 +583,11 @@ function Blocks({
             <label htmlFor={`${uid}-${b.id}`} className="text-base font-semibold">
               {b.text}
             </label>
-            <textarea
-              id={`${uid}-${b.id}`}
-              rows={2}
-              maxLength={RITUAL_INPUT_MAX}
-              autoComplete="off"
-              placeholder={b.placeholder ?? undefined}
-              value={answers[b.id] ?? ''}
-              onChange={(e) => {
-                const value = e.target.value;
-                setAnswers((a) => ({ ...a, [b.id]: value }));
-              }}
-              className={cn(
-                'mt-2 w-full rounded-2xl border border-(--rt-border) bg-(--rt-box) p-4 text-base text-(--rt-text) placeholder:text-(--rt-placeholder)',
-                focusRing,
-              )}
-            />
+            {b.max ? (
+              <input type="text" maxLength={b.max} {...field(b)} />
+            ) : (
+              <textarea rows={2} maxLength={RITUAL_INPUT_MAX} {...field(b)} />
+            )}
           </div>
         );
       case 'counts':
