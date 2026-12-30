@@ -7,7 +7,7 @@ export default function NotFoundScreen() {
     <ScreenContainer>
       <ThemedText variant="heading">This screen doesn&apos;t exist.</ThemedText>
       <Link href="/" style={styles.link}>
-        <ThemedText variant="body" color={colors.bronze}>
+        <ThemedText variant="body" color={colors.bronzeText}>
           Go to home
         </ThemedText>
       </Link>

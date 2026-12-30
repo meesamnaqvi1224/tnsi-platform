@@ -12,7 +12,7 @@ export function QuoteBlock() {
       <ThemedText variant="heading" style={styles.quote}>
         Knowledge becomes transformation when it is put into practice.
       </ThemedText>
-      <ThemedText variant="label" color={colors.bronze} style={styles.attribution}>
+      <ThemedText variant="label" color={colors.bronzeText} style={styles.attribution}>
         — THE NERVOUS SYSTEM INSTITUTE
       </ThemedText>
     </Animated.View>

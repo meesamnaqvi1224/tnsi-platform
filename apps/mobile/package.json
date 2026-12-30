@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@clerk/clerk-expo": "^2.20.0",
+    "@expo-google-fonts/cormorant-garamond": "0.4.1",
+    "@expo-google-fonts/inter": "0.4.3",
     "@expo/vector-icons": "^15.1.1",
     "@react-native-community/datetimepicker": "9.1.0",
     "@react-native-community/slider": "^5.2.1",
@@ -22,6 +24,7 @@
     "expo-auth-session": "~57.0.12",
     "expo-constants": "^57.0.9",
     "expo-file-system": "~57.0.6",
+    "expo-font": "~57.0.3",
     "expo-image-picker": "^57.0.16",
     "expo-keep-awake": "~57.0.1",
     "expo-linear-gradient": "^57.0.1",

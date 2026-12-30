@@ -142,7 +142,7 @@ export function PostPracticeReflection({
           accessibilityRole="button"
           accessibilityLabel="Not now"
         >
-          <ThemedText variant="label" color={home.bronze}>
+          <ThemedText variant="label" color={home.bronzeText}>
             Not now
           </ThemedText>
         </Pressable>
@@ -151,7 +151,7 @@ export function PostPracticeReflection({
           accessibilityRole="link"
           accessibilityLabel="Back to Home"
         >
-          <ThemedText variant="label" color={home.bronze}>
+          <ThemedText variant="label" color={home.bronzeText}>
             Back to Home
           </ThemedText>
         </Pressable>
@@ -172,7 +172,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   label: {
-    textTransform: 'uppercase',
     marginBottom: spacing.sm,
   },
   optionsRow: {

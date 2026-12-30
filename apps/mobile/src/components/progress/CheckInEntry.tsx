@@ -37,7 +37,7 @@ export function CheckInEntry({ checkIn }: CheckInEntryProps) {
           {dateLabel}
         </ThemedText>
         {checkIn.isPrimary === false ? (
-          <ThemedText variant="caption" color={home.bronze} style={styles.additional}>
+          <ThemedText variant="caption" color={home.bronzeText} style={styles.additional}>
             Additional check-in
           </ThemedText>
         ) : null}

@@ -27,7 +27,7 @@ export function PageTitle({ title, subtitle, eyebrow }: PageTitleProps) {
         importantForAccessibility="no-hide-descendants"
       />
       {eyebrow ? (
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
           {eyebrow}
         </ThemedText>
       ) : null}
@@ -63,8 +63,6 @@ const styles = createStyles(() => ({
     opacity: 0.95,
   },
   eyebrow: {
-    textTransform: 'uppercase',
-    letterSpacing: 1.4,
     marginBottom: spacing.xs,
   },
   title: {

@@ -1,5 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { practiceForToday } from '@/lib/check-in-day';
 import { suggestedNextStep } from '@/lib/suggested-next-step';
@@ -47,9 +48,7 @@ export function ProgressOverview({ data }: { data: TodayResponse }) {
             hitSlop={linkHitSlop}
             style={[linkTouchTarget, styles.link]}
           >
-            <ThemedText variant="body" color={home.bronze} numberOfLines={2} style={styles.value}>
-              {next.title.trim()} →
-            </ThemedText>
+            <LinkText alignEnd>{next.title.trim()}</LinkText>
           </Pressable>
         </View>
       ) : null}

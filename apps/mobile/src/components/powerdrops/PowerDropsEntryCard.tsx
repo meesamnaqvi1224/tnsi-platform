@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { colors, spacing, createStyles } from '@/theme';
 
@@ -28,15 +29,13 @@ export function PowerDropsEntryCard({ subtitle }: PowerDropsEntryCardProps) {
         <View style={styles.row}>
           <View style={styles.textColumn}>
             <ThemedText variant="label" color={colors.bronzeMuted} style={styles.eyebrow}>
-              POWERDROPS
+              PowerDrops
             </ThemedText>
             <ThemedText variant="body" color={colors.onFill}>
               {subtitle ?? 'A small practice for the moment you’re in.'}
             </ThemedText>
           </View>
-          <ThemedText variant="label" color={colors.onFill}>
-            Explore →
-          </ThemedText>
+          <LinkText>Explore</LinkText>
         </View>
       </Card>
     </Pressable>
@@ -60,7 +59,6 @@ const styles = createStyles(() => ({
     flex: 1,
   },
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
 }));

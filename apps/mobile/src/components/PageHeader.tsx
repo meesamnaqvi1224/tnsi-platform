@@ -34,8 +34,8 @@ export function PageHeader({ eyebrow, title, description, variant = 'card' }: Pa
 
   return (
     <Card variant="accent" style={styles.card}>
-      <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
-        {eyebrow.toUpperCase()}
+      <ThemedText variant="label" color={colors.bronzeText} style={styles.eyebrow}>
+        {eyebrow}
       </ThemedText>
       <ThemedText variant="heading" style={styles.title}>
         {title}
@@ -57,7 +57,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
   title: {

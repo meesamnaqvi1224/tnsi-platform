@@ -16,7 +16,7 @@ export function PracticesSkeleton() {
 const styles = createStyles(() => ({
   block: {
     height: 220,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     backgroundColor: home.cool,
     borderWidth: 1,
     borderColor: home.border,

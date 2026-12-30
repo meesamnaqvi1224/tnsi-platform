@@ -26,7 +26,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   label: {
-    textTransform: 'uppercase',
     marginBottom: spacing.sm,
   },
   rule: {

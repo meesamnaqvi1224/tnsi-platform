@@ -8,6 +8,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as SplashScreen from 'expo-splash-screen';
 import { StartupAnimation } from '@/components/StartupAnimation';
 import { UpdatePrompt } from '@/components/UpdatePrompt';
+import { useBrandFonts } from '@/hooks/useBrandFonts';
 import { useRitualReminders } from '@/hooks/useRitualReminders';
 import { env } from '@/lib/env';
 import { tokenCache } from '@/lib/token-cache';
@@ -55,6 +56,10 @@ export default function RootLayout() {
   const finishIntro = useCallback(() => setIntroDone(true), []);
   // Changing theme (Profile → Appearance) remounts the signed-in app so every screen redraws in it.
   const themeId = useThemeId();
+  const fontsReady = useBrandFonts();
+
+  // The native splash stays up for this moment, so nothing is ever drawn in the wrong typeface.
+  if (!fontsReady) return null;
 
   return (
     <ClerkProvider

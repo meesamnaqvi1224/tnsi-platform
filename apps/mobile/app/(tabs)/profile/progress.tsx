@@ -33,7 +33,7 @@ export default function ProgressScreen() {
   const { state: practicesState } = usePractices();
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle
         title="Progress"
         subtitle="A simple record of your check-ins and practice activity over time."

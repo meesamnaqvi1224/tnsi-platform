@@ -24,7 +24,7 @@ export function PracticeStepsList({ steps }: PracticeStepsListProps) {
     <View accessibilityRole="list">
       {ordered.map((step, i) => (
         <View key={`${step.order}-${i}`} style={styles.row} accessibilityRole="text">
-          <ThemedText variant="body" color={home.bronze} style={styles.number}>
+          <ThemedText variant="body" color={home.bronzeText} style={styles.number}>
             {i + 1}
           </ThemedText>
           <ThemedText variant="body" style={styles.instruction}>

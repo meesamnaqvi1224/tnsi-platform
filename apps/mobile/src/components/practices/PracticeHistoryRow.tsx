@@ -48,8 +48,8 @@ export function PracticeHistoryRow({ entry }: PracticeHistoryRowProps) {
       accessibilityLabel={`${entry.title}, completed ${formatSessionDate(entry.completedAt)}`}
     >
       <Card style={{ ...styles.card, ...homeCardStyle }}>
-        <ThemedText variant="label" color={home.bronze} style={styles.date}>
-          {formatSessionDate(entry.completedAt).toUpperCase()}
+        <ThemedText variant="label" color={home.bronzeText} style={styles.date}>
+          {formatSessionDate(entry.completedAt)}
         </ThemedText>
         <ThemedText variant="heading" color={home.navy} style={styles.title}>
           {entry.title}

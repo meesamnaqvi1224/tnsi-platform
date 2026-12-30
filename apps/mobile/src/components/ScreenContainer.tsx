@@ -1,6 +1,14 @@
 import { useEffect, useState, type PropsWithChildren } from 'react';
-import { Keyboard, Platform, ScrollView, View, type ViewStyle } from 'react-native';
-import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
+import {
+  Keyboard,
+  Platform,
+  ScrollView,
+  View,
+  type ViewStyle,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
 import { colors, spacing, createStyles } from '@/theme';
 
 interface ScreenContainerProps extends PropsWithChildren {
@@ -16,6 +24,11 @@ interface ScreenContainerProps extends PropsWithChildren {
   underHeader?: boolean;
   /** Set when the tab bar already sits below this screen, so the bottom safe-area inset is not added a second time. */
   inTabs?: boolean;
+  /**
+   * Set when a photograph starts the screen and runs up behind the clock. Once the member scrolls, the
+   * page colour slides in behind the clock so the words passing under it never run into it.
+   */
+  photoTop?: boolean;
   /** Page colour; defaults to white. */
   background?: string;
   style?: ViewStyle;
@@ -44,6 +57,9 @@ function useAndroidKeyboardHeight(enabled: boolean): number {
   return height;
 }
 
+/** Past this much scrolling the logo reaches the clock. */
+const PHOTO_SCROLL = 24;
+
 /**
  * Standard screen chrome: white background, safe-area aware, consistent
  * horizontal padding. Every Phase 1 screen wraps its content in this.
@@ -55,12 +71,17 @@ export function ScreenContainer({
   keyboardAware = false,
   underHeader = false,
   inTabs = false,
+  photoTop = false,
   background,
   style,
 }: ScreenContainerProps) {
   const keyboardHeight = useAndroidKeyboardHeight(keyboardAware);
+  const { top } = useSafeAreaInsets();
+  const [scrolled, setScrolled] = useState(false);
+  const followScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) =>
+    setScrolled(event.nativeEvent.contentOffset.y > PHOTO_SCROLL);
   const edges: Edge[] = ['left', 'right'];
-  if (!underHeader) edges.push('top');
+  if (!underHeader && !photoTop) edges.push('top');
   if (!inTabs) edges.push('bottom');
 
   return (
@@ -72,11 +93,17 @@ export function ScreenContainer({
         <ScrollView
           contentContainerStyle={[
             styles.content,
+            photoTop ? styles.photoTop : null,
             style,
             keyboardHeight > 0 ? { paddingBottom: spacing.lg + keyboardHeight } : null,
           ]}
           keyboardShouldPersistTaps={keyboardPersistTaps ? 'handled' : 'never'}
           automaticallyAdjustKeyboardInsets={keyboardAware}
+          onScroll={photoTop ? followScroll : undefined}
+          // The throttled stream can miss the last position, so where the scroll settles is read too.
+          onScrollEndDrag={photoTop ? followScroll : undefined}
+          onMomentumScrollEnd={photoTop ? followScroll : undefined}
+          scrollEventThrottle={16}
           keyboardDismissMode={keyboardAware ? 'interactive' : 'none'}
         >
           {children}
@@ -84,6 +111,12 @@ export function ScreenContainer({
       ) : (
         <View style={[styles.content, style]}>{children}</View>
       )}
+      {photoTop && scrolled ? (
+        <View
+          pointerEvents="none"
+          style={[styles.clockBand, { height: top, backgroundColor: background ?? colors.cream }]}
+        />
+      ) : null}
     </SafeAreaView>
   );
 }
@@ -93,6 +126,8 @@ const styles = createStyles(() => ({
     flex: 1,
     backgroundColor: colors.cream,
   },
+  photoTop: { paddingTop: 0 },
+  clockBand: { position: 'absolute', top: 0, left: 0, right: 0 },
   content: {
     flexGrow: 1,
     paddingHorizontal: spacing.lg,

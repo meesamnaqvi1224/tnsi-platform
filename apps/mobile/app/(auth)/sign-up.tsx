@@ -133,7 +133,7 @@ export default function SignUpScreen() {
         <View style={styles.footer}>
           <ThemedText variant="body">Already have an account? </ThemedText>
           <Link href="/(auth)/sign-in">
-            <ThemedText variant="body" color={colors.bronze}>
+            <ThemedText variant="body" color={colors.bronzeText}>
               Sign in
             </ThemedText>
           </Link>

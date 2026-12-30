@@ -1,6 +1,6 @@
 import { Pressable, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText, PrimaryButton } from '@/components';
 import {
@@ -45,7 +45,7 @@ export default function BreathingCompleteScreen() {
           hitSlop={12}
           style={styles.closeButton}
         >
-          <Ionicons name="close" size={26} color={colors.charcoal} />
+          <Icon name="close" size={26} color={colors.charcoal} />
         </Pressable>
       </View>
 
@@ -61,8 +61,8 @@ export default function BreathingCompleteScreen() {
           <ThemedText variant="heading" style={styles.summaryDuration}>
             {formatDurationLabel(totalSeconds)}
           </ThemedText>
-          <ThemedText variant="label" color={colors.bronze} style={styles.summaryStatus}>
-            COMPLETED
+          <ThemedText variant="label" color={colors.bronzeText} style={styles.summaryStatus}>
+            Completed
           </ThemedText>
         </View>
       </View>
@@ -117,9 +117,7 @@ const styles = createStyles(() => ({
   summaryDuration: {
     marginBottom: 0,
   },
-  summaryStatus: {
-    letterSpacing: 1,
-  },
+  summaryStatus: {},
   footer: {
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.md,

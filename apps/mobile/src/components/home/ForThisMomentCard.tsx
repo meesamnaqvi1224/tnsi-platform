@@ -1,12 +1,12 @@
 import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { stockImageFor } from '@/components/practices/PracticeThumbnail';
 import { formatDuration } from '@/lib/format';
 import { categoryLabel } from '@/lib/practice-library';
-import { fontFamily, spacing, createStyles, colors } from '@/theme';
-import { home } from './homeTheme';
+import { fontFamily, spacing, createStyles, radius } from '@/theme';
+import { home, homeCardStyle } from './homeTheme';
 import type { Practice } from '@/api/types';
 
 const CARD_IMAGE_HEIGHT = 150;
@@ -28,7 +28,7 @@ interface ForThisMomentCardProps {
  * getRecommendedPractice), not a display-order pick. This component has no recommendation logic: it
  * renders what the backend decided, or an empty state when that is `null`. The card is one
  * horizontal piece: the practice's own thumbnail (or an existing approved image) on the left, its
- * category, title, description and length on the right, and a round play button. The whole card opens
+ * category, title, description and length on the right. The whole card opens
  * the practice; a practice the member's plan does not include is marked "Members" and the practice
  * screen explains it, exactly as before.
  */
@@ -48,7 +48,9 @@ export function ForThisMomentCard({ practice, hasCheckedInToday }: ForThisMoment
       <View style={styles.section}>
         {header}
         <View style={styles.card}>
-          <Image source={momentImage} style={styles.image} accessibilityIgnoresInvertColors />
+          <View style={styles.imageWrap}>
+            <Image source={momentImage} style={styles.image} accessibilityIgnoresInvertColors />
+          </View>
           <View style={styles.body}>
             <ThemedText variant="heading" color={home.navy} style={styles.title}>
               {hasCheckedInToday ? 'Nothing matched today' : 'Check in first'}
@@ -92,7 +94,7 @@ export function ForThisMomentCard({ practice, hasCheckedInToday }: ForThisMoment
           />
         </View>
         <View style={styles.body}>
-          <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+          <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
             Recommended for you{eyebrow ? ` · ${eyebrow}` : ''}
           </ThemedText>
           <ThemedText variant="heading" color={home.navy} style={styles.title} numberOfLines={2}>
@@ -110,15 +112,12 @@ export function ForThisMomentCard({ practice, hasCheckedInToday }: ForThisMoment
           ) : null}
           {duration ? (
             <View style={styles.duration}>
-              <Ionicons name="time-outline" size={13} color={home.ink} />
+              <Icon name="clock" size={13} color={home.ink} />
               <ThemedText variant="caption" color={home.ink}>
                 {duration}
               </ThemedText>
             </View>
           ) : null}
-        </View>
-        <View style={styles.play} accessibilityElementsHidden importantForAccessibility="no">
-          <Ionicons name={locked ? 'lock-closed' : 'play'} size={18} color={colors.onFill} />
         </View>
       </Pressable>
     </View>
@@ -141,39 +140,33 @@ const styles = createStyles(() => ({
   },
   card: {
     flexDirection: 'row',
-    alignItems: 'center',
+    ...homeCardStyle,
     backgroundColor: home.page,
-    borderWidth: 1,
-    borderColor: home.border,
-    borderRadius: 14,
-    overflow: 'hidden',
-    shadowColor: home.navy,
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.05,
-    shadowRadius: 10,
-    elevation: 1,
   },
   pressed: {
     opacity: 0.9,
   },
+  // The photo fills the card's full height, however tall the words make it, and carries the card's
+  // left corners itself: clipping the card would cut off its shadow.
   image: {
-    width: 118,
-    height: CARD_IMAGE_HEIGHT,
+    width: '100%',
+    height: '100%',
   },
   imageWrap: {
-    width: 118,
-    height: CARD_IMAGE_HEIGHT,
+    width: 128,
+    minHeight: CARD_IMAGE_HEIGHT,
     overflow: 'hidden',
+    borderTopLeftRadius: radius.xl,
+    borderBottomLeftRadius: radius.xl,
   },
   body: {
     flex: 1,
+    justifyContent: 'center',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.md,
   },
   eyebrow: {
-    fontSize: 10,
-    letterSpacing: 1.4,
-    textTransform: 'uppercase',
+    fontSize: 12,
     marginBottom: 4,
   },
   title: {
@@ -188,14 +181,5 @@ const styles = createStyles(() => ({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-  },
-  play: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
-    backgroundColor: home.navy,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: spacing.md,
   },
 }));

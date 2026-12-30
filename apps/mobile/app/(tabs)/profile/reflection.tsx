@@ -12,7 +12,7 @@ import {
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { ConsentNotice } from '@/components/reflections/ConsentNotice';
 import { useJournalConsent } from '@/hooks/useJournalConsent';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ErrorNotice, PrimaryButton, ScreenContainer, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
 import { home } from '@/components/home/homeTheme';
@@ -379,7 +379,7 @@ function ReflectionEditorBody() {
           hitSlop={12}
           onPress={() => handleBackRef.current()}
         >
-          <Ionicons name="chevron-back" size={24} color={home.navy} />
+          <Icon name="chevronLeft" size={24} color={home.navy} />
         </Pressable>
       ),
     });
@@ -419,7 +419,7 @@ function ReflectionEditorBody() {
   const canDraft = !entry || entry.status === 'draft';
 
   return (
-    <ScreenContainer scroll underHeader keyboardPersistTaps keyboardAware background={home.page}>
+    <ScreenContainer scroll underHeader keyboardPersistTaps keyboardAware background={home.ground}>
       <View>
         <PageTitle title={REFLECTION_EDITOR.pageTitle} />
 
@@ -551,6 +551,7 @@ function ReflectionEditorBody() {
 
 // A function, not a constant, so the text colour follows the theme that is active when styles are built.
 const inputText = (): TextStyle => ({
+  fontFamily: typography.body.fontFamily,
   fontSize: typography.body.fontSize,
   lineHeight: typography.body.lineHeight,
   color: home.navy,
@@ -604,7 +605,7 @@ export default function ReflectionEditorScreen() {
 
   if (!id && consent.view.status === 'loading') {
     return (
-      <ScreenContainer scroll underHeader background={home.page}>
+      <ScreenContainer scroll underHeader background={home.ground}>
         <View accessibilityLabel="Loading" style={{ height: 160 }} />
       </ScreenContainer>
     );
@@ -612,7 +613,7 @@ export default function ReflectionEditorScreen() {
   if (needsNotice && 'version' in consent.view) {
     const { version } = consent.view;
     return (
-      <ScreenContainer scroll underHeader background={home.page}>
+      <ScreenContainer scroll underHeader background={home.ground}>
         <ConsentNotice
           busy={consent.busy}
           onAgree={() => consent.agree(version)}

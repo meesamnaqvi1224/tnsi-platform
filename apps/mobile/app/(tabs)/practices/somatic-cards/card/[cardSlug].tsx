@@ -19,8 +19,8 @@ import { home } from '@/components/home/homeTheme';
 function Section({ heading, children }: PropsWithChildren<{ heading: string }>) {
   return (
     <View style={styles.section}>
-      <ThemedText variant="label" color={home.bronze} style={styles.sectionHeading}>
-        {heading.toUpperCase()}
+      <ThemedText variant="label" color={home.bronzeText} style={styles.sectionHeading}>
+        {heading}
       </ThemedText>
       {children}
     </View>
@@ -92,7 +92,7 @@ function CardScreen({ cardSlug }: { cardSlug: string | undefined }) {
 
   if (state.status === 'loading') {
     return (
-      <ScreenContainer scroll underHeader inTabs background={home.page}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <SomaticCardsSkeleton />
       </ScreenContainer>
     );
@@ -100,7 +100,7 @@ function CardScreen({ cardSlug }: { cardSlug: string | undefined }) {
 
   if (state.status === 'not-found') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ThemedText variant="heading">This card isn&apos;t available.</ThemedText>
         <ThemedText variant="body" color={home.ink} style={styles.notFoundBody}>
           It may have been removed or is no longer published.
@@ -111,7 +111,7 @@ function CardScreen({ cardSlug }: { cardSlug: string | undefined }) {
 
   if (state.status === 'error') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ErrorNotice message={state.message} onRetry={reload} />
       </ScreenContainer>
     );
@@ -123,7 +123,7 @@ function CardScreen({ cardSlug }: { cardSlug: string | undefined }) {
   const locked = card.locked === true;
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <Pressable
         onPress={() =>
           router.push({
@@ -135,13 +135,13 @@ function CardScreen({ cardSlug }: { cardSlug: string | undefined }) {
         accessibilityLabel={`Back to ${card.series.title}`}
         style={styles.seriesLink}
       >
-        <ThemedText variant="label" color={home.bronze}>
+        <ThemedText variant="label" color={home.bronzeText}>
           ← {card.series.title}
         </ThemedText>
       </Pressable>
 
-      <ThemedText variant="label" color={home.bronze} style={styles.cardNumber}>
-        {locked ? `CARD ${card.cardNumber} · MEMBERS` : `CARD ${card.cardNumber}`}
+      <ThemedText variant="label" color={home.bronzeText} style={styles.cardNumber}>
+        {locked ? `Card ${card.cardNumber} · Members` : `Card ${card.cardNumber}`}
       </ThemedText>
       <ThemedText variant="display" style={styles.title}>
         {title}
@@ -235,7 +235,7 @@ function CardScreen({ cardSlug }: { cardSlug: string | undefined }) {
       {locked ? null : (
         <View style={styles.doneArea}>
           {doneCount !== null && doneCount > 0 ? (
-            <ThemedText variant="body" color={home.bronze} style={styles.doneNote}>
+            <ThemedText variant="body" color={home.bronzeText} style={styles.doneNote}>
               {doneCount === 1
                 ? 'You have done this card.'
                 : `You have done this card ${doneCount} times.`}
@@ -270,7 +270,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   cardNumber: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
   title: {

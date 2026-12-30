@@ -4,7 +4,7 @@ import { useRouter } from 'expo-router';
 import { useAuth } from '@clerk/clerk-expo';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import * as SecureStore from 'expo-secure-store';
-import { Feather, MaterialCommunityIcons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import {
   addMap,
   buildCard,
@@ -429,7 +429,7 @@ function CardBody({
                 !row.width && !!card.rows[i - 1]?.width && styles.cardRowRuled,
               ]}
             >
-              <ThemedText variant="caption" color={colors.bronze} style={styles.upper}>
+              <ThemedText variant="caption" color={colors.bronzeText} style={styles.upper}>
                 {row.label}
               </ThemedText>
               <ThemedText variant="caption" color={colors.navy}>
@@ -456,11 +456,7 @@ function CardBody({
             <ThemedText variant="caption" color={colors.navy} style={styles.bold}>
               {T.whyThisWorks}
             </ThemedText>
-            <Feather
-              name={whyOpen ? 'chevron-up' : 'chevron-down'}
-              size={16}
-              color={colors.bronze}
-            />
+            <Icon name={whyOpen ? 'chevronUp' : 'chevronDown'} size={16} color={colors.bronze} />
           </Pressable>
           {whyOpen ? (
             <ThemedText variant="caption" style={styles.gapSm}>
@@ -483,7 +479,7 @@ function CardBody({
               {design.card.nextStep.label}
             </ThemedText>
           </View>
-          <Feather name="chevron-right" size={16} color={colors.bronze} />
+          <Icon name="chevronRight" size={16} color={colors.bronze} />
         </Pressable>
       ) : null}
 
@@ -540,7 +536,7 @@ function PauseScreen({ onResume, onStop }: { onResume: () => void; onStop: () =>
   return (
     <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
       <ScrollView contentContainerStyle={[styles.content, styles.pauseContent]}>
-        <ThemedText variant="label" color={colors.bronze} style={[styles.upper, styles.center]}>
+        <ThemedText variant="label" color={colors.bronzeText} style={[styles.upper, styles.center]}>
           {p.eyebrow}
         </ThemedText>
         <ThemedText
@@ -957,7 +953,7 @@ export function Header({
           accessibilityLabel={T.back}
           style={styles.row}
         >
-          <Feather name="chevron-left" size={18} color={colors.navy} />
+          <Icon name="chevronLeft" size={18} color={colors.navy} />
           <ThemedText variant="caption" color={colors.navy}>
             {T.back}
           </ThemedText>
@@ -976,7 +972,7 @@ export function Header({
               accessibilityLabel={T.pause}
               style={styles.pausePill}
             >
-              <Feather name="pause" size={11} color={colors.bronze} />
+              <Icon name="pause" size={11} color={colors.bronze} />
               <ThemedText variant="caption" color={colors.navy}>
                 {T.pause}
               </ThemedText>
@@ -1001,7 +997,7 @@ export function Header({
 
 export function Eyebrow({ text, style }: { text: string; style?: object }) {
   return (
-    <ThemedText variant="caption" color={colors.bronze} style={[styles.eyebrow, style]}>
+    <ThemedText variant="caption" color={colors.bronzeText} style={[styles.eyebrow, style]}>
       {text}
     </ThemedText>
   );
@@ -1020,11 +1016,7 @@ export function Cue({
 }) {
   return (
     <View style={[styles.cue, style]}>
-      <MaterialCommunityIcons
-        name={icon === 'move' ? 'human-handsdown' : 'record-circle-outline'}
-        size={18}
-        color={colors.bronze}
-      />
+      <Icon name={icon === 'move' ? 'move' : 'press'} size={18} color={colors.bronze} />
       <ThemedText variant="caption" color={colors.navy} style={styles.flex}>
         {lead ? (
           <ThemedText
@@ -1078,7 +1070,7 @@ export function OutlineButton({
       accessibilityRole="button"
       style={({ pressed }) => [styles.outline, pressed && styles.pressed]}
     >
-      {icon ? <Feather name="share" size={14} color={colors.navy} /> : null}
+      {icon ? <Icon name="share" size={14} color={colors.navy} /> : null}
       <ThemedText variant="caption" color={colors.navy} style={styles.bold}>
         {label}
       </ThemedText>
@@ -1102,7 +1094,7 @@ export function LinkText({
       accessibilityRole="button"
       style={[styles.link, center && styles.linkCenter]}
     >
-      <ThemedText variant="caption" color={colors.bronze} style={styles.underline}>
+      <ThemedText variant="caption" color={colors.bronzeText} style={styles.underline}>
         {label}
       </ThemedText>
     </Pressable>
@@ -1210,6 +1202,7 @@ export const styles = createStyles(() => ({
     paddingVertical: spacing.sm + 2,
     marginTop: 6,
     color: colors.navy,
+    fontFamily: fontFamily.system,
     fontSize: 14,
   },
   inputMultiline: { minHeight: 64 },

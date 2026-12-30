@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Card } from '@/components/Card';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { colors, spacing, createStyles } from '@/theme';
 
@@ -26,16 +27,14 @@ export function SomaticCardsEntryCard() {
       <Card variant="accent" style={styles.card}>
         <View style={styles.row}>
           <View style={styles.textColumn}>
-            <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
-              SOMATIC TOOLS
+            <ThemedText variant="label" color={colors.bronzeText} style={styles.eyebrow}>
+              Somatic Tools
             </ThemedText>
             <ThemedText variant="body" color={colors.charcoal}>
               A guided library of somatic practice cards.
             </ThemedText>
           </View>
-          <ThemedText variant="label" color={colors.bronze}>
-            Explore →
-          </ThemedText>
+          <LinkText>Explore</LinkText>
         </View>
       </Card>
     </Pressable>
@@ -59,7 +58,6 @@ const styles = createStyles(() => ({
     flex: 1,
   },
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
 }));

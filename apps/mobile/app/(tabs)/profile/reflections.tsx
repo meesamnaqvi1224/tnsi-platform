@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Alert, BackHandler, Pressable, View } from 'react-native';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { useFocusEffect, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { ErrorNotice, PrimaryButton, ScreenContainer, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
@@ -76,7 +76,7 @@ export default function ReflectionsScreen() {
           hitSlop={12}
           onPress={() => exitRef.current()}
         >
-          <Ionicons name="chevron-back" size={24} color={home.navy} />
+          <Icon name="chevronLeft" size={24} color={home.navy} />
         </Pressable>
       ),
     });
@@ -131,7 +131,7 @@ export default function ReflectionsScreen() {
     drafts.state.status !== 'loading';
 
   return (
-    <ScreenContainer scroll underHeader background={home.page}>
+    <ScreenContainer scroll underHeader background={home.ground}>
       <PageTitle title={REFLECTIONS_LIST.title} subtitle={REFLECTIONS_LIST.generalPrinciple} />
       <ThemedText variant="caption" color={home.ink} style={styles.privacy}>
         {PRIVACY_LINE}

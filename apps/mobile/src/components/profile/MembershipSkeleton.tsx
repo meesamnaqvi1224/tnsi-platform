@@ -22,7 +22,7 @@ const styles = createStyles(() => ({
   },
   block: {
     height: 140,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     backgroundColor: colors.creamMuted,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,

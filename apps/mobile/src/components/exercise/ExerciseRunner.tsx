@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ComponentType } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
-import { useRouter } from 'expo-router';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Image, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { StatusBar } from 'expo-status-bar';
+import { useIsFocused, useRouter } from 'expo-router';
+import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   buildJournalEntry,
   REFLECTION_JOURNAL_TEXT,
@@ -24,7 +26,7 @@ import { useFeatures } from '@/hooks/useFeatures';
 import { useJournalConsent } from '@/hooks/useJournalConsent';
 import { ConsentNotice } from '@/components/reflections/ConsentNotice';
 import { stepBack } from '@/lib/practices-back';
-import { colors, radius, spacing, createStyles } from '@/theme';
+import { colors, radius, spacing, createStyles, typography } from '@/theme';
 
 /** The words the screen itself uses. Everything else comes from the exercise. */
 const UI = {
@@ -43,6 +45,9 @@ const UI = {
   after: 'After',
 } as const;
 
+/** The introduction's photo, below the status bar. */
+const PHOTO_HEIGHT = 250;
+
 type Phase =
   { kind: 'intro' } | { kind: 'step'; index: number } | { kind: 'summary' } | { kind: 'closing' };
 
@@ -52,13 +57,23 @@ type Phase =
  * may be answered and summarised comes from `@tnsi/core`, shared with the website. Answers are held in
  * memory for the session only: nothing is sent anywhere but the fact of completion.
  */
-export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
+export function ExerciseRunner({
+  exercise,
+  photoUrl = null,
+}: {
+  exercise: GuidedExercise;
+  /** The practice's own photo, shown at the top of the introduction. Without one the page starts plain. */
+  photoUrl?: string | null;
+}) {
   const router = useRouter();
   const api = useApiClient();
   const features = useFeatures();
   const journalOffered = exercise.kind === 'reflection' && features.reflections;
   const [phase, setPhase] = useState<Phase>({ kind: 'intro' });
   const [answers, setAnswers] = useState<ExerciseAnswers>({});
+  const focused = useIsFocused();
+  const [photoFailed, setPhotoFailed] = useState(false);
+  const { top } = useSafeAreaInsets();
   const recorded = useRef(false);
   const scrollRef = useRef<ScrollView>(null);
 
@@ -116,25 +131,40 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
 
   const step = phase.kind === 'step' ? exercise.steps[stepIndex] : undefined;
 
+  const photo = phase.kind === 'intro' && !photoFailed ? photoUrl : null;
+
+  const topBar = (
+    <View style={styles.topBar}>
+      <ThemedText
+        variant="label"
+        color={photo ? colors.onDark : colors.bronzeText}
+        style={styles.brand}
+      >
+        The Nervous System Institute
+      </ThemedText>
+      {phase.kind === 'closing' ? null : (
+        <Pressable
+          onPress={exit}
+          hitSlop={12}
+          accessibilityRole="button"
+          accessibilityLabel={UI.exit}
+          style={photo ? styles.exitOnPhoto : null}
+        >
+          <ThemedText variant="body" color={photo ? colors.onDark : colors.charcoal}>
+            {UI.exit}
+          </ThemedText>
+        </Pressable>
+      )}
+    </View>
+  );
+
   return (
-    <SafeAreaView style={styles.safeArea} edges={['top', 'left', 'right', 'bottom']}>
-      <View style={styles.topBar}>
-        <ThemedText variant="label" color={colors.bronze} style={styles.brand}>
-          The Nervous System Institute
-        </ThemedText>
-        {phase.kind === 'closing' ? null : (
-          <Pressable
-            onPress={exit}
-            hitSlop={12}
-            accessibilityRole="button"
-            accessibilityLabel={UI.exit}
-          >
-            <ThemedText variant="body" color={colors.charcoal}>
-              {UI.exit}
-            </ThemedText>
-          </Pressable>
-        )}
-      </View>
+    <SafeAreaView
+      style={styles.safeArea}
+      edges={photo ? ['left', 'right', 'bottom'] : ['top', 'left', 'right', 'bottom']}
+    >
+      {photo && focused ? <StatusBar style="light" /> : null}
+      {photo ? null : topBar}
 
       {step ? (
         <View
@@ -154,13 +184,33 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
 
       <ScrollView
         ref={scrollRef}
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[styles.content, photo ? styles.contentUnderPhoto : null]}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
       >
+        {photo ? (
+          <View style={[styles.photo, { height: PHOTO_HEIGHT + top }]}>
+            <Image
+              source={{ uri: photo }}
+              style={StyleSheet.absoluteFill}
+              resizeMode="cover"
+              onError={() => setPhotoFailed(true)}
+              accessible={false}
+              accessibilityIgnoresInvertColors
+            />
+            {/* Shaded behind the name and Exit so they read on any photo; dissolved into the page below. */}
+            <LinearGradient
+              colors={['rgba(11, 21, 16, 0.62)', 'rgba(11, 21, 16, 0)']}
+              style={[styles.photoShade, { height: top + 96 }]}
+            />
+            <LinearGradient colors={[`${colors.cream}00`, colors.cream]} style={styles.photoFade} />
+            <View style={{ paddingTop: top }}>{topBar}</View>
+          </View>
+        ) : null}
+
         {phase.kind === 'intro' ? (
           <>
-            <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
+            <ThemedText variant="label" color={colors.bronzeText} style={styles.eyebrow}>
               {exercise.kind === 'reflection' ? 'Reflection tool' : 'Guided exercise'}
               {exercise.durationLabel ? ` · ${exercise.durationLabel}` : ''}
             </ThemedText>
@@ -168,7 +218,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
               {exercise.title}
             </ThemedText>
             {exercise.subtitle ? (
-              <ThemedText variant="heading" color={colors.bronze} style={styles.gap}>
+              <ThemedText variant="heading" color={colors.bronzeText} style={styles.subtitle}>
                 {exercise.subtitle}
               </ThemedText>
             ) : null}
@@ -197,7 +247,7 @@ export function ExerciseRunner({ exercise }: { exercise: GuidedExercise }) {
 
         {phase.kind === 'closing' ? (
           <View style={styles.closing}>
-            <ThemedText variant="label" color={colors.bronze} style={styles.eyebrow}>
+            <ThemedText variant="label" color={colors.bronzeText} style={styles.eyebrow}>
               {exercise.kind === 'reflection' ? 'Reflection completed' : 'Exercise completed'}
             </ThemedText>
             <ThemedText variant="display" style={styles.centerText} accessibilityRole="header">
@@ -405,7 +455,7 @@ export function JournalSave({
 function Note({ label, text }: { label: string; text: string }) {
   return (
     <View style={styles.note}>
-      <ThemedText variant="label" color={colors.bronze}>
+      <ThemedText variant="label" color={colors.bronzeText}>
         {label}
       </ThemedText>
       <ThemedText variant="caption" style={styles.gapSm}>
@@ -426,7 +476,7 @@ function WhyThisWorks({ text }: { text: string }) {
         accessibilityState={{ expanded: open }}
         accessibilityLabel={REFLECTION_TEXT.whyThisWorks}
       >
-        <ThemedText variant="label" color={colors.bronze}>
+        <ThemedText variant="label" color={colors.bronzeText}>
           {REFLECTION_TEXT.whyThisWorks}
           {open ? ' ▴' : ' ▾'}
         </ThemedText>
@@ -576,7 +626,7 @@ function SummaryBody({
 
       {comparisons.map((c) => (
         <View key={c.label} style={styles.card}>
-          <ThemedText variant="label" color={colors.bronze} style={styles.upper}>
+          <ThemedText variant="label" color={colors.bronzeText} style={styles.upper}>
             {c.label}
           </ThemedText>
           <ThemedText variant="heading" style={styles.gapSm}>
@@ -590,7 +640,7 @@ function SummaryBody({
 
       {summary.showAnswers && rows.length > 0 ? (
         <View style={styles.gap}>
-          <ThemedText variant="label" color={colors.bronze} style={styles.upper}>
+          <ThemedText variant="label" color={colors.bronzeText} style={styles.upper}>
             {UI.yourAnswers}
           </ThemedText>
           {rows.map((row) => (
@@ -621,7 +671,13 @@ const styles = createStyles(() => ({
     paddingTop: spacing.md,
     paddingBottom: spacing.sm,
   },
-  brand: { textTransform: 'uppercase' },
+  brand: {
+    flexShrink: 1,
+    marginRight: spacing.sm,
+    textTransform: 'uppercase',
+    fontSize: 11,
+    letterSpacing: 1.6,
+  },
   track: {
     height: 4,
     marginHorizontal: spacing.lg,
@@ -631,7 +687,20 @@ const styles = createStyles(() => ({
   },
   fill: { height: 4, backgroundColor: colors.bronze },
   content: { flexGrow: 1, justifyContent: 'center', padding: spacing.lg },
-  eyebrow: { textTransform: 'uppercase', marginBottom: spacing.md },
+  contentUnderPhoto: { justifyContent: 'flex-start', paddingTop: 0 },
+  photo: { marginHorizontal: -spacing.lg, marginBottom: spacing.sm, overflow: 'hidden' },
+  photoShade: { position: 'absolute', top: 0, left: 0, right: 0 },
+  photoFade: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 96 },
+  exitOnPhoto: {
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.xs + 2,
+    borderRadius: radius.pill,
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.4)',
+    backgroundColor: 'rgba(11, 21, 16, 0.35)',
+  },
+  eyebrow: { marginBottom: spacing.sm },
+  subtitle: { marginTop: spacing.xs, fontStyle: 'italic' },
   gap: { marginTop: spacing.md },
   gapSm: { marginTop: spacing.sm },
   note: {
@@ -644,7 +713,7 @@ const styles = createStyles(() => ({
   scaleRowWrap: { flexWrap: 'wrap' },
   scaleItemWrap: { flexBasis: '17%', flexGrow: 1 },
   gapXs: { marginTop: spacing.xs },
-  upper: { textTransform: 'uppercase' },
+  upper: {},
   centerSm: { textAlign: 'center', marginTop: spacing.sm },
   centerText: { textAlign: 'center' },
   centerGap: { textAlign: 'center', marginTop: spacing.md },
@@ -682,6 +751,7 @@ const styles = createStyles(() => ({
     borderRadius: radius.lg,
     backgroundColor: colors.white,
     color: colors.navy,
+    fontFamily: typography.body.fontFamily,
     fontSize: 16,
   },
   card: {

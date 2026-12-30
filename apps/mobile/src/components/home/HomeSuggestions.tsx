@@ -1,6 +1,7 @@
 import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/Icon';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { KIND_LABEL, startLabel, whyLine, type HomeSuggestionsView } from '@/lib/home-suggestions';
@@ -11,10 +12,10 @@ import type { HomeSuggestion, HomeSuggestionKind, Practice } from '@/api/types';
 
 const momentImage = require('../../../assets/images/practice-moment.jpg');
 
-const KIND_ICON: Record<HomeSuggestionKind, keyof typeof Ionicons.glyphMap> = {
-  practice: 'headset-outline',
-  powerDrop: 'flash-outline',
-  somaticCard: 'albums-outline',
+const KIND_ICON: Record<HomeSuggestionKind, IconName> = {
+  practice: 'headphones',
+  powerDrop: 'drop',
+  somaticCard: 'cards',
 };
 
 /**
@@ -67,7 +68,7 @@ export function HomeSuggestions({
           >
             <Image source={momentImage} style={styles.image} accessibilityIgnoresInvertColors />
             <View style={styles.body}>
-              <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+              <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
                 Recommended for you · {KIND_LABEL[hero.kind]}
                 {condition ? ` · ${condition}` : ''}
               </ThemedText>
@@ -102,16 +103,14 @@ export function HomeSuggestions({
             hitSlop={linkHitSlop}
             style={styles.link}
           >
-            <ThemedText variant="label" color={home.bronze}>
-              Learn about {condition} →
-            </ThemedText>
+            <LinkText>{`Learn about ${condition}`}</LinkText>
           </Pressable>
         ) : null}
 
         {more.length > 0 ? (
           <View style={styles.moreWrap}>
             <ThemedText variant="label" color={home.ink} style={styles.moreHeading}>
-              {moreHeading.toUpperCase()}
+              {moreHeading}
             </ThemedText>
             {more.map((item) => (
               <Pressable
@@ -122,17 +121,17 @@ export function HomeSuggestions({
                 style={({ pressed }) => [styles.row, pressed && styles.pressed]}
               >
                 <View style={styles.rowIcon}>
-                  <Ionicons name={KIND_ICON[item.kind]} size={18} color={home.bronze} />
+                  <Icon name={KIND_ICON[item.kind]} size={18} color={home.bronze} />
                 </View>
                 <View style={styles.rowText}>
-                  <ThemedText variant="label" color={home.bronze} style={styles.rowKind}>
-                    {KIND_LABEL[item.kind].toUpperCase()}
+                  <ThemedText variant="label" color={home.bronzeText} style={styles.rowKind}>
+                    {KIND_LABEL[item.kind]}
                   </ThemedText>
                   <ThemedText variant="body" color={home.navy} numberOfLines={2}>
                     {item.title.trim()}
                   </ThemedText>
                 </View>
-                <Ionicons name="chevron-forward" size={18} color={home.bronze} />
+                <Icon name="chevronRight" size={18} color={home.bronze} />
               </Pressable>
             ))}
           </View>
@@ -154,37 +153,36 @@ const styles = createStyles(() => ({
   card: {
     ...homeCardStyle,
     flexDirection: 'row',
-    alignItems: 'center',
     backgroundColor: home.page,
     overflow: 'hidden',
   },
   pressed: { opacity: 0.9 },
-  image: { width: 118, height: 130 },
-  body: { flex: 1, padding: spacing.md },
-  eyebrow: { fontSize: 10, letterSpacing: 1.4, textTransform: 'uppercase', marginBottom: 4 },
+  image: { width: 128, height: '100%', minHeight: 150 },
+  body: { flex: 1, padding: spacing.md, justifyContent: 'center' },
+  eyebrow: { fontSize: 12, marginBottom: 4 },
   title: { fontSize: 19, lineHeight: 24, marginBottom: 4 },
   extras: { marginTop: -spacing.md },
   why: { marginBottom: spacing.md },
   link: { ...linkTouchTarget, marginTop: spacing.md, alignSelf: 'flex-start' },
   moreWrap: { marginTop: spacing.lg },
-  moreHeading: { letterSpacing: 1, marginBottom: spacing.sm },
+  moreHeading: { marginBottom: spacing.sm },
   row: {
     ...homeCardStyle,
-    backgroundColor: home.cool,
+    backgroundColor: home.page,
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.md,
     padding: spacing.md,
-    marginBottom: spacing.sm,
+    marginBottom: spacing.sm + 4,
   },
   rowIcon: {
     width: 34,
     height: 34,
-    borderRadius: 9,
+    borderRadius: 17,
     backgroundColor: home.bronzeTint,
     alignItems: 'center',
     justifyContent: 'center',
   },
   rowText: { flex: 1 },
-  rowKind: { fontSize: 10.5, letterSpacing: 0.8 },
+  rowKind: { fontSize: 12 },
 }));

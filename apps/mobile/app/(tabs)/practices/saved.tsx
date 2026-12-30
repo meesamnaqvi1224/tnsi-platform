@@ -22,7 +22,7 @@ export default function SavedPracticesScreen() {
   const { state, reload } = useSavedPractices();
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle title="Saved Practices" subtitle="Practices you've chosen to keep close." />
 
       {state.status === 'loading' && <PracticesSkeleton />}

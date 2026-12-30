@@ -1,6 +1,6 @@
 import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import {
@@ -37,7 +37,7 @@ export function GuidedPracticeCard({ practice }: { practice: GuidedPractice }) {
         <Image source={photo} style={styles.photo} accessibilityIgnoresInvertColors />
       ) : null}
       <View style={styles.text}>
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
           {practice.condition} · {practice.format}
         </ThemedText>
         <ThemedText variant="heading" color={home.navy} style={styles.title}>
@@ -51,7 +51,7 @@ export function GuidedPracticeCard({ practice }: { practice: GuidedPractice }) {
         </ThemedText>
       </View>
       <View style={styles.play} accessibilityElementsHidden importantForAccessibility="no">
-        <Ionicons name="play" size={16} color={colors.onFill} />
+        <Icon name="play" size={16} color={colors.onFill} />
       </View>
     </Pressable>
   );
@@ -69,7 +69,7 @@ const styles = createStyles(() => ({
   },
   photo: { width: 96, height: 112 },
   text: { flex: 1, paddingVertical: spacing.md, paddingHorizontal: spacing.md },
-  eyebrow: { textTransform: 'uppercase', fontSize: 10, letterSpacing: 1.2, marginBottom: 2 },
+  eyebrow: { fontSize: 12, marginBottom: 2 },
   title: { fontSize: 17, lineHeight: 22, marginBottom: 2 },
   duration: { marginTop: spacing.xs },
   play: {

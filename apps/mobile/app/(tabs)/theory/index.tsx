@@ -1,12 +1,12 @@
 import { Image, Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { ScreenContainer, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
 import { SectionHeading } from '@/components/SectionHeading';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { humanExpansionTheory } from '@/content/human-expansion-theory';
-import { spacing, createStyles, colors, seasonalImages } from '@/theme';
+import { radius, spacing, createStyles, colors, seasonalImages } from '@/theme';
 
 /**
  * Human Expansion Theory: the framework in Caroline's approved words, then the five Developmental
@@ -18,7 +18,7 @@ export default function TheoryScreen() {
   const { title, tagline, intro, centralProposition, conditions } = humanExpansionTheory;
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle title={title} subtitle={tagline} />
 
       {intro.map((paragraph) => (
@@ -43,7 +43,7 @@ export default function TheoryScreen() {
           accessible={false}
           importantForAccessibility="no-hide-descendants"
         />
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
           {centralProposition.heading}
         </ThemedText>
         <ThemedText variant="heading" color={home.navy} style={styles.statement}>
@@ -80,7 +80,7 @@ export default function TheoryScreen() {
             </ThemedText>
           </View>
           <View style={styles.chevron}>
-            <Ionicons name="chevron-forward" size={18} color={colors.onFill} />
+            <Icon name="chevronRight" size={18} color={colors.onFill} />
           </View>
         </Pressable>
       ))}
@@ -101,7 +101,7 @@ const styles = createStyles(() => ({
   banner: {
     width: '100%',
     aspectRatio: 16 / 9,
-    borderRadius: 14,
+    borderRadius: radius.xl,
     overflow: 'hidden',
     marginTop: spacing.sm,
   },
@@ -114,7 +114,7 @@ const styles = createStyles(() => ({
     width: 150,
     height: 100,
   },
-  eyebrow: { textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: spacing.sm },
+  eyebrow: { marginBottom: spacing.sm },
   statement: { marginBottom: spacing.md },
   card: {
     ...homeCardStyle,

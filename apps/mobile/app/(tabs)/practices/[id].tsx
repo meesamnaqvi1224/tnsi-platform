@@ -102,7 +102,7 @@ export default function PracticeDetailScreen() {
 
   if (state.status === 'loading') {
     return (
-      <ScreenContainer scroll underHeader inTabs background={home.page}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <PracticeDetailSkeleton />
       </ScreenContainer>
     );
@@ -110,7 +110,7 @@ export default function PracticeDetailScreen() {
 
   if (state.status === 'not-found') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ThemedText variant="heading">This practice isn&apos;t available.</ThemedText>
         <ThemedText variant="body" color={home.ink} style={styles.notFoundBody}>
           It may have been removed or is no longer published.
@@ -121,7 +121,7 @@ export default function PracticeDetailScreen() {
 
   if (state.status === 'error') {
     return (
-      <ScreenContainer underHeader inTabs background={home.page}>
+      <ScreenContainer underHeader inTabs background={home.ground}>
         <ErrorNotice message={state.message} onRetry={reload} />
       </ScreenContainer>
     );
@@ -153,7 +153,7 @@ export default function PracticeDetailScreen() {
     practice.contentType === 'interactive' && practice.interactiveKey === RETURN_PATH_KEY;
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PracticeThumbnail
         thumbnailUrl={practice.thumbnailUrl}
         contentType={practice.contentType}
@@ -162,7 +162,7 @@ export default function PracticeDetailScreen() {
         style={styles.hero}
       />
       {practice.category ? (
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
           {categoryLabel(practice.category)}
         </ThemedText>
       ) : null}
@@ -247,8 +247,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.lg,
   },
   eyebrow: {
-    textTransform: 'uppercase',
-    letterSpacing: 1.4,
     marginBottom: spacing.xs,
   },
   titleRow: {

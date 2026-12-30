@@ -43,8 +43,8 @@ export function SomaticCardListItem({ card }: SomaticCardListItemProps) {
           aspectRatio={9 / 16}
           style={styles.artwork}
         />
-        <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
-          {locked ? `CARD ${card.cardNumber} · MEMBERS` : `CARD ${card.cardNumber}`}
+        <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
+          {locked ? `Card ${card.cardNumber} · Members` : `Card ${card.cardNumber}`}
         </ThemedText>
         <ThemedText variant="heading" color={home.navy} style={styles.title}>
           {title}
@@ -65,7 +65,6 @@ const styles = createStyles(() => ({
     marginBottom: spacing.md,
   },
   eyebrow: {
-    textTransform: 'uppercase',
     marginBottom: spacing.xs,
   },
   title: {

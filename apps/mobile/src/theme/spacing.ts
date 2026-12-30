@@ -12,6 +12,8 @@ export const radius = {
   md: 8,
   lg: 16,
   xl: 22,
+  /** Buttons: always fully rounded, whatever their height. */
+  pill: 999,
 } as const;
 
 /**

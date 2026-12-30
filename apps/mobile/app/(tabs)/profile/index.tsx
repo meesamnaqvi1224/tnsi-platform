@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, Pressable, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useAuth, useUser } from '@clerk/clerk-expo';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { Card, PrimaryButton, ScreenContainer, ThemedText } from '@/components';
 import { PageTitle } from '@/components/PageTitle';
 import { SectionHeading } from '@/components/SectionHeading';
@@ -166,7 +166,7 @@ export default function ProfileScreen() {
   const entitlementsStatus = entitlementsState.state;
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle title="Profile" subtitle="Your account, membership and progress." />
 
       <Card style={{ ...styles.card, ...homeCardStyle }}>
@@ -298,7 +298,7 @@ export default function ProfileScreen() {
 function Chevron() {
   return (
     <View style={styles.chevron} accessibilityElementsHidden importantForAccessibility="no">
-      <Ionicons name="chevron-forward" size={14} color={home.bronze} />
+      <Icon name="chevronRight" size={14} color={home.bronze} />
     </View>
   );
 }

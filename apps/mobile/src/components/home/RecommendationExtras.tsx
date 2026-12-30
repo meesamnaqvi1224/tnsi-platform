@@ -1,6 +1,7 @@
 import { Pressable, View } from 'react-native';
 import { useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
+import { LinkText } from '@/components/LinkText';
 import { ThemedText } from '@/components/ThemedText';
 import { PrimaryButton } from '@/components/PrimaryButton';
 import { conditionsOf } from '@/lib/conditions';
@@ -46,9 +47,7 @@ export function RecommendationExtras({
           hitSlop={linkHitSlop}
           style={styles.link}
         >
-          <ThemedText variant="label" color={home.bronze}>
-            Learn about {condition} →
-          </ThemedText>
+          <LinkText>{`Learn about ${condition}`}</LinkText>
         </Pressable>
       ) : null}
       {alternative ? (
@@ -59,7 +58,7 @@ export function RecommendationExtras({
           style={({ pressed }) => [styles.alt, pressed && styles.pressed]}
         >
           <View style={styles.altText}>
-            <ThemedText variant="label" color={home.bronze} style={styles.altEyebrow}>
+            <ThemedText variant="label" color={home.bronzeText} style={styles.altEyebrow}>
               Or, another option
             </ThemedText>
             <ThemedText variant="body" color={home.navy} numberOfLines={2}>
@@ -69,7 +68,7 @@ export function RecommendationExtras({
                 : ''}
             </ThemedText>
           </View>
-          <Ionicons name="chevron-forward" size={18} color={home.bronze} />
+          <Icon name="chevronRight" size={18} color={home.bronze} />
         </Pressable>
       ) : null}
     </View>
@@ -90,6 +89,6 @@ const styles = createStyles(() => ({
     marginTop: spacing.sm,
   },
   altText: { flex: 1 },
-  altEyebrow: { fontSize: 10, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 2 },
+  altEyebrow: { fontSize: 12, marginBottom: 2 },
   pressed: { opacity: 0.85 },
 }));

@@ -31,7 +31,7 @@ export function ReflectionRow({
           {date}
         </ThemedText>
         {isDraft ? (
-          <ThemedText variant="label" color={home.bronze} style={styles.tag}>
+          <ThemedText variant="label" color={home.bronzeText} style={styles.tag}>
             Draft
           </ThemedText>
         ) : null}
@@ -64,6 +64,6 @@ const styles = createStyles(() => ({
     justifyContent: 'space-between',
     marginBottom: spacing.xs,
   },
-  tag: { textTransform: 'uppercase', letterSpacing: 1 },
+  tag: {},
   title: { marginBottom: spacing.xs },
 }));

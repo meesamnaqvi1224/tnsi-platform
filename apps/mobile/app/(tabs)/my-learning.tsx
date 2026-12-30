@@ -138,7 +138,7 @@ export default function MyLearningScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <ScreenContainer scroll underHeader inTabs background={home.page}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <PageTitle
           title="My Progress"
           subtitle="A record of your check-ins and practice. Observable activity only."

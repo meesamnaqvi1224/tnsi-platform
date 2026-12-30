@@ -1,20 +1,18 @@
 import { Pressable, View, useWindowDimensions } from 'react-native';
 import { useRouter, type Href } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon, type IconName } from '@/components/Icon';
 import { LIBRARY_SECTIONS, LIBRARY_SECTION_TITLES, type LibrarySection } from '@tnsi/core';
 import { ThemedText } from '@/components/ThemedText';
 import { home, homeCardStyle } from '@/components/home/homeTheme';
 import { spacing, createStyles } from '@/theme';
 
-type IconName = React.ComponentProps<typeof Ionicons>['name'];
-
 const ICONS: Record<LibrarySection, IconName> = {
-  powerdrops: 'flash-outline',
-  'somatic-tools': 'body-outline',
-  'reflection-tools': 'create-outline',
-  'self-talk-scripts': 'chatbubble-ellipses-outline',
-  'guided-meditations': 'headset-outline',
-  'rituals-practices': 'leaf-outline',
+  powerdrops: 'drop',
+  'somatic-tools': 'body',
+  'reflection-tools': 'journal',
+  'self-talk-scripts': 'speech',
+  'guided-meditations': 'headphones',
+  'rituals-practices': 'candle',
 };
 
 /** Where each title opens: the two collections have their own screens, the rest share one. */
@@ -51,13 +49,18 @@ export function LibrarySectionTiles() {
             ]}
           >
             <View style={styles.icon} accessibilityElementsHidden importantForAccessibility="no">
-              <Ionicons name={ICONS[section]} size={18} color={home.bronze} />
+              <Icon name={ICONS[section]} size={18} color={home.bronze} />
             </View>
-            <ThemedText variant="heading" color={home.navy} style={styles.title}>
+            <ThemedText
+              variant="heading"
+              color={home.navy}
+              style={styles.title}
+              maxFontSizeMultiplier={1.15}
+            >
               {title}
             </ThemedText>
             <View style={styles.chevron} accessibilityElementsHidden importantForAccessibility="no">
-              <Ionicons name="chevron-forward" size={14} color={home.bronze} />
+              <Icon name="chevronRight" size={14} color={home.bronze} />
             </View>
           </Pressable>
         );
@@ -93,11 +96,11 @@ const styles = createStyles(() => ({
     justifyContent: 'center',
     marginBottom: spacing.sm,
   },
-  title: { fontSize: 16, lineHeight: 21, paddingRight: 28 },
+  title: { fontSize: 16, lineHeight: 21, marginRight: 4 },
   chevron: {
     position: 'absolute',
     right: spacing.sm + 2,
-    bottom: spacing.sm + 2,
+    top: spacing.sm + 2,
     width: 24,
     height: 24,
     borderRadius: 12,

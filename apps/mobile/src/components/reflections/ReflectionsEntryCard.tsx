@@ -14,7 +14,7 @@ export function ReflectionsEntryCard() {
   const router = useRouter();
   return (
     <View style={styles.card}>
-      <ThemedText variant="label" color={home.bronze} style={styles.eyebrow}>
+      <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
         {HOME_INVITATION.eyebrow}
       </ThemedText>
       <ThemedText variant="body" color={home.ink} style={styles.body}>
@@ -36,6 +36,6 @@ const styles = createStyles(() => ({
     padding: spacing.lg,
     marginBottom: spacing.xl,
   },
-  eyebrow: { textTransform: 'uppercase', letterSpacing: 1.2, marginBottom: spacing.sm },
+  eyebrow: { marginBottom: spacing.sm },
   body: { marginBottom: spacing.md },
 }));

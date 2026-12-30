@@ -579,7 +579,7 @@ function Quote({
 function CardRow({ label, value }: { label: string; value: string }) {
   return (
     <View style={[shared.cardRowRuled, shared.gapSm]}>
-      <ThemedText variant="caption" color={colors.bronze} style={shared.upper}>
+      <ThemedText variant="caption" color={colors.bronzeText} style={shared.upper}>
         {label}
       </ThemedText>
       <ThemedText variant="caption" color={colors.navy}>
@@ -592,7 +592,7 @@ function CardRow({ label, value }: { label: string; value: string }) {
 function NumberedLine({ n, text }: { n: number; text: string }) {
   return (
     <View style={shared.cue}>
-      <ThemedText variant="caption" color={colors.bronze} style={shared.bold}>
+      <ThemedText variant="caption" color={colors.bronzeText} style={shared.bold}>
         {String(n)}
       </ThemedText>
       <ThemedText variant="caption" color={colors.navy} style={shared.flex}>

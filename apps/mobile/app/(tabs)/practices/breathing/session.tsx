@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, Alert, BackHandler, Pressable, View } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { Ionicons } from '@expo/vector-icons';
+import { Icon } from '@/components/Icon';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components';
 import { BreathingCircle } from '@/components/breathing/BreathingCircle';
@@ -110,7 +110,7 @@ export default function BreathingSessionScreen() {
           hitSlop={12}
           style={styles.closeButton}
         >
-          <Ionicons name="close" size={26} color={colors.onDark} />
+          <Icon name="close" size={26} color={colors.onDark} />
         </Pressable>
         <ThemedText variant="label" color={colors.onDark} style={styles.headerTitle}>
           Breathing Exercise
@@ -154,11 +154,7 @@ export default function BreathingSessionScreen() {
           style={styles.controlButton}
         >
           <View style={styles.controlCircle}>
-            <Ionicons
-              name={runState === 'paused' ? 'play' : 'pause'}
-              size={22}
-              color={colors.onDark}
-            />
+            <Icon name={runState === 'paused' ? 'play' : 'pause'} size={22} color={colors.onDark} />
           </View>
           <ThemedText variant="caption" color={colors.onDarkMuted}>
             {runState === 'paused' ? 'Resume' : 'Pause'}
@@ -172,7 +168,7 @@ export default function BreathingSessionScreen() {
           style={styles.controlButton}
         >
           <View style={styles.controlCircle}>
-            <Ionicons name="square" size={18} color={colors.onDark} />
+            <Icon name="stop" size={18} color={colors.onDark} />
           </View>
           <ThemedText variant="caption" color={colors.onDarkMuted}>
             End
@@ -205,7 +201,6 @@ const styles = createStyles(() => ({
     flex: 1,
     textAlign: 'center',
     marginRight: 44,
-    textTransform: 'uppercase',
   },
   headerSpacer: {
     width: 44,

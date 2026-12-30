@@ -35,14 +35,14 @@ const styles = createStyles(() => ({
   },
   label: {
     marginBottom: spacing.xs,
-    textTransform: 'uppercase',
   },
   input: {
     borderWidth: 1,
     borderColor: colors.border,
-    borderRadius: radius.sm,
+    borderRadius: radius.lg,
     paddingHorizontal: spacing.md,
     paddingVertical: spacing.sm + 4,
+    fontFamily: typography.body.fontFamily,
     fontSize: typography.body.fontSize,
     color: colors.charcoal,
     backgroundColor: colors.white,

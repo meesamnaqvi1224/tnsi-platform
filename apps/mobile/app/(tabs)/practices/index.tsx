@@ -5,6 +5,7 @@ import { ScreenContainer, ErrorNotice, PrimaryButton, ThemedText } from '@/compo
 import { PageTitle } from '@/components/PageTitle';
 import { SectionHeading } from '@/components/SectionHeading';
 import { home } from '@/components/home/homeTheme';
+import { LinkText } from '@/components/LinkText';
 import { PracticeCard } from '@/components/practices/PracticeCard';
 import { PracticeFilterBar } from '@/components/practices/PracticeFilterBar';
 import { PracticeSearchField } from '@/components/practices/PracticeSearchField';
@@ -87,7 +88,7 @@ export default function PracticesScreen() {
   const sectionTitle = section ? LIBRARY_SECTION_TITLES[section] : null;
 
   return (
-    <ScreenContainer scroll underHeader inTabs keyboardPersistTaps background={home.page}>
+    <ScreenContainer scroll underHeader inTabs keyboardPersistTaps background={home.ground}>
       <PageTitle title="Practices" subtitle="A library to support your nervous system." />
 
       <View style={styles.linkRow}>
@@ -97,9 +98,7 @@ export default function PracticesScreen() {
           hitSlop={linkHitSlop}
           accessibilityLabel="View Saved Practices"
         >
-          <ThemedText variant="label" color={home.bronze}>
-            Saved →
-          </ThemedText>
+          <LinkText>Saved</LinkText>
         </Pressable>
         <Pressable
           onPress={() => router.push('/practices/journey')}
@@ -107,9 +106,7 @@ export default function PracticesScreen() {
           hitSlop={linkHitSlop}
           accessibilityLabel="View My Journey"
         >
-          <ThemedText variant="label" color={home.bronze}>
-            My Journey →
-          </ThemedText>
+          <LinkText>My Journey</LinkText>
         </Pressable>
         <Pressable
           onPress={() => router.push('/practices/history')}
@@ -117,9 +114,7 @@ export default function PracticesScreen() {
           hitSlop={linkHitSlop}
           accessibilityLabel="View Practice History"
         >
-          <ThemedText variant="label" color={home.bronze}>
-            Practice History →
-          </ThemedText>
+          <LinkText>Practice History</LinkText>
         </Pressable>
       </View>
 
@@ -148,7 +143,7 @@ export default function PracticesScreen() {
           {section === 'powerdrops' || section === 'somatic-tools' ? (
             <View style={styles.collectionLink}>
               <HintLink
-                label={`All ${LIBRARY_SECTION_TITLES[section]} →`}
+                label={`All ${LIBRARY_SECTION_TITLES[section]}`}
                 onPress={() => router.push(librarySectionHref(section))}
               />
             </View>
@@ -209,9 +204,9 @@ export default function PracticesScreen() {
             Looking for a PowerDrop or a Somatic Tool? They have their own pages.
           </ThemedText>
           <View style={styles.hintLinks}>
-            <HintLink label="PowerDrops →" onPress={() => router.push('/practices/powerdrops')} />
+            <HintLink label="PowerDrops" onPress={() => router.push('/practices/powerdrops')} />
             <HintLink
-              label="Somatic Tools →"
+              label="Somatic Tools"
               onPress={() => router.push('/practices/somatic-cards')}
             />
           </View>
@@ -226,12 +221,10 @@ function HintLink({ label, onPress }: { label: string; onPress: () => void }) {
     <Pressable
       onPress={onPress}
       accessibilityRole="link"
-      accessibilityLabel={label.replace(' →', '')}
+      accessibilityLabel={label}
       style={styles.hintLink}
     >
-      <ThemedText variant="label" color={home.bronze}>
-        {label}
-      </ThemedText>
+      <LinkText>{label}</LinkText>
     </Pressable>
   );
 }

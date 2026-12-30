@@ -8,7 +8,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
   user: null as null | { id: string; entitlements: Record<string, unknown> | null },
-  practice: null as null | { id: string; isFree: boolean; mediaUrl: string | null },
+  practice: null as null | {
+    id: string;
+    isFree: boolean;
+    mediaUrl: string | null;
+    thumbnailUrl?: string | null;
+  },
   exercise: null as null | Record<string, unknown>,
   denied: null as null | 'UNAUTHENTICATED' | 'ENTITLEMENT_REQUIRED',
 }));
@@ -60,7 +65,12 @@ beforeEach(() => {
       features: [],
     },
   };
-  state.practice = { id: 'practice-1', isFree: false, mediaUrl: null };
+  state.practice = {
+    id: 'practice-1',
+    isFree: false,
+    mediaUrl: null,
+    thumbnailUrl: 'https://cdn.example/photo.jpg',
+  };
   state.exercise = exercise;
   for (const k of KEYS) delete process.env[k];
 });
@@ -96,6 +106,7 @@ describe('GET /api/v1/exercises/[slug]', () => {
     expect(res.status).toBe(200);
     const { data } = await res.json();
     expect(data.practiceId).toBe('practice-1');
+    expect(data.thumbnailUrl).toBe('https://cdn.example/photo.jpg');
     expect(data.exercise.title).toBe('Early Warning Signs');
   });
 

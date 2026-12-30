@@ -17,7 +17,7 @@ export function HomeSkeleton() {
 const styles = createStyles(() => ({
   block: {
     backgroundColor: colors.creamMuted,
-    borderRadius: radius.md,
+    borderRadius: radius.xl,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border,
   },

@@ -106,7 +106,7 @@ export function FollowUpQuestion({
           hitSlop={linkHitSlop}
           style={linkTouchTarget}
         >
-          <ThemedText variant="label" color={home.bronze}>
+          <ThemedText variant="label" color={home.bronzeText}>
             Back
           </ThemedText>
         </Pressable>
@@ -118,7 +118,7 @@ export function FollowUpQuestion({
           hitSlop={linkHitSlop}
           style={linkTouchTarget}
         >
-          <ThemedText variant="label" color={home.bronze}>
+          <ThemedText variant="label" color={home.bronzeText}>
             Skip this question
           </ThemedText>
         </Pressable>

@@ -21,7 +21,7 @@ export default function PracticeHistoryScreen() {
   const { state, reload, loadMore } = usePracticeHistory();
 
   return (
-    <ScreenContainer scroll underHeader inTabs background={home.page}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle
         title="Practice History"
         subtitle="Every practice you've completed, most recent first."
