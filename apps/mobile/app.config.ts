@@ -15,6 +15,9 @@ const config: ExpoConfig = {
   // from the native parts which builds can run an update, so one can never reach a build it would break.
   runtimeVersion: { policy: 'fingerprint' },
   updates: { url: 'https://u.expo.dev/d9ce255d-f07d-4ff5-afa4-0efe4518489a' },
+  // Said outright because Expo otherwise guesses, and can add "web" when an update is published but not
+  // when the app is built. The fingerprints then differ and no phone receives the update.
+  platforms: ['ios', 'android'],
   orientation: 'portrait',
   userInterfaceStyle: 'automatic',
   icon: './assets/images/icon.png',
