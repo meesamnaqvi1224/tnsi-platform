@@ -3,15 +3,17 @@
 import * as React from 'react';
 import NextLink from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronLeft, Pause } from 'lucide-react';
+import { Check, ChevronLeft, Pause } from 'lucide-react';
 import { cn, Heading } from '@tnsi/ui';
 import {
   backFrom,
   boldParts,
+  boxWords,
   chosenOptions,
   choiceMessage,
   chooseOption,
   emptyRitualKept,
+  fullDate,
   isPictureDone,
   isShown,
   keepFromScreen,
@@ -27,6 +29,7 @@ import {
   pictureWords,
   placeAfterBegin,
   quoteLines,
+  resumeVisit,
   RITUAL_COLORS as C,
   RITUAL_INPUT_MAX,
   RITUAL_SHADES,
@@ -34,9 +37,14 @@ import {
   ritualButtons,
   ritualScreen,
   sceneHasSoftButton,
+  screenEyebrow,
   screenHeading,
   switchToggle,
+  tapCount,
+  tickedLines,
+  tickLine,
   wordOnCard,
+  writeWords,
   writtenAnswers,
   type GuidedExercise,
   type Ritual,
@@ -49,6 +57,7 @@ import {
   type RitualScreen,
 } from '@tnsi/core';
 import { RitualPicture } from './ritual-picture';
+import { RitualSlip, SignedSlip } from './ritual-slip';
 import { recordExerciseCompletion } from '@/lib/record-exercise-completion';
 
 const PRACTICES_HREF = '/dashboard/practices';
@@ -144,10 +153,10 @@ export function RitualExperience({
     recorded.current = true;
     recordExerciseCompletion(exercise.slug);
   };
-  const follow = (to: RitualButton['to']) => {
-    if (to === 'resume') return setVisit((v) => ({ ...v, paused: false }));
+  const follow = (to: RitualButton['to'], clears?: string) => {
+    if (to === 'resume') return setVisit((v) => resumeVisit(ritual, v));
     if (to === 'begin') {
-      const next = placeAfterBegin(ritual, kept.seenWhy);
+      const next = placeAfterBegin(ritual, kept);
       keep({ seenWhy: true });
       return setVisit((v) => moveTo(ritual, v, next));
     }
@@ -158,7 +167,7 @@ export function RitualExperience({
       return setVisit(newVisit(ritual, latest));
     }
     if (ritual.screens.find((s) => s.id === to)?.role === 'finish') complete();
-    setVisit((v) => moveTo(ritual, v, to));
+    setVisit((v) => moveTo(ritual, v, to, clears));
   };
   const back = () => {
     if (!visit.paused) keep();
@@ -249,13 +258,25 @@ export function RitualExperience({
             className="mt-4 flex gap-1.5"
           >
             {ritual.outline.map((row, i) => (
-              <span
-                key={row.title}
-                className={cn(
-                  'h-1 flex-1 rounded-full',
-                  i < screen.step! ? 'bg-(--rt-gold)' : 'bg-(--rt-border)',
-                )}
-              />
+              <span key={row.title} className="flex flex-1 flex-col items-center gap-1">
+                {row.mark ? (
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'font-heading text-lg leading-none',
+                      i < screen.step! ? 'text-(--rt-gold)' : 'text-(--rt-placeholder)',
+                    )}
+                  >
+                    {row.mark}
+                  </span>
+                ) : null}
+                <span
+                  className={cn(
+                    'h-1 w-full rounded-full',
+                    i < screen.step! ? 'bg-(--rt-gold)' : 'bg-(--rt-border)',
+                  )}
+                />
+              </span>
             ))}
           </div>
         ) : null}
@@ -268,41 +289,68 @@ export function RitualExperience({
               <p className="font-heading mt-2 text-xl italic">{ritual.tagline}</p>
               <p className={cn(small, 'mt-2')}>{ritual.useWhen}</p>
             </div>
-            <p className={box}>
-              <Bold text={ritual.intro} />
-            </p>
+            {ritual.intro ? (
+              <p className={box}>
+                <Bold text={ritual.intro} />
+              </p>
+            ) : null}
             <ol className={cn(box, 'divide-y divide-(--rt-border) py-1')}>
               {ritual.outline.map((row, i) => (
                 <li key={row.title} className="flex items-baseline gap-4 py-2.5">
-                  <span aria-hidden className="w-3 font-semibold text-(--rt-gold)">
-                    {i + 1}
+                  <span
+                    aria-hidden
+                    className={cn(
+                      'text-(--rt-gold)',
+                      row.mark ? 'font-heading w-5 text-xl leading-none' : 'w-3 font-semibold',
+                    )}
+                  >
+                    {row.mark ?? i + 1}
                   </span>
                   <span className="flex-1">{row.title}</span>
                   <span className="text-sm text-(--rt-soft)">{row.time}</span>
                 </li>
               ))}
             </ol>
+            {ritual.outlineNote ? <p className={small}>{ritual.outlineNote}</p> : null}
+            {ritual.outlineBox ? (
+              <p className={box}>
+                <Bold text={ritual.outlineBox} />
+              </p>
+            ) : null}
             <div className="mt-auto flex flex-col gap-3 pt-6">
               <button type="button" className={primaryButton} onClick={() => follow('begin')}>
                 {ritual.begin}
               </button>
-              <button
-                type="button"
-                className={outlineButton}
-                onClick={() => follow(ritualScreen(ritual, 'quick').id)}
-              >
-                {ritual.short}
-              </button>
-              <div className="flex flex-wrap justify-between gap-x-6">
+              {ritual.lookBack && ritual.lookBackButton ? (
                 <button
                   type="button"
-                  className={linkButton}
-                  onClick={() =>
-                    follow(ritualScreen(ritual, ritual.lookBack ? 'look-back' : 'why').id)
-                  }
+                  className={outlineButton}
+                  onClick={() => follow(ritualScreen(ritual, 'look-back').id)}
                 >
-                  {ritual.lookBack ?? T.whyThisHelps}
+                  {ritual.lookBack}
                 </button>
+              ) : null}
+              {ritual.short ? (
+                <button
+                  type="button"
+                  className={outlineButton}
+                  onClick={() => follow(ritualScreen(ritual, 'quick').id)}
+                >
+                  {ritual.short}
+                </button>
+              ) : null}
+              <div className="flex flex-wrap justify-between gap-x-6">
+                {ritual.lookBackButton ? null : (
+                  <button
+                    type="button"
+                    className={linkButton}
+                    onClick={() =>
+                      follow(ritualScreen(ritual, ritual.lookBack ? 'look-back' : 'why').id)
+                    }
+                  >
+                    {ritual.lookBack ?? T.whyThisHelps}
+                  </button>
+                )}
                 {ritual.link ? (
                   <button
                     type="button"
@@ -318,7 +366,7 @@ export function RitualExperience({
         ) : (
           <main className="flex flex-1 flex-col gap-5 pt-6">
             <div>
-              <p className={eyebrow}>{screen.eyebrow}</p>
+              <p className={eyebrow}>{screenEyebrow(screen, visit.answers)}</p>
               {heading(screenHeading(screen, visit.answers))}
             </div>
             <Blocks
@@ -327,15 +375,34 @@ export function RitualExperience({
               screen={screen}
               answers={visit.answers}
               setAnswers={setAnswers}
-              onGo={follow}
+              onGo={(to) => follow(to)}
             />
             <div className="mt-auto flex flex-col gap-3 pt-6">
               {screen.note ? <p className="text-sm text-(--rt-soft)">{screen.note}</p> : null}
+              {buttons?.linksAbove.map((l) => (
+                <button
+                  key={l.label}
+                  type="button"
+                  className={linkButton}
+                  onClick={() => follow(l.to, l.clears)}
+                >
+                  {l.label}
+                </button>
+              ))}
+              {buttons?.above ? (
+                <button
+                  type="button"
+                  className={outlineButton}
+                  onClick={() => follow(buttons.above!.to, buttons.above!.clears)}
+                >
+                  {buttons.above.label}
+                </button>
+              ) : null}
               {buttons?.main ? (
                 <button
                   type="button"
                   className={buttons.quiet ? quietButton : primaryButton}
-                  onClick={() => follow(buttons.main!.to)}
+                  onClick={() => follow(buttons.main!.to, buttons.main!.clears)}
                 >
                   {buttons.main.label}
                 </button>
@@ -344,11 +411,21 @@ export function RitualExperience({
                 <button
                   type="button"
                   className={outlineButton}
-                  onClick={() => follow(buttons.second!.to)}
+                  onClick={() => follow(buttons.second!.to, buttons.second!.clears)}
                 >
                   {buttons.second.label}
                 </button>
               ) : null}
+              {buttons?.links.map((l) => (
+                <button
+                  key={l.label}
+                  type="button"
+                  className={linkButton}
+                  onClick={() => follow(l.to, l.clears)}
+                >
+                  {l.label}
+                </button>
+              ))}
               {buttons?.canStop ? (
                 <button type="button" className={linkButton} onClick={pause}>
                   {T.needToStop}
@@ -393,10 +470,28 @@ const optionClass = (on: boolean) =>
     focusRing,
   );
 
+/** A circle to tick, with the words beside it. */
+const TickRow = ({ label, on, onClick }: { label: string; on: boolean; onClick: () => void }) => (
+  <button
+    type="button"
+    aria-pressed={on}
+    className={cn(optionClass(on), 'flex items-center gap-3.5 px-4 py-3 text-left')}
+    onClick={onClick}
+  >
+    <span
+      aria-hidden
+      className="flex size-6 shrink-0 items-center justify-center rounded-full border border-(--rt-gold) text-(--rt-gold)"
+    >
+      {on ? <Check className="size-3.5" /> : null}
+    </span>
+    {label}
+  </button>
+);
+
 /** Always there, so a screen reader hears the words when the answer changes them. */
-const Message = ({ text }: { text: string | null }) => (
+const Message = ({ text, plain = false }: { text: string | null; plain?: boolean }) => (
   <div aria-live="polite" className="empty:hidden">
-    {text ? <p className={box}>{text}</p> : null}
+    {text ? <p className={plain ? small : box}>{text}</p> : null}
   </div>
 );
 
@@ -429,7 +524,7 @@ function Blocks({
     value: answers[b.id] ?? '',
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       const { value } = e.target;
-      setAnswers((a) => ({ ...a, [b.id]: value }));
+      setAnswers((a) => writeWords(screen, a, b.id, value));
     },
     className: cn(
       'mt-2 w-full rounded-2xl border border-(--rt-border) bg-(--rt-box) p-4 text-base text-(--rt-text) placeholder:text-(--rt-placeholder)',
@@ -450,13 +545,32 @@ function Blocks({
         return (
           <blockquote
             aria-live="polite"
-            className="font-heading flex flex-col gap-3 rounded-2xl border border-(--rt-gold) p-5 text-2xl leading-snug italic"
+            className={cn(
+              'font-heading flex flex-col gap-3 rounded-2xl p-5 leading-snug italic',
+              b.size === 'small' ? 'text-xl' : 'text-2xl',
+              b.filled
+                ? 'divide-y divide-(--rt-border) bg-(--rt-box) py-2'
+                : 'border border-(--rt-gold)',
+            )}
           >
-            {quoteLines(ritual, b.lines, answers).map((line) => (
-              <p key={line}>{line}</p>
+            {quoteLines(ritual, b.lines, answers).map((line, i) => (
+              <p
+                key={line}
+                className={cn(b.filled && 'py-3', b.size === 'large' && i > 0 && 'text-xl')}
+              >
+                {line}
+              </p>
             ))}
           </blockquote>
         );
+      case 'box': {
+        const text = boxWords(ritual, b.text, answers);
+        return text ? (
+          <p className={cn(box, 'break-words')}>
+            <Bold text={text} />
+          </p>
+        ) : null;
+      }
       case 'line':
         return <p className={goldLine}>{b.text}</p>;
       case 'link': {
@@ -476,7 +590,11 @@ function Blocks({
       }
       case 'notice':
         return (
-          <p className="rounded-2xl border border-(--rt-gold) px-4 py-3.5 text-base leading-relaxed whitespace-pre-line">
+          <p
+            className={`rounded-2xl border px-4 py-3.5 text-base leading-relaxed whitespace-pre-line ${
+              b.plain ? 'border-white/40' : 'border-(--rt-gold)'
+            }`}
+          >
             <Bold text={b.text} />
           </p>
         );
@@ -536,6 +654,48 @@ function Blocks({
       }
       case 'points': {
         const List = b.numbered ? 'ol' : 'ul';
+        if (b.marks) {
+          return (
+            <ul className="flex flex-col gap-6">
+              {b.lines.map((line, i) => (
+                <li key={line} className="flex items-center gap-5">
+                  <span
+                    aria-hidden
+                    className="font-heading w-9 shrink-0 text-5xl leading-none text-(--rt-gold)"
+                  >
+                    {b.marks![i]}
+                  </span>
+                  <span className="flex flex-col gap-1">
+                    {boldParts(line).map((p) => (
+                      <span key={p.text} className={p.bold ? serif : small}>
+                        {p.text.trim()}
+                      </span>
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          );
+        }
+        if (b.big) {
+          return (
+            <ol className="flex flex-col gap-5">
+              {b.lines.map((line, i) => (
+                <li key={line} className="flex items-center gap-4">
+                  <span
+                    aria-hidden
+                    className="flex size-11 shrink-0 items-center justify-center rounded-full border border-(--rt-gold) text-lg font-semibold text-(--rt-gold)"
+                  >
+                    {i + 1}
+                  </span>
+                  <span className={serif}>
+                    <Bold text={line} />
+                  </span>
+                </li>
+              ))}
+            </ol>
+          );
+        }
         return (
           <div className={b.text ? box : 'text-base leading-relaxed'}>
             {b.text ? <p className="mb-2 font-semibold text-(--rt-gold)">{b.text}</p> : null}
@@ -557,13 +717,125 @@ function Blocks({
           </div>
         );
       }
+      case 'taps': {
+        const count = Number(answers[b.id] ?? 0);
+        return (
+          <div className="flex flex-col gap-3">
+            <p className="text-base font-semibold">{b.text}</p>
+            <div role="group" aria-label={b.text} className="grid grid-cols-3 gap-2.5">
+              {b.labels.map((label, i) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-pressed={i < count}
+                  className={optionClass(i < count)}
+                  onClick={() => setAnswers((a) => tapCount(a, b.id, i))}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <Message text={b.messages[count] ?? null} />
+          </div>
+        );
+      }
+      case 'date':
+        return (
+          <div aria-live="polite">
+            {answers[b.id] ? (
+              <p className="flex min-h-13 items-center justify-center rounded-2xl border border-(--rt-gold) px-6 text-center font-semibold">
+                {fullDate(new Date())}
+              </p>
+            ) : (
+              <button
+                type="button"
+                className={cn(outlineButton, 'border-(--rt-gold) text-(--rt-gold)')}
+                onClick={() => setAnswers((a) => ({ ...a, [b.id]: 'on' }))}
+              >
+                {b.text}
+              </button>
+            )}
+          </div>
+        );
+      case 'count':
+        return <CountDown block={b} />;
+      case 'time':
+        return (
+          <div className={cn(box, 'flex items-center justify-between gap-4')}>
+            <label htmlFor={`${uid}-${b.id}`}>
+              <span className="font-semibold">{b.text}</span>
+              {b.note ? <span className="block text-sm text-(--rt-soft)">{b.note}</span> : null}
+            </label>
+            <input
+              id={`${uid}-${b.id}`}
+              type="time"
+              value={answers[b.id] ?? ''}
+              onChange={(e) => {
+                const { value } = e.target;
+                setAnswers((a) => writeWords(screen, a, b.id, value));
+              }}
+              className={cn(
+                'min-h-11 rounded-xl border border-(--rt-gold) bg-(--rt-ground) px-3 text-base text-(--rt-text)',
+                focusRing,
+              )}
+            />
+          </div>
+        );
       case 'button':
         return (
-          <button type="button" className={outlineButton} onClick={() => onGo(b.to)}>
+          <button
+            type="button"
+            className={b.link ? cn(linkButton, 'text-left') : outlineButton}
+            onClick={() => onGo(b.to)}
+          >
             {b.text}
           </button>
         );
+      case 'ticks':
+        return (
+          <div className="flex flex-col gap-2.5">
+            {b.lines.map((line, i) => (
+              <TickRow
+                key={line}
+                label={line}
+                on={tickedLines(answers, b.id).includes(i)}
+                onClick={() => setAnswers((a) => tickLine(a, b.id, i))}
+              />
+            ))}
+          </div>
+        );
+      // Reminders are phone notifications, so there is no next one to show here.
+      case 'next-time':
+        return null;
       case 'choice':
+        if (b.look === 'dropdown') {
+          return (
+            <div className="flex flex-col gap-2">
+              <label htmlFor={`${uid}-${b.id}`} className="text-base font-semibold">
+                {b.text ?? screen.heading}
+              </label>
+              <select
+                id={`${uid}-${b.id}`}
+                value={answers[b.id] ?? ''}
+                onChange={(e) => {
+                  const { value } = e.target;
+                  setAnswers((a) => chooseOption(ritual, screen, a, b.id, value));
+                }}
+                className={cn(
+                  'min-h-13 w-full rounded-xl border border-(--rt-gold) bg-(--rt-box) px-4 text-base text-(--rt-text)',
+                  focusRing,
+                )}
+              >
+                {b.options.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+              <Message text={choiceMessage(b, answers)} plain={b.plain} />
+            </div>
+          );
+        }
         return (
           <div className="flex flex-col gap-3">
             {b.text ? <p className="text-base font-semibold">{b.text}</p> : null}
@@ -572,25 +844,33 @@ function Blocks({
               aria-label={b.text ?? screen.heading}
               className={cn(
                 'grid gap-2.5',
-                b.columns === 3 ? 'grid-cols-3' : b.columns === 2 ? 'grid-cols-2' : 'grid-cols-1',
+                b.columns === 4 && b.options.every((o) => o.label.length <= 7)
+                  ? 'grid-cols-4'
+                  : COLUMNS[b.columns],
               )}
             >
               {b.options.map((o) => {
                 const on = chosenOptions(b, answers).includes(o);
-                return (
+                const choose = () => setAnswers((a) => chooseOption(ritual, screen, a, b.id, o.id));
+                return b.look === 'rows' ? (
+                  <TickRow key={o.id} label={o.label} on={on} onClick={choose} />
+                ) : (
                   <button
                     key={o.id}
                     type="button"
                     aria-pressed={on}
-                    className={optionClass(on)}
-                    onClick={() => setAnswers((a) => chooseOption(screen, a, b.id, o.id))}
+                    className={cn(
+                      optionClass(on),
+                      b.quotes && 'font-heading px-4 py-3 text-left text-xl leading-snug italic',
+                    )}
+                    onClick={choose}
                   >
                     {o.label}
                   </button>
                 );
               })}
             </div>
-            <Message text={choiceMessage(b, answers)} />
+            <Message text={choiceMessage(b, answers)} plain={b.plain} />
           </div>
         );
       case 'toggle': {
@@ -618,7 +898,7 @@ function Blocks({
             {b.max ? (
               <input type="text" maxLength={b.max} {...field(b)} />
             ) : (
-              <textarea rows={2} maxLength={RITUAL_INPUT_MAX} {...field(b)} />
+              <textarea rows={b.tall ? 5 : 2} maxLength={RITUAL_INPUT_MAX} {...field(b)} />
             )}
           </div>
         );
@@ -639,14 +919,26 @@ function Blocks({
               ))}
           </div>
         );
+      case 'slip':
+        return <RitualSlip block={b} answers={answers} setAnswers={setAnswers} />;
+      case 'signed-slip':
+        return <SignedSlip block={b} answers={answers} />;
       case 'answers': {
-        const written = writtenAnswers(ritual, b.ids, answers);
+        const written = writtenAnswers(ritual, b.items, answers);
         return written.length > 0 ? (
           <dl className="flex flex-col gap-3 rounded-2xl border border-(--rt-gold) p-5">
             {written.map((w) => (
               <div key={w.id}>
                 <dt className="font-semibold text-(--rt-gold)">{w.label}</dt>
-                <dd className="mt-1 break-words whitespace-pre-wrap">{w.value}</dd>
+                <dd
+                  className={cn(
+                    'mt-1 break-words whitespace-pre-wrap',
+                    w.quote && serif,
+                    w.quote && 'italic',
+                  )}
+                >
+                  {w.value}
+                </dd>
               </div>
             ))}
           </dl>
@@ -658,6 +950,47 @@ function Blocks({
     isShown(b.when, answers) ? <React.Fragment key={i}>{draw(b)}</React.Fragment> : null,
   );
 }
+
+/** Ten seconds, only if they want it. A screen reader hears when it starts and when it ends. */
+function CountDown({ block: b }: { block: Extract<RitualBlock, { type: 'count' }> }) {
+  const [left, setLeft] = React.useState<number | null>(null);
+  React.useEffect(() => {
+    if (!left) return;
+    const timer = setTimeout(() => setLeft(left - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [left]);
+  return (
+    <div className="flex flex-col items-center gap-2 text-center">
+      {left ? (
+        <p aria-hidden className="flex flex-col items-center">
+          <span className="font-heading text-6xl leading-none text-(--rt-gold) lining-nums tabular-nums">
+            {left}
+          </span>
+          <span className="mt-1">{b.during}</span>
+        </p>
+      ) : (
+        <button
+          type="button"
+          className={cn(outlineButton, 'border-(--rt-gold) text-(--rt-gold)')}
+          onClick={() => setLeft(10)}
+        >
+          {left === null ? b.text : b.again}
+        </button>
+      )}
+      {!left && <p className="text-sm text-(--rt-soft)">{b.note}</p>}
+      <p aria-live="polite" className="sr-only">
+        {left === null ? '' : left ? b.during : b.end}
+      </p>
+    </div>
+  );
+}
+
+const COLUMNS = {
+  1: 'grid-cols-1',
+  2: 'grid-cols-2',
+  3: 'grid-cols-3',
+  4: 'grid-cols-2 sm:grid-cols-4',
+};
 
 const goldLine =
   'border-t-2 border-(--rt-button) pt-4 font-heading text-xl leading-snug text-(--rt-gold) italic';

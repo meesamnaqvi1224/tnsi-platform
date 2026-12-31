@@ -389,7 +389,7 @@ function parseRitualExercise(e: Record<string, unknown>): GuidedExercise | null 
     slug,
     title,
     subtitle: ritual.tagline,
-    intro: ritual.intro.replaceAll('**', ''),
+    intro: (ritual.intro ?? ritual.useWhen).replaceAll('**', ''),
     durationLabel: optionalText(e.durationLabel, 40),
     kind: 'ritual',
     contentNote: false,

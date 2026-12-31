@@ -50,6 +50,7 @@ const layers = (scene: RitualScene, state: number, done: boolean, lit: number[] 
     at: restingAt(scene, state, undefined),
     warmth: 0,
     held: false,
+    word: '',
   });
 const layer = (scene: RitualScene, state: number, done: boolean, key: string, lit?: number[]) =>
   layers(scene, state, done, lit).find((l) => l.key === key)!;
@@ -171,7 +172,7 @@ describe('pictures', () => {
       const c = blocks.find((b) => b.type === 'choice') as RitualBlock & { type: 'choice' };
       const p = blocks.find((b) => b.type === 'picture') as RitualBlock & { type: 'picture' };
       let a: RitualAnswers = {};
-      for (const o of options) a = chooseOption(screen, a, c.id, o);
+      for (const o of options) a = chooseOption(r, screen, a, c.id, o);
       expect(c.id).toBe(choice);
       return litLights(r, p, a);
     };

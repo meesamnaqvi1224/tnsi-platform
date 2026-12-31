@@ -221,16 +221,22 @@ describe('I Have a Place Here: the circle', () => {
     >;
     const lights = pictureOn(place, 'belong');
     const said = (a: RitualAnswers) => choiceMessage(choice, a);
-    let a = chooseOption(belong, {}, 'belong', 'a-person');
-    a = chooseOption(belong, a, 'belong', 'an-animal');
+    let a = chooseOption(place, belong, {}, 'belong', 'a-person');
+    a = chooseOption(place, belong, a, 'belong', 'an-animal');
     expect(said(a)).toBe('They never asked what you’d achieved.');
     expect(litLights(place, lights, a)).toEqual([5, 2]);
-    a = chooseOption(belong, a, 'belong', 'a-person');
+    a = chooseOption(place, belong, a, 'belong', 'a-person');
     expect(said(a)).toBe('Each light is somewhere you already belong.');
     expect(litLights(place, lights, a)).toEqual([2]);
-    a = chooseOption(belong, a, 'belong', 'a-place');
+    a = chooseOption(place, belong, a, 'belong', 'a-place');
     expect(said(a)).toBe('It has never asked you to explain yourself.');
-    a = chooseOption(belong, chooseOption(belong, a, 'belong', 'a-place'), 'belong', 'an-animal');
+    a = chooseOption(
+      place,
+      belong,
+      chooseOption(place, belong, a, 'belong', 'a-place'),
+      'belong',
+      'an-animal',
+    );
     expect(said(a)).toBe('Choose all that fit. Each one lights up.');
     expect(quiet(place, 'belong', {})).toBe(false);
   });
@@ -277,7 +283,13 @@ describe('Today I Choose: the feet and the word', () => {
     expect(words({})).toEqual(['my word']);
     expect(words({ word: 'patient' })).toEqual(['patient']);
     expect(words({ word: 'patient', 'own-word': 'curious' })).toEqual(['curious']);
-    const again = chooseOption(at(today, 'choose'), { 'own-word': 'curious' }, 'word', 'kind');
+    const again = chooseOption(
+      today,
+      at(today, 'choose'),
+      { 'own-word': 'curious' },
+      'word',
+      'kind',
+    );
     expect(words(again)).toEqual(['kind']);
   });
 

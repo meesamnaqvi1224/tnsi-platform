@@ -85,8 +85,8 @@ describe('the four rituals', () => {
 
 describe('moving through a ritual', () => {
   it('shows "Why this helps" after Begin the first time only', () => {
-    expect(placeAfterBegin(sigh, false)).toBe('why');
-    expect(placeAfterBegin(sigh, true)).toBe('arrive');
+    expect(placeAfterBegin(sigh, { seenWhy: false, seenFirst: false })).toBe('why');
+    expect(placeAfterBegin(sigh, { seenWhy: true, seenFirst: false })).toBe('arrive');
   });
 
   it('goes through every screen in order and ends at the first screen', () => {
@@ -168,19 +168,31 @@ describe('choices that change the words', () => {
   it('greets the part they tapped, and hides the numb words for a new part', () => {
     const temple = morning.screens.find((s) => s.id === 'temple')!;
     expect(quotes(morning, 'temple')).toEqual(['“I greet you, body. Thank you for holding me.”']);
-    const numb = switchToggle(chooseOption(temple, {}, 'part', 'shoulders'), 'numb');
+    const numb = switchToggle(chooseOption(morning, temple, {}, 'part', 'shoulders'), 'numb');
     expect(quotes(morning, 'temple', numb)[0]).toContain('shoulders');
     expect(numb.numb).toBe('on');
-    expect(chooseOption(temple, numb, 'part', 'feet')).toEqual({ part: 'feet' });
+    expect(chooseOption(morning, temple, numb, 'part', 'feet')).toEqual({ part: 'feet' });
   });
 
   it('carries only what they wrote, and only for the way it went', () => {
+    const back = (...ids: string[]) =>
+      ids.map((x) => ({ label: null, from: [x], otherwise: null, quote: false }));
     const answers = { how: 'sighed', about: ' ', noticed: 'my jaw let go', stop: 'being polite' };
-    expect(writtenAnswers(sigh, ['about', 'noticed', 'stop'], answers)).toEqual([
-      { id: 'noticed', label: 'When I let it out, I noticed', value: 'my jaw let go' },
-      { id: 'stop', label: 'Something I’d like to stop holding in', value: 'being polite' },
+    expect(writtenAnswers(sigh, back('about', 'noticed', 'stop'), answers)).toEqual([
+      {
+        id: 'noticed',
+        label: 'When I let it out, I noticed',
+        value: 'my jaw let go',
+        quote: false,
+      },
+      {
+        id: 'stop',
+        label: 'Something I’d like to stop holding in',
+        value: 'being polite',
+        quote: false,
+      },
     ]);
-    expect(writtenAnswers(sigh, ['noticed'], { ...answers, how: 'none' })).toEqual([]);
+    expect(writtenAnswers(sigh, back('noticed'), { ...answers, how: 'none' })).toEqual([]);
   });
 
   it('offers Finish on the look-back only after they choose', () => {
@@ -248,10 +260,15 @@ describe('what stays on the device', () => {
     for (const s of morning.screens) kept = keepFromScreen(morning, s, answers, kept, now);
     expect(kept).toEqual({
       seenWhy: false,
+      seenFirst: false,
       chosen: {},
       toggles: ['no-hold'],
       written: {},
       today: null,
+      slip: null,
+      words: {},
+      firstDay: null,
+      doneOn: null,
     });
     expect(ritualStartingAnswers(morning, kept)).toEqual({ 'no-hold': 'on' });
   });
@@ -359,7 +376,7 @@ describe('reminders', () => {
 
   it('drops the look-back once they have done it', () => {
     const { saved } = planned(sigh, 'once-a-day', 'this-evening', on(1, 9));
-    const plan = plannedReminders(sigh.reminders, lookBackDone(saved), on(1, 12));
+    const plan = plannedReminders(sigh.reminders, lookBackDone(saved, on(1, 12)), on(1, 12));
     expect(plan.some((p) => p.id === 'look-back')).toBe(false);
   });
 
@@ -379,6 +396,10 @@ describe('reminders', () => {
     expect(choiceFromSaved(sigh.reminders, back, on(1, 12))).toEqual({
       daily: 'once-a-day',
       times: ['11:00'],
+      weekday: null,
+      moment: null,
+      momentDay: null,
+      momentAt: null,
       lookBack: 'this-evening',
       lookBackAt: '19:30',
       lookBackDay: null,

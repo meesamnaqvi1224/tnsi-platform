@@ -71,6 +71,36 @@ export const RITUAL_SCENES = {
   'stone-away': { touch: ['slide', null], softButton: true, layers: true },
   stone: { touch: [null], layers: true },
   'stone-water': { touch: ['slide', null], softButton: true, layers: true },
+  /** A piece of paper with their words on it, and an open door to slide it out of. */
+  'paper-door': { touch: ['slide', null], softButton: true, layers: true },
+  /** Someone standing on the ground: just the ground, roots that grow three times, roots round a stone. */
+  'earth-stand': { touch: [null], layers: true },
+  'earth-roots': { touch: [null, null, null, null], layers: true },
+  'earth-stone': { touch: [null], layers: true },
+  /** A circle resting on the ground, which gives a little under it. */
+  held: { touch: [null], layers: true },
+  /** A circle that grows for a breath in and settles for a longer breath out, again and again. */
+  breath: { touch: [null], layers: true },
+  /** Two palms pressed together; with arrows, rubbed. */
+  'palms-together': { touch: [null], layers: true },
+  'palms-rub': { touch: [null], layers: true },
+  /** Two open hands, warmer each time, and gold at the end. */
+  'palms-open': { touch: [null], layers: true },
+  'palms-warm': { touch: [null], layers: true },
+  'palms-warmer': { touch: [null], layers: true },
+  'palms-gold': { touch: [null], layers: true },
+  /** A hand holding a piece of fabric, with and without its scent. */
+  'fabric-scent': { touch: [null], layers: true },
+  fabric: { touch: [null], layers: true },
+  /** A soft puff of breath, large and small. */
+  puff: { touch: [null], layers: true },
+  'puff-small': { touch: [null], layers: true },
+  /** A door, closed and open. */
+  'door-closed': { touch: [null], layers: true },
+  'door-closed-small': { touch: [null], layers: true },
+  'door-open': { touch: [null], layers: true },
+  mirror: { touch: [null], layers: true },
+  heart: { touch: [null], layers: true },
 } as const satisfies Record<string, Scene>;
 
 export type RitualScene = keyof typeof RITUAL_SCENES;
@@ -326,7 +356,7 @@ export function touchStart(
     const spot = tapSpot(scene, touch);
     const track = sceneTrack(scene, state);
     if (spot && apart(p, spot.at) > spot.r) return null;
-    if (track && !track.anywhere && apart(p, rest) > 75) return null;
+    if (track && !track.anywhere && apart(p, rest) > (track.reach ?? 75)) return null;
     return { ...started, at: track ? rest : onWater(p), last };
   }
   if (touch !== 'hold' && touch !== 'trace') {
