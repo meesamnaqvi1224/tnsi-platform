@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
 import {
+  circleWaiting,
   isExerciseSlug,
   parseSavedReminders,
   plannedReminders,
@@ -96,14 +97,33 @@ export const syncAllRitualReminders = (userId: string | null): Promise<void> =>
         ? plannedReminders(ritual.reminders, saved, now).map((p) => ({ ...p, slug }))
         : [];
     });
-    for (const p of withinLimit(planned, MOST_WAITING)) {
-      await Notifications.scheduleNotificationAsync({
-        identifier: `${PREFIX}${p.slug}:${p.id}`,
-        content: { title: p.title, body: p.body, data: { ritual: p.slug, open: p.opens } },
-        trigger: triggerFor(p.trigger),
-      });
-    }
+    // Together: one after another, four weeks of reminders kept the person waiting for seconds.
+    await Promise.all(
+      withinLimit(planned, MOST_WAITING).map((p) =>
+        Notifications.scheduleNotificationAsync({
+          identifier: `${PREFIX}${p.slug}:${p.id}`,
+          content: { title: p.title, body: p.body, data: { ritual: p.slug, open: p.opens } },
+          trigger: triggerFor(p.trigger),
+        }),
+      ),
+    );
   });
+
+export type WaitingRitual = { slug: string } & NonNullable<ReturnType<typeof circleWaiting>>;
+
+/** The part of a ritual that is due now, when the phone may not send its reminder. */
+export async function ritualWaiting(userId: string | null): Promise<WaitingRitual | null> {
+  if (!userId) return null;
+  const now = new Date();
+  for (const { data, reminders } of storedRituals(userId)) {
+    const { slug, ritual } = data.exercise;
+    const saved = ritual && parseSavedReminders(reminders, ritual.reminders);
+    if (!ritual?.reminders.circle || !saved?.circle) continue;
+    const due = circleWaiting(ritual.reminders.circle, saved.circle, saved.done, now);
+    if (due && !(await Notifications.getPermissionsAsync()).granted) return { slug, ...due };
+  }
+  return null;
+}
 
 /** What a tapped notification should open, or `null` when it is not one of ours. */
 export function openedReminder(

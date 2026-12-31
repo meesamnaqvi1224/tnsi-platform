@@ -214,31 +214,63 @@ function Layer({ layer: l }: { layer: RitualLayer }) {
           opacity: l.opacity,
         }}
       >
-        {shape.type === 'ellipse' ? (
-          <ellipse rx={shape.rx} ry={shape.ry} {...paint} />
-        ) : shape.type === 'words' ? (
-          <text
-            className="font-heading italic"
-            textAnchor="middle"
-            fontSize={shape.size}
-            fill={l.fill}
-          >
-            {shape.lines.map((line, i) => (
-              <tspan
-                key={i}
-                x={0}
-                y={shape.size * (0.28 + 1.08 * (i - (shape.lines.length - 1) / 2))}
-              >
-                {line}
-              </tspan>
-            ))}
-          </text>
-        ) : (
-          <path d={shape.d} transform={`translate(${-shape.w / 2} ${-shape.h / 2})`} {...paint} />
-        )}
+        <Breathing loop={l.loop}>
+          {shape.type === 'ellipse' ? (
+            <ellipse rx={shape.rx} ry={shape.ry} {...paint} />
+          ) : shape.type === 'words' ? (
+            <text
+              className="font-heading italic"
+              textAnchor="middle"
+              fontSize={shape.size}
+              fill={l.fill}
+            >
+              {shape.lines.map((line, i) => (
+                <tspan
+                  key={i}
+                  x={0}
+                  y={shape.size * (0.28 + 1.08 * (i - (shape.lines.length - 1) / 2))}
+                >
+                  {line}
+                </tspan>
+              ))}
+            </text>
+          ) : (
+            <path d={shape.d} transform={`translate(${-shape.w / 2} ${-shape.h / 2})`} {...paint} />
+          )}
+        </Breathing>
       </g>
     </g>
   );
+}
+
+/** Grows and settles for as long as it is on the screen. Still with reduced motion. */
+function Breathing({ loop, children }: { loop: RitualLayer['loop']; children: React.ReactNode }) {
+  const ref = React.useRef<SVGGElement>(null);
+  React.useEffect(() => {
+    const still = window.matchMedia?.('(prefers-reduced-motion: reduce)');
+    if (!loop || !ref.current?.animate) return;
+    const { scale, growMs, settleMs } = loop;
+    const running = ref.current.animate(
+      [
+        { transform: 'scale(1)', easing: 'ease-in-out' },
+        {
+          transform: `scale(${scale})`,
+          easing: 'ease-in-out',
+          offset: growMs / (growMs + settleMs),
+        },
+        { transform: 'scale(1)' },
+      ],
+      { duration: growMs + settleMs, iterations: Infinity },
+    );
+    const follow = () => (still?.matches ? running.cancel() : running.play());
+    follow();
+    still?.addEventListener('change', follow);
+    return () => {
+      still?.removeEventListener('change', follow);
+      running.cancel();
+    };
+  }, [loop]);
+  return loop ? <g ref={ref}>{children}</g> : children;
 }
 
 const Mask = ({ state }: { state: number }) => (

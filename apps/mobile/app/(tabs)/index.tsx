@@ -16,6 +16,7 @@ import { HomeSkeleton } from '@/components/home/HomeSkeleton';
 import { CheckInCard } from '@/components/check-in/CheckInCard';
 import { LifeBeyondTraumaCard } from '@/components/home/LifeBeyondTraumaCard';
 import { BookConsultationCard } from '@/components/home/BookConsultationCard';
+import { RitualWaitingCard } from '@/components/home/RitualWaitingCard';
 import { AssessmentEntryCard } from '@/components/home/AssessmentEntryCard';
 import { ReflectionsEntryCard } from '@/components/reflections/ReflectionsEntryCard';
 import { ResourcesOnWebsiteCard } from '@/components/home/ResourcesOnWebsiteCard';
@@ -102,6 +103,8 @@ export default function HomeScreen() {
                 followUpEnabled={features.checkInFollowUp}
               />
             </Animated.View>
+
+            <RitualWaitingCard />
 
             {state.data.checkIn && suggestionsView ? (
               <HomeSuggestions view={suggestionsView} todayPractice={todayPractice} />

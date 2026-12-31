@@ -327,7 +327,25 @@ function Layer({
     return () => move.stop();
   }, [now, x, y, size, opacity, live, jumps, ms, delay, reduceMotion]);
 
-  const { shape } = l;
+  const { loop, shape } = l;
+  const [breath] = useState(() => new Animated.Value(1));
+  useEffect(() => {
+    if (!loop || reduceMotion) return breath.setValue(1);
+    const to = (toValue: number, duration: number) =>
+      Animated.timing(breath, {
+        toValue,
+        duration,
+        easing: Easing.inOut(Easing.ease),
+        useNativeDriver: true,
+      });
+    const running = Animated.loop(
+      Animated.sequence([to(loop.scale, loop.growMs), to(1, loop.settleMs)]),
+    );
+    running.start();
+    return () => running.stop();
+    // Its numbers never change while it is on the screen.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [breath, !loop, reduceMotion]);
   // Room for the line round the edge.
   const room = l.strokeWidth ?? 0;
   const w = (shape.type === 'ellipse' ? 2 * shape.rx : shape.w) + 2 * room;
@@ -348,7 +366,7 @@ function Layer({
         transform: [
           { translateX: Animated.multiply(now.at.x, scale) },
           { translateY: Animated.multiply(now.at.y, scale) },
-          { scale: now.size },
+          { scale: loop ? breath : now.size },
         ],
       }}
     >

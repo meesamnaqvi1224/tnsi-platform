@@ -390,16 +390,7 @@ const requiredUnlessOwnFields = (value: unknown, context: { document?: unknown }
     : 'Required';
 
 /** Without these a ritual does not open, so the Studio asks for them before publishing. */
-const NEEDED = new Set([
-  'eyebrow',
-  'heading',
-  'tagline',
-  'useWhen',
-  'intro',
-  'begin',
-  'lookBack',
-  'label',
-]);
+const NEEDED = new Set(['eyebrow', 'heading', 'tagline', 'useWhen', 'begin', 'label']);
 const words = (name: string, title: string, description?: string) =>
   defineField({
     name,
@@ -477,7 +468,120 @@ export const RITUAL_PICTURE_SCENES = [
   'stone',
   'stone-water',
   'paper-door',
+  'earth-stand',
+  'earth-roots',
+  'earth-stone',
+  'held',
+  'breath',
+  'palms-together',
+  'palms-rub',
+  'palms-open',
+  'palms-warm',
+  'palms-warmer',
+  'palms-gold',
+  'fabric-scent',
+  'fabric',
+  'puff',
+  'puff-small',
+  'door-closed',
+  'door-closed-small',
+  'door-open',
+  'mirror',
+  'heart',
 ] as const;
+
+const momentReminder = (name: string, title: string) =>
+  defineField({
+    name,
+    title,
+    type: 'object',
+    fields: [
+      defineField({ name: 'minutes', title: 'How many minutes', type: 'number' }),
+      defineField({
+        name: 'opens',
+        type: 'string',
+        options: { list: ['start', 'begin', 'quick'] },
+      }),
+      short('heading', 'When it comes, on the "How you\'ll be invited back" screen'),
+      short('title', 'Reminder: first line'),
+      short('body', 'Reminder: second line'),
+    ],
+  });
+
+const circlePart = (name: string, title: string) =>
+  defineField({
+    name,
+    title,
+    type: 'object',
+    fields: [
+      short('label', 'Label by the time'),
+      short('note', 'Small line under the label'),
+      short('at', 'Suggested time', '24-hour, e.g. "07:30".'),
+      short('heading', 'When it comes, on the "How you\'ll be invited back" screen'),
+      short('title', 'Reminder: first line'),
+      short('body', 'Reminder: second line'),
+    ],
+  });
+
+/** A morning and an evening reminder, in place of the others. See ritual-circle.ts in core. */
+const circleField = defineField({
+  name: 'circle',
+  title: 'Morning and evening',
+  type: 'object',
+  description: 'For a ritual done in two parts. Used in place of the reminders below.',
+  fields: [
+    circlePart('evening', 'Evening'),
+    circlePart('morning', 'Morning'),
+    defineField({
+      name: 'days',
+      title: 'Which days',
+      type: 'object',
+      fields: [
+        short('text', 'Question'),
+        list('options', 'Choices', 'ritualCircleDays', [
+          short('id', 'Id', 'Do not change it.'),
+          short('label', 'Choice'),
+          defineField({ name: 'weekdaysOnly', type: 'boolean' }),
+        ]),
+      ],
+    }),
+    defineField({
+      name: 'again',
+      title: 'If they miss one',
+      type: 'object',
+      fields: [
+        short('text', 'Question'),
+        list('options', 'Choices', 'ritualCircleAgain', [
+          short('id', 'Id', 'Do not change it.'),
+          short('label', 'Choice'),
+          defineField({
+            name: 'minutes',
+            title: 'Send it once more after this many minutes',
+            type: 'number',
+          }),
+        ]),
+      ],
+    }),
+    words('text', 'Small line under the choices'),
+    defineField({ name: 'forDays', title: 'Stop after this many days', type: 'number' }),
+    defineField({
+      name: 'missedDay',
+      title: 'The morning after a missed day',
+      type: 'object',
+      fields: [
+        short('heading', 'When it comes'),
+        short('title', 'Reminder: first line'),
+        short('body', 'Reminder: second line'),
+      ],
+    }),
+    defineField({
+      name: 'ended',
+      title: 'When they stop',
+      type: 'object',
+      fields: [short('title', 'Reminder: first line'), short('body', 'Reminder: second line')],
+    }),
+  ],
+});
 
 /** Everything a ritual says, screen by screen. See packages/core/src/exercises/ritual.ts. */
 const ritualField = defineField({
@@ -495,14 +599,32 @@ const ritualField = defineField({
     short('eyebrow', 'Small heading', 'e.g. "Safety · Ritual".'),
     short('tagline', 'Italic line under the title'),
     words('useWhen', 'When to use it'),
-    words('intro', 'Opening box'),
+    words('intro', 'Opening box', 'Empty if there is no box.'),
     list('outline', 'Numbered steps on the first screen', 'ritualOutlineRow', [
       short('title', 'Step'),
       short('time', 'Time'),
+      short('mark', 'Letter instead of the number'),
     ]),
+    words('outlineNote', 'Small line under the steps'),
+    words('outlineBox', 'Box under the steps'),
+    defineField({
+      name: 'opensWith',
+      title: 'Screen before the first step',
+      type: 'object',
+      fields: [
+        short('to', 'The screen it opens', 'Leave as it is.'),
+        defineField({ name: 'once', title: 'Only the first time', type: 'boolean' }),
+      ],
+    }),
     short('begin', 'Begin button'),
     short('short', 'Short version button', 'Empty if there is no short version.'),
     short('lookBack', 'Look-back link', 'e.g. "Later that day". Empty if there is no look-back.'),
+    defineField({
+      name: 'lookBackButton',
+      title: 'The look-back is a button, not a link',
+      type: 'boolean',
+    }),
+    short('remindersLink', 'Reminders link, if different'),
     defineField({
       name: 'link',
       title: 'Another link on the first screen',
@@ -546,6 +668,7 @@ const ritualField = defineField({
               fields: [
                 short('when', 'Only show when', 'Leave as it is.'),
                 words('text', 'Heading'),
+                short('eyebrow', 'Small heading, if different'),
               ],
             }),
             defineField({
@@ -572,6 +695,7 @@ const ritualField = defineField({
                           'text',
                           'label',
                           'quote',
+                          'box',
                           'line',
                           'link',
                           'notice',
@@ -580,12 +704,20 @@ const ritualField = defineField({
                           'picture',
                           'guide',
                           'points',
+                          'taps',
+                          'date',
+                          'count',
+                          'time',
                           'button',
                           'choice',
                           'toggle',
                           'input',
                           'counts',
                           'answers',
+                          'slip',
+                          'signed-slip',
+                          'ticks',
+                          'next-time',
                         ],
                       },
                     }),
@@ -611,11 +743,25 @@ const ritualField = defineField({
                     }),
                     words('start', 'Words in the box before they choose'),
                     short('startWord', 'Word used in the gold box before they choose'),
-                    defineField({ name: 'columns', type: 'number', options: { list: [1, 2, 3] } }),
+                    defineField({
+                      name: 'columns',
+                      type: 'number',
+                      options: { list: [1, 2, 3, 4] },
+                    }),
                     list('options', 'Choices', 'ritualOption', [
                       short('id', 'Id', 'Do not change it.'),
                       short('label', 'Choice'),
                       words('message', 'Words shown when chosen'),
+                      short('answer', 'Words when shown back, if different'),
+                    ]),
+                    defineField({
+                      name: 'quotes',
+                      title: 'The choices are words to say',
+                      type: 'boolean',
+                    }),
+                    list('starts', 'Already chosen when the screen opens', 'ritualStart', [
+                      short('when', 'Only when', 'Leave as it is.'),
+                      short('option', 'Choice', 'Leave as it is.'),
                     ]),
                     defineField({
                       name: 'remember',
@@ -668,6 +814,49 @@ const ritualField = defineField({
                       ],
                     }),
                     defineField({ name: 'numbered', title: 'Numbered list', type: 'boolean' }),
+                    defineField({
+                      name: 'plain',
+                      title: 'Message without the gold outline. Choice: its words without a box',
+                      type: 'boolean',
+                    }),
+                    defineField({ name: 'big', title: 'Large list', type: 'boolean' }),
+                    defineField({
+                      name: 'marks',
+                      title: 'Large letters instead of numbers, one for each line',
+                      type: 'array',
+                      of: [defineArrayMember({ type: 'string' })],
+                    }),
+                    defineField({
+                      name: 'filled',
+                      title: 'Words in a filled box, a line under each',
+                      type: 'boolean',
+                    }),
+                    short('again', 'Count: button the second time'),
+                    short('during', 'Count: words while it counts'),
+                    short('note', 'Small line under it'),
+                    short('end', 'Count: what a screen reader says at the end'),
+                    defineField({
+                      name: 'messages',
+                      title: 'Words for none tapped, one tapped, and so on',
+                      type: 'array',
+                      of: [defineArrayMember({ type: 'string' })],
+                    }),
+                    list('items', 'Answers to show back', 'ritualAnswer', [
+                      short('label', 'Name', "Empty uses the question's own words."),
+                      defineField({
+                        name: 'from',
+                        title: 'The first of these with an answer',
+                        type: 'array',
+                        of: [defineArrayMember({ type: 'string' })],
+                        description: 'Leave as it is.',
+                      }),
+                      words(
+                        'otherwise',
+                        'Words if there is no answer',
+                        'Empty leaves the line out.',
+                      ),
+                      defineField({ name: 'quote', title: 'Words to say', type: 'boolean' }),
+                    ]),
                     short('to', 'The screen this button opens', 'Leave as it is.'),
                     short('label', 'Small words on the card'),
                     short('picture', 'The picture these words go with', 'Leave as it is.'),
@@ -678,6 +867,31 @@ const ritualField = defineField({
                     short('prefillFrom', 'Starts with what they wrote in this box'),
                     short('name', "Link: the ritual's name. Card: its small gold name"),
                     short('slug', "Link: the ritual's slug"),
+                    defineField({
+                      name: 'look',
+                      title: 'How the choices look',
+                      type: 'string',
+                      options: { list: ['rows', 'dropdown'] },
+                    }),
+                    short('ownOption', 'The choice their own words count as', 'Leave as it is.'),
+                    defineField({
+                      name: 'weekly',
+                      title: 'One choice for each week, moving on by itself',
+                      type: 'boolean',
+                    }),
+                    defineField({ name: 'tall', title: 'A taller writing box', type: 'boolean' }),
+                    defineField({ name: 'link', title: 'A link, not a button', type: 'boolean' }),
+                    short('signText', 'Slip: over the signing space'),
+                    short('typeText', 'Slip: over the box for a name'),
+                    short('typeWhen', 'Slip: ask for a name when', 'Leave as it is.'),
+                    short('clearText', 'Slip: the link that clears the signature'),
+                    short('signed', 'Slip: the word by the signature'),
+                    short('otherwise', 'Slip: the words if they wrote none'),
+                    defineField({
+                      name: 'last',
+                      title: 'Slip: show the newest one from before',
+                      type: 'boolean',
+                    }),
                     list('counts', 'Breath counts', 'ritualCount', [
                       short('label', 'Label'),
                       short('number', 'Number'),
@@ -695,9 +909,18 @@ const ritualField = defineField({
               short('text', 'Button'),
               short('to', 'The screen it opens', 'Leave as it is.'),
               defineField({ name: 'second', title: 'The second button', type: 'boolean' }),
+              defineField({ name: 'above', title: 'Over the main button', type: 'boolean' }),
+              defineField({ name: 'link', title: 'A link, not a button', type: 'boolean' }),
               short('when', 'Only show when', 'Leave as it is.'),
               short('clears', 'Opens this choice again, empty', 'Leave as it is.'),
             ]),
+            defineField({
+              name: 'canStop',
+              title: 'Short version: show "I need to stop". Look-back: keep "Not now" once chosen',
+              type: 'boolean',
+              initialValue: true,
+            }),
+            short('resumeAt', 'Where "Carry on" leads after a pause here', 'Leave as it is.'),
             defineField({ name: 'shade', title: 'Darkness (0 to 4)', type: 'number' }),
           ],
         }),
@@ -709,6 +932,37 @@ const ritualField = defineField({
       type: 'object',
       description: 'Reminders must never name the ritual or say what it is for.',
       fields: [
+        words('heading', 'Heading, if different'),
+        words('note', 'Words in the box at the end'),
+        words('footnote', 'Small line above the button'),
+        words('setNote', 'Small line above the button once they are set'),
+        defineField({
+          name: 'askOnce',
+          title: 'The finish offers reminders only until they are set',
+          type: 'boolean',
+        }),
+        circleField,
+        defineField({
+          name: 'moment',
+          title: 'Something coming up',
+          type: 'object',
+          description: 'One reminder before a day and time they set, and one after.',
+          fields: [
+            short('text', 'Question'),
+            words('start', 'Words in the box before they choose'),
+            list('options', 'Choices', 'ritualMomentOption', [
+              short('id', 'Id', 'Do not change it.'),
+              short('label', 'Choice'),
+              words('message', 'Words shown when chosen'),
+              defineField({ name: 'asks', title: 'Shows the day and time', type: 'boolean' }),
+            ]),
+            short('dayLabel', 'Label by the day'),
+            short('timeLabel', 'Label by the time'),
+            defineField({ name: 'boxed', title: 'First words in a box', type: 'boolean' }),
+            momentReminder('before', 'Before it'),
+            momentReminder('after', 'After it'),
+          ],
+        }),
         defineField({
           name: 'daily',
           title: 'Repeating reminder',
@@ -717,6 +971,12 @@ const ritualField = defineField({
             short('text', 'Heading over the choices'),
             words('start', 'Words in the box before they choose'),
             defineField({ name: 'opens', type: 'string', options: { list: ['start', 'quick'] } }),
+            short('fixed', 'Small line under it, if there is no question', 'e.g. "For two weeks".'),
+            defineField({
+              name: 'skipIfDone',
+              title: 'Not on a day they have already done it',
+              type: 'boolean',
+            }),
             defineField({
               name: 'forDays',
               title: 'Stop after this many days',
@@ -746,6 +1006,7 @@ const ritualField = defineField({
               list('times', 'Suggested times', 'ritualTime', [
                 short('label', 'Label'),
                 short('at', 'Time', '24-hour, e.g. "07:00".'),
+                short('note', 'Small line under the label'),
               ]),
             ]),
           ],
@@ -762,11 +1023,14 @@ const ritualField = defineField({
               type: 'string',
               options: { list: ['look-back', 'quick'] },
             }),
+            defineField({ name: 'first', title: 'Asked before the daily one', type: 'boolean' }),
+            short('laterWhen', 'The answer that makes it a day later', 'Leave as it is.'),
             list('options', 'Choices', 'ritualLookBackOption', [
               short('id', 'Id', 'Do not change it.'),
               short('label', 'Choice'),
               words('message', 'Words shown when chosen'),
               short('timeLabel', 'Label by the time'),
+              short('timeNote', 'Small line under the label'),
               short('at', 'Suggested time', '24-hour, e.g. "19:30".'),
               defineField({
                 name: 'day',
@@ -774,6 +1038,13 @@ const ritualField = defineField({
                 options: { list: ['today', 'tomorrow', 'chosen'] },
               }),
               defineField({ name: 'inDays', title: 'Or this many days later', type: 'number' }),
+              defineField({
+                name: 'minutes',
+                title: 'Or this many minutes after',
+                type: 'number',
+              }),
+              short('laterLabel', 'Choice when it is a day later'),
+              defineField({ name: 'hidden', title: 'Never offered', type: 'boolean' }),
               short('ifPassed', 'If that time has passed, use this choice instead'),
               short('heading', 'When it comes'),
               short('title', 'Reminder: first line'),

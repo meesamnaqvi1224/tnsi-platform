@@ -67,7 +67,7 @@ describe('Unsubscribe Ritual', () => {
 
   it('“Choose something smaller” goes back with nothing chosen', () => {
     let visit = newVisit(ritual, emptyRitualKept(), 'choose');
-    const answers = chooseOption(screen('choose'), visit.answers, 'what', 'an-expectation');
+    const answers = chooseOption(ritual, screen('choose'), visit.answers, 'what', 'an-expectation');
     visit = moveTo(ritual, { ...visit, answers: { ...answers, kept: 'x' } }, 'not-yet');
     const { main, second } = ritualButtons(ritual, screen('not-yet'), visit.answers, true);
     expect([main, second]).toEqual([

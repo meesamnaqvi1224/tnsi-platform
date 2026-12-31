@@ -28,12 +28,16 @@ import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/d
 import {
   backFrom,
   boldParts,
+  boxWords,
+  circleCards,
+  circleChoice,
   chosenOptions,
   choiceFromSaved,
   choiceMessage,
   chooseDaily,
   chooseLookBack,
   chooseOption,
+  fullDate,
   isPictureDone,
   isShown,
   keepFromScreen,
@@ -41,37 +45,53 @@ import {
   litLights,
   localDay,
   lookBackDone,
+  momentReminders,
+  offersItNow,
+  asksForMoment,
+  ritualDone,
   lookBackMoved,
   markPicture,
   movePicture,
   moveTo,
   newVisit,
+  nextMorning,
   parseRitualKept,
   parseSavedReminders,
   pauseVisit,
   pictureSpoken,
   pictureWords,
+  plannedReminders,
   placeAfterBegin,
   placeToOpen,
   quoteLines,
   reminderProblem,
+  remindersFor,
+  resumeVisit,
   RITUAL_COLORS as C,
   RITUAL_INPUT_MAX,
   RITUAL_SHADES,
   RITUAL_TEXT as T,
   ritualButtons,
   ritualScreen,
+  saveCircleReminders,
   saveReminders,
   sceneHasSoftButton,
+  screenEyebrow,
   screenHeading,
   switchToggle,
+  tapCount,
+  tickedLines,
+  tickLine,
+  type ReminderProblem,
   wordOnCard,
+  writeWords,
   writtenAnswers,
   type GuidedExercise,
   type Ritual,
   type RitualAnswers,
   type RitualBlock,
   type RitualButton,
+  type RitualCircle,
   type RitualHand,
   type RitualKept,
   type RitualPicture as Picture,
@@ -80,6 +100,7 @@ import {
   type SavedReminders,
 } from '@tnsi/core';
 import { RitualPicture } from './RitualPicture';
+import { RitualSlip, SignedSlip } from './RitualSlip';
 import { useApiClient } from '@/hooks/useApiClient';
 import { markReminderOpened } from '@/hooks/useRitualReminders';
 import { stepBack } from '@/lib/practices-back';
@@ -121,6 +142,9 @@ export function RitualScreens({
     parseSavedReminders(readRitual(member, slug)?.reminders, ritual.reminders),
   );
   const recorded = useRef(false);
+  /** They said no to notifications, so what is due waits on the app's first screen instead. */
+  const [refused, setRefused] = useState(false);
+  const { circle } = ritual.reminders;
   const scrollRef = useRef<ScrollView>(null);
   const headingRef = useRef<Text>(null);
   useHideTabBar();
@@ -170,23 +194,35 @@ export function RitualScreens({
   };
 
   const follow = (to: RitualButton['to'], clears?: string) => {
-    if (to === 'resume') return setVisit((v) => ({ ...v, paused: false }));
+    if (to === 'resume') return setVisit((v) => resumeVisit(ritual, v));
     if (to === 'begin') {
-      const next = placeAfterBegin(ritual, kept.seenWhy);
+      const next = placeAfterBegin(ritual, kept);
       keep({ seenWhy: true });
       didItToday();
       return setVisit((v) => moveTo(ritual, v, next));
     }
-    const now = keep();
+    const isDone =
+      (to === 'start' && screen?.role === 'quick') ||
+      ritual.screens.find((s) => s.id === to)?.role === 'finish';
+    const now = keep(isDone ? { doneOn: localDay(new Date()) } : {});
+    if (isDone && saved?.circle) void changeReminders(ritualDone(saved, new Date()));
     if (to === 'start') {
       if (screen?.role === 'quick') complete();
       recorded.current = false;
       return setVisit(newVisit(ritual, now));
     }
-    if (ritual.screens.find((s) => s.id === to)?.role === 'finish') complete();
+    if (ritual.screens.find((s) => s.id === to)?.role === 'finish') {
+      complete();
+      if (saved?.daily && ritual.reminders.daily.skipIfDone) {
+        void changeReminders(ritualDone(saved, new Date()));
+      }
+    }
     if (ritual.screens.find((s) => s.id === to)?.role === 'quick') didItToday();
-    if (saved?.lookBack && ritual.screens.find((s) => s.id === to)?.role === 'look-back-end') {
-      void changeReminders(lookBackDone(saved));
+    if (
+      (saved?.lookBack || saved?.moment || saved?.circle) &&
+      ritual.screens.find((s) => s.id === to)?.role === 'look-back-end'
+    ) {
+      void changeReminders(lookBackDone(saved, new Date()));
     }
     setVisit((v) => moveTo(ritual, v, to, clears));
   };
@@ -206,8 +242,10 @@ export function RitualScreens({
   /** While a finger is on a picture, the page stays still and a swipe does not go back. */
   const [touching, setTouching] = useState(false);
   const onTouching = (now: boolean) => {
+    // Straight to the page first: a quick finger would scroll it before the screen is drawn again.
+    scrollRef.current?.setNativeProps({ scrollEnabled: !now });
     setTouching(now);
-    navigation.setOptions({ gestureEnabled: !now });
+    if (Platform.OS === 'ios') navigation.setOptions({ gestureEnabled: !now });
   };
 
   // The phone's own back button does what Back does.
@@ -241,23 +279,54 @@ export function RitualScreens({
   let body: React.ReactNode;
   let footer: React.ReactNode;
 
+  if (visit.place === 'reminders' && !visit.paused && circle) {
+    return (
+      <CircleReminderScreen
+        ritual={ritual}
+        circle={circle}
+        saved={saved}
+        done={kept.doneOn}
+        shell={(content, buttons) => (
+          <Shell scrollRef={scrollRef} onBack={back}>
+            {{ body: content, footer: buttons }}
+          </Shell>
+        )}
+        heading={heading(ritual.reminders.heading ?? T.reminders.heading)}
+        onSaved={async (next, allowed) => {
+          setRefused(!allowed);
+          await changeReminders(next);
+          setVisit((v) => moveTo(ritual, v, 'reminders-set'));
+        }}
+        onNotNow={() => {
+          // This is also how they stop them.
+          if (saved) void changeReminders(null);
+          follow('start');
+        }}
+      />
+    );
+  }
   if (visit.place === 'reminders' && !visit.paused) {
     return (
       <ReminderScreen
         ritual={ritual}
+        answers={visit.answers}
         saved={saved}
         shell={(content, buttons) => (
           <Shell scrollRef={scrollRef} onBack={back}>
             {{ body: content, footer: buttons }}
           </Shell>
         )}
-        heading={heading(T.reminders.heading)}
+        heading={heading(ritual.reminders.heading ?? T.reminders.heading)}
         onSaved={async (next) => {
           await changeReminders(next);
           if (next) setVisit((v) => moveTo(ritual, v, 'reminders-set'));
           else setVisit(newVisit(ritual, kept));
         }}
-        onNotNow={() => follow('start')}
+        onNotNow={() => {
+          // With no "No thank you" to choose, this is how they stop them.
+          if (saved && ritual.reminders.daily.fixed) void changeReminders(null);
+          follow('start');
+        }}
       />
     );
   }
@@ -266,10 +335,39 @@ export function RitualScreens({
       <>
         <Eyebrow>{T.reminders.setEyebrow}</Eyebrow>
         {heading(T.reminders.setHeading)}
-        {saved ? <ReminderCards ritual={ritual} saved={saved} /> : null}
+        {refused && ritual.reminders.note ? (
+          <View style={[styles.box, styles.gold]}>
+            <Words live>{ritual.reminders.note}</Words>
+          </View>
+        ) : null}
+        {saved ? <ReminderCards ritual={ritual} answers={visit.answers} saved={saved} /> : null}
       </>
     );
-    footer = <MainButton label={T.done} onPress={() => follow('start')} />;
+    const now = saved && offersItNow(ritual.reminders, saved, new Date());
+    footer = (
+      <>
+        <Footnote text={ritual.reminders.setNote} />
+        <MainButton label={T.done} onPress={() => follow('start')} />
+        {now === 'quick' && ritual.short ? (
+          <SecondButton
+            label={ritual.short}
+            onPress={() => follow(ritualScreen(ritual, 'quick').id)}
+          />
+        ) : null}
+        {now === 'start' ? (
+          <SecondButton label={ritual.begin} onPress={() => follow('begin')} />
+        ) : null}
+        {now === 'begin' ? (
+          <SecondButton
+            label={ritual.begin}
+            onPress={() => {
+              didItToday();
+              follow(placeToOpen(ritual, 'begin'));
+            }}
+          />
+        ) : null}
+      </>
+    );
   } else if (screen === null) {
     const why = (
       <TextLink label={T.whyThisHelps} onPress={() => follow(ritualScreen(ritual, 'why').id)} />
@@ -283,14 +381,20 @@ export function RitualScreens({
           {ritual.tagline}
         </Words>
         <Words color={C.soft}>{ritual.useWhen}</Words>
-        <View style={[styles.box, { backgroundColor: shade.box }]}>
-          <Bold text={ritual.intro} />
-        </View>
+        {ritual.intro ? (
+          <View style={[styles.box, { backgroundColor: shade.box }]}>
+            <Bold text={ritual.intro} />
+          </View>
+        ) : null}
         <View style={[styles.box, styles.outline, { backgroundColor: shade.box }]}>
           {ritual.outline.map((row, i) => (
             <View key={row.title} style={[styles.outlineRow, i > 0 && styles.outlineRuled]}>
-              <Words color={C.gold} style={styles.outlineNumber}>
-                {i + 1}
+              <Words
+                size={row.mark ? 20 : undefined}
+                color={C.gold}
+                style={row.mark ? [styles.serif, styles.outlineMark] : styles.outlineNumber}
+              >
+                {row.mark ?? i + 1}
               </Words>
               <Words size={16} style={styles.flex}>
                 {row.title}
@@ -301,11 +405,26 @@ export function RitualScreens({
             </View>
           ))}
         </View>
+        {ritual.outlineNote ? <Words color={C.soft}>{ritual.outlineNote}</Words> : null}
+        {ritual.outlineBox ? (
+          <View style={[styles.box, { backgroundColor: shade.box }]}>
+            <Bold text={ritual.outlineBox} />
+          </View>
+        ) : null}
       </>
     );
     footer = (
       <>
+        {ritual.remindersLink ? (
+          <TextLink label={ritual.remindersLink} onPress={() => follow('reminders')} />
+        ) : null}
         <MainButton label={ritual.begin} onPress={() => follow('begin')} />
+        {ritual.lookBack && ritual.lookBackButton ? (
+          <SecondButton
+            label={ritual.lookBack}
+            onPress={() => follow(ritualScreen(ritual, 'look-back').id)}
+          />
+        ) : null}
         {ritual.short ? (
           <SecondButton
             label={ritual.short}
@@ -313,7 +432,7 @@ export function RitualScreens({
           />
         ) : null}
         <View style={styles.links}>
-          {ritual.lookBack ? (
+          {ritual.lookBackButton ? null : ritual.lookBack ? (
             <TextLink
               label={ritual.lookBack}
               onPress={() => follow(ritualScreen(ritual, 'look-back').id)}
@@ -324,12 +443,16 @@ export function RitualScreens({
           {ritual.link ? (
             <TextLink label={ritual.link.text} onPress={() => follow(ritual.link!.to)} />
           ) : null}
-          <TextLink label={T.myReminders} onPress={() => follow('reminders')} />
+          {ritual.remindersLink ? null : (
+            <TextLink label={T.myReminders} onPress={() => follow('reminders')} />
+          )}
         </View>
       </>
     );
   } else {
-    const buttons = ritualButtons(ritual, screen, visit.answers, true);
+    const isSet = !!saved && plannedReminders(ritual.reminders, saved, new Date()).length > 0;
+    const canRemind = !(ritual.reminders.askOnce && isSet);
+    const buttons = ritualButtons(ritual, screen, visit.answers, canRemind);
     if (screen.role === 'step') {
       right = (
         <View style={styles.headerRight}>
@@ -351,7 +474,7 @@ export function RitualScreens({
     }
     body = (
       <>
-        <Eyebrow>{screen.eyebrow}</Eyebrow>
+        <Eyebrow>{screenEyebrow(screen, visit.answers)}</Eyebrow>
         {heading(screenHeading(screen, visit.answers))}
         <Blocks
           key={screen.id}
@@ -362,6 +485,7 @@ export function RitualScreens({
           setAnswers={setAnswers}
           onTouching={onTouching}
           onGo={(to) => follow(to)}
+          saved={saved}
           onLink={(to) =>
             router.push({ pathname: '/practices/exercise/[slug]', params: { slug: to } })
           }
@@ -374,6 +498,15 @@ export function RitualScreens({
           <Words size={14} color={C.soft}>
             {screen.note}
           </Words>
+        ) : null}
+        {buttons.linksAbove.map((l) => (
+          <TextLink key={l.label} label={l.label} onPress={() => follow(l.to, l.clears)} />
+        ))}
+        {buttons.above ? (
+          <SecondButton
+            label={buttons.above.label}
+            onPress={() => follow(buttons.above!.to, buttons.above!.clears)}
+          />
         ) : null}
         {buttons.main ? (
           <MainButton
@@ -388,6 +521,9 @@ export function RitualScreens({
             onPress={() => follow(buttons.second!.to, buttons.second!.clears)}
           />
         ) : null}
+        {buttons.links.map((l) => (
+          <TextLink key={l.label} label={l.label} onPress={() => follow(l.to, l.clears)} />
+        ))}
         {buttons.canStop ? <TextLink label={T.needToStop} onPress={pause} /> : null}
       </>
     );
@@ -401,7 +537,13 @@ export function RitualScreens({
       still={touching}
       background={shade.background}
       progress={
-        screen?.role === 'step' ? { n: screen.step!, total: ritual.outline.length } : undefined
+        screen?.role === 'step'
+          ? {
+              n: screen.step!,
+              total: ritual.outline.length,
+              marks: ritual.outline.map((o) => o.mark),
+            }
+          : undefined
       }
     >
       {{ body, footer }}
@@ -433,7 +575,7 @@ function Shell({
   scrollRef: React.RefObject<ScrollView | null>;
   onBack: () => void;
   right?: React.ReactNode;
-  progress?: { n: number; total: number };
+  progress?: { n: number; total: number; marks: (string | null)[] };
   background?: string;
   /** Holds the page still while a finger is on a picture. */
   still?: boolean;
@@ -467,7 +609,18 @@ function Shell({
             accessibilityValue={{ min: 0, max: progress.total, now: progress.n }}
           >
             {Array.from({ length: progress.total }, (_, i) => (
-              <View key={i} style={[styles.segment, i < progress.n && styles.segmentOn]} />
+              <View key={i} style={styles.segmentPart}>
+                {progress.marks[i] ? (
+                  <Words
+                    size={17}
+                    color={i < progress.n ? C.gold : C.placeholder}
+                    style={[styles.serif, styles.center]}
+                  >
+                    {progress.marks[i]}
+                  </Words>
+                ) : null}
+                <View style={[styles.segment, i < progress.n && styles.segmentOn]} />
+              </View>
             ))}
           </View>
         ) : null}
@@ -625,9 +778,72 @@ const TextLink = ({ label, onPress }: { label: string; onPress: () => void }) =>
   </Pressable>
 );
 
-/** The words under a choice, read out when they change. */
-const Message = ({ text, boxColour }: { text: string | null; boxColour: string }) =>
+/** Small words over the buttons. */
+const Footnote = ({ text }: { text: string | null }) =>
   text ? (
+    <Words size={14} color={C.soft}>
+      {text}
+    </Words>
+  ) : null;
+
+/** Ten seconds, only if they want it. A screen reader hears when it starts and when it ends. */
+function CountDown({ block: b }: { block: Extract<RitualBlock, { type: 'count' }> }) {
+  const [left, setLeft] = useState<number | null>(null);
+  useEffect(() => {
+    if (!left) return;
+    const timer = setTimeout(() => {
+      setLeft(left - 1);
+      if (left === 1) AccessibilityInfo.announceForAccessibility(b.end);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [left, b.end]);
+  return (
+    <View style={styles.countDown}>
+      {left ? (
+        <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden>
+          <Words size={60} color={C.gold} style={[styles.serif, styles.center]}>
+            {left}
+          </Words>
+          <Words style={styles.center}>{b.during}</Words>
+        </View>
+      ) : (
+        <Pressable
+          accessibilityRole="button"
+          onPress={() => {
+            setLeft(10);
+            AccessibilityInfo.announceForAccessibility(b.during);
+          }}
+          style={({ pressed }) => [styles.second, styles.gold, pressed && styles.pressed]}
+        >
+          <Words size={16} color={C.gold} style={styles.center}>
+            {left === null ? b.text : b.again}
+          </Words>
+        </Pressable>
+      )}
+      {!left && (
+        <Words size={14} color={C.soft} style={styles.center}>
+          {b.note}
+        </Words>
+      )}
+    </View>
+  );
+}
+
+/** The words under a choice, read out when they change. */
+const Message = ({
+  text,
+  boxColour,
+  plain = false,
+}: {
+  text: string | null;
+  boxColour: string;
+  plain?: boolean;
+}) =>
+  text && plain ? (
+    <Words size={14} color={C.soft} live>
+      {text}
+    </Words>
+  ) : text ? (
     <View style={[styles.box, { backgroundColor: boxColour }]}>
       <Words live>{text}</Words>
     </View>
@@ -641,6 +857,7 @@ function Option({
   boxColour,
   style,
   toggle = false,
+  quote = false,
   name,
 }: {
   label: string;
@@ -651,6 +868,8 @@ function Option({
   boxColour: string;
   style?: object;
   toggle?: boolean;
+  /** Words to say, written like them. */
+  quote?: boolean;
 }) {
   return (
     <Pressable
@@ -660,10 +879,97 @@ function Option({
       accessibilityState={toggle ? { checked: on } : { selected: on }}
       style={[styles.option, on && [styles.optionOn, { backgroundColor: boxColour }], style]}
     >
-      <Words size={14} style={[styles.center, on && styles.bold]}>
-        {label}
-      </Words>
+      {quote ? (
+        <Words size={19} style={[styles.serif, styles.italic, styles.quoteOption]}>
+          {label}
+        </Words>
+      ) : (
+        <Words size={14} style={[styles.center, on && styles.bold]}>
+          {label}
+        </Words>
+      )}
     </Pressable>
+  );
+}
+
+/** A circle to tick, with the words beside it. `role`: one of several, or each on its own. */
+function TickRow({
+  label,
+  on,
+  onPress,
+  boxColour,
+  role,
+}: {
+  label: string;
+  on: boolean;
+  onPress: () => void;
+  boxColour: string;
+  role: 'radio' | 'checkbox';
+}) {
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole={role}
+      accessibilityState={{ checked: on }}
+      style={[
+        styles.option,
+        styles.tickRow,
+        on && [styles.optionOn, styles.tickRowOn, { backgroundColor: boxColour }],
+      ]}
+    >
+      <View style={styles.tick}>{on ? <Icon name="check" size={13} color={C.gold} /> : null}</View>
+      <Words style={styles.flex}>{label}</Words>
+    </Pressable>
+  );
+}
+
+/** One box with what is chosen, which opens the whole list under it. */
+function DropDown({
+  label,
+  options,
+  value,
+  onChange,
+  boxColour,
+}: {
+  label: string;
+  options: readonly { id: string; label: string }[];
+  value: string | undefined;
+  onChange: (id: string) => void;
+  boxColour: string;
+}) {
+  const [open, setOpen] = useState(false);
+  const chosen = options.find((o) => o.id === value)?.label ?? '';
+  return (
+    <View style={styles.gap}>
+      <Words style={styles.bold}>{label}</Words>
+      <Pressable
+        onPress={() => setOpen((o) => !o)}
+        accessibilityRole="button"
+        accessibilityLabel={`${label}, ${chosen}`}
+        accessibilityState={{ expanded: open }}
+        style={[styles.option, styles.dropDown, { backgroundColor: boxColour }]}
+      >
+        <Words size={16} style={styles.flex}>
+          {chosen}
+        </Words>
+        <Icon name={open ? 'chevronUp' : 'chevronDown'} size={16} color={C.text} />
+      </Pressable>
+      {open
+        ? options.map((o) => (
+            <TickRow
+              key={o.id}
+              role="radio"
+              label={o.label}
+              on={o.id === value}
+              boxColour={boxColour}
+              onPress={() => {
+                onChange(o.id);
+                setOpen(false);
+              }}
+            />
+          ))
+        : null}
+    </View>
   );
 }
 
@@ -683,9 +989,9 @@ function useReduceMotion(): boolean {
 function useColumns() {
   const { fontScale } = useWindowDimensions();
   const fewer = fontScale >= 1.7 ? 2 : fontScale >= 1.3 ? 1 : 0;
-  return (columns: 1 | 2 | 3): object => {
+  return (columns: 1 | 2 | 3 | 4): object => {
     const fit = Math.max(1, columns - fewer);
-    return { flexBasis: fit === 1 ? '100%' : fit === 2 ? '45%' : '29%' };
+    return { flexBasis: fit === 1 ? '100%' : fit === 2 ? '45%' : fit === 3 ? '29%' : '21%' };
   };
 }
 
@@ -700,6 +1006,7 @@ function Blocks({
   onTouching,
   onGo,
   onLink,
+  saved,
 }: {
   ritual: Ritual;
   screen: RitualScreen;
@@ -709,6 +1016,7 @@ function Blocks({
   onTouching: (touching: boolean) => void;
   onGo: (to: string) => void;
   onLink: (slug: string) => void;
+  saved: SavedReminders | null;
 }) {
   const column = useColumns();
   const reduceMotion = useReduceMotion();
@@ -732,14 +1040,31 @@ function Blocks({
         return <Words style={[styles.bold, styles.label]}>{b.text}</Words>;
       case 'quote':
         return (
-          <View style={styles.quote}>
-            {quoteLines(ritual, b.lines, answers).map((line) => (
-              <Words key={line} size={23} style={[styles.serif, styles.italic]} live>
-                {line}
-              </Words>
+          <View style={[styles.quote, b.filled && [styles.filled, { backgroundColor: boxColour }]]}>
+            {quoteLines(ritual, b.lines, answers).map((line, i) => (
+              <View
+                key={line}
+                style={b.filled && [styles.filledLine, i > 0 && styles.outlineRuled]}
+              >
+                <Words
+                  size={b.size === 'small' || (b.size === 'large' && i > 0) ? 19 : 23}
+                  style={[styles.serif, styles.italic]}
+                  live
+                >
+                  {line}
+                </Words>
+              </View>
             ))}
           </View>
         );
+      case 'box': {
+        const text = boxWords(ritual, b.text, answers);
+        return text ? (
+          <View style={[styles.box, { backgroundColor: boxColour }]}>
+            <Bold text={text} />
+          </View>
+        ) : null;
+      }
       case 'line':
         return (
           <View style={styles.line}>
@@ -816,11 +1141,61 @@ function Blocks({
       }
       case 'notice':
         return (
-          <View style={[styles.box, styles.gold]}>
+          <View style={[styles.box, b.plain ? styles.plain : styles.gold]}>
             <Bold text={b.text} />
           </View>
         );
       case 'points':
+        if (b.marks) {
+          return (
+            <View style={styles.bigPoints}>
+              {b.lines.map((line, i) => (
+                <View key={line} style={styles.bigPoint} accessible>
+                  <View
+                    style={styles.mark}
+                    importantForAccessibility="no-hide-descendants"
+                    accessibilityElementsHidden
+                  >
+                    <Words size={42} color={C.gold} style={styles.serif}>
+                      {b.marks![i]}
+                    </Words>
+                  </View>
+                  <View style={styles.flex}>
+                    {boldParts(line).map((p) =>
+                      p.bold ? (
+                        <Words key={p.text} size={21} style={styles.serif}>
+                          {p.text.trim()}
+                        </Words>
+                      ) : (
+                        <Words key={p.text} color={C.soft}>
+                          {p.text.trim()}
+                        </Words>
+                      ),
+                    )}
+                  </View>
+                </View>
+              ))}
+            </View>
+          );
+        }
+        if (b.big) {
+          return (
+            <View style={styles.bigPoints}>
+              {b.lines.map((line, i) => (
+                <View key={line} style={styles.bigPoint} accessible>
+                  <View style={styles.bigNumber}>
+                    <Words color={C.gold} style={styles.bold}>
+                      {i + 1}
+                    </Words>
+                  </View>
+                  <View style={styles.flex}>
+                    <Bold text={line} size={21} style={styles.serif} />
+                  </View>
+                </View>
+              ))}
+            </View>
+          );
+        }
         return (
           <View
             style={
@@ -844,25 +1219,134 @@ function Blocks({
             ))}
           </View>
         );
+      case 'taps': {
+        const count = Number(answers[b.id] ?? 0);
+        return (
+          <View style={styles.gap}>
+            <Words style={styles.bold}>{b.text}</Words>
+            <View style={styles.options}>
+              {b.labels.map((label, i) => (
+                <Option
+                  key={label}
+                  toggle
+                  label={label}
+                  on={i < count}
+                  boxColour={boxColour}
+                  style={column(3)}
+                  onPress={() => setAnswers((a) => tapCount(a, b.id, i))}
+                />
+              ))}
+            </View>
+            <Message text={b.messages[count] ?? null} boxColour={boxColour} />
+          </View>
+        );
+      }
+      case 'date':
+        return answers[b.id] ? (
+          <View style={[styles.second, styles.gold]}>
+            <Words size={16} style={[styles.bold, styles.center]} live>
+              {fullDate(new Date())}
+            </Words>
+          </View>
+        ) : (
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => setAnswers((a) => ({ ...a, [b.id]: 'on' }))}
+            style={({ pressed }) => [styles.second, styles.gold, pressed && styles.pressed]}
+          >
+            <Words size={16} color={C.gold} style={styles.center}>
+              {b.text}
+            </Words>
+          </Pressable>
+        );
+      case 'count':
+        return <CountDown block={b} />;
+      case 'time':
+        return (
+          <TimeBox
+            label={b.text}
+            note={b.note}
+            value={answers[b.id] ?? null}
+            onChange={(at) => setAnswers((a) => ({ ...a, [b.id]: at }))}
+          />
+        );
       case 'button':
-        return <SecondButton label={b.text} onPress={() => onGo(b.to)} />;
+        return b.link ? (
+          <TextLink label={b.text} onPress={() => onGo(b.to)} />
+        ) : (
+          <SecondButton label={b.text} onPress={() => onGo(b.to)} />
+        );
+      case 'ticks':
+        return (
+          <View style={styles.gap}>
+            {b.lines.map((line, i) => (
+              <TickRow
+                key={line}
+                role="checkbox"
+                label={line}
+                on={tickedLines(answers, b.id).includes(i)}
+                boxColour={boxColour}
+                onPress={() => setAnswers((a) => tickLine(a, b.id, i))}
+              />
+            ))}
+          </View>
+        );
+      case 'next-time': {
+        const { circle } = ritual.reminders;
+        const next = circle && saved?.circle ? nextMorning(circle, saved.circle, new Date()) : null;
+        if (!next) return null;
+        const day = next.tomorrow
+          ? T.reminders.tomorrow.toLowerCase()
+          : T.reminders.dayNames[next.day.getDay()]!;
+        return (
+          <View style={[styles.box, styles.nextTime, { backgroundColor: boxColour }]}>
+            <Words>{b.text.replace('{day}', day).replace('{time}', saved!.circle!.morning)}</Words>
+            <TextLink label={b.label} onPress={() => onGo('reminders')} />
+          </View>
+        );
+      }
       case 'choice':
+        if (b.look === 'dropdown') {
+          return (
+            <DropDown
+              label={b.text ?? screen.heading}
+              options={b.options}
+              value={answers[b.id]}
+              boxColour={boxColour}
+              onChange={(o) => setAnswers((a) => chooseOption(ritual, screen, a, b.id, o))}
+            />
+          );
+        }
         return (
           <View style={styles.gap}>
             {b.text ? <Words style={styles.bold}>{b.text}</Words> : null}
             <View style={styles.options}>
-              {b.options.map((o) => (
-                <Option
-                  key={o.id}
-                  label={o.label}
-                  on={chosenOptions(b, answers).includes(o)}
-                  boxColour={boxColour}
-                  style={column(b.columns)}
-                  onPress={() => setAnswers((a) => chooseOption(screen, a, b.id, o.id))}
-                />
-              ))}
+              {b.options.map((o) => {
+                const on = chosenOptions(b, answers).includes(o);
+                const choose = () => setAnswers((a) => chooseOption(ritual, screen, a, b.id, o.id));
+                return b.look === 'rows' ? (
+                  <TickRow
+                    key={o.id}
+                    role="radio"
+                    label={o.label}
+                    on={on}
+                    boxColour={boxColour}
+                    onPress={choose}
+                  />
+                ) : (
+                  <Option
+                    key={o.id}
+                    label={o.label}
+                    on={on}
+                    boxColour={boxColour}
+                    style={column(b.columns)}
+                    quote={b.quotes}
+                    onPress={choose}
+                  />
+                );
+              })}
             </View>
-            <Message text={choiceMessage(b, answers)} boxColour={boxColour} />
+            <Message text={choiceMessage(b, answers)} boxColour={boxColour} plain={b.plain} />
           </View>
         );
       case 'toggle': {
@@ -892,8 +1376,13 @@ function Blocks({
               placeholderTextColor={C.placeholder}
               selectionColor={C.gold}
               value={answers[b.id] ?? ''}
-              onChangeText={(value) => setAnswers((a) => ({ ...a, [b.id]: value }))}
-              style={[styles.input, b.max ? styles.oneLine : null, { backgroundColor: boxColour }]}
+              onChangeText={(value) => setAnswers((a) => writeWords(screen, a, b.id, value))}
+              style={[
+                styles.input,
+                b.max ? styles.oneLine : null,
+                b.tall && styles.tall,
+                { backgroundColor: boxColour },
+              ]}
             />
           </View>
         );
@@ -919,8 +1408,14 @@ function Blocks({
               ))}
           </View>
         );
+      case 'slip':
+        return (
+          <RitualSlip block={b} answers={answers} setAnswers={setAnswers} onTouching={onTouching} />
+        );
+      case 'signed-slip':
+        return <SignedSlip block={b} answers={answers} />;
       case 'answers': {
-        const written = writtenAnswers(ritual, b.ids, answers);
+        const written = writtenAnswers(ritual, b.items, answers);
         return written.length > 0 ? (
           <View style={styles.quote}>
             {written.map((w) => (
@@ -928,7 +1423,9 @@ function Blocks({
                 <Words color={C.gold} style={styles.bold}>
                   {w.label}
                 </Words>
-                <Words size={16}>{w.value}</Words>
+                <Words size={w.quote ? 19 : 16} style={w.quote && [styles.serif, styles.italic]}>
+                  {w.value}
+                </Words>
               </View>
             ))}
           </View>
@@ -945,6 +1442,7 @@ function Blocks({
 
 function ReminderScreen({
   ritual,
+  answers,
   saved,
   shell,
   heading,
@@ -952,18 +1450,20 @@ function ReminderScreen({
   onNotNow,
 }: {
   ritual: Ritual;
+  /** What they have chosen on this visit, which can move the look-back a day. */
+  answers: RitualAnswers;
   saved: SavedReminders | null;
   shell: (body: React.ReactNode, footer: React.ReactNode) => React.ReactElement;
   heading: React.ReactNode;
   onSaved: (next: SavedReminders | null) => Promise<void>;
   onNotNow: () => void;
 }) {
-  const r = ritual.reminders;
+  const [r] = useState(() => remindersFor(ritual.reminders, answers, saved, new Date()));
   const column = useColumns();
   const largeText = useWindowDimensions().fontScale >= 1.3;
   const [choice, setChoice] = useState(() => choiceFromSaved(r, saved, new Date()));
   const [off, setOff] = useState(false);
-  const [problem, setProblem] = useState<'pickDate' | 'pickLater' | null>(null);
+  const [problem, setProblem] = useState<ReminderProblem | null>(null);
   const [saving, setSaving] = useState(false);
   const box = RITUAL_SHADES[0].box;
   const daily = r.daily.options.find((o) => o.id === choice.daily);
@@ -985,6 +1485,64 @@ function ReminderScreen({
     }
   };
 
+  const problemBox = problem ? (
+    <View style={[styles.box, styles.gold]}>
+      <Words live>{T.reminders[problem]}</Words>
+    </View>
+  ) : null;
+  const asks = asksForMoment(r, choice);
+  const momentChosen = r.moment?.options.find((o) => o.id === choice.moment);
+  const moment = r.moment ? (
+    <>
+      <Words style={styles.bold}>{r.moment.text}</Words>
+      <View style={styles.options}>
+        {r.moment.options.map((o) => (
+          <Option
+            key={o.id}
+            label={o.label}
+            on={choice.moment === o.id}
+            boxColour={box}
+            style={column(2)}
+            onPress={() => {
+              setProblem(null);
+              setChoice((c) => ({ ...c, moment: o.id }));
+            }}
+          />
+        ))}
+      </View>
+      {asks ? (
+        <DateBox
+          label={r.moment.dayLabel}
+          value={choice.momentDay}
+          stacked={false}
+          onChange={(day) => setChoice((c) => ({ ...c, momentDay: day }))}
+        >
+          <TimeBox
+            label={r.moment.timeLabel}
+            note={r.moment.boxed ? momentChosen?.message : null}
+            value={choice.momentAt}
+            onChange={(at) => setChoice((c) => ({ ...c, momentAt: at }))}
+          />
+        </DateBox>
+      ) : null}
+      {asks ? problemBox : null}
+      {r.moment.boxed ? (
+        <Message text={momentChosen ? null : r.moment.start} boxColour={box} />
+      ) : momentChosen?.message || r.moment.start ? (
+        <Words size={14} color={C.soft} live>
+          {momentChosen?.message ?? r.moment.start}
+        </Words>
+      ) : null}
+    </>
+  ) : null;
+  const fixed = r.daily.fixed ? (
+    <TimeBox
+      label={r.daily.text}
+      note={r.daily.fixed}
+      value={choice.times[0] ?? r.daily.options[0]!.times[0]!.at}
+      onChange={(at) => setChoice((c) => ({ ...c, times: [at] }))}
+    />
+  ) : null;
   const repeating = (
     <>
       <Words style={styles.bold}>{r.daily.text}</Words>
@@ -1022,6 +1580,7 @@ function ReminderScreen({
             <TimeBox
               key={t.label}
               label={t.label}
+              note={t.note}
               value={choice.times[i] ?? t.at}
               stacked={daily.times.length > 1 && !largeText}
               onChange={(at) =>
@@ -1036,6 +1595,7 @@ function ReminderScreen({
   const onceTime = look?.time ? (
     <TimeBox
       label={look.time.label}
+      note={look.time.note}
       value={choice.lookBackAt ?? look.time.at}
       stacked={look.day === 'chosen' && !largeText}
       onChange={(at) => setChoice((c) => ({ ...c, lookBackAt: at }))}
@@ -1045,16 +1605,18 @@ function ReminderScreen({
     <>
       <Words style={styles.bold}>{r.lookBack.text}</Words>
       <View style={styles.options}>
-        {r.lookBack.options.map((o) => (
-          <Option
-            key={o.id}
-            label={o.label}
-            on={choice.lookBack === o.id}
-            boxColour={box}
-            style={column(3)}
-            onPress={() => setChoice((c) => chooseLookBack(r, c, o.id))}
-          />
-        ))}
+        {r.lookBack.options
+          .filter((o) => !o.hidden)
+          .map((o) => (
+            <Option
+              key={o.id}
+              label={o.label}
+              on={choice.lookBack === o.id}
+              boxColour={box}
+              style={column(r.lookBack.options.filter((x) => !x.hidden).length === 2 ? 2 : 3)}
+              onPress={() => setChoice((c) => chooseLookBack(r, c, o.id))}
+            />
+          ))}
       </View>
       <Message text={look ? look.message : r.lookBack.start} boxColour={box} />
       {look?.day === 'chosen' ? (
@@ -1068,21 +1630,25 @@ function ReminderScreen({
       ) : (
         onceTime
       )}
-      {problem ? (
-        <View style={[styles.box, styles.gold]}>
-          <Words live>{T.reminders[problem]}</Words>
-        </View>
-      ) : null}
+      {asks ? null : problemBox}
     </>
   );
+  const questions = r.lookBack.options.length > 0 ? once : null;
+  const onceFirst = r.lookBack.opens === 'quick' || r.lookBack.first;
   return shell(
     <>
       <Eyebrow>{T.reminders.eyebrow}</Eyebrow>
       {heading}
       {/* The one that is sent once comes first when it is the ritual itself, not a look-back. */}
-      {r.lookBack.opens === 'quick' ? once : null}
-      {repeating}
-      {r.lookBack.opens === 'quick' ? null : once}
+      {onceFirst ? questions : null}
+      {fixed ?? (r.daily.options.length > 0 ? repeating : null)}
+      {moment}
+      {onceFirst ? null : questions}
+      {r.note ? (
+        <View style={[styles.box, { backgroundColor: box }]}>
+          <Words>{r.note}</Words>
+        </View>
+      ) : null}
       {off ? (
         <View style={[styles.box, styles.gold, styles.gapSmall]}>
           <Words live>{T.reminders.off}</Words>
@@ -1090,6 +1656,90 @@ function ReminderScreen({
             label={T.reminders.openSettings}
             onPress={() => void Linking.openSettings().catch(() => undefined)}
           />
+        </View>
+      ) : null}
+    </>,
+    <>
+      <Footnote text={r.footnote} />
+      <MainButton label={T.reminders.save} onPress={() => void save()} disabled={saving} />
+      <SecondButton label={T.notNow} onPress={onNotNow} />
+    </>,
+  );
+}
+
+/** For a ritual with a morning and an evening part: a time for each, the days, and one more try. */
+function CircleReminderScreen({
+  ritual,
+  circle,
+  saved,
+  done,
+  shell,
+  heading,
+  onSaved,
+  onNotNow,
+}: {
+  ritual: Ritual;
+  circle: RitualCircle;
+  saved: SavedReminders | null;
+  /** The last day they did the morning part. */
+  done: string | null;
+  shell: (body: React.ReactNode, footer: React.ReactNode) => React.ReactElement;
+  heading: React.ReactNode;
+  onSaved: (next: SavedReminders, allowed: boolean) => Promise<void>;
+  onNotNow: () => void;
+}) {
+  const column = useColumns();
+  const [choice, setChoice] = useState(() => circleChoice(circle, saved?.circle ?? null));
+  const [saving, setSaving] = useState(false);
+  const box = RITUAL_SHADES[0].box;
+  const save = async () => {
+    setSaving(true);
+    try {
+      // Saved even when they say no: what is due then waits on the app's first screen.
+      const allowed = await allowReminders();
+      await onSaved(saveCircleReminders(circle, choice, new Date(), done, saved), allowed);
+    } finally {
+      setSaving(false);
+    }
+  };
+  const question = (key: 'days' | 'again') => (
+    <>
+      <Words style={styles.bold}>{circle[key].text}</Words>
+      <View style={styles.options}>
+        {circle[key].options.map((o) => (
+          <Option
+            key={o.id}
+            label={o.label}
+            on={choice[key] === o.id}
+            boxColour={box}
+            style={column(2)}
+            onPress={() => setChoice((c) => ({ ...c, [key]: o.id }))}
+          />
+        ))}
+      </View>
+    </>
+  );
+  return shell(
+    <>
+      <Eyebrow>{T.reminders.eyebrow}</Eyebrow>
+      {heading}
+      {(['evening', 'morning'] as const).map((part) => (
+        <TimeBox
+          key={part}
+          label={circle[part].label}
+          note={circle[part].note}
+          value={choice[part]}
+          onChange={(at) => setChoice((c) => ({ ...c, [part]: at }))}
+        />
+      ))}
+      {question('days')}
+      {question('again')}
+      <Words size={14} color={C.soft}>
+        {circle.text}
+      </Words>
+      {ritual.reminders.note ? (
+        <View style={[styles.box, { backgroundColor: box }]}>
+          <Words>{ritual.reminders.note}</Words>
         </View>
       ) : null}
     </>,
@@ -1114,11 +1764,13 @@ const asTime = (d: Date): string =>
  * and never in the past.
  */
 function DateBox({
+  label = T.reminders.date,
   value,
   stacked,
   onChange,
   children,
 }: {
+  label?: string;
   value: string | null;
   stacked: boolean;
   onChange: (day: string) => void;
@@ -1148,10 +1800,10 @@ function DateBox({
             stacked ? [styles.timeStacked, styles.date] : styles.timeRow,
           ]}
         >
-          <Words style={styles.bold}>{T.reminders.date}</Words>
+          <Words style={styles.bold}>{label}</Words>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${T.reminders.date} ${text}`}
+            accessibilityLabel={`${label} ${text}`}
             style={({ pressed }) => [styles.time, pressed && styles.pressed]}
             onPress={pick}
           >
@@ -1179,20 +1831,28 @@ function DateBox({
   );
 }
 
+/** The hour an empty time box opens on. */
+const EMPTY_TIME = '12:00';
+
 /** A time, changed with the phone's own time picker. */
 function TimeBox({
   label,
+  note,
   value,
   stacked = false,
   onChange,
 }: {
   label: string;
-  value: string;
+  /** A small line under the name. */
+  note?: string | null;
+  /** `null`: empty until they set it. */
+  value: string | null;
   stacked?: boolean;
   onChange: (at: string) => void;
 }) {
+  // The iPhone's own box always shows a time, so an empty one is ours until they tap it.
   const picker =
-    Platform.OS === 'ios' ? (
+    Platform.OS === 'ios' && value !== null ? (
       <DateTimePicker
         mode="time"
         display="compact"
@@ -1205,20 +1865,21 @@ function TimeBox({
     ) : (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${label}, ${value}`}
+        accessibilityLabel={`${label}, ${value ?? ''}`}
         style={({ pressed }) => [styles.time, pressed && styles.pressed]}
-        onPress={() =>
+        onPress={() => {
+          if (Platform.OS === 'ios') return onChange(EMPTY_TIME);
           DateTimePickerAndroid.open({
             mode: 'time',
             is24Hour: true,
-            value: asDate(value),
+            value: asDate(value ?? EMPTY_TIME),
             onChange: (event, d) => {
               if (event.type === 'set' && d) onChange(asTime(d));
             },
-          })
-        }
+          });
+        }}
       >
-        <Words size={16}>{value}</Words>
+        <Words size={16}>{value ?? ''}</Words>
         <Icon name="clock" size={14} color={C.text} />
       </Pressable>
     );
@@ -1230,18 +1891,39 @@ function TimeBox({
         stacked ? styles.timeStacked : styles.timeRow,
       ]}
     >
-      <Words style={styles.bold}>{label}</Words>
+      <View style={styles.timeName}>
+        <Words style={styles.bold}>{label}</Words>
+        {note ? (
+          <Words size={14} color={C.soft}>
+            {note}
+          </Words>
+        ) : null}
+      </View>
       {picker}
     </View>
   );
 }
 
 /** What each reminder they chose will look like when it arrives. */
-function ReminderCards({ ritual, saved }: { ritual: Ritual; saved: SavedReminders }) {
-  const { daily, lookBack, missed } = ritual.reminders;
+function ReminderCards({
+  ritual,
+  answers,
+  saved,
+}: {
+  ritual: Ritual;
+  answers: RitualAnswers;
+  saved: SavedReminders;
+}) {
   const [now] = useState(() => new Date());
+  const reminders = remindersFor(ritual.reminders, answers, saved, now);
+  const { daily, lookBack, missed, circle } = reminders;
+  if (circle && saved.circle) {
+    return circleCards(circle, missed, saved.circle, saved.done, now).map(({ at, ...words }) => (
+      <Card key={words.heading} words={words} time={at} />
+    ));
+  }
   const shown = lookBack.options.find((o) => o.id === saved.lookBack?.shown);
-  const moved = lookBackMoved(ritual.reminders, saved, now);
+  const moved = lookBackMoved(reminders, saved, now);
   const once =
     saved.lookBack && shown?.heading && shown.title && shown.body ? (
       <>
@@ -1264,6 +1946,9 @@ function ReminderCards({ ritual, saved }: { ritual: Ritual; saved: SavedReminder
     <>
       {lookBack.opens === 'quick' ? once : null}
       {saved.daily ? <Card words={daily} time={saved.daily.times.join(' · ')} /> : null}
+      {momentReminders(reminders, saved, now).map((m) => (
+        <Card key={m.id} words={m.words} time={asTime(m.at)} />
+      ))}
       {lookBack.opens === 'quick' ? null : once}
       {saved.daily && !saved.missedSent ? (
         <Card words={missed} time={saved.daily.times[0]!} />
@@ -1304,6 +1989,26 @@ const Card = ({
 );
 
 const styles = StyleSheet.create({
+  bigPoints: { gap: 18, marginTop: 6 },
+  bigPoint: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  bigNumber: {
+    minWidth: 44,
+    minHeight: 44,
+    borderRadius: 22,
+    borderWidth: 1,
+    borderColor: C.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  timeName: { flexShrink: 1 },
+  countDown: { gap: 8 },
+  quoteOption: { paddingHorizontal: 7, paddingVertical: 4 },
+  filled: { borderWidth: 0, gap: 0, paddingVertical: 6 },
+  filledLine: { paddingVertical: 12 },
+  mark: { minWidth: 40, alignItems: 'center' },
+  outlineMark: { minWidth: 20 },
+  segmentPart: { flex: 1, justifyContent: 'flex-end', gap: 3 },
+  plain: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.4)' },
   flex: { flex: 1 },
   center: { textAlign: 'center' },
   bold: { fontWeight: '700' },
@@ -1339,7 +2044,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: spacing.lg,
     paddingTop: spacing.sm,
   },
-  segment: { flex: 1, height: 3, borderRadius: 2, backgroundColor: C.border },
+  segment: { height: 3, borderRadius: 2, backgroundColor: C.border },
   segmentOn: { backgroundColor: C.gold },
   content: { flexGrow: 1, paddingHorizontal: spacing.lg, paddingVertical: spacing.md },
   body: { gap: 14, flexGrow: 1 },
@@ -1368,10 +2073,44 @@ const styles = StyleSheet.create({
     // One less when selected, so the heavier border moves nothing.
     padding: 9,
   },
+  tall: { minHeight: 132 },
   days: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   day: { flexBasis: '11%', paddingHorizontal: 0 },
   dayWide: { flexBasis: '29%' },
   optionOn: { borderWidth: 2, borderColor: C.gold, padding: 8 },
+  tickRow: {
+    flexBasis: '100%',
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-start',
+    gap: 14,
+    paddingHorizontal: 15,
+    paddingVertical: 12,
+  },
+  tickRowOn: { paddingHorizontal: 14, paddingVertical: 11 },
+  tick: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: C.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  dropDown: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    borderColor: C.gold,
+    paddingHorizontal: 15,
+  },
+  nextTime: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    columnGap: 12,
+  },
   input: {
     minHeight: 72,
     borderWidth: 1,
