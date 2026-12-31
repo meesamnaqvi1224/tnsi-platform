@@ -10,6 +10,7 @@ import { SelfTalkScreens } from '@/components/exercise/SelfTalkScreens';
 import { useExercise } from '@/hooks/useExercise';
 import { MembershipLockedNotice } from '@/components/membership/MembershipLockedNotice';
 import { stepBack } from '@/lib/practices-back';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, spacing, createStyles } from '@/theme';
 
 /**
@@ -100,7 +101,7 @@ function ExerciseBody({ slug, open }: { slug: string; open?: string }) {
 }
 
 const styles = createStyles(() => ({
-  safeArea: { flex: 1, backgroundColor: colors.cream },
+  safeArea: { flex: 1, paddingBottom: TAB_BAR_SPACE, backgroundColor: colors.cream },
   centered: { flex: 1, justifyContent: 'center', padding: spacing.lg },
   button: { marginTop: spacing.lg },
 }));

@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { useUser } from '@clerk/clerk-expo';
 import { Tabs, usePathname } from 'expo-router';
-import { Image } from 'react-native';
+import { Image, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BackButton } from '@/components';
 import { Icon, type IconName } from '@/components/Icon';
 import { ThemedText } from '@/components/ThemedText';
 import { useTabBarHidden } from '@/lib/tab-bar-hidden';
-import { colors, typography, createStyles } from '@/theme';
+import { TAB_BAR_GAP, TAB_BAR_HEIGHT, tabBarSideMargin } from '@/lib/tab-bar-layout';
+import { home, homeCardStyle } from '@/components/home/homeTheme';
+import { colors, getPalette, typography, createStyles } from '@/theme';
 
 /** The one route that should feel like a dedicated full-screen experience
  * rather than a tab of the app - everywhere else (including breathing's
@@ -17,6 +20,9 @@ const TAB_BAR_HIDDEN_ROUTES = new Set(['/practices/breathing/session']);
 
 /** Tab icons sit a little larger than the default, because their lines are finer. */
 const TAB_ICON_SIZE = 28;
+
+/** Between the bar's edge and the highlight behind the current tab. */
+const BAR_PADDING = 4;
 
 /** Grey when inactive; bronze with a faint wash inside the outline when it is the current tab. */
 function tabIcon(name: IconName) {
@@ -36,22 +42,28 @@ function tabIcon(name: IconName) {
 const PersonTabIcon = tabIcon('person');
 
 /** The words under the icon: heavier and in the heading colour for the current tab. */
+function TabLabel({ text, focused }: { text: string; focused: boolean }) {
+  const { width } = useWindowDimensions();
+  return (
+    <ThemedText
+      variant="caption"
+      numberOfLines={1}
+      // Four labels share the width, so they grow only a little with the phone's text size, and not
+      // at all on a narrow phone, where "My Progress" already fills its tab.
+      maxFontSizeMultiplier={width < 380 ? 1 : 1.1}
+      color={focused ? colors.navy : colors.charcoal}
+      style={focused ? styles.labelFocused : styles.label}
+    >
+      {text}
+    </ThemedText>
+  );
+}
+
+/** The library calls this as a plain function, so the label itself is a component of its own. */
 function tabLabel(text: string) {
-  function TabLabel({ focused }: { focused: boolean }) {
-    return (
-      <ThemedText
-        variant="caption"
-        numberOfLines={1}
-        // Four labels share the width, so they grow only a little with the phone's text size.
-        maxFontSizeMultiplier={1.1}
-        color={focused ? colors.navy : colors.charcoal}
-        style={focused ? styles.labelFocused : styles.label}
-      >
-        {text}
-      </ThemedText>
-    );
-  }
-  return TabLabel;
+  return function renderTabLabel({ focused }: { focused: boolean }) {
+    return <TabLabel text={text} focused={focused} />;
+  };
 }
 
 /**
@@ -84,15 +96,50 @@ const styles = createStyles(() => ({
     height: TAB_ICON_SIZE,
     borderRadius: TAB_ICON_SIZE / 2,
   },
-  label: { fontSize: 11 },
-  labelFocused: { fontSize: 11, fontWeight: '600' },
+  // As wide as the tab, into the item's own padding, so "My Progress" fits a small phone with large text.
+  label: {
+    fontSize: 11,
+    lineHeight: 15,
+    alignSelf: 'stretch',
+    marginHorizontal: -4,
+    textAlign: 'center',
+  },
+  labelFocused: {
+    fontSize: 11,
+    lineHeight: 15,
+    alignSelf: 'stretch',
+    marginHorizontal: -4,
+    textAlign: 'center',
+    fontWeight: '600',
+  },
   profilePhoto: { borderWidth: 1.5, borderColor: 'transparent' },
   profilePhotoActive: { borderColor: colors.bronze },
+  /** A solid capsule over the page: solid so it reads on any photo, and because blur would need a new app build. */
+  bar: {
+    position: 'absolute',
+    height: TAB_BAR_HEIGHT,
+    // Each side by name, to replace the library's own; it puts the phone's bottom inset inside the bar,
+    // and here that goes under the bar instead.
+    paddingTop: BAR_PADDING,
+    paddingBottom: BAR_PADDING,
+    paddingHorizontal: BAR_PADDING,
+    borderRadius: TAB_BAR_HEIGHT / 2,
+    backgroundColor: colors.white,
+    borderWidth: 1,
+    borderTopWidth: 1,
+    borderColor: home.border,
+    boxShadow: homeCardStyle.boxShadow,
+    elevation: 0,
+  },
+  // `overflow` is what rounds the highlight: the library paints it on a square inside the item.
+  item: { borderRadius: TAB_BAR_HEIGHT / 2 - BAR_PADDING, overflow: 'hidden' },
 }));
 
 export default function TabsLayout() {
   const pathname = usePathname();
   const hiddenByScreen = useTabBarHidden();
+  const { bottom } = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const hideTabBar = TAB_BAR_HIDDEN_ROUTES.has(pathname) || hiddenByScreen;
 
   return (
@@ -109,7 +156,13 @@ export default function TabsLayout() {
         // again (leaving the session, e.g. via End or natural completion).
         tabBarStyle: hideTabBar
           ? { display: 'none' }
-          : { backgroundColor: colors.cream, borderTopColor: colors.border },
+          : [
+              styles.bar,
+              { bottom: bottom + TAB_BAR_GAP, marginHorizontal: tabBarSideMargin(width) },
+            ],
+        tabBarItemStyle: styles.item,
+        // The dark theme's bronze tint is too close to the bar to be seen, so it uses the page colour.
+        tabBarActiveBackgroundColor: getPalette().isDark ? colors.cream : home.bronzeTint,
       }}
     >
       <Tabs.Screen

@@ -419,7 +419,14 @@ function ReflectionEditorBody() {
   const canDraft = !entry || entry.status === 'draft';
 
   return (
-    <ScreenContainer scroll underHeader keyboardPersistTaps keyboardAware background={home.ground}>
+    <ScreenContainer
+      scroll
+      underHeader
+      inTabs
+      keyboardPersistTaps
+      keyboardAware
+      background={home.ground}
+    >
       <View>
         <PageTitle title={REFLECTION_EDITOR.pageTitle} />
 
@@ -605,7 +612,7 @@ export default function ReflectionEditorScreen() {
 
   if (!id && consent.view.status === 'loading') {
     return (
-      <ScreenContainer scroll underHeader background={home.ground}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <View accessibilityLabel="Loading" style={{ height: 160 }} />
       </ScreenContainer>
     );
@@ -613,7 +620,7 @@ export default function ReflectionEditorScreen() {
   if (needsNotice && 'version' in consent.view) {
     const { version } = consent.view;
     return (
-      <ScreenContainer scroll underHeader background={home.ground}>
+      <ScreenContainer scroll underHeader inTabs background={home.ground}>
         <ConsentNotice
           busy={consent.busy}
           onAgree={() => consent.agree(version)}

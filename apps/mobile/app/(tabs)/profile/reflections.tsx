@@ -131,7 +131,7 @@ export default function ReflectionsScreen() {
     drafts.state.status !== 'loading';
 
   return (
-    <ScreenContainer scroll underHeader background={home.ground}>
+    <ScreenContainer scroll underHeader inTabs background={home.ground}>
       <PageTitle title={REFLECTIONS_LIST.title} subtitle={REFLECTIONS_LIST.generalPrinciple} />
       <ThemedText variant="caption" color={home.ink} style={styles.privacy}>
         {PRIVACY_LINE}

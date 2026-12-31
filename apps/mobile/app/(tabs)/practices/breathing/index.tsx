@@ -10,6 +10,7 @@ import {
   formatDurationLabel,
   type BreathingDurationSeconds,
 } from '@/lib/breathing';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, radius, spacing, createStyles } from '@/theme';
 
 /** One line of supporting context per duration - written copy, not derived
@@ -128,6 +129,7 @@ export default function BreathingSetupScreen() {
 const styles = createStyles(() => ({
   safeArea: {
     flex: 1,
+    paddingBottom: TAB_BAR_SPACE,
     backgroundColor: colors.cream,
   },
   header: {
