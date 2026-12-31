@@ -1,5 +1,7 @@
 import { Pressable, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/ThemedText';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, radius, spacing, createStyles } from '@/theme';
 
 interface UndoBarProps {
@@ -8,10 +10,14 @@ interface UndoBarProps {
   onUndo: () => void;
 }
 
-/** A brief notice after a removal, with Undo. Sits at the bottom of the screen above the tab bar. */
+/** A brief notice after a removal, with Undo. Sits just above the floating tab bar. */
 export function UndoBar({ message, pending, onUndo }: UndoBarProps) {
+  const { bottom } = useSafeAreaInsets();
   return (
-    <View style={styles.wrap} pointerEvents="box-none">
+    <View
+      style={[styles.wrap, { bottom: bottom + TAB_BAR_SPACE + spacing.sm }]}
+      pointerEvents="box-none"
+    >
       <View style={styles.bar} accessibilityLiveRegion="polite">
         <ThemedText variant="body" color={colors.onFill} style={styles.message}>
           {message}
@@ -37,7 +43,6 @@ const styles = createStyles(() => ({
     position: 'absolute',
     left: spacing.lg,
     right: spacing.lg,
-    bottom: spacing.md,
   },
   bar: {
     flexDirection: 'row',

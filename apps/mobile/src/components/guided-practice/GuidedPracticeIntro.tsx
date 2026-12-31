@@ -8,6 +8,7 @@ import {
   guidedPracticeRoutes,
   type GuidedPractice,
 } from '@/lib/guided-practices';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, spacing, createStyles } from '@/theme';
 
 /** Screen 1: a spacious introduction. One decision on it: begin. */
@@ -58,7 +59,7 @@ export function GuidedPracticeIntro({ practice }: { practice: GuidedPractice }) 
 }
 
 const styles = createStyles(() => ({
-  safeArea: { flex: 1, backgroundColor: colors.cream },
+  safeArea: { flex: 1, paddingBottom: TAB_BAR_SPACE, backgroundColor: colors.cream },
   header: { paddingHorizontal: spacing.lg, paddingTop: spacing.sm },
   headerButton: {
     width: 44,

@@ -9,6 +9,7 @@ import {
   type NativeSyntheticEvent,
 } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets, type Edge } from 'react-native-safe-area-context';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, spacing, createStyles } from '@/theme';
 
 interface ScreenContainerProps extends PropsWithChildren {
@@ -22,7 +23,7 @@ interface ScreenContainerProps extends PropsWithChildren {
   keyboardAware?: boolean;
   /** Set when a navigation header already sits above this screen, so the top safe-area inset is not added a second time. */
   underHeader?: boolean;
-  /** Set when the tab bar already sits below this screen, so the bottom safe-area inset is not added a second time. */
+  /** Set on every screen under the tabs: the page scrolls behind the floating tab bar, and its content ends above it. */
   inTabs?: boolean;
   /**
    * Set when a photograph starts the screen and runs up behind the clock. Once the member scrolls, the
@@ -76,10 +77,11 @@ export function ScreenContainer({
   style,
 }: ScreenContainerProps) {
   const keyboardHeight = useAndroidKeyboardHeight(keyboardAware);
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
   const [scrolled, setScrolled] = useState(false);
   const followScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) =>
     setScrolled(event.nativeEvent.contentOffset.y > PHOTO_SCROLL);
+  const underBar = inTabs ? { paddingBottom: spacing.lg + bottom + TAB_BAR_SPACE } : null;
   const edges: Edge[] = ['left', 'right'];
   if (!underHeader && !photoTop) edges.push('top');
   if (!inTabs) edges.push('bottom');
@@ -93,6 +95,7 @@ export function ScreenContainer({
         <ScrollView
           contentContainerStyle={[
             styles.content,
+            underBar,
             photoTop ? styles.photoTop : null,
             style,
             keyboardHeight > 0 ? { paddingBottom: spacing.lg + keyboardHeight } : null,
@@ -109,7 +112,7 @@ export function ScreenContainer({
           {children}
         </ScrollView>
       ) : (
-        <View style={[styles.content, style]}>{children}</View>
+        <View style={[styles.content, underBar, style]}>{children}</View>
       )}
       {photoTop && scrolled ? (
         <View

@@ -47,6 +47,7 @@ import { ThemedText } from '@/components';
 import { useApiClient } from '@/hooks/useApiClient';
 import { stepBack } from '@/lib/practices-back';
 import { getPalette } from '@/theme/active';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, radius, spacing, createStyles, fontFamily } from '@/theme';
 import { JournalSave } from './ExerciseRunner';
 
@@ -1106,7 +1107,7 @@ const surface = () => getPalette().creamMuted;
 const tint = () => getPalette().home.bronzeTint;
 
 export const styles = createStyles(() => ({
-  safeArea: { flex: 1, backgroundColor: colors.cream },
+  safeArea: { flex: 1, paddingBottom: TAB_BAR_SPACE, backgroundColor: colors.cream },
   header: { paddingHorizontal: spacing.lg, paddingTop: spacing.md, paddingBottom: spacing.sm },
   row: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

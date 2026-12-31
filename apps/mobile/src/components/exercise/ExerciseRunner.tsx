@@ -26,6 +26,7 @@ import { useFeatures } from '@/hooks/useFeatures';
 import { useJournalConsent } from '@/hooks/useJournalConsent';
 import { ConsentNotice } from '@/components/reflections/ConsentNotice';
 import { stepBack } from '@/lib/practices-back';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, radius, spacing, createStyles, typography } from '@/theme';
 
 /** The words the screen itself uses. Everything else comes from the exercise. */
@@ -662,7 +663,7 @@ function SummaryBody({
 }
 
 const styles = createStyles(() => ({
-  safeArea: { flex: 1, backgroundColor: colors.cream },
+  safeArea: { flex: 1, paddingBottom: TAB_BAR_SPACE, backgroundColor: colors.cream },
   topBar: {
     flexDirection: 'row',
     alignItems: 'center',

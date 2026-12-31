@@ -3,6 +3,7 @@ import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { PrimaryButton, ThemedText } from '@/components';
 import { formatDurationLabel, type GuidedPractice } from '@/lib/guided-practices';
+import { TAB_BAR_SPACE } from '@/lib/tab-bar-layout';
 import { colors, spacing, createStyles } from '@/theme';
 
 /**
@@ -48,7 +49,7 @@ export function GuidedPracticeComplete({ practice }: { practice: GuidedPractice 
 }
 
 const styles = createStyles(() => ({
-  safeArea: { flex: 1, backgroundColor: colors.cream },
+  safeArea: { flex: 1, paddingBottom: TAB_BAR_SPACE, backgroundColor: colors.cream },
   content: {
     flex: 1,
     alignItems: 'center',
