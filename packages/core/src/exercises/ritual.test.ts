@@ -397,6 +397,7 @@ describe('reminders', () => {
       daily: 'once-a-day',
       times: ['11:00'],
       weekday: null,
+      dailyDay: null,
       moment: null,
       momentDay: null,
       momentAt: null,

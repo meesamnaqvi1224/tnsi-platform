@@ -29,6 +29,7 @@ import {
   backFrom,
   boldParts,
   boxWords,
+  canMiss,
   circleCards,
   circleChoice,
   chosenOptions,
@@ -42,6 +43,8 @@ import {
   isShown,
   keepFromScreen,
   keepToday,
+  filledScreen,
+  isOnDate,
   litLights,
   localDay,
   lookBackDone,
@@ -372,7 +375,7 @@ export function RitualScreens({
     const why = (
       <TextLink label={T.whyThisHelps} onPress={() => follow(ritualScreen(ritual, 'why').id)} />
     );
-    right = ritual.lookBack ? why : null;
+    right = ritual.lookBack || ritual.whyOnTop ? why : null;
     body = (
       <>
         <Eyebrow>{ritual.eyebrow}</Eyebrow>
@@ -437,6 +440,8 @@ export function RitualScreens({
               label={ritual.lookBack}
               onPress={() => follow(ritualScreen(ritual, 'look-back').id)}
             />
+          ) : ritual.whyOnTop ? (
+            <View />
           ) : (
             why
           )}
@@ -453,6 +458,7 @@ export function RitualScreens({
     const isSet = !!saved && plannedReminders(ritual.reminders, saved, new Date()).length > 0;
     const canRemind = !(ritual.reminders.askOnce && isSet);
     const buttons = ritualButtons(ritual, screen, visit.answers, canRemind);
+    const shown = filledScreen(ritual, screen, visit.answers);
     if (screen.role === 'step') {
       right = (
         <View style={styles.headerRight}>
@@ -475,16 +481,16 @@ export function RitualScreens({
     body = (
       <>
         <Eyebrow>{screenEyebrow(screen, visit.answers)}</Eyebrow>
-        {heading(screenHeading(screen, visit.answers))}
+        {heading(screenHeading(shown, visit.answers))}
         <Blocks
           key={screen.id}
           ritual={ritual}
-          screen={screen}
+          screen={shown}
           boxColour={shade.box}
           answers={visit.answers}
           setAnswers={setAnswers}
           onTouching={onTouching}
-          onGo={(to) => follow(to)}
+          onGo={follow}
           saved={saved}
           onLink={(to) =>
             router.push({ pathname: '/practices/exercise/[slug]', params: { slug: to } })
@@ -1014,7 +1020,7 @@ function Blocks({
   answers: RitualAnswers;
   setAnswers: (change: (a: RitualAnswers) => RitualAnswers) => void;
   onTouching: (touching: boolean) => void;
-  onGo: (to: string) => void;
+  onGo: (to: string, clears?: string) => void;
   onLink: (slug: string) => void;
   saved: SavedReminders | null;
 }) {
@@ -1272,9 +1278,9 @@ function Blocks({
         );
       case 'button':
         return b.link ? (
-          <TextLink label={b.text} onPress={() => onGo(b.to)} />
+          <TextLink label={b.text} onPress={() => onGo(b.to, b.clears ?? undefined)} />
         ) : (
-          <SecondButton label={b.text} onPress={() => onGo(b.to)} />
+          <SecondButton label={b.text} onPress={() => onGo(b.to, b.clears ?? undefined)} />
         );
       case 'ticks':
         return (
@@ -1553,10 +1559,17 @@ function ReminderScreen({
             label={o.label}
             on={choice.daily === o.id}
             boxColour={box}
-            style={column(r.daily.options.length === 2 ? 2 : 3)}
-            onPress={() => setChoice((c) => chooseDaily(r, c, o.id))}
+            style={column(r.daily.options.length === 2 || r.daily.options.some(isOnDate) ? 2 : 3)}
+            onPress={() => {
+              setProblem(null);
+              setChoice((c) => chooseDaily(r, c, o.id));
+            }}
           />
         ))}
+        {/* Three in two columns: the last stays as wide as the others. */}
+        {r.daily.options.length === 3 && r.daily.options.some(isOnDate) ? (
+          <View style={[styles.optionSpace, column(2)]} />
+        ) : null}
       </View>
       <Message text={daily ? daily.message : r.daily.start} boxColour={box} />
       {daily && daily.weekday !== null ? (
@@ -1574,7 +1587,24 @@ function ReminderScreen({
           ))}
         </View>
       ) : null}
-      {daily && daily.times.length > 0 ? (
+      {isOnDate(daily) ? (
+        <>
+          <DateBox
+            value={choice.dailyDay}
+            stacked={!largeText}
+            onChange={(day) => setChoice((c) => ({ ...c, dailyDay: day }))}
+          >
+            <TimeBox
+              label={daily.times[0]!.label}
+              note={daily.times[0]!.note}
+              value={choice.times[0] ?? daily.times[0]!.at}
+              stacked={!largeText}
+              onChange={(at) => setChoice((c) => ({ ...c, times: [at] }))}
+            />
+          </DateBox>
+          {problemBox}
+        </>
+      ) : daily && daily.times.length > 0 ? (
         <View style={largeText || daily.times.length === 1 ? styles.gap : styles.counts}>
           {daily.times.map((t, i) => (
             <TimeBox
@@ -1630,7 +1660,7 @@ function ReminderScreen({
       ) : (
         onceTime
       )}
-      {asks ? null : problemBox}
+      {asks || isOnDate(daily) ? null : problemBox}
     </>
   );
   const questions = r.lookBack.options.length > 0 ? once : null;
@@ -1923,6 +1953,7 @@ function ReminderCards({
     ));
   }
   const shown = lookBack.options.find((o) => o.id === saved.lookBack?.shown);
+  const repeated = daily.options.find((o) => o.id === saved.daily?.option);
   const moved = lookBackMoved(reminders, saved, now);
   const once =
     saved.lookBack && shown?.heading && shown.title && shown.body ? (
@@ -1945,14 +1976,17 @@ function ReminderCards({
   return (
     <>
       {lookBack.opens === 'quick' ? once : null}
-      {saved.daily ? <Card words={daily} time={saved.daily.times.join(' · ')} /> : null}
+      {saved.daily ? (
+        <Card
+          words={{ ...daily, heading: repeated?.heading ?? daily.heading }}
+          time={saved.daily.times.join(' · ')}
+        />
+      ) : null}
       {momentReminders(reminders, saved, now).map((m) => (
         <Card key={m.id} words={m.words} time={asTime(m.at)} />
       ))}
       {lookBack.opens === 'quick' ? null : once}
-      {saved.daily && !saved.missedSent ? (
-        <Card words={missed} time={saved.daily.times[0]!} />
-      ) : null}
+      {canMiss(reminders, saved) ? <Card words={missed} time={saved.daily!.times[0]!} /> : null}
     </>
   );
 }
@@ -1989,6 +2023,7 @@ const Card = ({
 );
 
 const styles = StyleSheet.create({
+  optionSpace: { flexGrow: 1 },
   bigPoints: { gap: 18, marginTop: 6 },
   bigPoint: { flexDirection: 'row', alignItems: 'center', gap: 16 },
   bigNumber: {

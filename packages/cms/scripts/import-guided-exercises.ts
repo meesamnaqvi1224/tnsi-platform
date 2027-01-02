@@ -50,6 +50,7 @@ const keyed = <T extends Json>(items: T[] | undefined, type: string, keyField = 
 const RITUAL_LISTS: Record<string, string> = {
   outline: 'ritualOutlineRow',
   screens: 'ritualScreen',
+  otherHeadings: 'ritualHeading',
   blocks: 'ritualBlock',
   counts: 'ritualCount',
   times: 'ritualTime',

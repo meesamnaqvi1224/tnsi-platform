@@ -101,6 +101,38 @@ export const RITUAL_SCENES = {
   'door-open': { touch: [null], layers: true },
   mirror: { touch: [null], layers: true },
   heart: { touch: [null], layers: true },
+  /** An open door with light beyond it, brighter as they go on, and the small item they carry. */
+  'threshold-faint': { touch: [null], layers: true },
+  'threshold-between': { touch: [null, null, null, null], layers: true },
+  'threshold-warm': { touch: [null], layers: true },
+  'threshold-cross': { touch: ['slide', null], softButton: true, layers: true },
+  'threshold-bright': { touch: [null], layers: true },
+  /** The item by itself: grey until it is held, and gold from then on. */
+  'item-warm': { touch: ['hold', null], layers: true },
+  'item-hold': { touch: ['hold', null], layers: true },
+  /** A gold thread that unwinds a little further on each screen, and a soft light. */
+  'thread-1': { touch: [null], layers: true },
+  'thread-2': { touch: [null], layers: true },
+  'thread-3': { touch: [null], layers: true },
+  'thread-4': { touch: [null], layers: true },
+  'thread-5': { touch: [null], layers: true },
+  'thread-inch': { touch: [null, null], layers: true },
+  /** The thread between the wanting and the fear: pulled straight, then loose. */
+  'thread-ends': { touch: [null, null], layers: true },
+  /** Three stepping stones. You and Fear are on the bank, or move together from stone to stone. */
+  'steps-bank': { touch: [null], layers: true },
+  'steps-first': { touch: [null, null], layers: true },
+  'steps-back': { touch: [null, null, null], layers: true },
+  'steps-second': { touch: [null, null], layers: true },
+  'steps-third': { touch: [null, null], layers: true },
+  'steps-rest': { touch: [null], layers: true },
+  /** The outline of a person: held tight, softer, at rest, and with a larger gold one round it. */
+  'person-tight': { touch: [null, null], layers: true },
+  'person-soften': { touch: [null, null], layers: true },
+  'person-rest': { touch: [null, null, null, null], layers: true },
+  'person-faint': { touch: [null], layers: true },
+  'person-arrive': { touch: [null, null], layers: true },
+  'person-gold': { touch: [null], layers: true },
 } as const satisfies Record<string, Scene>;
 
 export type RitualScene = keyof typeof RITUAL_SCENES;
