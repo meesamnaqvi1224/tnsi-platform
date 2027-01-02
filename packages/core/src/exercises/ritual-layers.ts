@@ -4,54 +4,44 @@
  * how bright. The website and the app each have one small drawing of a layer that moves slowly to
  * whatever this says next, so a new picture needs no code of its own in either.
  */
+import {
+  expansionBox,
+  expansionLayers,
+  expansionTrack,
+  isExpansionScene,
+} from './ritual-expansion';
 import type { RitualScene, RitualTouch } from './ritual-pictures';
+import {
+  apart,
+  between,
+  BREATH_MS,
+  CREAM,
+  GOLD,
+  layer,
+  light,
+  MIDDLE,
+  oval,
+  PALE_GOLD,
+  PALM,
+  path,
+  PICTURE_WIDTH,
+  SPREAD_MS,
+  STONE,
+  type Point,
+  type RitualLayer,
+  type RitualLook,
+  type RitualTrack,
+} from './ritual-shapes';
 
-/** Every drawing is this wide: the width of the words on the screen. */
-export const PICTURE_WIDTH = 543;
-const MIDDLE = PICTURE_WIDTH / 2;
-
-type Point = { x: number; y: number };
-const apart = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
-const between = (v: number, low: number, high: number) => Math.min(high, Math.max(low, v));
-
-const CREAM = '#F3EFE6';
-const GOLD = '#D9B56A';
-const PALE_GOLD = '#F0D08A';
-const PALM = '#162447';
-
-/** Drawn round its own middle, which is where `at` puts it. */
-export type RitualShape =
-  | { type: 'ellipse'; rx: number; ry: number }
-  | { type: 'path'; w: number; h: number; d: string }
-  /** Their own words, in the heading's italic letters. */
-  | { type: 'words'; w: number; h: number; lines: string[]; size: number };
-
-export type RitualLayer = {
-  key: string;
-  shape: RitualShape;
-  at: Point;
-  scale: number;
-  opacity: number;
-  fill?: string;
-  stroke?: string;
-  strokeWidth?: number;
-  /** Turned over, left to right. */
-  mirror?: boolean;
-  /** How long it takes to change, and how long it waits first. */
-  ms?: number;
-  delay?: number;
-  /** Follows the finger exactly. */
-  live?: boolean;
-  /** Grows to this size and back, again and again. Still where movement is reduced. */
-  loop?: { scale: number; growMs: number; settleMs: number };
-  /** Fades where it is, rather than travelling to its new place. */
-  jumps?: boolean;
-};
+export {
+  PICTURE_WIDTH,
+  type RitualLayer,
+  type RitualLook,
+  type RitualShape,
+  type RitualTrack,
+} from './ritual-shapes';
 
 /* ------------------------------------------------------------------- shapes */
-
-const path = (w: number, h: number, d: string): RitualShape => ({ type: 'path', w, h, d });
-const oval = (rx: number, ry: number = rx): RitualShape => ({ type: 'ellipse', rx, ry });
 
 const HAND = path(
   200,
@@ -63,55 +53,11 @@ const PALM_LINES = path(
   268,
   'M77 162.5Q106 177 143.5 154.5M81 180.7C103.4 187 115 204 116 224',
 );
-const STONE = path(
-  143,
-  109.2,
-  'M12.5 57.5C12.5 33 38 17.5 67.5 17.5C101 17.5 130.5 37 130.5 57.5C130.5 79 99 91.7 65 91.7C34 91.7 12.5 79 12.5 57.5Z',
-);
 /** The front of the bowl, from the rim down. The water goes behind it as it sinks. */
 const BOWL_FRONT = path(502, 131, 'M0 0A251 130.7 0 0 0 502 0A251 79.3 0 0 1 0 0Z');
 
 /* ----------------------------------------------------------------- pictures */
 
-/** What the picture needs to know: the answers behind it and what a finger is doing. */
-export type RitualLook = {
-  /** Which options are chosen, by their place in the list. */
-  lit: readonly number[];
-  /** What is being moved, or where they touched. */
-  at: Point;
-  /** How warm the water is, for the picture where they warm it. */
-  warmth: number;
-  held: boolean;
-  /** What they have written, for the paper. */
-  word: string;
-};
-
-const layer = (
-  key: string,
-  shape: RitualShape,
-  at: Point,
-  rest: Partial<RitualLayer>,
-): RitualLayer => ({ key, shape, at, scale: 1, opacity: 1, ...rest });
-
-/** A light, with the soft glow round it. */
-const light = (
-  key: string,
-  at: Point,
-  r: number,
-  glow: number,
-  rest: Partial<RitualLayer> = {},
-  colour = GOLD,
-): RitualLayer[] => {
-  const opacity = rest.opacity ?? 1;
-  return [
-    layer(`${key}-glow`, oval(glow), at, { fill: colour, ...rest, opacity: 0.36 * opacity }),
-    layer(key, oval(r), at, { fill: colour, ...rest }),
-  ];
-};
-
-/** How long a held picture takes to glow: about a breath in. */
-const BREATH_MS = 4000;
-const SPREAD_MS = 1600;
 /** Three rings, one after another. */
 const spreading = (
   key: string,
@@ -713,6 +659,7 @@ const heartInCircle = (): RitualLayer[] => {
 
 /** How tall the picture is, and how much of the width it takes. */
 export function sceneBox(scene: RitualScene): { height: number; size: number } {
+  if (isExpansionScene(scene)) return expansionBox(scene);
   const box = (height: number, size = 1) => ({ height, size });
   switch (scene) {
     case 'hand':
@@ -785,6 +732,7 @@ export function pictureLayers(
   done: boolean,
   look: RitualLook,
 ): RitualLayer[] {
+  if (isExpansionScene(scene)) return expansionLayers(scene, state, done, look);
   if (scene === 'hand' || scene === 'hand-circle') {
     // The circle, not the hand, is in the middle.
     const at = { x: MIDDLE - 12, y: 136 };
@@ -826,20 +774,6 @@ export function pictureLayers(
 
 /* ------------------------------------------------------------------ sliding */
 
-/** How something is slid: where it starts, how far it can go, and when it has got there. */
-export type RitualTrack = {
-  from: Point;
-  /** Where it can go. */
-  keep: (p: Point) => Point;
-  arrived: (p: Point) => boolean;
-  /** Moves on only when they let go. Otherwise it settles by itself when it arrives. */
-  onRelease?: boolean;
-  /** They can slide from anywhere on the picture. */
-  anywhere?: boolean;
-  /** How near its middle a finger has to be, where that is not the usual. */
-  reach?: number;
-};
-
 const inHands = (p: Point): Point => ({
   x: between(p.x, 34, PICTURE_WIDTH - 34),
   y: between(p.y, 34, TALL - 34),
@@ -856,6 +790,7 @@ const back: RitualTrack = {
 
 /** Null: this picture is not slid. */
 export function sceneTrack(scene: RitualScene, state: number): RitualTrack | null {
+  if (isExpansionScene(scene)) return expansionTrack(scene, state);
   switch (scene) {
     case 'water-drain':
       return {

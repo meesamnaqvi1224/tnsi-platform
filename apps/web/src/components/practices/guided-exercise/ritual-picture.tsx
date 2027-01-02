@@ -194,7 +194,8 @@ function Layer({ layer: l }: { layer: RitualLayer }) {
     fill: l.fill ?? 'none',
     stroke: l.stroke,
     strokeWidth: l.strokeWidth,
-    strokeLinejoin: 'bevel' as const,
+    strokeLinejoin: l.round ? ('round' as const) : ('bevel' as const),
+    strokeLinecap: l.round ? ('round' as const) : undefined,
   };
   return (
     <g
@@ -219,7 +220,7 @@ function Layer({ layer: l }: { layer: RitualLayer }) {
             <ellipse rx={shape.rx} ry={shape.ry} {...paint} />
           ) : shape.type === 'words' ? (
             <text
-              className="font-heading italic"
+              className={shape.plain ? 'font-semibold' : 'font-heading italic'}
               textAnchor="middle"
               fontSize={shape.size}
               fill={l.fill}

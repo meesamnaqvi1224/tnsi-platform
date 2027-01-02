@@ -18,6 +18,7 @@ import {
   isShown,
   keepFromScreen,
   keepToday,
+  filledScreen,
   litLights,
   markPicture,
   movePicture,
@@ -135,6 +136,8 @@ export function RitualExperience({
     ? ritualScreen(ritual, 'pause')
     : (ritual.screens.find((s) => s.id === visit.place) ?? null);
 
+  const shown = screen && filledScreen(ritual, screen, visit.answers);
+
   const store = (next: RitualKept) => {
     setKept(next);
     storage((s) => s.setItem(storageKey, JSON.stringify(next)));
@@ -221,7 +224,7 @@ export function RitualExperience({
             <ChevronLeft aria-hidden className="size-5" />
             {T.back}
           </button>
-          {screen === null && ritual.lookBack ? (
+          {screen === null && (ritual.lookBack || ritual.whyOnTop) ? (
             <button
               type="button"
               className={linkButton}
@@ -340,7 +343,7 @@ export function RitualExperience({
                 </button>
               ) : null}
               <div className="flex flex-wrap justify-between gap-x-6">
-                {ritual.lookBackButton ? null : (
+                {ritual.lookBackButton || ritual.whyOnTop ? null : (
                   <button
                     type="button"
                     className={linkButton}
@@ -367,15 +370,15 @@ export function RitualExperience({
           <main className="flex flex-1 flex-col gap-5 pt-6">
             <div>
               <p className={eyebrow}>{screenEyebrow(screen, visit.answers)}</p>
-              {heading(screenHeading(screen, visit.answers))}
+              {heading(screenHeading(shown!, visit.answers))}
             </div>
             <Blocks
               key={screen.id}
               ritual={ritual}
-              screen={screen}
+              screen={shown!}
               answers={visit.answers}
               setAnswers={setAnswers}
-              onGo={(to) => follow(to)}
+              onGo={follow}
             />
             <div className="mt-auto flex flex-col gap-3 pt-6">
               {screen.note ? <p className="text-sm text-(--rt-soft)">{screen.note}</p> : null}
@@ -506,7 +509,7 @@ function Blocks({
   screen: RitualScreen;
   answers: RitualAnswers;
   setAnswers: (change: (a: RitualAnswers) => RitualAnswers) => void;
-  onGo: (to: string) => void;
+  onGo: (to: string, clears?: string) => void;
 }) {
   const uid = React.useId();
   // What a finger is doing to the picture just now, which can change the words under it.
@@ -786,7 +789,7 @@ function Blocks({
           <button
             type="button"
             className={b.link ? cn(linkButton, 'text-left') : outlineButton}
-            onClick={() => onGo(b.to)}
+            onClick={() => onGo(b.to, b.clears ?? undefined)}
           >
             {b.text}
           </button>

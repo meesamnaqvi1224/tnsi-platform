@@ -354,7 +354,8 @@ function Layer({
     fill: l.fill ?? 'none',
     stroke: l.stroke,
     strokeWidth: l.strokeWidth,
-    strokeLinejoin: 'bevel' as const,
+    strokeLinejoin: l.round ? ('round' as const) : ('bevel' as const),
+    strokeLinecap: l.round ? ('round' as const) : undefined,
   };
   return (
     <Animated.View
@@ -379,8 +380,9 @@ function Layer({
               // Part of the drawing: the box under it has the same words at the phone's text size.
               allowFontScaling={false}
               style={brandFont({
-                fontFamily: fontFamily.serif,
-                fontStyle: 'italic',
+                ...(shape.plain
+                  ? { fontWeight: '600' as const }
+                  : { fontFamily: fontFamily.serif, fontStyle: 'italic' as const }),
                 fontSize: shape.size * scale,
                 lineHeight: 1.08 * shape.size * scale,
                 color: l.fill,

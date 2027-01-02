@@ -153,7 +153,7 @@ export type RitualBlock = { when: string | null } & (
   /** A time of their own, shown back to them. Empty until they set it, and never a reminder. */
   | { type: 'time'; id: string; text: string; note: string | null }
   /** A button among the words, leading to another screen; `link`: underlined words instead. */
-  | { type: 'button'; text: string; to: string; link: boolean }
+  | { type: 'button'; text: string; to: string; link: boolean; clears: string | null }
   /** Things to do, each to tick as they go. Never needed. */
   | { type: 'ticks'; id: string; lines: string[] }
   /** When the next morning reminder comes, and a link to change it. `{day}` and `{time}` are filled in. */
@@ -172,6 +172,8 @@ export type RitualBlock = { when: string | null } & (
       multiple: boolean;
       /** With `multiple`: the words after they take one away and others are left. */
       removed: string | null;
+      /** With `multiple`: the words while two or more are chosen. */
+      several: string | null;
       /** A writing box that is used instead of the choice when it is filled in. */
       own: string | null;
       /** Kept on their device until midnight, with `own`. */
@@ -281,6 +283,8 @@ export type RitualWay = {
   clears: string | null;
 };
 
+export type RitualHeading = { when: string; text: string; eyebrow: string | null };
+
 export type RitualScreen = {
   id: string;
   role: RitualRole;
@@ -288,8 +292,8 @@ export type RitualScreen = {
   step: number | null;
   eyebrow: string;
   heading: string;
-  /** The heading, and the small heading, for one of the answers, where they are different. */
-  otherHeading: { when: string; text: string; eyebrow: string | null } | null;
+  /** The heading, and the small heading, for some of the answers. The first that applies is used. */
+  otherHeadings: RitualHeading[];
   blocks: RitualBlock[];
   /** The small line above the button. */
   note: string | null;
@@ -301,6 +305,8 @@ export type RitualScreen = {
   ways: RitualWay[];
   /** The short version's "I need to stop", which opens Pause; the look-back's "Not now", once they have chosen. */
   canStop: boolean;
+  /** The main button is an outline while this applies, as it is until a picture is done. */
+  quietWhen: string | null;
   /** Where "Carry on" leads after pausing here, when it is not back to this screen. */
   resumeAt: string | null;
   /** How far the lights have gone down (an index into RITUAL_SHADES). */
@@ -328,6 +334,8 @@ export type Ritual = {
   lookBack: string | null;
   /** The look-back is the second button, because it is half of the ritual. */
   lookBackButton: boolean;
+  /** "Why this helps" is at the top of the first screen, as it is in a ritual with a look-back. */
+  whyOnTop: boolean;
   /** The link to the reminders, over the buttons, where it is not "My reminders". */
   remindersLink: string | null;
   /** Another link on the first screen, e.g. "Real water". */
@@ -491,7 +499,9 @@ function parseBlock(v: unknown): RitualBlock | null {
     }
     case 'button': {
       const to = id(b.to);
-      return text && to ? { type: 'button', when, text, to, link: b.link === true } : null;
+      return text && to
+        ? { type: 'button', when, text, to, link: b.link === true, clears: id(b.clears) }
+        : null;
     }
     case 'ticks': {
       const blockId = id(b.id);
@@ -566,6 +576,7 @@ function parseBlock(v: unknown): RitualBlock | null {
         options,
         multiple: b.multiple === true,
         removed: str(b.removed),
+        several: str(b.several),
         own: id(b.own),
         today: b.today === true,
         remember: b.remember === true,
@@ -700,6 +711,13 @@ function parseWay(v: unknown): RitualWay | null {
     : null;
 }
 
+function parseHeading(v: unknown): RitualHeading | null {
+  const h = record(v);
+  const when = parseWhen(h?.when);
+  const text = str(h?.text, 200);
+  return when && text ? { when, text, eyebrow: str(h?.eyebrow, 80) } : null;
+}
+
 function parseScreen(v: unknown): RitualScreen | null {
   const s = record(v);
   const screenId = id(s?.id);
@@ -711,10 +729,12 @@ function parseScreen(v: unknown): RitualScreen | null {
   if (!s || !screenId || !role || !eyebrow || !heading || !blocks || !ways) return null;
   const step = typeof s.step === 'number' && Number.isInteger(s.step) && s.step > 0 ? s.step : null;
   if (role === 'step' && step === null) return null;
-  const other = record(s.otherHeading);
-  const otherWhen = parseWhen(other?.when);
-  const otherText = str(other?.text, 200);
-  if (other && (!otherWhen || !otherText)) return null;
+  const otherHeadings = all(
+    s.otherHeadings ?? (s.otherHeading ? [s.otherHeading] : []),
+    parseHeading,
+  );
+  const quietWhen = parseWhen(s.quietWhen);
+  if (!otherHeadings || quietWhen === undefined) return null;
   const shade = typeof s.shade === 'number' && RITUAL_SHADES[s.shade] ? s.shade : 0;
   return {
     id: screenId,
@@ -722,16 +742,14 @@ function parseScreen(v: unknown): RitualScreen | null {
     step,
     eyebrow,
     heading,
-    otherHeading:
-      otherWhen && otherText
-        ? { when: otherWhen, text: otherText, eyebrow: str(other?.eyebrow, 80) }
-        : null,
+    otherHeadings,
     blocks,
     note: str(s.note, 300),
     next: str(s.next, 60),
     second: str(s.second, 60),
     ways,
     canStop: s.canStop !== false,
+    quietWhen,
     resumeAt: id(s.resumeAt),
     shade,
   };
@@ -804,7 +822,9 @@ export function parseRitual(raw: unknown): Ritual | null {
   const asks = (when: string | null) => !when || whenIds(when).every((x) => known.has(x));
   if (ways.some((w) => !asks(w.when) || (w.clears && !known.has(w.clears)))) return null;
   const pictures = new Set(blocks.flatMap((b) => (b.type === 'picture' ? [b.id] : [])));
-  if (screens.some((s) => s.otherHeading && !asks(s.otherHeading.when))) return null;
+  if (screens.some((s) => !asks(s.quietWhen) || !s.otherHeadings.every((h) => asks(h.when)))) {
+    return null;
+  }
   const inputs = new Set(blocks.flatMap((b) => (b.type === 'input' ? [b.id] : [])));
   const answerable = new Set(
     blocks.flatMap((b) =>
@@ -830,6 +850,7 @@ export function parseRitual(raw: unknown): Ritual | null {
       if (!b.own || !blocks.some(isOffered)) return null;
     }
     if (b.type === 'choice' && !b.starts.every((x) => asks(x.when))) return null;
+    if (b.type === 'button' && b.clears && !known.has(b.clears)) return null;
     if (b.type === 'guide' && !pictures.has(b.picture)) return null;
     if (b.type === 'picture' && [b.from, b.other].some((x) => x && !known.has(x))) return null;
   }
@@ -846,6 +867,7 @@ export function parseRitual(raw: unknown): Ritual | null {
     short,
     lookBack,
     lookBackButton: r.lookBackButton === true,
+    whyOnTop: r.whyOnTop === true,
     remindersLink: str(r.remindersLink, 60),
     link: link ? { text: link.text, to: link.to } : null,
     screens,
@@ -966,9 +988,11 @@ function usualButtons(
       const last = ritualSteps(ritual).at(-1) === screen;
       const main = button(screen.next ?? (last ? T.finish : T.next));
       // "Once was enough today" goes on to the same place as Next.
-      const quiet = screen.blocks.some(
-        (b) => b.type === 'picture' && isShown(b.when, answers) && !isPictureDone(b, answers),
-      );
+      const quiet =
+        (!!screen.quietWhen && isShown(screen.quietWhen, answers)) ||
+        screen.blocks.some(
+          (b) => b.type === 'picture' && isShown(b.when, answers) && !isPictureDone(b, answers),
+        );
       return { ...none, quiet, main, second: screen.second ? button(screen.second) : null };
     }
     case 'finish': {
@@ -1176,8 +1200,11 @@ export const choiceMessage = (
   block: Extract<RitualBlock, { type: 'choice' }>,
   answers: RitualAnswers,
 ): string | null => {
-  if (block.multiple && answers[block.id]?.endsWith(',')) return block.removed;
-  const chosen = chosenOptions(block, answers).at(-1);
+  const all = chosenOptions(block, answers);
+  if (block.several && all.length > 1) return block.several;
+  // With words of its own for several, the one that is left has its own words again.
+  if (block.multiple && !block.several && answers[block.id]?.endsWith(',')) return block.removed;
+  const chosen = all.at(-1);
   return chosen ? chosen.message : block.start;
 };
 
@@ -1277,14 +1304,14 @@ export function screenHeading(screen: RitualScreen, answers: RitualAnswers): str
       b.states[pictureStateIndex(b, answers)]!.heading;
     if (heading) return heading;
   }
-  const other = screen.otherHeading;
-  return other && isShown(other.when, answers) ? other.text : screen.heading;
+  return otherHeading(screen, answers)?.text ?? screen.heading;
 }
 
-export const screenEyebrow = (screen: RitualScreen, answers: RitualAnswers): string => {
-  const other = screen.otherHeading;
-  return (other && isShown(other.when, answers) && other.eyebrow) || screen.eyebrow;
-};
+const otherHeading = (screen: RitualScreen, answers: RitualAnswers) =>
+  screen.otherHeadings.find((h) => isShown(h.when, answers));
+
+export const screenEyebrow = (screen: RitualScreen, answers: RitualAnswers): string =>
+  otherHeading(screen, answers)?.eyebrow ?? screen.eyebrow;
 
 /** Today in full, e.g. "Tuesday, 29 December 2026", by the device's own clock. */
 export function fullDate(d: Date): string {
@@ -1312,18 +1339,48 @@ export function pictureSpoken(
     .join(' ');
 }
 
+/** Words with `{choice id}` filled in from what was chosen, in lower case, or its starting word. */
+function fillWords(ritual: Ritual, words: string, answers: RitualAnswers): string {
+  return words.replace(/\{([a-z0-9-]+)\}/g, (whole, choiceId: string) => {
+    for (const b of ritual.screens.flatMap((s) => s.blocks)) {
+      if (b.type !== 'choice' || b.id !== choiceId) continue;
+      const chosen = b.options.find((o) => o.id === answers[choiceId]);
+      return chosen ? (chosen.answer ?? chosen.label).toLowerCase() : (b.startWord ?? whole);
+    }
+    return whole;
+  });
+}
+
 /** The lines of a quote, with `{choice id}` filled in from what was chosen. */
-export function quoteLines(ritual: Ritual, lines: string[], answers: RitualAnswers): string[] {
-  return lines.map((line) =>
-    line.replace(/\{([a-z0-9-]+)\}/g, (whole, choiceId: string) => {
-      for (const b of ritual.screens.flatMap((s) => s.blocks)) {
-        if (b.type !== 'choice' || b.id !== choiceId) continue;
-        const chosen = b.options.find((o) => o.id === answers[choiceId]);
-        return chosen ? chosen.label.toLowerCase() : (b.startWord ?? whole);
-      }
-      return whole;
-    }),
-  );
+export const quoteLines = (ritual: Ritual, lines: string[], answers: RitualAnswers): string[] =>
+  lines.map((line) => fillWords(ritual, line, answers));
+
+/**
+ * The screen with `{choice id}` filled in wherever it is among the words on it: the heading, the text
+ * and the picture's. Quotes and boxes fill in their own. The same screen when there is nothing to fill.
+ */
+export function filledScreen(
+  ritual: Ritual,
+  screen: RitualScreen,
+  answers: RitualAnswers,
+): RitualScreen {
+  const fill = (words: string) => fillWords(ritual, words, answers);
+  const maybe = (words: string | null) => words && fill(words);
+  const blocks = screen.blocks.map((b): RitualBlock => {
+    if (b.type === 'text' || b.type === 'label') return { ...b, text: fill(b.text) };
+    if (b.type !== 'picture') return b;
+    const states = b.states.map((s) => ({
+      ...s,
+      heading: maybe(s.heading),
+      text: maybe(s.text),
+      during: maybe(s.during),
+      early: maybe(s.early),
+      describe: fill(s.describe),
+    }));
+    return { ...b, states };
+  });
+  const filled = { ...screen, heading: fill(screen.heading), blocks };
+  return JSON.stringify(filled) === JSON.stringify(screen) ? screen : filled;
 }
 
 /**
