@@ -66,7 +66,9 @@ export function HomeSuggestions({
             accessibilityLabel={`${hero.title.trim()}. ${KIND_LABEL[hero.kind]}. Recommended for you. Opens it.`}
             style={({ pressed }) => [styles.card, pressed && styles.pressed]}
           >
-            <Image source={momentImage} style={styles.image} accessibilityIgnoresInvertColors />
+            <View style={styles.imageWrap}>
+              <Image source={momentImage} style={styles.image} accessibilityIgnoresInvertColors />
+            </View>
             <View style={styles.body}>
               <ThemedText variant="label" color={home.bronzeText} style={styles.eyebrow}>
                 Recommended for you · {KIND_LABEL[hero.kind]}
@@ -157,7 +159,9 @@ const styles = createStyles(() => ({
     overflow: 'hidden',
   },
   pressed: { opacity: 0.9 },
-  image: { width: 128, height: '100%', minHeight: 150 },
+  // Absolute, so the picture never adds to the card's height (see ForThisMomentCard).
+  imageWrap: { width: 128, minHeight: 150 },
+  image: { position: 'absolute', top: 0, left: 0, width: '100%', height: '100%' },
   body: { flex: 1, padding: spacing.md, justifyContent: 'center' },
   eyebrow: { fontSize: 12, marginBottom: 4 },
   title: { fontSize: 19, lineHeight: 24, marginBottom: 4 },

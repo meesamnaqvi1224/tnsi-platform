@@ -146,9 +146,14 @@ const styles = createStyles(() => ({
   pressed: {
     opacity: 0.9,
   },
-  // The photo fills the card's full height, however tall the words make it, and carries the card's
-  // left corners itself: clipping the card would cut off its shadow.
+  // The words decide the card's height and the photo only fills it. It must stay absolutely
+  // positioned: as a normal child with a height of 100% it stretched the card far past the screen on
+  // Android and pushed the words out of sight. The wrap carries the card's left corners, because
+  // clipping the card would cut off its shadow.
   image: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
     width: '100%',
     height: '100%',
   },
